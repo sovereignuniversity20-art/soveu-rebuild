@@ -1,0 +1,218 @@
+import { motion } from 'framer-motion'
+
+import originsIcon from '../assets/tier-icons/origins-icon.webp'
+import rootedIcon from '../assets/tier-icons/rooted-icon.webp'
+import vanguardIcon from '../assets/tier-icons/vanguard-icon.webp'
+
+import originsBgVideo from '../assets/tier-backgrounds/video/origins-bg.mp4'
+import rootedBgVideo from '../assets/tier-backgrounds/video/rooted-bg.mp4'
+import vanguardBgVideo from '../assets/tier-backgrounds/video/vanguard-bg.mp4'
+
+const TIER_ICONS = {
+  origins: originsIcon,
+  rooted: rootedIcon,
+  vanguard: vanguardIcon,
+}
+
+/* Backgrounds switched from static cosmos stills to Hero's own looping
+ * video clips (2026-11-23). Each tier's clip length is whatever Hero sent
+ * (25s / 59s / 11s); the <video> loops natively so the run length doesn't
+ * matter to the loop itself. */
+const TIER_BACKGROUND_VIDEOS = {
+  origins: originsBgVideo,
+  rooted: rootedBgVideo,
+  vanguard: vanguardBgVideo,
+}
+
+/* Per-image mute levels (2026-11-16): the plexus still (Origins) and the gold
+ * light-streak still (Vanguard) are already dark-keyed source photos, so a
+ * moderate brightness cut is enough. The root/branch still (Rooted) is a
+ * high-key, mostly-light-grey photo — the same brightness cut left it far
+ * too bright for the white/gold text to sit on, so it needs a much heavier
+ * cut plus a tighter crop toward its darker lower-left corner. */
+const BACKGROUND_FILTERS = {
+  origins: 'opacity-80 brightness-[0.45] saturate-[0.75]',
+  rooted: 'opacity-85 brightness-[0.18] contrast-[1.15] saturate-[0.4]',
+  vanguard: 'opacity-70 brightness-[0.35] saturate-[0.65]',
+}
+
+/**
+ * Scroll-reveal treatment (option 4 from the 2026-11-14 "sliding/animating
+ * assets" discussion) — the equivalent of the card-reveal feel on Wix's
+ * "Sovereign University Classrooms" carousel, built here as a staggered
+ * fade-and-rise on each tier's icon/heading/copy as it scrolls into view,
+ * rather than being static from page load. Applied to the icon, heading,
+ * and copy together; the icon slot now renders Hero's own Midjourney
+ * renders (see `TIER_ICONS` below), received and wired in 2026-11-16.
+ *
+ * `viewport={{ once: false }}` (changed 2026-11-16, Hero's direct request):
+ * Framer Motion's `whileInView` defaults to replaying every time an element
+ * crosses into view, but this was first built with `once: true`, which
+ * plays the reveal a single time ever and then leaves the content visible
+ * for good — reading as "it only flashes on first load" exactly as Hero
+ * described, since scrolling away and back (or a page reload after it's
+ * already been seen once per session) wouldn't replay it. `once: false`
+ * makes every tier replay its fade-and-rise each time it re-enters the
+ * viewport, on every scroll pass.
+ */
+const revealContainer = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.12 } },
+}
+const revealItem = {
+  hidden: { opacity: 0, y: 16 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
+}
+
+/**
+ * Eyebrow + body copy pulled verbatim 2026-11-14 from two screenshots of the
+ * old Wix site's tier cards (text-only crop, then a fuller crop with Wix's
+ * own card images). The Vanguard column's body copy originally duplicated
+ * Origins' verbatim (a copy-paste leftover from the old Wix build) — Hero
+ * supplied real, distinct Vanguard copy 2026-11-23, now in place below.
+ * Vanguard's eyebrow fixed 2026-11-23 too (was duplicating Origins') with
+ * Hero's own line: "Those who move ahead with purpose."
+ */
+const TIERS = [
+  {
+    key: 'origins',
+    name: 'Origins',
+    price: 'Free',
+    tagline: 'Where knowledge begins.',
+    description:
+      'Origins is the open entry point into the Sovereign University ecosystem; a space for curiosity, reflection, and connection.',
+    align: 'left',
+  },
+  {
+    key: 'rooted',
+    name: 'The Rooted Collective',
+    price: null,
+    tagline: 'Where Learning Takes Root.',
+    description:
+      'The Rooted Collective is our community-centered learning experience for middle and high school scholars who thrive through connection, creativity, and real-world engagement.',
+    align: 'right',
+  },
+  {
+    key: 'vanguard',
+    name: 'The Vanguard',
+    price: null,
+    tagline: 'Those who move ahead with purpose.',
+    description:
+      "The Vanguard is Sovereign University's flagship learning experience, a distributed microschool network designed for young people and families who are ready to move from exploration into intentional practice.",
+    align: 'left',
+  },
+]
+
+export default function TierPreview() {
+  return (
+    <section id="tiers" className="relative border-y border-[var(--color-gold)]/25 bg-[var(--color-onyx)] px-6 py-20">
+      <h2 className="relative mx-auto mb-4 max-w-5xl font-[var(--font-display)] text-4xl font-semibold text-[var(--color-paper)] md:text-6xl">
+        Multiple paths to the same destination: <span className="text-[var(--color-gold)]">Sovereignty.</span>
+      </h2>
+
+      <div className="relative mx-auto max-w-5xl">
+        {TIERS.map((tier, i) => (
+          <div
+            key={tier.key}
+            className={`relative flex min-h-[70vh] flex-col justify-center gap-6 overflow-hidden py-16 md:flex-row md:items-center md:gap-14 ${
+              tier.align === 'right' ? 'md:flex-row-reverse md:text-right' : ''
+            } ${
+              /* Divider between tier rows (2026-11-23, replacing the removed
+               * per-tier TextileTrim band): a plain gold gradient line that
+               * fades to transparent at both edges, same masking idea as
+               * TextileTrim but without the woven indigo texture — a quiet
+               * separator rather than a hard rule. Skipped on the last tier
+               * (nothing to separate it from below). */
+              i < TIERS.length - 1
+                ? "after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-[linear-gradient(to_right,transparent,var(--color-gold),transparent)] after:opacity-40 after:content-['']"
+                : ''
+            }`}
+          >
+            {/* Per-tier background (2026-11-16, replaced same-day): the
+                generated NetworkTexture/GifBurst swirl is gone per Hero's
+                direct request ("take the swirl off"). All three tiers now
+                use Hero's own cosmos reference stills, each run through the
+                same brightness/saturation mute plus the dark radial vignette
+                below so the paper-white and gold text stays legible over
+                dense photographic texture:
+                - Origins: cosmos_830357510 — the plexus/network-line still,
+                  the same image Hero pointed to as "the culture page"
+                  background.
+                - The Rooted Collective: cosmos_1949757322 — the root/branch
+                  photo.
+                - The Vanguard: cosmos_661673758 — the warm gold light-streak
+                  still (muted harder since it runs brightest of the three). */}
+            <video
+              src={TIER_BACKGROUND_VIDEOS[tier.key]}
+              autoPlay
+              loop
+              muted
+              playsInline
+              aria-hidden="true"
+              className={`absolute inset-0 h-full w-full object-cover ${BACKGROUND_FILTERS[tier.key]}`}
+            />
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{ background: 'radial-gradient(ellipse 70% 60% at 50% 50%, rgba(11,11,13,0.6), transparent 75%)' }}
+            />
+            <div className="pointer-events-none absolute inset-0 bg-[var(--color-onyx)]/35" />
+
+            {/* Hero's own symbolic icon per tier (2026-11-16): the 3 Midjourney
+                renders from the gold-line-art kamon prompts (replacing the old
+                Doorway icon removed 2026-11-13). Source files had a near-black
+                (not fully black) backdrop, so a plain color chroma-key would
+                have left a faint square; converted to real alpha instead via a
+                brightness ramp (fully transparent below ~22/255, fully opaque
+                above ~58/255), which also cleanly preserves the anti-aliased
+                edges of the linework. Box size unchanged from the reserved
+                placeholder so nothing reflows. */}
+            <motion.div
+              variants={revealItem}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: false, amount: 0.4 }}
+              className="relative z-10 h-[72px] w-[72px] shrink-0"
+            >
+              <img src={TIER_ICONS[tier.key]} alt="" className="h-full w-full object-contain" />
+            </motion.div>
+
+            <motion.div
+              variants={revealContainer}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: false, amount: 0.4 }}
+              className={`relative z-10 flex flex-col ${tier.align === 'right' ? 'md:items-end' : 'md:items-start'}`}
+            >
+              <div
+                className="pointer-events-none absolute -inset-x-6 -inset-y-5"
+                style={{ background: 'radial-gradient(ellipse 85% 85% at 50% 50%, rgba(11,11,13,0.6), transparent 72%)' }}
+              />
+              <motion.div variants={revealItem} className="flex items-center gap-3">
+                <h3 className="font-[var(--font-display)] text-2xl font-semibold text-[var(--color-paper)] md:text-4xl">
+                  {tier.name}
+                </h3>
+              </motion.div>
+              {tier.price && (
+                <motion.p variants={revealItem} className="mt-2 text-xs tracking-wide text-[var(--color-gold)]">
+                  {tier.price}
+                </motion.p>
+              )}
+              <motion.p
+                variants={revealItem}
+                className="mt-4 text-sm font-medium uppercase tracking-wide text-[var(--color-gold)]"
+              >
+                {tier.tagline}
+              </motion.p>
+              <motion.p
+                variants={revealItem}
+                className="mt-2 max-w-md text-base leading-relaxed text-[var(--color-titanium)] md:text-lg"
+              >
+                {tier.description}
+              </motion.p>
+            </motion.div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}

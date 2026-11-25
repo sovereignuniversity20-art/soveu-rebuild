@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+/* Self-hosted brand typefaces: Fraunces (display) + Space Grotesk (body/UI).
+   Specific weights/styles only, to keep the bundle lean. */
+@import "@fontsource/fraunces/400.css";
+@import "@fontsource/fraunces/400-italic.css";
+@import "@fontsource/fraunces/600.css";
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+/* Anton (2026-11-22): the oversized Approaches to Learning slide titles only
+   — Hero's pick from a shortlist for the bold, cropped, in-front-of-the-photo
+   treatment. Fraunces stays the site's main display face everywhere else. */
+@import "@fontsource/anton";
+
 /* SoveU brand theme — onyx / gold / bronze / indigo / titanium.
    Source: branding checklist + mood board, see project plan. */
 @theme {
@@ -12,8 +24,9 @@
   --color-indigo-bright: #7478c9;
   --color-paper: #ece6d8;
 
-  --font-display: Georgia, 'Times New Roman', serif;
-  --font-body: Helvetica, Arial, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Space Grotesk', Helvetica, Arial, sans-serif;
+  --font-impact: 'Anton', 'Arial Narrow', sans-serif;
 }
 
 html, body, #root {
@@ -24,4 +37,13 @@ body {
   background-color: var(--color-onyx);
   color: var(--color-paper);
   font-family: var(--font-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -1,33 +1,56 @@
-import { motion } from 'framer-motion'
+import { HashRouter, Routes, Route } from 'react-router-dom'
+import Nav from './components/Nav'
+import Footer from './components/Footer'
+import StarField from './components/StarField'
+import Grain from './components/Grain'
+import Home from './Home'
+import PhilosophyPage from './components/PhilosophyPage'
+import ScrollToTop from './components/ScrollToTop'
+import SignUp from './components/auth/SignUp'
+import LogIn from './components/auth/LogIn'
+import { AuthProvider } from './lib/AuthContext'
 
+/* Routing added 2026-11-23 for the new Sovereign Philosophy page — the
+ * first real second page on the site. HashRouter chosen deliberately: this
+ * project's deploy base path changes by context (dev server and the
+ * eventual GitHub Pages build both serve from /soveu-rebuild/; the
+ * claude-artifacts live-preview snapshot serves from an unpredictable
+ * per-artifact path), and BrowserRouter needs that base path threaded
+ * through as its own `basename` to match routes correctly — tried first,
+ * confirmed broken on the dev server ("No routes matched location
+ * '/soveu-rebuild/'" in the console) because the router's default
+ * basename of "/" doesn't account for it. HashRouter's #/philosophy style
+ * sidesteps the whole problem: it matches purely against the URL hash,
+ * which is identical regardless of what path prefix the page itself is
+ * served from. The one thing this reroutes: a plain in-page anchor like
+ * href="#tiers" would otherwise collide with the router's own use of the
+ * hash — fixed by converting Hero's "Begin your path" link to a real
+ * scrollIntoView call instead (see Hero.jsx) rather than a literal anchor. */
 function App() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
-      <motion.div
-        initial={{ opacity: 0, scale: 1.04 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.8, ease: 'easeOut' }}
-        className="max-w-xl"
-      >
-        <p className="font-body text-xs tracking-[0.3em] text-titanium uppercase mb-4">
-          Pipeline check — step 1 of 9
-        </p>
-        <h1 className="font-display text-4xl sm:text-5xl text-gold-bright mb-6">
-          SoveU
-        </h1>
-        <p className="font-body text-sm text-paper/80 leading-relaxed">
-          This placeholder page exists to prove the deploy pipeline works end to
-          end — Vite → GitHub Actions → GitHub Pages. Real homepage content
-          (narrative, tiers, CTA) comes in step 2, once copy is drafted and
-          approved.
-        </p>
-        <div className="mt-10 flex justify-center gap-3">
-          <span className="w-2 h-2 rounded-full bg-gold" />
-          <span className="w-2 h-2 rounded-full bg-indigo-bright" />
-          <span className="w-2 h-2 rounded-full bg-titanium" />
+    <HashRouter>
+      {/* AuthProvider added 2026-11-24 for accounts (build order step 4).
+       * Sits inside the router (signIn/signUp redirect via useNavigate) but
+       * outside everything else, since Nav's account state and any future
+       * tier-gated route all need useAuth(). */}
+      <AuthProvider>
+        <div className="relative min-h-screen overflow-x-hidden">
+          <StarField />
+          <Grain />
+          <div className="relative">
+            <ScrollToTop />
+            <Nav />
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/philosophy" element={<PhilosophyPage />} />
+              <Route path="/signup" element={<SignUp />} />
+              <Route path="/login" element={<LogIn />} />
+            </Routes>
+            <Footer />
+          </div>
         </div>
-      </motion.div>
-    </div>
+      </AuthProvider>
+    </HashRouter>
   )
 }
 

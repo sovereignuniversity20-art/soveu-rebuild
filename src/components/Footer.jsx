@@ -1,0 +1,13 @@
+export default function Footer() {
+  return (
+    <footer className="border-t border-[var(--color-onyx-2)] px-6 py-10">
+      <div className="mx-auto flex max-w-5xl flex-col items-center gap-3">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="var(--color-gold)" strokeWidth="1" opacity="0.7" />
+        </svg>
+        <span className="text-xs tracking-[0.08em] text-[var(--color-titanium)]">SOVEREIGN UNIVERSITY</span>
+        {/* Real footer links (FAQ, Privacy, Donate, contact) land in step 9. */}
+      </div>
+    </footer>
+  )
+}

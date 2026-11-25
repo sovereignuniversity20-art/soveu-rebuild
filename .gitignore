@@ -10,7 +10,25 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+dist-preview
 *.local
+
+# Environment variables -- the Supabase anon/publishable key is safe to ship
+# to the browser (it's the public client key, meant to be used from the
+# frontend), but .env files are still kept out of git as a matter of course
+# so no secret ever lands here by habit as the project grows (service-role
+# keys, Stripe secret keys, etc. must never go in a VITE_-prefixed variable
+# or anywhere client-side).
+.env
+.env.local
+.env.*.local
+
+# Scratch verification/debug output (screenshots and one-off Playwright
+# scripts used during development, not part of the shipped site)
+/*.png
+/*.cjs
+/plan*.md
+/soveu-rebuild-plan-updated.md
 
 # Editor directories and files
 .vscode/*
