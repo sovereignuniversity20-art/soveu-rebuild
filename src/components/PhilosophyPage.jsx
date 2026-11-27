@@ -203,8 +203,12 @@ export default function PhilosophyPage() {
               loop
               muted
               playsInline
+              disablePictureInPicture
+              disableRemotePlayback
+              controlsList="nofullscreen nodownload noremoteplayback noplaybackrate"
+              tabIndex={-1}
               src={value.video}
-              className="absolute inset-0 h-full w-full object-cover"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-[var(--color-onyx)]/55" />
             <div

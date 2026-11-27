@@ -98,7 +98,11 @@ function HeroBleedSlide({ approach, image, alt, bgVideo }) {
         loop
         muted
         playsInline
-        className="absolute inset-0 z-0 h-full w-full object-cover opacity-60"
+        disablePictureInPicture
+        disableRemotePlayback
+        controlsList="nofullscreen nodownload noremoteplayback noplaybackrate"
+        tabIndex={-1}
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-60"
       />
 
       <div
@@ -293,7 +297,11 @@ export default function ApproachesToLearning() {
                 loop
                 muted
                 playsInline
-                className="absolute inset-0 z-0 h-full w-full object-cover opacity-60"
+                disablePictureInPicture
+                disableRemotePlayback
+                controlsList="nofullscreen nodownload noremoteplayback noplaybackrate"
+                tabIndex={-1}
+                className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-60"
               />
               <div className="pointer-events-none absolute inset-0 z-0 bg-[var(--color-onyx)]/35" />
 
@@ -334,7 +342,7 @@ export default function ApproachesToLearning() {
                   depth={100}
                   opacity={1}
                   filter={BRIGHT_FILTER}
-                  className="left-1/2 top-0 h-[156%] w-auto max-w-none -translate-x-1/2 object-contain"
+                  className="left-1/2 top-0 h-[200%] w-auto max-w-none -translate-x-1/2 object-contain md:h-[220%]"
                 />
               </div>
 
@@ -360,7 +368,7 @@ export default function ApproachesToLearning() {
                 </div>
               </div>
 
-              <div className="relative z-10 flex-1 overflow-hidden">
+              <div className="relative z-10 flex-1">
                 <ParallaxArtifact
                   src={landGardenGroup}
                   alt=""
@@ -368,7 +376,7 @@ export default function ApproachesToLearning() {
                   depth={140}
                   opacity={1}
                   filter={BRIGHT_FILTER}
-                  className="left-1/2 bottom-0 h-[138%] w-auto max-w-none -translate-x-1/2 object-contain"
+                  className="left-1/2 bottom-0 h-[185%] w-auto max-w-none -translate-x-1/2 object-contain md:h-[200%]"
                 />
               </div>
             </div>

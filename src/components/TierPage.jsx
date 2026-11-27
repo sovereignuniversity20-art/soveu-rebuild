@@ -89,8 +89,12 @@ export default function TierPage({ tier: tierKey }) {
           loop
           muted
           playsInline
+          disablePictureInPicture
+          disableRemotePlayback
+          controlsList="nofullscreen nodownload noremoteplayback noplaybackrate"
           aria-hidden="true"
-          className={`absolute inset-0 h-full w-full object-cover ${BACKGROUND_FILTERS[tierKey]}`}
+          tabIndex={-1}
+          className={`pointer-events-none absolute inset-0 h-full w-full object-cover ${BACKGROUND_FILTERS[tierKey]}`}
         />
         <div
           className="pointer-events-none absolute inset-0"
