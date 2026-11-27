@@ -282,7 +282,7 @@ export default function ApproachesToLearning() {
           return (
             <div
               key={approach.key}
-              className="relative flex min-h-[145vh] w-full shrink-0 snap-center flex-col overflow-hidden bg-[var(--color-onyx)]"
+              className="relative flex min-h-[112vh] w-full shrink-0 snap-center flex-col overflow-hidden bg-[var(--color-onyx)]"
             >
               {/* Rebuilt 2026-11-22 per Hero's direct follow-up: both photos
                   full-bleed, zoomed/enlarged, rather than small floating
@@ -344,13 +344,13 @@ export default function ApproachesToLearning() {
                   being hard-cropped at the band's own bottom edge. */}
               <div className="relative z-30 flex-1">
                 {/* Sized in vh (fixed to the viewport), not % of this
-                    flex-1 band -- a %-based height would have scaled up
-                    in lockstep with the slide's own min-h and kept the
-                    exact same overlap problem just at a larger scale.
-                    vh keeps the photo's own size stable while the taller
-                    slide (175vh, up from 100vh) gives it real room to sit
-                    in without reaching into the text panel or the garden
-                    photo below. */}
+                    flex-1 band. Reworked again 2026-11-26 per Hero's direct
+                    request to bring back the original overlap -- the photo
+                    is sized to bleed down past its own band into the text
+                    panel below (her legs crossing in front of it, same
+                    z-30-over-z-20 relationship as the panel's own comment
+                    describes), the way HeroBleedSlide's single photo
+                    overlaps its own text panel on Cultural/Tech. */}
                 <ParallaxArtifact
                   src={landTreeClimb}
                   alt=""
@@ -358,7 +358,7 @@ export default function ApproachesToLearning() {
                   depth={100}
                   opacity={1}
                   filter={BRIGHT_FILTER}
-                  className="left-1/2 top-0 h-[52vh] w-auto max-w-none -translate-x-1/2 object-contain md:h-[58vh]"
+                  className="left-1/2 top-0 h-[50vh] w-auto max-w-none -translate-x-1/2 object-contain md:h-[56vh]"
                 />
               </div>
 
@@ -371,12 +371,15 @@ export default function ApproachesToLearning() {
                   tree-climb photo above (see that layer's comment) so her
                   figure can overlap the panel rather than being clipped by
                   it. */}
-              {/* Pushed further down the slide (2026-11-22, Hero's direct
-                  follow-up: "Move the land steward text box down") via a
-                  top margin rather than repositioning the flex order —
-                  gives the tree-climb photo more clear room above it before
-                  the overlap starts. */}
-              <div className="relative z-20 mt-12 flex justify-center px-6 py-3 md:mt-20">
+              {/* Pulled back up into the tree-climb photo 2026-11-26 (Hero's
+                  direct request: "bring the text down some to cover the
+                  girl on the tree... like how the text overlaps on the
+                  other slides"). A negative top margin moves the panel up
+                  underneath the photo's lower reach instead of sitting in
+                  the clear gap below it; the photo stays z-30 (above this
+                  panel's z-20) so her legs paint over the translucent panel
+                  exactly like HeroBleedSlide's own photo/panel overlap. */}
+              <div className="relative z-20 -mt-20 flex justify-center px-6 py-3 md:-mt-28">
                 <div className="max-w-xs rounded-sm bg-[var(--color-onyx)]/35 px-4 py-3 text-center backdrop-blur-[2px] md:max-w-sm">
                   <p className="text-xs leading-relaxed text-[var(--color-paper)] drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)] md:text-sm">
                     {approach.body}
@@ -392,7 +395,7 @@ export default function ApproachesToLearning() {
                   depth={140}
                   opacity={1}
                   filter={BRIGHT_FILTER}
-                  className="left-1/2 bottom-0 h-[46vh] w-auto max-w-none -translate-x-1/2 object-contain md:h-[52vh]"
+                  className="left-1/2 bottom-0 h-[40vh] w-auto max-w-none -translate-x-1/2 object-contain md:h-[46vh]"
                 />
               </div>
             </div>
