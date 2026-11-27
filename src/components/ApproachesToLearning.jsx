@@ -274,7 +274,7 @@ export default function ApproachesToLearning() {
           return (
             <div
               key={approach.key}
-              className="relative flex min-h-[100vh] w-full shrink-0 snap-center flex-col overflow-hidden bg-[var(--color-onyx)]"
+              className="relative flex min-h-[175vh] w-full shrink-0 snap-center flex-col overflow-hidden bg-[var(--color-onyx)]"
             >
               {/* Rebuilt 2026-11-22 per Hero's direct follow-up: both photos
                   full-bleed, zoomed/enlarged, rather than small floating
@@ -335,6 +335,14 @@ export default function ApproachesToLearning() {
                   paints OVER the panel where the two overlap, instead of
                   being hard-cropped at the band's own bottom edge. */}
               <div className="relative z-30 flex-1">
+                {/* Sized in vh (fixed to the viewport), not % of this
+                    flex-1 band -- a %-based height would have scaled up
+                    in lockstep with the slide's own min-h and kept the
+                    exact same overlap problem just at a larger scale.
+                    vh keeps the photo's own size stable while the taller
+                    slide (175vh, up from 100vh) gives it real room to sit
+                    in without reaching into the text panel or the garden
+                    photo below. */}
                 <ParallaxArtifact
                   src={landTreeClimb}
                   alt=""
@@ -342,7 +350,7 @@ export default function ApproachesToLearning() {
                   depth={100}
                   opacity={1}
                   filter={BRIGHT_FILTER}
-                  className="left-1/2 top-0 h-[200%] w-auto max-w-none -translate-x-1/2 object-contain md:h-[220%]"
+                  className="left-1/2 top-0 h-[62vh] w-auto max-w-none -translate-x-1/2 object-contain md:h-[70vh]"
                 />
               </div>
 
@@ -376,7 +384,7 @@ export default function ApproachesToLearning() {
                   depth={140}
                   opacity={1}
                   filter={BRIGHT_FILTER}
-                  className="left-1/2 bottom-0 h-[185%] w-auto max-w-none -translate-x-1/2 object-contain md:h-[200%]"
+                  className="left-1/2 bottom-0 h-[56vh] w-auto max-w-none -translate-x-1/2 object-contain md:h-[64vh]"
                 />
               </div>
             </div>
