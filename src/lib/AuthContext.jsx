@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { supabase } from './supabase'
 
 const AuthContext = createContext(undefined)
@@ -16,9 +17,17 @@ const AuthContext = createContext(undefined)
  *   since Supabase Auth has no idea this table exists.
  */
 function AuthProvider({ children }) {
+  const navigate = useNavigate()
   const [session, setSession] = useState(null)
   const [profile, setProfile] = useState(null)
   const [loading, setLoading] = useState(true)
+  // Plays the auth->hub transition video once, right after a real sign-in
+  // (added 2026-11-27). Deliberately keyed off the 'SIGNED_IN' event only --
+  // not 'INITIAL_SESSION' (a page refresh with a persisted session, which
+  // shouldn't replay the transition) and not 'PASSWORD_RECOVERY' (landing
+  // from a reset-password email link also establishes a session, but that's
+  // a password reset in progress, not "entering the hub").
+  const [playAuthTransition, setPlayAuthTransition] = useState(false)
 
   async function fetchProfile(userId) {
     const { data, error } = await supabase
@@ -52,12 +61,27 @@ function AuthProvider({ children }) {
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    } = supabase.auth.onAuthStateChange((event, session) => {
       setSession(session)
       if (session?.user) {
         fetchProfile(session.user.id)
       } else {
         setProfile(null)
+      }
+      if (event === 'SIGNED_IN') {
+        setPlayAuthTransition(true)
+      }
+      if (event === 'PASSWORD_RECOVERY') {
+        // Deliberately rewrites the URL to a clean route rather than trying
+        // to read anything further out of it: by the time this event fires,
+        // Supabase's client has already parsed whatever recovery token the
+        // email link carried (hash fragment or PKCE "?code=", depending on
+        // this project's flow config) and holds the resulting session
+        // in memory -- the URL itself is spent. Rewriting it is what avoids
+        // the HashRouter collision flagged in the plan doc, rather than
+        // trying to make two different consumers of the hash coexist (the
+        // same fix already used once for Hero.jsx's old "#tiers" anchor).
+        navigate('/reset-password', { replace: true })
       }
     })
 
@@ -98,6 +122,21 @@ function AuthProvider({ children }) {
         options: { redirectTo: `${window.location.origin}${import.meta.env.BASE_URL}` },
       }),
     signOut: () => supabase.auth.signOut(),
+    playAuthTransition,
+    setPlayAuthTransition,
+    // Password recovery (added 2026-11-27). redirectTo is deliberately the
+    // bare deploy base path, NOT "#/reset-password" -- appending our own
+    // route path ahead of Supabase's own recovery-token hash would create
+    // exactly the kind of double-hash collision already flagged as a risk
+    // in the plan doc (the same class of bug that broke Hero.jsx's old
+    // "#tiers" anchor against HashRouter). Instead, the 'PASSWORD_RECOVERY'
+    // handler above does the routing, after Supabase's client has already
+    // consumed the token from wherever it landed.
+    requestPasswordReset: (email) =>
+      supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}${import.meta.env.BASE_URL}`,
+      }),
+    updatePassword: (newPassword) => supabase.auth.updateUser({ password: newPassword }),
   }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

@@ -1,0 +1,252 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+
+import { fetchClasses } from '../../lib/classroom'
+import { useBlackFade } from '../../lib/BlackFadeContext'
+
+import nebulaBg from '../../assets/classroom/nebula-bg.webp'
+import door1 from '../../assets/classroom/door-1.webp'
+import door2 from '../../assets/classroom/door-2.webp'
+import spiralBurst from '../../assets/hero-spiral-burst.webp'
+
+// Fallback door art for classes without their own `door_art` set yet (all 3
+// seeded classes, as of 2026-11-27). Rotation matches the original mockup's
+// assignment (door 1, door 2, door 1) rather than one art asset per class,
+// since only two renders exist so far.
+const DOOR_ART_FALLBACK = [door1, door2, door1]
+
+function makeTwinkles(count, seed) {
+  // Same deterministic-pseudo-random approach as StarField.jsx, so this
+  // reads as part of the same visual system rather than a one-off.
+  let s = seed
+  const rand = () => {
+    s = (s * 9301 + 49297) % 233280
+    return s / 233280
+  }
+  return Array.from({ length: count }).map(() => ({
+    left: rand() * 100,
+    top: rand() * 90 + 5,
+    duration: 5.5 + rand() * 4,
+    delay: -rand() * 9,
+  }))
+}
+
+/**
+ * Real port of the parked Classroom Doors mockup (build order step 6,
+ * ported 2026-11-27 -- see the Claude Project plan doc's "Classroom Doors —
+ * direction finalized" section for the full history of this design).
+ *
+ * Doors now render from the live `classes` table instead of a hardcoded
+ * array. The click -> zoom -> swirl-burst -> hard black cut -> reveal
+ * transition is ported as closely as the original demo's timing, with one
+ * deliberate simplification: the demo's heavy `busy-burst.webp` (8.5MB,
+ * already blue-tinted) is swapped for the same grayscale
+ * `hero-spiral-burst.webp` already used on the real Hero.jsx, tinted blue
+ * via the same `sepia -> hue-rotate -> saturate` CSS filter chain Hero.jsx
+ * already established -- same visual family, far lighter asset, no new art
+ * to ship.
+ */
+export default function ClassroomDoors() {
+  const navigate = useNavigate()
+  const { triggerBlackFade } = useBlackFade()
+  const [classes, setClasses] = useState(null)
+  const [error, setError] = useState(null)
+  const [zooming, setZooming] = useState(false)
+  const [transformOrigin, setTransformOrigin] = useState('50% 50%')
+  const [activeBurst, setActiveBurst] = useState(null) // { id }
+  const [fadedDoorSlug, setFadedDoorSlug] = useState(null)
+  const stageRef = useRef(null)
+  const doorRefs = useRef({})
+
+  const twinkles = useMemo(() => makeTwinkles(18, 11), [])
+
+  useEffect(() => {
+    let active = true
+    fetchClasses()
+      .then((data) => {
+        if (active) setClasses(data)
+      })
+      .catch((err) => {
+        if (active) setError(err.message)
+      })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  function handleDoorClick(klass) {
+    const doorEl = doorRefs.current[klass.id]
+    const stageEl = stageRef.current
+    if (!doorEl || !stageEl) {
+      // No layout to compute a zoom origin from -- just navigate plainly
+      // rather than block the click on a broken animation.
+      navigate(`/classroom/${klass.slug}`)
+      return
+    }
+
+    const doorRect = doorEl.getBoundingClientRect()
+    const stageRect = stageEl.getBoundingClientRect()
+    const cx = doorRect.left + doorRect.width / 2
+    const cy = doorRect.top + doorRect.height * 0.4
+    const rawOriginX = ((cx - stageRect.left) / stageRect.width) * 100
+    const rawOriginY = ((cy - stageRect.top) / stageRect.height) * 100
+    const originX = Math.min(85, Math.max(15, rawOriginX))
+    const originY = Math.min(85, Math.max(15, rawOriginY))
+
+    setTransformOrigin(`${originX}% ${originY}%`)
+    setFadedDoorSlug(klass.slug)
+    const burstId = Date.now()
+    setActiveBurst({ id: burstId })
+    requestAnimationFrame(() => setZooming(true))
+
+    const burstLifetime = 2000
+    const entryDelay = 1650
+
+    triggerBlackFade(2600)
+    setTimeout(() => setActiveBurst((b) => (b?.id === burstId ? null : b)), burstLifetime)
+    setTimeout(() => navigate(`/classroom/${klass.slug}`), entryDelay)
+  }
+
+  return (
+    <div className="relative h-[calc(100vh-96px)] min-h-[560px] w-full overflow-hidden bg-black p-3 md:p-6">
+      <style>{`
+        @keyframes soveu-door-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        @keyframes soveu-door-twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.3); } }
+        @keyframes soveu-burst-in {
+          0%   { opacity: 0; transform: translate(-50%, -50%) rotate(-30deg) scale(0.3); }
+          10%  { opacity: 1; }
+          78%  { opacity: 1; }
+          100% { opacity: 0; transform: translate(-50%, -50%) rotate(220deg) scale(2.1); }
+        }
+      `}</style>
+
+      <div
+        ref={stageRef}
+        className="relative h-full w-full overflow-hidden rounded-sm bg-black transition-transform duration-[950ms] ease-[cubic-bezier(.7,0,.3,1)]"
+        style={{ transform: zooming ? 'scale(3.8)' : 'scale(1)', transformOrigin }}
+      >
+        <img
+          src={nebulaBg}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover object-top"
+          style={{ filter: 'brightness(0.9) saturate(0.95)' }}
+        />
+        <div className="pointer-events-none absolute inset-0">
+          {twinkles.map((t, i) => (
+            <div
+              key={i}
+              className="absolute h-[3px] w-[3px] rounded-full"
+              style={{
+                left: `${t.left}%`,
+                top: `${t.top}%`,
+                background: '#fdf4e0',
+                boxShadow: '0 0 4px 1px rgba(253,244,224,0.8)',
+                animation: `soveu-door-twinkle ${t.duration}s ease-in-out ${t.delay}s infinite`,
+              }}
+            />
+          ))}
+        </div>
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse at 50% 42%, rgba(10,10,12,0.15) 0%, rgba(4,4,6,0.6) 52%, rgba(0,0,0,0.98) 100%)',
+            mixBlendMode: 'multiply',
+          }}
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{ background: 'rgba(232,200,116,0.04)', mixBlendMode: 'screen' }}
+        />
+
+        <div className="relative z-10 pt-[6vh] text-center md:pt-[10vh]">
+          <h1
+            className="mx-auto max-w-4xl px-4 text-[clamp(1.6rem,4vw,3rem)] font-medium leading-tight text-[var(--color-paper)]"
+            style={{ textShadow: '0 0 30px rgba(232,200,116,0.25)' }}
+          >
+            Knowledge is the doorway into Destiny
+          </h1>
+          <p className="mt-3 text-xs uppercase tracking-[0.2em] text-[var(--color-titanium)]/70 md:text-sm">
+            Choose a path
+          </p>
+        </div>
+
+        {error && (
+          <p className="relative z-10 mt-10 text-center text-sm text-red-400">
+            Couldn't load classes: {error}
+          </p>
+        )}
+
+        {!classes && !error && (
+          <p className="relative z-10 mt-10 text-center text-sm text-[var(--color-titanium)]">
+            Loading classes...
+          </p>
+        )}
+
+        {classes && (
+          <div className="relative z-10 flex h-[55vh] items-end justify-center gap-[4vw] px-4 pb-[4vh] md:gap-[5vw]">
+            {classes.map((klass, i) => (
+              <button
+                key={klass.id}
+                type="button"
+                ref={(el) => {
+                  doorRefs.current[klass.id] = el
+                }}
+                onClick={() => handleDoorClick(klass)}
+                className="group relative flex w-[clamp(110px,13vw,200px)] flex-col items-center transition-[transform,opacity] duration-700 ease-out"
+                style={{
+                  animation: fadedDoorSlug ? undefined : `soveu-door-float 9s ease-in-out ${-3 * i}s infinite`,
+                  transform: fadedDoorSlug === klass.slug ? 'scale(1.08)' : undefined,
+                  opacity: fadedDoorSlug === klass.slug ? 0.3 : undefined,
+                }}
+              >
+                <span
+                  className="pointer-events-none absolute left-1/2 top-[46%] h-[85%] w-[150%] -translate-x-1/2 -translate-y-1/2"
+                  style={{
+                    background:
+                      'radial-gradient(ellipse at center, rgba(90,86,70,0.35) 0%, rgba(40,38,34,0.18) 45%, transparent 72%)',
+                  }}
+                />
+                <img
+                  src={klass.door_art || DOOR_ART_FALLBACK[i % DOOR_ART_FALLBACK.length]}
+                  alt=""
+                  className="relative w-full transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                  style={{ filter: 'drop-shadow(0 0 18px rgba(232,200,116,0.28))' }}
+                />
+                <span className="mt-4 text-center font-serif text-sm leading-snug text-[var(--color-paper)]/85">
+                  {klass.title}
+                </span>
+                {klass.tier_required !== 'origins' && (
+                  <span className="mt-1 text-[10px] uppercase tracking-wide text-[var(--color-gold)]/70">
+                    {klass.tier_required === 'rooted_collective' ? 'Rooted Collective' : 'Vanguard'}
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <p className="absolute bottom-[1.4vh] w-full text-center text-[11px] tracking-[0.08em] text-[var(--color-titanium)]/40">
+          Click a door to enter that classroom.
+        </p>
+      </div>
+
+      {activeBurst && (
+        <div
+          className="pointer-events-none fixed left-1/2 top-1/2 z-[160] h-[1000px] w-[1000px]"
+          style={{ animation: 'soveu-burst-in 2.1s cubic-bezier(.16,1,.3,1) forwards' }}
+        >
+          <img
+            src={spiralBurst}
+            alt=""
+            className="absolute inset-0 h-full w-full object-contain"
+            style={{
+              filter:
+                'sepia(1) saturate(350%) hue-rotate(175deg) brightness(1.05) contrast(1.4) drop-shadow(0 0 50px rgba(100,170,220,0.55))',
+            }}
+          />
+        </div>
+      )}
+    </div>
+  )
+}

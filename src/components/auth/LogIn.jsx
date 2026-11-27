@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useAuth } from '../../lib/AuthContext'
 import AuthLayout from './AuthLayout'
 import { Field } from './SignUp'
@@ -7,7 +7,6 @@ import GoogleButton from './GoogleButton'
 
 export default function LogIn() {
   const { signIn } = useAuth()
-  const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState(null)
@@ -23,7 +22,9 @@ export default function LogIn() {
       setError(error.message)
       return
     }
-    navigate('/')
+    // No navigate() here -- AuthTransitionOverlay (mounted in App.jsx) picks
+    // up the 'SIGNED_IN' event this triggers and owns the redirect to /hub
+    // once the transition plays, per Hero's 2026-11-27 request.
   }
 
   return (
@@ -52,6 +53,11 @@ export default function LogIn() {
           required
         />
         {error && <p className="text-sm text-red-400">{error}</p>}
+        <div className="text-right">
+          <Link to="/forgot-password" className="text-xs text-[var(--color-titanium)]/70 hover:text-[var(--color-gold)]">
+            Forgot password?
+          </Link>
+        </div>
         <button
           type="submit"
           disabled={submitting}

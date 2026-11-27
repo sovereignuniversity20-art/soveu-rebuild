@@ -1,12 +1,11 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useAuth } from '../../lib/AuthContext'
 import AuthLayout from './AuthLayout'
 import GoogleButton from './GoogleButton'
 
 export default function SignUp() {
   const { signUp } = useAuth()
-  const navigate = useNavigate()
   const [displayName, setDisplayName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -40,7 +39,13 @@ export default function SignUp() {
       setConfirmSent(true)
       return
     }
-    navigate('/')
+    // No navigate() here -- this only runs if Supabase handed back an
+    // immediate session (email confirmation off, or already satisfied),
+    // which fires 'SIGNED_IN' and lets AuthTransitionOverlay own the
+    // redirect to /hub, same as LogIn. The far more common path for this
+    // project (confirmation required) is the early return above -- the
+    // actual 'SIGNED_IN' event there fires later, when they click the
+    // confirmation link in their email and land back on the site.
   }
 
   if (confirmSent) {

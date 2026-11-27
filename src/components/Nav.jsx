@@ -95,11 +95,34 @@ export default function Nav() {
         >
           Philosophy
         </Link>
+        {/* Classroom added 2026-11-27 alongside the real Classroom Doors
+            port -- doors themselves are publicly browsable (see RLS), so
+            this link shows regardless of sign-in state. The rest of the
+            ordinary nav shell (Library/Arcade/Bookstore/Union) still lands
+            in step 3 of the build order. */}
+        <Link
+          to="/classroom"
+          onClick={() => setOpen(false)}
+          className="rounded-sm px-2 py-2 text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]"
+        >
+          Classroom
+        </Link>
 
         {!loading && (
           <>
             {user ? (
               <>
+                {/* Hub link added 2026-11-27 alongside the post-login hub --
+                    lets a signed-in visitor who lands on "/" (the marketing
+                    homepage stays public/unbranched per design) get back to
+                    their hub without logging out and back in. */}
+                <Link
+                  to="/hub"
+                  onClick={() => setOpen(false)}
+                  className="rounded-sm px-2 py-2 text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]"
+                >
+                  Your Hub
+                </Link>
                 <span className="px-2 py-2 text-[var(--color-titanium)]">
                   {profile?.display_name || user.email}
                 </span>

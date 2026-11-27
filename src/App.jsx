@@ -9,7 +9,15 @@ import TierPage from './components/TierPage'
 import ScrollToTop from './components/ScrollToTop'
 import SignUp from './components/auth/SignUp'
 import LogIn from './components/auth/LogIn'
+import ForgotPassword from './components/auth/ForgotPassword'
+import ResetPassword from './components/auth/ResetPassword'
+import AuthTransitionOverlay from './components/auth/AuthTransitionOverlay'
+import Hub from './components/Hub'
+import ClassroomDoors from './components/classroom/ClassroomDoors'
+import ClassDetail from './components/classroom/ClassDetail'
+import ModulePage from './components/classroom/ModulePage'
 import { AuthProvider } from './lib/AuthContext'
+import { BlackFadeProvider } from './lib/BlackFadeContext'
 
 /* Routing added 2026-11-23 for the new Sovereign Philosophy page — the
  * first real second page on the site. HashRouter chosen deliberately: this
@@ -34,30 +42,48 @@ function App() {
        * Sits inside the router (signIn/signUp redirect via useNavigate) but
        * outside everything else, since Nav's account state and any future
        * tier-gated route all need useAuth(). */}
-      <AuthProvider>
-        <div className="relative min-h-screen overflow-x-hidden">
-          <StarField />
-          <Grain />
-          <div className="relative">
-            <ScrollToTop />
-            <Nav />
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/philosophy" element={<PhilosophyPage />} />
-              {/* Tier landing pages (2026-11-25): separate routes per tier,
-               * chosen over a single shared slideshow-with-state route so
-               * each is its own shareable/deep-linkable URL. One TierPage
-               * component, driven by src/data/tierContent.js. */}
-              <Route path="/tiers/origins" element={<TierPage tier="origins" />} />
-              <Route path="/tiers/rooted" element={<TierPage tier="rooted" />} />
-              <Route path="/tiers/vanguard" element={<TierPage tier="vanguard" />} />
-              <Route path="/signup" element={<SignUp />} />
-              <Route path="/login" element={<LogIn />} />
-            </Routes>
-            <Footer />
+      <BlackFadeProvider>
+        <AuthProvider>
+          {/* Rendered outside <Routes> on purpose: this overlay triggers its
+           * own navigation (to /hub) partway through its sequence, so it has
+           * to survive whatever route it's covering mid-transition. See
+           * AuthTransitionOverlay.jsx. */}
+          <AuthTransitionOverlay />
+          <div className="relative min-h-screen overflow-x-hidden">
+            <StarField />
+            <Grain />
+            <div className="relative">
+              <ScrollToTop />
+              <Nav />
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/philosophy" element={<PhilosophyPage />} />
+                {/* Tier landing pages (2026-11-25): separate routes per tier,
+                 * chosen over a single shared slideshow-with-state route so
+                 * each is its own shareable/deep-linkable URL. One TierPage
+                 * component, driven by src/data/tierContent.js. */}
+                <Route path="/tiers/origins" element={<TierPage tier="origins" />} />
+                <Route path="/tiers/rooted" element={<TierPage tier="rooted" />} />
+                <Route path="/tiers/vanguard" element={<TierPage tier="vanguard" />} />
+                <Route path="/signup" element={<SignUp />} />
+                <Route path="/login" element={<LogIn />} />
+                <Route path="/forgot-password" element={<ForgotPassword />} />
+                <Route path="/reset-password" element={<ResetPassword />} />
+                {/* Post-login hub (2026-11-27): Library/Arcade/Bookstore/
+                 * Classroom tiles -- see Hub.jsx for which are real yet. */}
+                <Route path="/hub" element={<Hub />} />
+                {/* Classroom (build order step 6, ported 2026-11-27 from the
+                 * parked mockup artifact). Doors -> a class's module list ->
+                 * a single module's reading surface. */}
+                <Route path="/classroom" element={<ClassroomDoors />} />
+                <Route path="/classroom/:slug" element={<ClassDetail />} />
+                <Route path="/classroom/:slug/module/:orderIndex" element={<ModulePage />} />
+              </Routes>
+              <Footer />
+            </div>
           </div>
-        </div>
-      </AuthProvider>
+        </AuthProvider>
+      </BlackFadeProvider>
     </HashRouter>
   )
 }
