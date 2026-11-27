@@ -244,7 +244,15 @@ export default function ApproachesToLearning() {
         <div
           ref={trackRef}
           onScroll={handleScroll}
-          className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          // items-start added 2026-11-26: a flex row's default align-items
+          // is stretch, so when Land Stewardship's own min-h grew to fit its
+          // two bigger photos, the whole track stretched to match -- and
+          // Cultural/Tech (whose video/photo layers are sized off their own
+          // parent's h-full/percentage height) silently grew too, even
+          // though nothing in their own markup changed. items-start lets
+          // each slide keep its own intrinsic height instead of being
+          // stretched to the tallest sibling.
+          className="flex items-start snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
         {APPROACHES.map((approach) => {
           if (approach.key === 'cultural') {
@@ -274,7 +282,7 @@ export default function ApproachesToLearning() {
           return (
             <div
               key={approach.key}
-              className="relative flex min-h-[175vh] w-full shrink-0 snap-center flex-col overflow-hidden bg-[var(--color-onyx)]"
+              className="relative flex min-h-[145vh] w-full shrink-0 snap-center flex-col overflow-hidden bg-[var(--color-onyx)]"
             >
               {/* Rebuilt 2026-11-22 per Hero's direct follow-up: both photos
                   full-bleed, zoomed/enlarged, rather than small floating
@@ -350,7 +358,7 @@ export default function ApproachesToLearning() {
                   depth={100}
                   opacity={1}
                   filter={BRIGHT_FILTER}
-                  className="left-1/2 top-0 h-[62vh] w-auto max-w-none -translate-x-1/2 object-contain md:h-[70vh]"
+                  className="left-1/2 top-0 h-[52vh] w-auto max-w-none -translate-x-1/2 object-contain md:h-[58vh]"
                 />
               </div>
 
@@ -384,7 +392,7 @@ export default function ApproachesToLearning() {
                   depth={140}
                   opacity={1}
                   filter={BRIGHT_FILTER}
-                  className="left-1/2 bottom-0 h-[56vh] w-auto max-w-none -translate-x-1/2 object-contain md:h-[64vh]"
+                  className="left-1/2 bottom-0 h-[46vh] w-auto max-w-none -translate-x-1/2 object-contain md:h-[52vh]"
                 />
               </div>
             </div>
