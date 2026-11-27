@@ -282,7 +282,7 @@ export default function ApproachesToLearning() {
           return (
             <div
               key={approach.key}
-              className="relative flex min-h-[112vh] w-full shrink-0 snap-center flex-col overflow-hidden bg-[var(--color-onyx)]"
+              className="relative flex min-h-[155vh] w-full shrink-0 snap-center flex-col overflow-hidden bg-[var(--color-onyx)]"
             >
               {/* Rebuilt 2026-11-22 per Hero's direct follow-up: both photos
                   full-bleed, zoomed/enlarged, rather than small floating
@@ -333,12 +333,16 @@ export default function ApproachesToLearning() {
               </div>
 
               <div className="relative z-30 flex-1">
-                {/* Sized in vh (fixed to the viewport), not % of this
-                    flex-1 band, so it stays stable regardless of the
-                    slide's own min-h. z-30 keeps the photo in front of the
-                    title's backdrop area near the top, but the body panel
-                    below is now positioned clear of her legs again (see
-                    that panel's own comment). */}
+                {/* Switched from a fixed vh height to a width percentage
+                    2026-11-26, per Hero's "stretch those images more to
+                    cover the entire page from left to right" -- height-based
+                    sizing (w-auto) was leaving empty gutters on both sides
+                    since this photo's own aspect ratio (675x456, ~1.48:1) is
+                    wider than it is tall. Driving off width instead (h-auto)
+                    lets it actually reach toward both edges; not full 100%
+                    (Hero's own "if edge of screen is too much just do what
+                    you can" gave room to stop short of literally touching
+                    the frame). */}
                 <ParallaxArtifact
                   src={landTreeClimb}
                   alt=""
@@ -346,16 +350,18 @@ export default function ApproachesToLearning() {
                   depth={100}
                   opacity={1}
                   filter={BRIGHT_FILTER}
-                  className="left-1/2 top-0 h-[50vh] w-auto max-w-none -translate-x-1/2 object-contain md:h-[56vh]"
+                  className="left-1/2 top-0 w-[88%] -translate-x-1/2 object-contain md:w-[80%]"
                 />
               </div>
 
-              {/* Reverted 2026-11-26: the negative margin that pulled this
-                  panel up under the tree photo's legs was the wrong fix
-                  (see the title's comment above) -- back to a small
-                  positive gap so the body copy stays fully legible and
-                  clear of the photo. */}
-              <div className="relative z-20 mt-4 flex justify-center px-6 py-3 md:mt-8">
+              {/* Nudged down 2026-11-26 per Hero's "bring the lightbox text
+                  down just a lil, it can be behind the ladies head" -- a
+                  small negative bottom margin pulls the garden-group band
+                  up underneath this panel's lower edge, so the panel now
+                  sits close enough to overlap the top of that photo (where
+                  one of the standing figures' heads is) instead of leaving
+                  clear air between the two. */}
+              <div className="relative z-20 -mb-6 mt-4 flex justify-center px-6 py-3 md:-mb-10 md:mt-8">
                 <div className="max-w-xs rounded-sm bg-[var(--color-onyx)]/35 px-4 py-3 text-center backdrop-blur-[2px] md:max-w-sm">
                   <p className="text-xs leading-relaxed text-[var(--color-paper)] drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)] md:text-sm">
                     {approach.body}
@@ -364,6 +370,10 @@ export default function ApproachesToLearning() {
               </div>
 
               <div className="relative z-10 flex-1">
+                {/* Same width-driven sizing as the tree photo above, for the
+                    same reason (garden-group's own aspect ratio, 1200x594,
+                    ~2.02:1, is even wider, so it needs just as much help
+                    reaching the edges). */}
                 <ParallaxArtifact
                   src={landGardenGroup}
                   alt=""
@@ -371,7 +381,7 @@ export default function ApproachesToLearning() {
                   depth={140}
                   opacity={1}
                   filter={BRIGHT_FILTER}
-                  className="left-1/2 bottom-0 h-[40vh] w-auto max-w-none -translate-x-1/2 object-contain md:h-[46vh]"
+                  className="left-1/2 bottom-0 w-[88%] -translate-x-1/2 object-contain md:w-[80%]"
                 />
               </div>
             </div>
