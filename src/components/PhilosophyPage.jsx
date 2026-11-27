@@ -1,5 +1,12 @@
+import { useRef } from 'react'
 import NetworkTexture from './NetworkTexture'
-import manPortrait from '../assets/philosophy/man-portrait.webp'
+import ParallaxArtifact from './ParallaxArtifact'
+import kidsTable from '../assets/philosophy/kids-table.webp'
+import cultureWoodFigures from '../assets/approaches/culture-wood-figures.webp'
+import cultureKing from '../assets/approaches/culture-king.webp'
+import selfBg from '../assets/philosophy/video/self-bg.mp4'
+import scienceBg from '../assets/philosophy/video/science-bg.mp4'
+import criticalBg from '../assets/philosophy/video/critical-bg.mp4'
 
 /**
  * Sovereign Philosophy page (2026-11-23, first build). Copy pulled verbatim
@@ -25,62 +32,110 @@ import manPortrait from '../assets/philosophy/man-portrait.webp'
  * subject, not a generic accent).
  */
 export default function PhilosophyPage() {
+  const missionRef = useRef(null)
+
   return (
     <main className="relative">
-      {/* Hero: bold type above and below a centered, full-color portrait,
-          thin gold lines flanking it for an "around" frame, per Hero's
-          direct brief. A radial scrim behind the whole stack keeps both
-          the type and the photo's edges legible against the page's own
-          starfield background (design rule 6: scrims, not flat dimming). */}
-      <section className="relative flex flex-col items-center overflow-hidden px-6 pb-16 pt-28 text-center">
+      {/* Hero, rebuilt again 2026-11-25 per Hero's direct request: replace
+          the portrait with the attached photo of the kids at the table,
+          put "Sovereign Philosophy" big and stacked BEHIND it (not beside
+          it, and not in front like Approaches to Learning's HeroBleedSlide
+          ended up) so the children read as looking at the exposed title
+          text, per the Maya Ross reference -- the same reference the
+          Approaches to Learning slides were built from, but here used in
+          its original "title behind, photo overlapping" form rather than
+          the "title in front" form Approaches settled on for its own
+          legibility reasons. The dictionary-definitions text that used to
+          live in this hero has moved to open the mission paragraph below,
+          per Hero's "place the sove and uni definitions back at the
+          beginning of the first paragraph." */}
+      <section className="relative flex flex-col items-center overflow-hidden px-4 pb-10 pt-20 md:px-10 md:pt-24">
         <div
           className="pointer-events-none absolute inset-0"
-          style={{ background: 'radial-gradient(ellipse 60% 55% at 50% 45%, rgba(11,11,13,0.55), transparent 70%)' }}
+          style={{ background: 'radial-gradient(ellipse 70% 60% at 50% 38%, rgba(11,11,13,0.55), transparent 70%)' }}
         />
-        <h1 className="relative z-10 font-[var(--font-impact)] uppercase leading-[0.86] tracking-tight text-[var(--color-paper)] text-[13vw] md:text-[7vw]">
-          Sovereign
-        </h1>
 
-        <div className="relative z-10 mt-6 flex items-center gap-4 md:mt-8 md:gap-8">
-          <span className="h-px w-16 bg-[linear-gradient(to_right,transparent,var(--color-gold))] opacity-70 md:w-32" />
-          <img
-            src={manPortrait}
-            alt=""
-            className="h-[48vh] w-auto max-w-[80vw] rounded-sm object-cover shadow-[0_20px_60px_rgba(0,0,0,0.6)] md:h-[56vh]"
-          />
-          <span className="h-px w-16 bg-[linear-gradient(to_left,transparent,var(--color-gold))] opacity-70 md:w-32" />
+        {/* Title sits behind the photo (z-0) -- the photo (z-10) overlaps
+            only the very bottom of "Philosophy," so "Sovereign" stays fully
+            visible above the kids' heads and "Philosophy" reads almost in
+            full, with just its base covered, reading as the children
+            looking up at the exposed word. Raised 2026-11-25 per Hero's
+            request (was covering most of "Philosophy," not just its
+            bottom). */}
+        <div className="pointer-events-none relative z-0 -mb-[2vh] flex flex-col items-center text-center font-[var(--font-impact)] uppercase leading-[0.86] tracking-tight drop-shadow-[0_6px_20px_rgba(0,0,0,0.65)]">
+          <span className="text-[16vw] text-[var(--color-paper)] md:text-[9vw]">Sovereign</span>
+          <span className="text-[16vw] text-[var(--color-gold)] md:text-[9vw]">Philosophy</span>
         </div>
 
-        <h1 className="relative z-10 mt-6 font-[var(--font-impact)] uppercase leading-[0.86] tracking-tight text-[var(--color-gold)] text-[13vw] md:text-[7vw]">
-          Philosophy
-        </h1>
+        <img
+          src={kidsTable}
+          alt=""
+          className="relative z-10 w-[98vw] max-w-4xl object-contain drop-shadow-[0_24px_50px_rgba(0,0,0,0.6)] md:w-[82vw]"
+        />
       </section>
 
-      {/* Dictionary-style term definitions, a direct nod to the dictionary
-          in the hero photo rather than a decorative flourish. */}
-      <section className="relative overflow-hidden border-t border-[var(--color-gold)]/25 bg-[var(--color-onyx)] px-6 py-20">
-        <NetworkTexture opacity={0.1} />
-        <div className="relative mx-auto max-w-2xl space-y-8 text-left">
-          <p className="font-[var(--font-display)] text-xl leading-relaxed text-[var(--color-paper)] md:text-2xl">
-            <span className="text-[var(--color-gold)]">Sovereign</span> — supreme rule or authority.
-          </p>
-          <p className="font-[var(--font-display)] text-xl italic leading-relaxed text-[var(--color-paper)] md:text-2xl">
-            <span className="not-italic text-[var(--color-gold)]">University</span> — the universe around us
-            that we literally create through the use of our minds.
-          </p>
-        </div>
-      </section>
-
-      {/* Mission + non-dualistic education copy. */}
-      <section className="relative bg-[var(--color-onyx)] px-6 py-20">
-        <div className="mx-auto max-w-2xl space-y-6 text-center">
-          <p className="text-lg leading-relaxed text-[var(--color-titanium)] md:text-xl">
+      {/* Mission + non-dualistic education copy. Given the same floating
+          parallax/constellation treatment as Narrative.jsx's "Where culture
+          and curriculum connect" section, per Hero's direct request for
+          visual uniformity with the homepage: the Dogon-style wood-figures
+          carving and the Mansa Musa illumination drift behind the text on
+          the same NetworkTexture constellation backdrop. Reworked
+          2026-11-25: the first pass sized these as small corner accents on
+          an oversized (130vh) section, so the images and the text they were
+          meant to sit behind ended up on different screens as you scrolled
+          — confirmed, not what the first build looked like in testing.
+          Fixed by sizing both images much larger, centering each directly
+          behind the paragraph it belongs to, and bringing the section back
+          to a normal height so image and text are always on screen together.
+          Reworked again 2026-11-26, per Hero's direct request to match
+          Narrative.jsx's own left/right corner-accent treatment instead of
+          the centered-behind-text placement above: wood-figures (Dogon) now
+          sits at the section's left edge, the king illumination (Mansa
+          Musa) at the right edge, same as Rosetta Stone/bronze altar-group
+          in Narrative. */}
+      <section
+        ref={missionRef}
+        className="relative overflow-hidden bg-[var(--color-onyx)] px-6 py-24"
+      >
+        <NetworkTexture />
+        <ParallaxArtifact
+          src={cultureWoodFigures}
+          alt=""
+          targetRef={missionRef}
+          depth={200}
+          opacity={0.32}
+          className="left-[4%] top-[10%] w-[220px] md:w-[300px]"
+        />
+        <ParallaxArtifact
+          src={cultureKing}
+          alt=""
+          targetRef={missionRef}
+          depth={340}
+          opacity={0.34}
+          className="right-[5%] bottom-[8%] w-[190px] md:w-[260px]"
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{ background: 'radial-gradient(ellipse 48% 42% at 50% 50%, rgba(11,11,13,0.6), transparent 68%)' }}
+        />
+        <div className="relative mx-auto max-w-2xl space-y-10 text-center">
+          {/* Definitions moved into their own frosted lightbox 2026-11-25, ahead
+              of the mission paragraph (not inline at its start), per Hero's
+              "put the definitions in a frosted lightbox and keep them before
+              the paragraph." Same frosted-panel treatment as the paragraphs
+              below, just its own separate block. */}
+          <div className="rounded-sm border border-[var(--color-gold)]/20 bg-[var(--color-onyx)]/55 px-5 py-4 text-lg leading-relaxed text-[var(--color-titanium)] backdrop-blur-[2px] md:text-xl">
+            <span className="text-[var(--color-gold)]">Sovereign</span>: supreme rule or authority.{' '}
+            <span className="text-[var(--color-gold)]">University</span>: the universe around us that we
+            literally create through the use of our minds.
+          </div>
+          <p className="rounded-sm bg-[var(--color-onyx)]/45 px-4 py-3 text-lg leading-relaxed text-[var(--color-titanium)] backdrop-blur-[1px] md:text-xl">
             <span className="text-[var(--color-paper)]">Sovereign University</span> represents the idea that
             retaining supreme rule and authority over our minds is the current-day call to action for families
             and individuals looking for new options to revise or replace old paradigms and control their own
             realities.
           </p>
-          <p className="text-lg leading-relaxed text-[var(--color-titanium)] md:text-xl">
+          <p className="rounded-sm bg-[var(--color-onyx)]/45 px-4 py-3 text-lg leading-relaxed text-[var(--color-titanium)] backdrop-blur-[1px] md:text-xl">
             We educate from a non-dualistic perspective in which all things are understood to be part of a
             greater whole; and that nothing exists in isolation or independently of its context. By recognizing
             and embracing this interconnectedness, we cultivate greater empathy, compassion, and understanding
@@ -129,29 +184,44 @@ export default function PhilosophyPage() {
       </section>
 
       {/* Core Values — 3 parallel values, not a sequence, so no numbering
-          (design rule: only number real sequences). Kept as a plain
-          vertical-bar list, matching the Wix source's own structure,
-          restyled into the site's type system. */}
-      <section className="relative border-t border-[var(--color-gold)]/25 bg-[var(--color-onyx-2)] px-6 py-20">
-        <h2 className="mx-auto mb-12 max-w-2xl text-center font-[var(--font-display)] text-3xl font-semibold text-[var(--color-paper)] md:text-5xl">
-          Core Values
-        </h2>
-        <div className="mx-auto max-w-2xl divide-y divide-[var(--color-gold)]/15">
-          {CORE_VALUES.map((value) => (
-            <div key={value.title} className="flex gap-5 py-8">
-              <span className="mt-1 h-full w-1 shrink-0 rounded-full bg-[var(--color-gold)]" />
-              <div>
-                <h3 className="font-[var(--font-display)] text-xl font-semibold text-[var(--color-paper)] md:text-2xl">
-                  {value.title}
-                </h3>
-                <p className="mt-3 text-base leading-relaxed text-[var(--color-titanium)] md:text-lg">
-                  {value.body}
-                </p>
-              </div>
+          (design rule: only number real sequences). Rebuilt 2026-11-25:
+          each value is now its own full section with a looping video
+          background (the 3 clips Hero attached, matched to each value by
+          duration — 10s/7s/45s — rather than guessed from filename, since
+          all three arrived as unlabeled downloads/a screen recording). A
+          flat onyx tint plus a text panel keeps the value's title/body
+          legible over the footage, same register as the video-background
+          treatment already used on TierPreview and Approaches to Learning. */}
+      <div className="border-t border-[var(--color-gold)]/25">
+        {CORE_VALUES.map((value) => (
+          <section
+            key={value.title}
+            className="relative flex min-h-[70vh] items-center overflow-hidden px-6 py-20"
+          >
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              src={value.video}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-[var(--color-onyx)]/55" />
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{ background: 'radial-gradient(ellipse 60% 55% at 50% 50%, rgba(11,11,13,0.6), transparent 72%)' }}
+            />
+            <div className="relative mx-auto max-w-2xl rounded-sm bg-[var(--color-onyx)]/40 px-6 py-8 text-center backdrop-blur-[2px] md:px-10 md:py-10">
+              <h3 className="font-[var(--font-display)] text-2xl font-semibold text-[var(--color-paper)] md:text-4xl">
+                {value.title}
+              </h3>
+              <p className="mt-4 text-base leading-relaxed text-[var(--color-titanium)] md:text-lg">
+                {value.body}
+              </p>
             </div>
-          ))}
-        </div>
-      </section>
+          </section>
+        ))}
+      </div>
     </main>
   )
 }
@@ -159,16 +229,19 @@ export default function PhilosophyPage() {
 const CORE_VALUES = [
   {
     title: 'Sovereignty of Self',
+    video: selfBg,
     body:
       'Empowerment, through an understanding of our connection to the Earth and the Cosmos. Encouraging greatness by drawing parallels between the nature and greatness of the physical world and the nature of greatness within us.',
   },
   {
     title: 'Sovereignty, Science and Spirituality',
+    video: scienceBg,
     body:
       'Exploring the areas of commonality between quantum physics and many Eastern/Indigenous spirituality practices and philosophies. Promotion of the realization that people, plants, planets, particles, positions, and perspectives (thoughts) can all be reduced to patterns.',
   },
   {
     title: 'Critical Thinking',
+    video: criticalBg,
     body:
       'Sovereign scholars are critical, creative, and reflective thinkers, decision makers, and problem solvers who access cooperation and collaboration to achieve goals.',
   },

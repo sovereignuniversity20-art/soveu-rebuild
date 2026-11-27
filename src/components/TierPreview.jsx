@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 
 import originsIcon from '../assets/tier-icons/origins-icon.webp'
 import rootedIcon from '../assets/tier-icons/rooted-icon.webp'
@@ -86,7 +87,10 @@ const TIERS = [
   {
     key: 'rooted',
     name: 'The Rooted Collective',
-    price: null,
+    // Price added 2026-11-25: kept at $99/month, the figure already live
+    // here, since Hero's new full-length tier copy doc didn't specify a
+    // Rooted Collective price at all (see project plan doc).
+    price: '$99/month',
     tagline: 'Where Learning Takes Root.',
     description:
       'The Rooted Collective is our community-centered learning experience for middle and high school scholars who thrive through connection, creativity, and real-world engagement.',
@@ -95,7 +99,11 @@ const TIERS = [
   {
     key: 'vanguard',
     name: 'The Vanguard',
-    price: null,
+    // Corrected 2026-11-25 from $199/month: Hero's new tier copy doc gives
+    // $200/month or $2,000/year for the virtual plan (plus a separate
+    // $300/month St. Louis metro plan, surfaced on the full tier page
+    // rather than this homepage card).
+    price: '$200/month',
     tagline: 'Those who move ahead with purpose.',
     description:
       "The Vanguard is Sovereign University's flagship learning experience, a distributed microschool network designed for young people and families who are ready to move from exploration into intentional practice.",
@@ -112,9 +120,14 @@ export default function TierPreview() {
 
       <div className="relative mx-auto max-w-5xl">
         {TIERS.map((tier, i) => (
-          <div
+          // Wrapped in a Link 2026-11-25 (was a plain div): each tier card
+          // now opens its own full landing page (/tiers/<key>, see
+          // TierPage.jsx) per Hero's "Homepage cards link out" answer,
+          // rather than only ever being a homepage preview.
+          <Link
+            to={`/tiers/${tier.key}`}
             key={tier.key}
-            className={`relative flex min-h-[70vh] flex-col justify-center gap-6 overflow-hidden py-16 md:flex-row md:items-center md:gap-14 ${
+            className={`group relative flex min-h-[70vh] flex-col justify-center gap-6 overflow-hidden py-16 md:flex-row md:items-center md:gap-14 ${
               tier.align === 'right' ? 'md:flex-row-reverse md:text-right' : ''
             } ${
               /* Divider between tier rows (2026-11-23, replacing the removed
@@ -148,8 +161,12 @@ export default function TierPreview() {
               loop
               muted
               playsInline
+              disablePictureInPicture
+              disableRemotePlayback
+              controlsList="nofullscreen nodownload noremoteplayback noplaybackrate"
               aria-hidden="true"
-              className={`absolute inset-0 h-full w-full object-cover ${BACKGROUND_FILTERS[tier.key]}`}
+              tabIndex={-1}
+              className={`pointer-events-none absolute inset-0 h-full w-full object-cover ${BACKGROUND_FILTERS[tier.key]}`}
             />
             <div
               className="pointer-events-none absolute inset-0"
@@ -210,7 +227,7 @@ export default function TierPreview() {
                 {tier.description}
               </motion.p>
             </motion.div>
-          </div>
+          </Link>
         ))}
       </div>
     </section>

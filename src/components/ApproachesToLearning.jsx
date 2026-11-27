@@ -334,7 +334,7 @@ export default function ApproachesToLearning() {
                   depth={100}
                   opacity={1}
                   filter={BRIGHT_FILTER}
-                  className="left-1/2 top-0 h-[128%] w-auto max-w-none -translate-x-1/2 object-contain"
+                  className="left-1/2 top-0 h-[156%] w-auto max-w-none -translate-x-1/2 object-contain"
                 />
               </div>
 
@@ -368,7 +368,7 @@ export default function ApproachesToLearning() {
                   depth={140}
                   opacity={1}
                   filter={BRIGHT_FILTER}
-                  className="left-1/2 bottom-0 h-[112%] w-auto max-w-none -translate-x-1/2 object-contain"
+                  className="left-1/2 bottom-0 h-[138%] w-auto max-w-none -translate-x-1/2 object-contain"
                 />
               </div>
             </div>

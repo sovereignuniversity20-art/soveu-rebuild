@@ -6,6 +6,10 @@ export default function Footer() {
           <circle cx="12" cy="12" r="9" fill="none" stroke="var(--color-gold)" strokeWidth="1" opacity="0.7" />
         </svg>
         <span className="text-xs tracking-[0.08em] text-[var(--color-titanium)]">SOVEREIGN UNIVERSITY</span>
+        {/* Tagline added 2026-11-25 per Hero's direct request. */}
+        <span className="font-[var(--font-display)] text-sm italic text-[var(--color-gold)]">
+          Sovereignty Begins with Freedom of Thought
+        </span>
         {/* Real footer links (FAQ, Privacy, Donate, contact) land in step 9. */}
       </div>
     </footer>
