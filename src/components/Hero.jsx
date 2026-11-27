@@ -36,11 +36,13 @@ export default function Hero() {
 
         <motion.button
           type="button"
-          // Plain scrollIntoView instead of href="#tiers" (2026-11-23):
-          // now that the site uses HashRouter for the new Philosophy page,
-          // a literal #tiers anchor would be read as a route change by the
-          // router rather than an in-page scroll. See App.jsx for the full
-          // reasoning.
+          // Plain scrollIntoView instead of href="#tiers" (2026-11-23,
+          // still correct after the 2026-11-27 BrowserRouter switch):
+          // a literal #tiers anchor is indistinguishable from a real
+          // in-page hash link, which a scroll-restoration library or a
+          // browser's own back/forward handling can fight with. The
+          // explicit scrollIntoView call sidesteps that entirely. See
+          // App.jsx for the router history.
           onClick={() => document.getElementById('tiers')?.scrollIntoView({ behavior: 'smooth' })}
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
