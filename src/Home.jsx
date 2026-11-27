@@ -5,6 +5,7 @@ import Narrative from './components/Narrative'
 import ApproachesToLearning from './components/ApproachesToLearning'
 import TierPreview from './components/TierPreview'
 import CTABanner from './components/CTABanner'
+import BackToTop from './components/BackToTop'
 
 export default function Home() {
   // Supports Nav.jsx's "Paths" menu item being clicked from somewhere other
@@ -30,6 +31,7 @@ export default function Home() {
       <ApproachesToLearning />
       <TierPreview />
       <CTABanner />
+      <BackToTop />
     </>
   )
 }

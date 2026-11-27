@@ -177,7 +177,9 @@ export default function ClassroomDoors() {
             className="mx-auto max-w-4xl px-4 text-[clamp(1.6rem,4vw,3rem)] font-medium leading-tight text-[var(--color-paper)]"
             style={{ textShadow: '0 0 30px rgba(232,200,116,0.25)' }}
           >
-            Knowledge is the doorway into Destiny
+            Knowledge is the
+            <br />
+            Doorway into Destiny
           </h1>
           <p className="mt-3 text-xs uppercase tracking-[0.2em] text-[var(--color-titanium)]/70 md:text-sm">
             Choose a path
@@ -220,20 +222,36 @@ export default function ClassroomDoors() {
                       'radial-gradient(ellipse at center, rgba(90,86,70,0.35) 0%, rgba(40,38,34,0.18) 45%, transparent 72%)',
                   }}
                 />
-                <img
-                  src={klass.door_art || DOOR_ART_FALLBACK[i % DOOR_ART_FALLBACK.length]}
-                  alt=""
-                  className="relative w-full transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                  style={{ filter: 'drop-shadow(0 0 18px rgba(232,200,116,0.28))' }}
-                />
-                <span className="mt-4 text-center font-serif text-sm leading-snug text-[var(--color-paper)]/85">
-                  {klass.title}
-                </span>
-                {klass.tier_required !== 'origins' && (
-                  <span className="mt-1 text-[10px] uppercase tracking-wide text-[var(--color-gold)]/70">
-                    {klass.tier_required === 'rooted_collective' ? 'Rooted Collective' : 'Vanguard'}
-                  </span>
-                )}
+                <div className="relative w-full">
+                  <img
+                    src={klass.door_art || DOOR_ART_FALLBACK[i % DOOR_ART_FALLBACK.length]}
+                    alt=""
+                    className="relative w-full transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                    style={{ filter: 'drop-shadow(0 0 18px rgba(232,200,116,0.28))' }}
+                  />
+                  {/* Class name as a nameplate on the door itself (2026-11-27,
+                      Hero's request), not below it -- sits inside the door's
+                      own gold-outlined panel, so it reads as a label rather
+                      than a caption. clamp() shrinks it and the block layout
+                      lets it wrap to a second line for longer titles instead
+                      of overflowing the door's width. */}
+                  <div className="pointer-events-none absolute left-1/2 top-[25%] w-[76%] -translate-x-1/2 text-center">
+                    <span
+                      className="block font-serif leading-tight text-[var(--color-paper)]/90"
+                      style={{ fontSize: 'clamp(7.5px, 1.85vw, 13px)', textShadow: '0 0 6px rgba(232,200,116,0.35)' }}
+                    >
+                      {klass.title}
+                    </span>
+                    {klass.tier_required !== 'origins' && (
+                      <span
+                        className="mt-1 block uppercase tracking-wide text-[var(--color-gold)]/70"
+                        style={{ fontSize: 'clamp(6px, 1.05vw, 9px)' }}
+                      >
+                        {klass.tier_required === 'rooted_collective' ? 'Rooted Collective' : 'Vanguard'}
+                      </span>
+                    )}
+                  </div>
+                </div>
               </button>
             ))}
           </div>
