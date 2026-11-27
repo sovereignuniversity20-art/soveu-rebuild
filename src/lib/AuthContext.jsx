@@ -21,12 +21,19 @@ function AuthProvider({ children }) {
   const [session, setSession] = useState(null)
   const [profile, setProfile] = useState(null)
   const [loading, setLoading] = useState(true)
-  // Plays the auth->hub transition video once, right after a real sign-in
-  // (added 2026-11-27). Deliberately keyed off the 'SIGNED_IN' event only --
-  // not 'INITIAL_SESSION' (a page refresh with a persisted session, which
-  // shouldn't replay the transition) and not 'PASSWORD_RECOVERY' (landing
-  // from a reset-password email link also establishes a session, but that's
-  // a password reset in progress, not "entering the hub").
+  // Plays the auth->hub transition video. First built (2026-11-27) keyed off
+  // the 'SIGNED_IN' auth event, on the reasoning that it's distinct from
+  // 'INITIAL_SESSION' (page refresh) and 'PASSWORD_RECOVERY'. That reasoning
+  // held for the event *names*, but not for Supabase's actual firing
+  // behavior: 'SIGNED_IN' is documented to fire again on things like tab
+  // refocus and token refresh, not only on a fresh credential-based sign-in
+  // -- which is exactly why Hero saw it replay "on every reload" rather than
+  // only at signup/login. Fixed the same day by dropping the global listener
+  // trigger entirely and instead calling `setPlayAuthTransition(true)`
+  // directly from SignUp.jsx/LogIn.jsx's own submit handlers, right where a
+  // real, human-initiated sign-in or signup actually succeeds -- no event
+  // name is trustworthy enough on its own to stand in for "a person just
+  // typed their password and hit submit."
   const [playAuthTransition, setPlayAuthTransition] = useState(false)
 
   async function fetchProfile(userId) {
@@ -68,7 +75,17 @@ function AuthProvider({ children }) {
       } else {
         setProfile(null)
       }
-      if (event === 'SIGNED_IN') {
+      // Google OAuth is the one sign-in path that can't call
+      // setPlayAuthTransition() directly from a submit handler the way
+      // LogIn.jsx/SignUp.jsx do -- it leaves the app entirely (full-page
+      // redirect to Google) and comes back as a fresh page load, not an
+      // in-app event. GoogleButton.jsx sets this sessionStorage marker right
+      // before redirecting; checking for it here (rather than just trusting
+      // 'SIGNED_IN' on its own, which is the bug being fixed) narrows this
+      // back down to "a tab that just returned from a real Google consent
+      // screen," not any other reason this event can fire.
+      if (event === 'SIGNED_IN' && sessionStorage.getItem('soveu_oauth_pending')) {
+        sessionStorage.removeItem('soveu_oauth_pending')
         setPlayAuthTransition(true)
       }
       if (event === 'PASSWORD_RECOVERY') {

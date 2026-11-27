@@ -282,7 +282,18 @@ export default function ApproachesToLearning() {
           return (
             <div
               key={approach.key}
-              className="relative flex min-h-[155vh] w-full shrink-0 snap-center flex-col overflow-hidden bg-[var(--color-onyx)]"
+              // min-h scoped to md: 2026-11-27 (Hero's direct report: "On
+              // mobile the land stewardship page should go back to its last
+              // layout/proportions. When we enlarged for desktop it
+              // affected mobile too.") -- 155vh and the width-driven photo
+              // sizing below were both tuned against desktop screenshots
+              // during the 2026-11-26 "stretch edge to edge" round and
+              // never separately checked on mobile. Mobile now reverts to
+              // its pre-enlargement baseline (min-h-[100vh], confirmed via
+              // git history at commit 29bcf91, same as before any of that
+              // round's changes) while desktop keeps the stretched 155vh
+              // treatment Hero approved for that screen size specifically.
+              className="relative flex min-h-[100vh] w-full shrink-0 snap-center flex-col overflow-hidden bg-[var(--color-onyx)] md:min-h-[155vh]"
             >
               {/* Rebuilt 2026-11-22 per Hero's direct follow-up: both photos
                   full-bleed, zoomed/enlarged, rather than small floating
@@ -333,16 +344,18 @@ export default function ApproachesToLearning() {
               </div>
 
               <div className="relative z-30 flex-1">
-                {/* Switched from a fixed vh height to a width percentage
-                    2026-11-26, per Hero's "stretch those images more to
-                    cover the entire page from left to right" -- height-based
-                    sizing (w-auto) was leaving empty gutters on both sides
-                    since this photo's own aspect ratio (675x456, ~1.48:1) is
-                    wider than it is tall. Driving off width instead (h-auto)
-                    lets it actually reach toward both edges; not full 100%
-                    (Hero's own "if edge of screen is too much just do what
-                    you can" gave room to stop short of literally touching
-                    the frame). */}
+                {/* Mobile reverted to its pre-enlargement sizing 2026-11-27
+                    (height-driven, h-[156%] w-auto, matching commit 29bcf91
+                    -- see the slide wrapper's comment above). Desktop keeps
+                    the width-driven md:w-[80%] treatment added 2026-11-26
+                    per Hero's "stretch those images more to cover the
+                    entire page from left to right": height-based sizing
+                    left empty gutters on desktop widths since this photo's
+                    aspect ratio (675x456, ~1.48:1) is wider than tall, so
+                    width-driven sizing was needed there specifically to
+                    actually reach toward both edges. Mobile's narrower
+                    viewport never had that gutter problem, which is why
+                    reverting it there is a pure win, not a tradeoff. */}
                 <ParallaxArtifact
                   src={landTreeClimb}
                   alt=""
@@ -350,7 +363,7 @@ export default function ApproachesToLearning() {
                   depth={100}
                   opacity={1}
                   filter={BRIGHT_FILTER}
-                  className="left-1/2 top-0 w-[88%] -translate-x-1/2 object-contain md:w-[80%]"
+                  className="left-1/2 top-0 h-[156%] w-auto max-w-none -translate-x-1/2 object-contain md:h-auto md:w-[80%]"
                 />
               </div>
 
@@ -361,7 +374,13 @@ export default function ApproachesToLearning() {
                   sits close enough to overlap the top of that photo (where
                   one of the standing figures' heads is) instead of leaving
                   clear air between the two. */}
-              <div className="relative z-20 -mb-6 mt-4 flex justify-center px-6 py-3 md:-mb-10 md:mt-8">
+              {/* Mobile: the negative -mb pull (overlapping the garden photo
+                  below) was tuned 2026-11-26 against the desktop-sized
+                  slide and reverted here 2026-11-27 to a plain positive
+                  gap, matching the pre-enlargement baseline -- desktop
+                  keeps the overlap Hero asked for ("bring the lightbox text
+                  down just a lil, it can be behind the ladies head"). */}
+              <div className="relative z-20 mt-4 flex justify-center px-6 py-3 md:-mb-10 md:mt-8">
                 <div className="max-w-xs rounded-sm bg-[var(--color-onyx)]/35 px-4 py-3 text-center backdrop-blur-[2px] md:max-w-sm">
                   <p className="text-xs leading-relaxed text-[var(--color-paper)] drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)] md:text-sm">
                     {approach.body}
@@ -370,10 +389,11 @@ export default function ApproachesToLearning() {
               </div>
 
               <div className="relative z-10 flex-1">
-                {/* Same width-driven sizing as the tree photo above, for the
-                    same reason (garden-group's own aspect ratio, 1200x594,
-                    ~2.02:1, is even wider, so it needs just as much help
-                    reaching the edges). */}
+                {/* Same mobile-reverted / desktop-stretched split as the
+                    tree photo above, same reasoning (garden-group's aspect
+                    ratio, 1200x594, ~2.02:1, is even wider than the tree
+                    photo, so it needs the same width-driven help on
+                    desktop specifically). */}
                 <ParallaxArtifact
                   src={landGardenGroup}
                   alt=""
@@ -381,7 +401,7 @@ export default function ApproachesToLearning() {
                   depth={140}
                   opacity={1}
                   filter={BRIGHT_FILTER}
-                  className="left-1/2 bottom-0 w-[88%] -translate-x-1/2 object-contain md:w-[80%]"
+                  className="left-1/2 bottom-0 h-[138%] w-auto max-w-none -translate-x-1/2 object-contain md:h-auto md:w-[80%]"
                 />
               </div>
             </div>

@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { fetchClasses } from '../../lib/classroom'
 import { useBlackFade } from '../../lib/BlackFadeContext'
 
-import nebulaBg from '../../assets/classroom/nebula-bg.webp'
+import classroomBgVideo from '../../assets/classroom/classroom-bg.mp4'
 import door1 from '../../assets/classroom/door-1.webp'
 import door2 from '../../assets/classroom/door-2.webp'
 import spiralBurst from '../../assets/hero-spiral-burst.webp'
@@ -125,10 +125,23 @@ export default function ClassroomDoors() {
         className="relative h-full w-full overflow-hidden rounded-sm bg-black transition-transform duration-[950ms] ease-[cubic-bezier(.7,0,.3,1)]"
         style={{ transform: zooming ? 'scale(3.8)' : 'scale(1)', transformOrigin }}
       >
-        <img
-          src={nebulaBg}
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover object-top"
+        {/* Swapped from the still nebula-bg.webp to Hero's own looping clip
+            2026-11-27 ("Change the background image on the classroom page
+            to the attached 6 sec clip, loop it") -- same darken/desaturate
+            treatment as the still had, so the twinkle overlay and the
+            onyx-tint layers below it still read correctly against it. */}
+        <video
+          src={classroomBgVideo}
+          autoPlay
+          loop
+          muted
+          playsInline
+          disablePictureInPicture
+          disableRemotePlayback
+          controlsList="nofullscreen nodownload noremoteplayback noplaybackrate"
+          aria-hidden="true"
+          tabIndex={-1}
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top"
           style={{ filter: 'brightness(0.9) saturate(0.95)' }}
         />
         <div className="pointer-events-none absolute inset-0">

@@ -82,7 +82,6 @@ const TIERS = [
     tagline: 'Where knowledge begins.',
     description:
       'Origins is the open entry point into the Sovereign University ecosystem; a space for curiosity, reflection, and connection.',
-    align: 'left',
   },
   {
     key: 'rooted',
@@ -94,7 +93,6 @@ const TIERS = [
     tagline: 'Where Learning Takes Root.',
     description:
       'The Rooted Collective is our community-centered learning experience for middle and high school scholars who thrive through connection, creativity, and real-world engagement.',
-    align: 'right',
   },
   {
     key: 'vanguard',
@@ -107,9 +105,13 @@ const TIERS = [
     tagline: 'Those who move ahead with purpose.',
     description:
       "The Vanguard is Sovereign University's flagship learning experience, a distributed microschool network designed for young people and families who are ready to move from exploration into intentional practice.",
-    align: 'left',
   },
 ]
+// `align` (left/right mirroring between tiers) was dropped 2026-11-27 when
+// desktop switched from 3 stacked full-bleed rows to a 3-column grid (see
+// below) -- a side-by-side comparison layout reads better uniform/centered
+// than mirrored. Mobile still stacks, but plainly top-to-bottom, not
+// alternating sides either.
 
 export default function TierPreview() {
   return (
@@ -118,7 +120,17 @@ export default function TierPreview() {
         Multiple paths to the same destination: <span className="text-[var(--color-gold)]">Sovereignty.</span>
       </h2>
 
-      <div className="relative mx-auto max-w-5xl">
+      {/* Layout rebuilt 2026-11-27, Hero's direct request: the old design
+          stacked all 3 tiers as full-bleed min-h-[70vh] rows (~210vh of
+          scroll total) -- a visitor had to scroll through each one in turn
+          to compare them. Hero's goal is explicit: "I need potential
+          community members to be able to easily compare options," so
+          desktop now renders all 3 as a single row of compact cards,
+          visible together without scrolling past the section's own height.
+          Mobile keeps the familiar single-column stack (still full-bleed
+          background video per card, just no side-by-side comparison --
+          there isn't screen width for it). */}
+      <div className="relative mx-auto grid max-w-6xl gap-6 md:grid-cols-3 md:items-stretch md:gap-5">
         {TIERS.map((tier, i) => (
           // Wrapped in a Link 2026-11-25 (was a plain div): each tier card
           // now opens its own full landing page (/tiers/<key>, see
@@ -127,19 +139,20 @@ export default function TierPreview() {
           <Link
             to={`/tiers/${tier.key}`}
             key={tier.key}
-            className={`group relative flex min-h-[70vh] flex-col justify-center gap-6 overflow-hidden py-16 md:flex-row md:items-center md:gap-14 ${
-              tier.align === 'right' ? 'md:flex-row-reverse md:text-right' : ''
-            } ${
+            className={`group relative flex min-h-[70vh] flex-col items-start justify-center gap-6 overflow-hidden py-16 md:min-h-0 md:items-center md:justify-start md:gap-4 md:rounded-sm md:py-10 md:text-center ${
               /* Divider between tier rows (2026-11-23, replacing the removed
                * per-tier TextileTrim band): a plain gold gradient line that
                * fades to transparent at both edges, same masking idea as
                * TextileTrim but without the woven indigo texture — a quiet
                * separator rather than a hard rule. Skipped on the last tier
-               * (nothing to separate it from below). */
+               * (nothing to separate it from below), and on desktop entirely
+               * (2026-11-27): a grid of side-by-side cards has no "row
+               * boundary" left to mark -- each card gets its own full border
+               * instead, see md:border below. */
               i < TIERS.length - 1
-                ? "after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-[linear-gradient(to_right,transparent,var(--color-gold),transparent)] after:opacity-40 after:content-['']"
+                ? "after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-[linear-gradient(to_right,transparent,var(--color-gold),transparent)] after:opacity-40 after:content-[''] md:after:hidden"
                 : ''
-            }`}
+            } md:border md:border-[var(--color-onyx-2)]`}
           >
             {/* Per-tier background (2026-11-16, replaced same-day): the
                 generated NetworkTexture/GifBurst swirl is gone per Hero's
@@ -188,9 +201,20 @@ export default function TierPreview() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: false, amount: 0.4 }}
-              className="relative z-10 h-[72px] w-[72px] shrink-0"
+              className="relative z-10 h-[72px] w-[72px] shrink-0 md:h-12 md:w-12"
             >
-              <img src={TIER_ICONS[tier.key]} alt="" className="h-full w-full object-contain" />
+              {/* Recolored gold -> indigo (2026-11-27, Hero's request) via a CSS
+                  hue-rotate: these source webps carry real gold-hued pixels (not
+                  grayscale, unlike hero-spiral-burst.webp), so no sepia pre-pass
+                  is needed -- hue-rotate(196deg) alone lands squarely on
+                  --color-indigo's own hue (measured ~236deg vs. the source gold's
+                  ~40deg). Applied identically here and on TierPage.jsx so the
+                  homepage preview and the explainer pages match. */}
+              <img
+                src={TIER_ICONS[tier.key]}
+                alt=""
+                className="h-full w-full object-contain [filter:hue-rotate(196deg)_saturate(1.1)_brightness(1.05)]"
+              />
             </motion.div>
 
             <motion.div
@@ -198,14 +222,14 @@ export default function TierPreview() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: false, amount: 0.4 }}
-              className={`relative z-10 flex flex-col ${tier.align === 'right' ? 'md:items-end' : 'md:items-start'}`}
+              className="relative z-10 flex flex-col items-start md:items-center"
             >
               <div
                 className="pointer-events-none absolute -inset-x-6 -inset-y-5"
                 style={{ background: 'radial-gradient(ellipse 85% 85% at 50% 50%, rgba(11,11,13,0.6), transparent 72%)' }}
               />
               <motion.div variants={revealItem} className="flex items-center gap-3">
-                <h3 className="font-[var(--font-display)] text-2xl font-semibold text-[var(--color-paper)] md:text-4xl">
+                <h3 className="font-[var(--font-display)] text-2xl font-semibold text-[var(--color-paper)] md:text-xl">
                   {tier.name}
                 </h3>
               </motion.div>
@@ -216,16 +240,25 @@ export default function TierPreview() {
               )}
               <motion.p
                 variants={revealItem}
-                className="mt-4 text-sm font-medium uppercase tracking-wide text-[var(--color-gold)]"
+                className="mt-4 text-sm font-medium uppercase tracking-wide text-[var(--color-gold)] md:mt-3 md:text-xs"
               >
                 {tier.tagline}
               </motion.p>
+              {/* Desktop: md:line-clamp-4 (Tailwind v4 ships line-clamp built
+                  in, no plugin needed) keeps every card the same rough
+                  height regardless of how long its copy runs, so the 3-way
+                  comparison stays visually even -- full copy is always one
+                  tap away on the tier's own page. Mobile keeps the full,
+                  unclamped paragraph as before. */}
               <motion.p
                 variants={revealItem}
-                className="mt-2 max-w-md text-base leading-relaxed text-[var(--color-titanium)] md:text-lg"
+                className="mt-2 max-w-md text-base leading-relaxed text-[var(--color-titanium)] md:mt-2 md:max-w-none md:text-sm md:leading-snug md:line-clamp-4"
               >
                 {tier.description}
               </motion.p>
+              <span className="mt-5 hidden text-xs font-medium uppercase tracking-wide text-[var(--color-titanium)] underline-offset-4 group-hover:underline md:inline-block">
+                Compare &amp; join &rarr;
+              </span>
             </motion.div>
           </Link>
         ))}

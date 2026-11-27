@@ -5,7 +5,7 @@ import AuthLayout from './AuthLayout'
 import GoogleButton from './GoogleButton'
 
 export default function SignUp() {
-  const { signUp } = useAuth()
+  const { signUp, setPlayAuthTransition } = useAuth()
   const [displayName, setDisplayName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -39,13 +39,17 @@ export default function SignUp() {
       setConfirmSent(true)
       return
     }
-    // No navigate() here -- this only runs if Supabase handed back an
-    // immediate session (email confirmation off, or already satisfied),
-    // which fires 'SIGNED_IN' and lets AuthTransitionOverlay own the
-    // redirect to /hub, same as LogIn. The far more common path for this
-    // project (confirmation required) is the early return above -- the
-    // actual 'SIGNED_IN' event there fires later, when they click the
-    // confirmation link in their email and land back on the site.
+    // This only runs if Supabase handed back an immediate session (email
+    // confirmation off, or already satisfied) -- the far more common path
+    // for this project (confirmation required) is the early return above.
+    // Triggered explicitly (changed 2026-11-27, same reasoning as LogIn.jsx)
+    // rather than via the global 'SIGNED_IN' event, which also fires on
+    // unrelated session restores. No navigate() needed -- AuthTransitionOverlay
+    // owns the redirect to /hub once the transition plays. The far more
+    // common "confirmation required" path doesn't reach here at all; the
+    // transition for that account instead plays the next time they actually
+    // log in after confirming, via LogIn.jsx's own trigger above.
+    setPlayAuthTransition(true)
   }
 
   if (confirmSent) {

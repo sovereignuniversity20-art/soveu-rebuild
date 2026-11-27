@@ -3,57 +3,109 @@ import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../lib/AuthContext'
 import authTransitionVideo from '../../assets/auth/auth-transition.mp4'
 
+// Matches the CSS transition-duration below (300ms) with a little slack, so
+// the timer-driven advance (see the 2026-11-27 rewrite note) always runs
+// after the visual fade has actually finished, never before it.
+const FADE_MS = 300
+const FADE_SLACK_MS = 80
+
 /**
  * The logged-out -> logged-in transition, added 2026-11-27 per Hero's
  * direct spec: plays a ~4-second cosmic clip right after a real sign-in,
  * then a quick cut to black, then reveals the post-login hub underneath.
+ * "Used sparingly" by design -- it only ever plays once, right when
+ * LogIn/SignUp/Google sign-in explicitly calls setPlayAuthTransition(true)
+ * (see AuthContext.jsx), never on an ordinary reload.
  *
  * Lives in App.jsx, outside <Routes> -- it has to survive the route change
  * it itself triggers (whatever page the user was on -> /hub), the same
  * reason BlackFadeContext's overlay lives there too.
  *
  * Sequence: video plays once (not looped) -> on 'ended', a solid black div
- * fades in over ~300ms -> once that fade-in finishes, navigate to /hub
- * (invisible, since black fully covers the screen) -> the same div
- * immediately fades back out, revealing /hub underneath -> once that
- * fade-out finishes, the whole overlay unmounts.
+ * fades in -> once faded, navigate to /hub (invisible, since black fully
+ * covers the screen) -> the same div fades back out, revealing /hub
+ * underneath -> once faded out, the whole overlay unmounts.
+ *
+ * Rewritten 2026-11-27 (same day as the auth-trigger fix above) to fix a
+ * real "stuck on black" bug: the original version advanced each stage from
+ * the DOM's own `onTransitionEnd` event on the black div. That event is not
+ * guaranteed to fire -- if the browser throttles a backgrounded tab, if a
+ * re-render touches the element's style in a way that cancels the running
+ * transition, or if `blacked` is somehow set to a value it already held (no
+ * actual transition occurs, so there's nothing to end), the sequence just
+ * stops there, forever, with the screen solid black. Every stage now
+ * advances on its own `setTimeout`, which always fires -- the CSS
+ * transition is purely decorative now, not load-bearing for the logic.
  */
 export default function AuthTransitionOverlay() {
   const { playAuthTransition, setPlayAuthTransition } = useAuth()
   const navigate = useNavigate()
   const [blacked, setBlacked] = useState(false)
-  const navigatedRef = useRef(false)
-  const videoRef = useRef(null)
-  const fallbackTimerRef = useRef(null)
+  const timersRef = useRef([])
+  // Guards handleVideoEnd against double-firing (the real 'ended' event
+  // racing the 4500ms fallback timer). This has to be a ref, not the
+  // `blacked` state itself: the fallback timer is scheduled once, in the
+  // mount effect below, and keeps a closure over whichever `handleVideoEnd`
+  // existed at that moment -- if the real 'ended' event fires first and
+  // flips `blacked` via setState, that original closure's own `blacked`
+  // variable is still frozen at its old value, so checking state directly
+  // here would let the stale fallback call through anyway. A ref is always
+  // read fresh, regardless of which render's closure is doing the reading.
+  const advancedRef = useRef(false)
+
+  function clearAllTimers() {
+    timersRef.current.forEach(clearTimeout)
+    timersRef.current = []
+  }
+
+  function schedule(fn, ms) {
+    const id = setTimeout(fn, ms)
+    timersRef.current.push(id)
+    return id
+  }
 
   useEffect(() => {
     if (!playAuthTransition) {
+      clearAllTimers()
       setBlacked(false)
-      navigatedRef.current = false
+      advancedRef.current = false
       return
     }
+    advancedRef.current = false
     // Safety net: if the video somehow never fires 'ended' (a browser
     // autoplay quirk, a corrupt frame), don't leave the user staring at a
     // frozen clip forever -- force the same handoff after a little past the
     // clip's real ~4.08s length.
-    fallbackTimerRef.current = setTimeout(() => handleVideoEnd(), 4500)
-    return () => clearTimeout(fallbackTimerRef.current)
+    const fallback = schedule(handleVideoEnd, 4500)
+    return () => {
+      clearTimeout(fallback)
+      clearAllTimers()
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playAuthTransition])
 
   function handleVideoEnd() {
-    clearTimeout(fallbackTimerRef.current)
+    // Only ever drive the sequence forward from here once per play-through
+    // -- a real 'ended' event racing the fallback timer should not restart
+    // the black-fade stage a second time. Checked and set via the ref above,
+    // not the `blacked` state (see that ref's own comment for why). The
+    // whole fade-in -> navigate -> fade-out -> unmount sequence is chained
+    // directly here (rather than split across a second effect watching
+    // `blacked`) so there's no risk of a "fade finished" branch firing on
+    // the *initial* false state before the sequence has even started.
+    if (advancedRef.current) return
+    advancedRef.current = true
     setBlacked(true)
-  }
-
-  function handleFadeTransitionEnd() {
-    if (blacked && !navigatedRef.current) {
-      navigatedRef.current = true
+    schedule(() => {
       navigate('/hub', { replace: true })
-      setBlacked(false)
-    } else if (!blacked && navigatedRef.current) {
-      setPlayAuthTransition(false)
-    }
+      // Brief extra beat before starting the fade-out: gives the new route
+      // a frame to actually paint behind the still-opaque black div, so the
+      // reveal doesn't show a flash of the old page underneath.
+      schedule(() => {
+        setBlacked(false)
+        schedule(() => setPlayAuthTransition(false), FADE_MS + FADE_SLACK_MS)
+      }, 30)
+    }, FADE_MS + FADE_SLACK_MS)
   }
 
   if (!playAuthTransition) return null
@@ -61,7 +113,6 @@ export default function AuthTransitionOverlay() {
   return (
     <div className="fixed inset-0 z-[200] bg-black">
       <video
-        ref={videoRef}
         src={authTransitionVideo}
         autoPlay
         muted
@@ -74,9 +125,8 @@ export default function AuthTransitionOverlay() {
         className="pointer-events-none h-full w-full object-cover"
       />
       <div
-        className="pointer-events-none absolute inset-0 bg-black transition-opacity duration-300 ease-in-out"
-        style={{ opacity: blacked ? 1 : 0 }}
-        onTransitionEnd={handleFadeTransitionEnd}
+        className="pointer-events-none absolute inset-0 bg-black transition-opacity ease-in-out"
+        style={{ opacity: blacked ? 1 : 0, transitionDuration: `${FADE_MS}ms` }}
       />
     </div>
   )

@@ -6,7 +6,7 @@ import { Field } from './SignUp'
 import GoogleButton from './GoogleButton'
 
 export default function LogIn() {
-  const { signIn } = useAuth()
+  const { signIn, setPlayAuthTransition } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState(null)
@@ -22,9 +22,13 @@ export default function LogIn() {
       setError(error.message)
       return
     }
-    // No navigate() here -- AuthTransitionOverlay (mounted in App.jsx) picks
-    // up the 'SIGNED_IN' event this triggers and owns the redirect to /hub
-    // once the transition plays, per Hero's 2026-11-27 request.
+    // Triggered explicitly here, right where a real login just succeeded
+    // (changed 2026-11-27 -- was keyed off the global 'SIGNED_IN' auth
+    // event, which also fires on tab refocus/token refresh and was replaying
+    // the transition on every reload). No navigate() needed either way --
+    // AuthTransitionOverlay (mounted in App.jsx) owns the redirect to /hub
+    // once the transition plays.
+    setPlayAuthTransition(true)
   }
 
   return (

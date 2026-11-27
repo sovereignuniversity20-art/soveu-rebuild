@@ -11,7 +11,13 @@ export default function GoogleButton() {
   return (
     <button
       type="button"
-      onClick={() => signInWithGoogle()}
+      onClick={() => {
+        // Marker read back by AuthContext's 'SIGNED_IN' handler once this
+        // tab returns from Google -- see that comment for why this is
+        // needed instead of just trusting the event on its own.
+        sessionStorage.setItem('soveu_oauth_pending', '1')
+        signInWithGoogle()
+      }}
       className="flex w-full items-center justify-center gap-3 rounded-sm border border-[var(--color-titanium)]/30 bg-[var(--color-onyx)] py-3 text-sm font-medium text-[var(--color-paper)] transition-colors hover:border-[var(--color-gold)]/50"
     >
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">

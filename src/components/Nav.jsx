@@ -31,6 +31,20 @@ export default function Nav() {
     navigate('/')
   }
 
+  // "Paths" menu item (2026-11-27, logged-out only): scrolls to the tier
+  // comparison section (#tiers in TierPreview.jsx), same target as Hero.jsx's
+  // own "Begin your path" button. From "/" itself this is a direct
+  // scrollIntoView; from anywhere else, navigate home first and let Home.jsx's
+  // own effect finish the scroll once it's actually mounted (see that file).
+  function handlePathsClick() {
+    setOpen(false)
+    if (location.pathname === '/') {
+      document.getElementById('tiers')?.scrollIntoView({ behavior: 'smooth' })
+    } else {
+      navigate('/', { state: { scrollToTiers: true } })
+    }
+  }
+
   return (
     <header className="relative z-50 px-6 py-6">
       <div className="mx-auto flex max-w-5xl items-center justify-between">
@@ -76,30 +90,52 @@ export default function Nav() {
         />
       )}
 
-      {/* Dropdown panel. Philosophy link added 2026-11-23 alongside the new
-          page; account state added 2026-11-24 alongside Supabase Auth (step
-          4) — while `loading` is true (initial session check on page load)
-          nothing account-related renders, avoiding a signed-out flash for
-          someone who's actually signed in with a persisted session. The
-          rest of the ordinary nav shell (Classroom/Library/Arcade/Union)
-          still lands in step 3 of the build order. */}
+      {/* Dropdown panel. Restructured 2026-11-27 per Hero's direct spec:
+          "/" itself becomes the Hub once signed in (see App.jsx's
+          HomeOrHub), so a dedicated Hub link no longer belongs in this
+          menu at all -- the wordmark covers it. Philosophy and Paths are
+          marketing-site links, so they hide entirely once signed in, same
+          reasoning. Signed in, the name/email now leads the menu (above
+          Classroom), not trailing after it. Library/Arcade/Bookstore join
+          this list as their own pages ship (Hero's call this round:
+          Classroom-only for now, not placeholder "coming soon" entries) --
+          see the project plan doc. While `loading` is true (initial session
+          check on page load) nothing account-state-dependent renders,
+          avoiding a signed-out flash for someone who's actually signed in
+          with a persisted session -- same as before. */}
       <nav
         className={`absolute right-6 top-20 z-50 flex w-56 flex-col gap-1 rounded-sm border border-[var(--color-onyx-2)] bg-[var(--color-onyx)] p-4 text-sm shadow-[0_20px_60px_rgba(0,0,0,0.6)] transition-all duration-150 ${
           open ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-2 opacity-0'
         }`}
       >
-        <Link
-          to="/philosophy"
-          onClick={() => setOpen(false)}
-          className="rounded-sm px-2 py-2 text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]"
-        >
-          Philosophy
-        </Link>
+        {!loading && user && (
+          <span className="mb-1 truncate rounded-sm px-2 py-2 text-[var(--color-paper)]">
+            {profile?.display_name || user.email}
+          </span>
+        )}
+
+        {!(!loading && user) && (
+          <>
+            <Link
+              to="/philosophy"
+              onClick={() => setOpen(false)}
+              className="rounded-sm px-2 py-2 text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]"
+            >
+              Philosophy
+            </Link>
+            <button
+              type="button"
+              onClick={handlePathsClick}
+              className="rounded-sm px-2 py-2 text-left text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]"
+            >
+              Paths
+            </button>
+          </>
+        )}
+
         {/* Classroom added 2026-11-27 alongside the real Classroom Doors
             port -- doors themselves are publicly browsable (see RLS), so
-            this link shows regardless of sign-in state. The rest of the
-            ordinary nav shell (Library/Arcade/Bookstore/Union) still lands
-            in step 3 of the build order. */}
+            this link shows regardless of sign-in state. */}
         <Link
           to="/classroom"
           onClick={() => setOpen(false)}
@@ -111,29 +147,13 @@ export default function Nav() {
         {!loading && (
           <>
             {user ? (
-              <>
-                {/* Hub link added 2026-11-27 alongside the post-login hub --
-                    lets a signed-in visitor who lands on "/" (the marketing
-                    homepage stays public/unbranched per design) get back to
-                    their hub without logging out and back in. */}
-                <Link
-                  to="/hub"
-                  onClick={() => setOpen(false)}
-                  className="rounded-sm px-2 py-2 text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]"
-                >
-                  Your Hub
-                </Link>
-                <span className="px-2 py-2 text-[var(--color-titanium)]">
-                  {profile?.display_name || user.email}
-                </span>
-                <button
-                  type="button"
-                  onClick={handleSignOut}
-                  className="rounded-sm px-2 py-2 text-left text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]"
-                >
-                  Log out
-                </button>
-              </>
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="rounded-sm px-2 py-2 text-left text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]"
+              >
+                Log out
+              </button>
             ) : (
               <>
                 <Link

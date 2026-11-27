@@ -16,8 +16,24 @@ import Hub from './components/Hub'
 import ClassroomDoors from './components/classroom/ClassroomDoors'
 import ClassDetail from './components/classroom/ClassDetail'
 import ModulePage from './components/classroom/ModulePage'
-import { AuthProvider } from './lib/AuthContext'
+import { AuthProvider, useAuth } from './lib/AuthContext'
 import { BlackFadeProvider } from './lib/BlackFadeContext'
+
+/* "/" renders Hub when signed in, Home (the marketing page) otherwise --
+ * added 2026-11-27 per Hero's direct request ("make 'Hub' the homepage when
+ * logged in, keep the current homepage for visitors"). This reverses the
+ * earlier "no logged-in/out branching on '/'" recommendation from the
+ * original Hub build -- Hero's instruction here is explicit and supersedes
+ * that. While the initial session check is still running (`loading`), this
+ * renders Home rather than flashing a blank screen or guessing -- a visitor
+ * or a returning signed-in user both see something immediately, and a
+ * signed-in user's view corrects itself a beat later once `loading`
+ * resolves, same as Nav's own account-state section already does. */
+function HomeOrHub() {
+  const { user, loading } = useAuth()
+  if (!loading && user) return <Hub />
+  return <Home />
+}
 
 /* Routing added 2026-11-23 for the new Sovereign Philosophy page — the
  * first real second page on the site. HashRouter chosen deliberately: this
@@ -56,7 +72,7 @@ function App() {
               <ScrollToTop />
               <Nav />
               <Routes>
-                <Route path="/" element={<Home />} />
+                <Route path="/" element={<HomeOrHub />} />
                 <Route path="/philosophy" element={<PhilosophyPage />} />
                 {/* Tier landing pages (2026-11-25): separate routes per tier,
                  * chosen over a single shared slideshow-with-state route so

@@ -102,7 +102,13 @@ export default function TierPage({ tier: tierKey }) {
         />
 
         <div className="relative z-10 flex flex-col items-center">
-          <img src={TIER_ICONS[tierKey]} alt="" className="h-16 w-16 object-contain md:h-20 md:w-20" />
+          {/* Recolored gold -> indigo 2026-11-27, same hue-rotate as TierPreview.jsx
+              -- see that component for why this value and not a sepia pre-pass. */}
+          <img
+            src={TIER_ICONS[tierKey]}
+            alt=""
+            className="h-16 w-16 object-contain [filter:hue-rotate(196deg)_saturate(1.1)_brightness(1.05)] md:h-20 md:w-20"
+          />
           <h1 className="mt-6 max-w-3xl font-[var(--font-display)] text-4xl font-semibold text-[var(--color-paper)] md:text-6xl">
             {tier.name}
           </h1>
