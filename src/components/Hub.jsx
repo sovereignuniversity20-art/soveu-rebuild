@@ -47,11 +47,8 @@ const TILES = [
 
 export default function Hub() {
   return (
-    <div className="mx-auto max-w-4xl px-6 py-20">
-      <h1 className="text-center text-3xl text-[var(--color-paper)] md:text-4xl" style={{ fontFamily: 'var(--font-impact)' }}>
-        Where to next?
-      </h1>
-      <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2">
+    <div className="mx-auto max-w-4xl px-6 pb-20 pt-10">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         {TILES.map((tile) =>
           tile.comingSoon ? (
             <div
