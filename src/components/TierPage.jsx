@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { TIERS, TIER_ORDER } from '../data/tierContent'
@@ -13,12 +13,101 @@ import originsBgVideo from '../assets/tier-backgrounds/video/origins-bg.mp4'
 import rootedBgVideo from '../assets/tier-backgrounds/video/rooted-bg.mp4'
 import vanguardBgVideo from '../assets/tier-backgrounds/video/vanguard-bg.mp4'
 
+import originsMapPhoto from '../assets/tiers/origins-map.webp'
+import originsSectionVideo from '../assets/tiers/video/origins-section-bg.mp4'
+import rootedTablePhoto from '../assets/tiers/rooted-table.webp'
+import rootedSectionVideo from '../assets/tiers/video/rooted-section-bg.mp4'
+import vanguardSectionVideo from '../assets/tiers/video/vanguard-section-bg.mp4'
+import vanguardTestTubesPhoto from '../assets/tiers/vanguard-test-tubes.webp'
+
 const TIER_ICONS = { origins: originsIcon, rooted: rootedIcon, vanguard: vanguardIcon }
 const TIER_BG_VIDEOS = { origins: originsBgVideo, rooted: rootedBgVideo, vanguard: vanguardBgVideo }
 const BACKGROUND_FILTERS = {
   origins: 'opacity-60 brightness-[0.3] saturate-[0.65]',
   rooted: 'opacity-70 brightness-[0.14] contrast-[1.15] saturate-[0.35]',
   vanguard: 'opacity-55 brightness-[0.25] saturate-[0.55]',
+}
+
+/**
+ * Second batch of per-tier media (2026-11-27), placed mid-page rather than
+ * in the existing hero -- Hero's spec was "between the top paragraph and
+ * 'What is X?'" for Origins/Rooted, and two separate spots for Vanguard.
+ * Per Hero's own answer when asked, this gets NO repeated giant tier-name
+ * type behind the photo (unlike the Sovereign Philosophy page this was
+ * modeled on) -- just the same large-scale, full-bleed photo-over-video
+ * treatment, to see how it reads before deciding whether to add type later.
+ *
+ * `topMedia`: rendered once, directly after the hero section and before the
+ * `tier.sections` list -- this is the "top paragraph -> What is X?" gap.
+ * Origins/Rooted get a photo (real alpha cutout) floating over a looping
+ * video backdrop; Vanguard gets video only here (per Hero's wording, the
+ * test-tubes photo goes in a different spot entirely -- see `midInsert`).
+ *
+ * `midInsert`: Vanguard-only. Hero's asked placement ("between 'Full Access
+ * to the SoveU Learning Ecosystem' and 'Live Monthly Support & Connection'")
+ * falls between two *subsections* of the same "What's Included" section,
+ * not between top-level sections -- `afterSubsectionTitle` names the
+ * subsection this renders right after, matched against tierContent.js's
+ * own subsection titles so this still breaks loudly (nothing renders) if
+ * that copy ever changes rather than silently drifting out of place.
+ */
+const TIER_MEDIA = {
+  origins: {
+    topMedia: { photo: originsMapPhoto, video: originsSectionVideo, videoFilter: '' },
+  },
+  rooted: {
+    topMedia: { photo: rootedTablePhoto, video: rootedSectionVideo, videoFilter: '' },
+  },
+  vanguard: {
+    topMedia: { photo: null, video: vanguardSectionVideo, videoFilter: 'brightness-[0.65] saturate-[0.85]' },
+    midInsert: { afterSubsectionTitle: 'Full Access to the SoveU Learning Ecosystem', photo: vanguardTestTubesPhoto },
+  },
+}
+
+/** Full-bleed photo-over-video block for the "top paragraph -> What is X?" gap. */
+function TierTopMedia({ media }) {
+  if (!media) return null
+  return (
+    <div className="relative flex min-h-[46vh] items-center justify-center overflow-hidden px-6 py-10 md:min-h-[56vh]">
+      <video
+        src={media.video}
+        autoPlay
+        loop
+        muted
+        playsInline
+        disablePictureInPicture
+        disableRemotePlayback
+        controlsList="nofullscreen nodownload noremoteplayback noplaybackrate"
+        aria-hidden="true"
+        tabIndex={-1}
+        className={`pointer-events-none absolute inset-0 h-full w-full object-cover ${media.videoFilter}`}
+      />
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{ background: 'radial-gradient(ellipse 75% 70% at 50% 50%, rgba(11,11,13,0.25), rgba(11,11,13,0.8) 85%)' }}
+      />
+      {media.photo && (
+        <img
+          src={media.photo}
+          alt=""
+          className="relative z-10 w-[92vw] max-w-sm object-contain drop-shadow-[0_24px_50px_rgba(0,0,0,0.6)] md:w-[46vw] md:max-w-md"
+        />
+      )}
+    </div>
+  )
+}
+
+/** Bordered photo panel for Vanguard's mid-page insert -- not a cutout, so it's framed rather than bled. */
+function TierFramedPhoto({ src }) {
+  return (
+    <div className="my-8 flex justify-center">
+      <img
+        src={src}
+        alt=""
+        className="w-full max-w-md rounded-sm border border-[var(--color-gold)]/25 object-cover shadow-[0_18px_40px_rgba(0,0,0,0.5)]"
+      />
+    </div>
+  )
 }
 
 /**
@@ -126,6 +215,8 @@ export default function TierPage({ tier: tierKey }) {
         </div>
       </section>
 
+      <TierTopMedia media={TIER_MEDIA[tierKey]?.topMedia} />
+
       <div className="relative mx-auto max-w-3xl space-y-16 px-6 py-16 md:px-0">
         {tier.sections.map((section) => (
           <section key={section.title}>
@@ -155,8 +246,8 @@ export default function TierPage({ tier: tierKey }) {
             {section.subsections && (
               <div className="mt-8 space-y-8">
                 {section.subsections.map((sub) => (
+                  <Fragment key={sub.title}>
                   <div
-                    key={sub.title}
                     className="rounded-sm border border-[var(--color-onyx-2)] bg-[var(--color-onyx)]/50 px-5 py-5 md:px-6 md:py-6"
                   >
                     <h3 className="font-[var(--font-display)] text-xl font-semibold text-[var(--color-gold)] md:text-2xl">
@@ -179,6 +270,13 @@ export default function TierPage({ tier: tierKey }) {
                       <p className="mt-3 text-base leading-relaxed text-[var(--color-titanium)] md:text-lg">{sub.trailing}</p>
                     )}
                   </div>
+                  {/* Vanguard's test-tubes photo, inserted right after the matching
+                      subsection -- see TIER_MEDIA.vanguard.midInsert above for why
+                      this is matched by title rather than a hardcoded index. */}
+                  {TIER_MEDIA[tierKey]?.midInsert?.afterSubsectionTitle === sub.title && (
+                    <TierFramedPhoto src={TIER_MEDIA[tierKey].midInsert.photo} />
+                  )}
+                  </Fragment>
                 ))}
               </div>
             )}
