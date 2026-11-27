@@ -288,12 +288,21 @@ export default function ApproachesToLearning() {
               // affected mobile too.") -- 155vh and the width-driven photo
               // sizing below were both tuned against desktop screenshots
               // during the 2026-11-26 "stretch edge to edge" round and
-              // never separately checked on mobile. Mobile now reverts to
-              // its pre-enlargement baseline (min-h-[100vh], confirmed via
-              // git history at commit 29bcf91, same as before any of that
-              // round's changes) while desktop keeps the stretched 155vh
-              // treatment Hero approved for that screen size specifically.
-              className="relative flex min-h-[100vh] w-full shrink-0 snap-center flex-col overflow-hidden bg-[var(--color-onyx)] md:min-h-[155vh]"
+              // never separately checked on mobile. Mobile first reverted
+              // to its pre-enlargement baseline (min-h-[100vh], per commit
+              // 29bcf91) -- but a real mobile screenshot of that exact
+              // baseline (same day, Hero's follow-up: "Too compact. Needs
+              // to be smaller so lightbox is legible") showed the baseline
+              // itself was never actually legible on a real phone: both
+              // photos' height-driven zoom overlapped the lightbox text
+              // panel almost completely. min-h raised slightly to 112vh to
+              // give the panel its own clear vertical room, and both
+              // photos below are now toned down from the baseline's own
+              // numbers rather than reverted to them -- see each photo's
+              // own comment for the specific value. Desktop keeps the
+              // stretched 155vh treatment Hero approved for that screen
+              // size specifically.
+              className="relative flex min-h-[112vh] w-full shrink-0 snap-center flex-col overflow-hidden bg-[var(--color-onyx)] md:min-h-[155vh]"
             >
               {/* Rebuilt 2026-11-22 per Hero's direct follow-up: both photos
                   full-bleed, zoomed/enlarged, rather than small floating
@@ -344,18 +353,23 @@ export default function ApproachesToLearning() {
               </div>
 
               <div className="relative z-30 flex-1">
-                {/* Mobile reverted to its pre-enlargement sizing 2026-11-27
-                    (height-driven, h-[156%] w-auto, matching commit 29bcf91
-                    -- see the slide wrapper's comment above). Desktop keeps
-                    the width-driven md:w-[80%] treatment added 2026-11-26
-                    per Hero's "stretch those images more to cover the
-                    entire page from left to right": height-based sizing
-                    left empty gutters on desktop widths since this photo's
-                    aspect ratio (675x456, ~1.48:1) is wider than tall, so
-                    width-driven sizing was needed there specifically to
-                    actually reach toward both edges. Mobile's narrower
-                    viewport never had that gutter problem, which is why
-                    reverting it there is a pure win, not a tradeoff. */}
+                {/* Mobile sizing dialed back further 2026-11-27 (same day,
+                    follow-up round): the pre-enlargement baseline's own
+                    h-[156%] (commit 29bcf91, used in an earlier pass today)
+                    turned out to swallow the lightbox panel below almost
+                    entirely on a real phone screenshot -- not a tradeoff
+                    worth keeping just because it matches old history.
+                    Reduced to h-[118%], still a real bleed past the band's
+                    own edge (this is the whole point of the top/bottom
+                    full-bleed treatment) but far short of reaching the
+                    panel. Desktop keeps the width-driven md:w-[80%]
+                    treatment added 2026-11-26 per Hero's "stretch those
+                    images more to cover the entire page from left to
+                    right": height-based sizing left empty gutters on
+                    desktop widths since this photo's aspect ratio (675x456,
+                    ~1.48:1) is wider than tall, so width-driven sizing was
+                    needed there specifically to actually reach toward both
+                    edges. */}
                 <ParallaxArtifact
                   src={landTreeClimb}
                   alt=""
@@ -363,7 +377,7 @@ export default function ApproachesToLearning() {
                   depth={100}
                   opacity={1}
                   filter={BRIGHT_FILTER}
-                  className="left-1/2 top-0 h-[156%] w-auto max-w-none -translate-x-1/2 object-contain md:h-auto md:w-[80%]"
+                  className="left-1/2 top-0 h-[118%] w-auto max-w-none -translate-x-1/2 object-contain md:h-auto md:w-[80%]"
                 />
               </div>
 
@@ -376,11 +390,13 @@ export default function ApproachesToLearning() {
                   clear air between the two. */}
               {/* Mobile: the negative -mb pull (overlapping the garden photo
                   below) was tuned 2026-11-26 against the desktop-sized
-                  slide and reverted here 2026-11-27 to a plain positive
-                  gap, matching the pre-enlargement baseline -- desktop
-                  keeps the overlap Hero asked for ("bring the lightbox text
-                  down just a lil, it can be behind the ladies head"). */}
-              <div className="relative z-20 mt-4 flex justify-center px-6 py-3 md:-mb-10 md:mt-8">
+                  slide; on mobile this is a plain positive gap instead, and
+                  (same-day follow-up) that gap was widened from mt-4 to
+                  mt-6 so the panel reads as clearly separated from the tree
+                  photo above it, not grazing its hem -- desktop keeps the
+                  overlap Hero asked for ("bring the lightbox text down just
+                  a lil, it can be behind the ladies head"). */}
+              <div className="relative z-20 mt-6 flex justify-center px-6 py-3 md:-mb-10 md:mt-8">
                 <div className="max-w-xs rounded-sm bg-[var(--color-onyx)]/35 px-4 py-3 text-center backdrop-blur-[2px] md:max-w-sm">
                   <p className="text-xs leading-relaxed text-[var(--color-paper)] drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)] md:text-sm">
                     {approach.body}
@@ -389,11 +405,12 @@ export default function ApproachesToLearning() {
               </div>
 
               <div className="relative z-10 flex-1">
-                {/* Same mobile-reverted / desktop-stretched split as the
-                    tree photo above, same reasoning (garden-group's aspect
-                    ratio, 1200x594, ~2.02:1, is even wider than the tree
-                    photo, so it needs the same width-driven help on
-                    desktop specifically). */}
+                {/* Same mobile-dialed-back / desktop-stretched split as the
+                    tree photo above (h-[138%] baseline reduced to h-[108%]
+                    for the same legibility reason), same reasoning for the
+                    desktop side (garden-group's aspect ratio, 1200x594,
+                    ~2.02:1, is even wider than the tree photo, so it needs
+                    the same width-driven help on desktop specifically). */}
                 <ParallaxArtifact
                   src={landGardenGroup}
                   alt=""
@@ -401,7 +418,7 @@ export default function ApproachesToLearning() {
                   depth={140}
                   opacity={1}
                   filter={BRIGHT_FILTER}
-                  className="left-1/2 bottom-0 h-[138%] w-auto max-w-none -translate-x-1/2 object-contain md:h-auto md:w-[80%]"
+                  className="left-1/2 bottom-0 h-[108%] w-auto max-w-none -translate-x-1/2 object-contain md:h-auto md:w-[80%]"
                 />
               </div>
             </div>
