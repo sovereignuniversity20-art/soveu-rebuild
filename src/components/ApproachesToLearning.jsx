@@ -313,20 +313,18 @@ export default function ApproachesToLearning() {
               />
               <div className="pointer-events-none absolute inset-0 z-0 bg-[var(--color-onyx)]/35" />
 
-              {/* Title moved above the tree photo and sized to match the
-                  other two slides' oversized Anton titles (2026-11-23,
-                  Hero's direct follow-up: "Move the text 'Land Stewardship'
-                  above the girl on tree and make it the same size as the
-                  other slide titles"). Unlike HeroBleedSlide's title, this
-                  one sits in normal document flow ahead of the photo band
-                  rather than absolutely overlapping it — "above the girl,"
-                  not behind/in front of her — but uses the identical
-                  font/size/weight treatment (`TITLE_LINES.land`, same
-                  text-[9.5vw]/md:text-[5.5vw] Anton sizing) for visual
-                  consistency across all three slides. The heading no longer
-                  duplicates inside the lightbox panel below — only the body
-                  copy remains there. */}
-              <div className="relative z-20 flex flex-col items-center pt-6 text-center font-[var(--font-impact)] uppercase leading-[0.86] tracking-tight text-[var(--color-paper)] drop-shadow-[0_6px_20px_rgba(0,0,0,0.65)]">
+              {/* Corrected 2026-11-26, Hero's direct follow-up: "'Land
+                  Stewardship' should be on top of the tree girl" -- the
+                  title, not the body paragraph, is what's meant to overlap
+                  the photo, matching HeroBleedSlide's own title-over-photo
+                  treatment on Cultural/Tech (title z-above the image). The
+                  previous version put the title in normal flow ahead of the
+                  photo (no overlap at all) and instead pulled the body
+                  panel up to overlap -- backwards from what was asked.
+                  Title is now absolutely positioned over the top of the
+                  whole slide, in front of the tree-climb photo (z-40 vs.
+                  the photo's z-30). */}
+              <div className="pointer-events-none absolute inset-x-0 top-[4%] z-40 flex flex-col items-center text-center font-[var(--font-impact)] uppercase leading-[0.86] tracking-tight text-[var(--color-paper)] drop-shadow-[0_6px_20px_rgba(0,0,0,0.65)] md:top-[5%]">
                 {TITLE_LINES.land.map((line) => (
                   <span key={line} className="text-[9.5vw] md:text-[5.5vw]">
                     {line}
@@ -334,23 +332,13 @@ export default function ApproachesToLearning() {
                 ))}
               </div>
 
-              {/* Tree-climb band no longer clips its own photo (2026-11-22,
-                  Hero's direct follow-up: "move the girls body in front of
-                  the text panel its still being cut off"). Removing
-                  `overflow-hidden` here and raising this layer's z-index
-                  above the text panel's means her figure — sized taller
-                  than the band on purpose for the bleed effect — now
-                  paints OVER the panel where the two overlap, instead of
-                  being hard-cropped at the band's own bottom edge. */}
               <div className="relative z-30 flex-1">
                 {/* Sized in vh (fixed to the viewport), not % of this
-                    flex-1 band. Reworked again 2026-11-26 per Hero's direct
-                    request to bring back the original overlap -- the photo
-                    is sized to bleed down past its own band into the text
-                    panel below (her legs crossing in front of it, same
-                    z-30-over-z-20 relationship as the panel's own comment
-                    describes), the way HeroBleedSlide's single photo
-                    overlaps its own text panel on Cultural/Tech. */}
+                    flex-1 band, so it stays stable regardless of the
+                    slide's own min-h. z-30 keeps the photo in front of the
+                    title's backdrop area near the top, but the body panel
+                    below is now positioned clear of her legs again (see
+                    that panel's own comment). */}
                 <ParallaxArtifact
                   src={landTreeClimb}
                   alt=""
@@ -362,24 +350,12 @@ export default function ApproachesToLearning() {
                 />
               </div>
 
-              {/* Panel shrunk and made transparent (2026-11-22, Hero's direct
-                  follow-up: "make the box smaller and transparent, something
-                  is covering the girls body making the image look cut off").
-                  The panel itself is now a smaller, lighter frosted strip
-                  (less padding, lower opacity, lighter blur) instead of a
-                  near-solid block. Sits at a lower z-index than the
-                  tree-climb photo above (see that layer's comment) so her
-                  figure can overlap the panel rather than being clipped by
-                  it. */}
-              {/* Pulled back up into the tree-climb photo 2026-11-26 (Hero's
-                  direct request: "bring the text down some to cover the
-                  girl on the tree... like how the text overlaps on the
-                  other slides"). A negative top margin moves the panel up
-                  underneath the photo's lower reach instead of sitting in
-                  the clear gap below it; the photo stays z-30 (above this
-                  panel's z-20) so her legs paint over the translucent panel
-                  exactly like HeroBleedSlide's own photo/panel overlap. */}
-              <div className="relative z-20 -mt-20 flex justify-center px-6 py-3 md:-mt-28">
+              {/* Reverted 2026-11-26: the negative margin that pulled this
+                  panel up under the tree photo's legs was the wrong fix
+                  (see the title's comment above) -- back to a small
+                  positive gap so the body copy stays fully legible and
+                  clear of the photo. */}
+              <div className="relative z-20 mt-4 flex justify-center px-6 py-3 md:mt-8">
                 <div className="max-w-xs rounded-sm bg-[var(--color-onyx)]/35 px-4 py-3 text-center backdrop-blur-[2px] md:max-w-sm">
                   <p className="text-xs leading-relaxed text-[var(--color-paper)] drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)] md:text-sm">
                     {approach.body}
