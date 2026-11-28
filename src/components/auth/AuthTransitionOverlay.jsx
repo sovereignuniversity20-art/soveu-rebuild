@@ -121,10 +121,17 @@ export default function AuthTransitionOverlay() {
           Hero's "is that a resolution issue?") -- on a desktop viewport,
           object-cover's old h-full w-full was stretching this up roughly
           3x to cover the full width, which is exactly what read as blurry.
-          There's no higher-resolution source to swap in, so object-contain
-          (md: only) trades the full-bleed cover for a letterboxed, undistorted
-          video at closer to its native scale -- solid black on either side
-          (this div's own bg-black) rather than a soft, stretched image.
+          Round 1's fix (md:h-full/w-auto/object-contain) only constrained
+          width, so the video filled the full viewport height with bars on
+          the sides only -- Hero's direct follow-up: "showing a phone
+          dimension crop on desktop... the background should just be a
+          square border thats around all edges and the page should be 85%
+          vid 15% border." Round 2: constrain BOTH dimensions to 85% of the
+          viewport (md:h-[85%]/w-[85%]) instead of just one, so object-contain
+          fits the video inside an 85%-sized box with this div's own
+          bg-black forming an even margin on every side, not just left/right
+          -- and it still scales to whatever the viewport is, device to
+          device, since it's percentage-based rather than a fixed size.
           Mobile keeps the original h-full w-full object-cover untouched. */}
       <video
         src={authTransitionVideo}
@@ -136,7 +143,7 @@ export default function AuthTransitionOverlay() {
         controlsList="nofullscreen nodownload noremoteplayback noplaybackrate"
         tabIndex={-1}
         onEnded={handleVideoEnd}
-        className="pointer-events-none h-full w-full object-cover md:h-full md:w-auto md:max-w-none md:object-contain"
+        className="pointer-events-none h-full w-full object-cover md:h-[85%] md:w-[85%] md:max-w-none md:object-contain"
       />
       <div
         className="pointer-events-none absolute inset-0 bg-black transition-opacity ease-in-out"

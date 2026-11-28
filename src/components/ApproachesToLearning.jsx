@@ -339,19 +339,21 @@ export default function ApproachesToLearning() {
                   of this frame, not 80% of the viewport) is what actually
                   shrinks everything back down -- no mobile classes touched,
                   so md: is the only thing gating all of this. */}
-              {/* md:h-[62vh] added 2026-11-28, same pass as the frame itself:
-                  the two photo bands below are `flex-1` (always were, from
-                  the original 155vh build) -- that only splits real space
-                  when the frame actually HAS a height to split. Without an
-                  explicit height here the frame was collapsing to just the
-                  lightbox panel's own content height (the photos are
-                  absolutely positioned for their zoom/bleed effect, so they
-                  don't contribute height on their own), which is what was
-                  squashing both photo bands into thin cropped strips and
-                  letting the title overlap the panel. 62vh is the "decreased
-                  like it was" number -- real presence for both photos, far
-                  short of the old 155vh stretch. */}
-              <div className="relative flex w-full flex-col md:mx-auto md:h-[62vh] md:w-full md:max-w-4xl md:overflow-hidden md:rounded-sm md:border md:border-[var(--color-gold)]/35 md:shadow-[0_0_70px_rgba(0,0,0,0.55)]">
+              {/* md:h-[62vh] (round 1) replaced 2026-11-28 (round 2), per
+                  Hero's direct follow-up on that first pass: "frame too
+                  small! enlarge it. I still want the whole scene visible, I
+                  just want the place where the pictures edges are to have a
+                  border so it looks contained." A fixed height plus
+                  object-cover (round 1) was cropping both photos to fit --
+                  exactly what she's now saying not to do. Height removed
+                  entirely here: with the photos switched to aspect-ratio
+                  boxes + object-contain below, the frame's total height is
+                  now purely the sum of its own content (photo1's natural
+                  aspect, the panel, photo2's natural aspect), so nothing of
+                  either photo is cropped. md:max-w-4xl -> md:max-w-6xl plus
+                  md:w-[90vw] is the "enlarge it": a wider frame, same aspect
+                  math, renders both photos taller too. */}
+              <div className="relative flex w-full flex-col md:mx-auto md:w-[90vw] md:max-w-6xl md:overflow-hidden md:rounded-sm md:border md:border-[var(--color-gold)]/35 md:shadow-[0_0_70px_rgba(0,0,0,0.55)]">
               {/* Rebuilt 2026-11-22 per Hero's direct follow-up: both photos
                   full-bleed, zoomed/enlarged, rather than small floating
                   boxes — a top/bottom split (Hero's pick among the layout
@@ -402,13 +404,17 @@ export default function ApproachesToLearning() {
                     enough to run into the lightbox panel below regardless of
                     how much vertical room the frame had. */}
                 {TITLE_LINES.land.map((line) => (
-                  <span key={line} className="text-[9.5vw] md:text-5xl">
+                  <span key={line} className="text-[9.5vw] md:text-6xl">
                     {line}
                   </span>
                 ))}
               </div>
 
-              <div className="relative z-30 flex-1">
+              {/* md:aspect-[675/456] added 2026-11-28 (round 2): this photo's
+                  own real dimensions, so the band's height is now driven by
+                  the photo's actual content (via object-contain above)
+                  rather than splitting a fixed frame height in half. */}
+              <div className="relative z-30 flex-1 md:aspect-[675/456] md:flex-none md:w-full">
                 {/* Mobile sizing dialed back further 2026-11-27 (same day,
                     follow-up round): the pre-enlargement baseline's own
                     h-[156%] (commit 29bcf91, used in an earlier pass today)
@@ -426,16 +432,17 @@ export default function ApproachesToLearning() {
                     ~1.48:1) is wider than tall, so width-driven sizing was
                     needed there specifically to actually reach toward both
                     edges.
-                    Desktop sizing replaced again 2026-11-28: that
-                    width-driven md:w-[80%]/md:h-auto math was tuned against
-                    the old 155vh frame, where each flex-1 band had enormous
-                    height to spare. Inside the new, much shorter ~31vh band
-                    (half of the frame's 62vh), that same width-driven photo
-                    rendered far taller than its own band and spilled over
-                    the lightbox panel below. md:inset-0/h-full/w-full/
-                    object-cover makes the photo fill exactly its own band
-                    (cropped, not stretched) instead of sizing off the
-                    frame's width. */}
+                    Desktop sizing replaced a second time 2026-11-28 (round
+                    2): round 1's md:inset-0/h-full/w-full/object-cover made
+                    the photo fill its band exactly, but that meant cropping
+                    it -- the opposite of Hero's "I still want the whole
+                    scene visible." Fixed by giving the wrapper div itself a
+                    real aspect-ratio (675/456, this photo's actual
+                    dimensions) instead of a flex-1 share of an arbitrary
+                    frame height: the photo's full content now determines
+                    the band's height directly, and object-contain (not
+                    cover) means nothing is cut off even if a rounding
+                    difference ever puts the box a hair off true aspect. */}
                 <ParallaxArtifact
                   src={landTreeClimb}
                   alt=""
@@ -443,7 +450,7 @@ export default function ApproachesToLearning() {
                   depth={100}
                   opacity={1}
                   filter={BRIGHT_FILTER}
-                  className="left-1/2 top-0 h-[118%] w-auto max-w-none -translate-x-1/2 object-contain md:inset-0 md:h-full md:w-full md:max-w-none md:translate-x-0 md:object-cover"
+                  className="left-1/2 top-0 h-[118%] w-auto max-w-none -translate-x-1/2 object-contain md:inset-0 md:h-full md:w-full md:max-w-none md:translate-x-0 md:object-contain"
                 />
               </div>
 
@@ -477,13 +484,18 @@ export default function ApproachesToLearning() {
                 </div>
               </div>
 
-              <div className="relative z-10 flex-1">
+              {/* md:aspect-[1200/594] added 2026-11-28 (round 2), same
+                  reasoning as the tree-climb band above: full photo
+                  visible via its own real aspect ratio, not cropped to a
+                  flex-1 share of an arbitrary frame height. */}
+              <div className="relative z-10 flex-1 md:aspect-[1200/594] md:flex-none md:w-full">
                 {/* Same mobile-dialed-back / desktop-stretched split as the
                     tree photo above (h-[138%] baseline reduced to h-[108%]
                     for the same legibility reason). Desktop sizing swapped
-                    to the same md:inset-0/h-full/w-full/object-cover
-                    fill-the-band treatment 2026-11-28, same reasoning as
-                    the tree photo above. */}
+                    to md:object-contain on a real-aspect-ratio band
+                    2026-11-28 (round 2) -- round 1's object-cover fill
+                    treatment was cropping the photo, which Hero flagged
+                    directly ("I still want the whole scene visible"). */}
                 <ParallaxArtifact
                   src={landGardenGroup}
                   alt=""
@@ -491,7 +503,7 @@ export default function ApproachesToLearning() {
                   depth={140}
                   opacity={1}
                   filter={BRIGHT_FILTER}
-                  className="left-1/2 bottom-0 h-[108%] w-auto max-w-none -translate-x-1/2 object-contain md:inset-0 md:h-full md:w-full md:max-w-none md:translate-x-0 md:object-cover"
+                  className="left-1/2 bottom-0 h-[108%] w-auto max-w-none -translate-x-1/2 object-contain md:inset-0 md:h-full md:w-full md:max-w-none md:translate-x-0 md:object-contain"
                 />
               </div>
               </div>

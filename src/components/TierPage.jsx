@@ -68,49 +68,57 @@ const TIER_MEDIA = {
 function TierTopMedia({ media }) {
   if (!media) return null
   return (
-    // md:min-h-[56vh] raised to md:min-h-[74vh] 2026-11-28 to give the much
-    // larger framed photo below room to breathe -- Hero: "make the images
-    // much larger so they work better with the backgrounds like the
-    // sovereign philosophy page header." Mobile's own min-h-[46vh] and
-    // everything else about this container is untouched.
-    <div className="relative flex min-h-[46vh] items-center justify-center overflow-hidden px-6 py-10 md:min-h-[74vh]">
-      <video
-        src={media.video}
-        autoPlay
-        loop
-        muted
-        playsInline
-        disablePictureInPicture
-        disableRemotePlayback
-        controlsList="nofullscreen nodownload noremoteplayback noplaybackrate"
-        aria-hidden="true"
-        tabIndex={-1}
-        className={`pointer-events-none absolute inset-0 h-full w-full object-cover ${media.videoFilter}`}
-      />
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{ background: 'radial-gradient(ellipse 75% 70% at 50% 50%, rgba(11,11,13,0.25), rgba(11,11,13,0.8) 85%)' }}
-      />
-      {media.photo && (
-        // Desktop reworked 2026-11-28 per Hero's direct request: "much
-        // larger" (md:w-[46vw]/max-w-md -> md:w-[66vw]/max-w-3xl, closer to
-        // the Philosophy header photo's own md:w-[82vw] scale) and "go in a
-        // frame with the thin gold border so the edges look natural" --
-        // checked both source images directly (origins-map.webp is a clean
-        // alpha cutout, rooted-table.webp is only a partial cutout with
-        // real photo edges reaching its bottom corners), so at this much
-        // bigger size a plain floating object-contain cutout would show
-        // those raw edges. Swapping to a bordered, object-cover box (the
-        // same gold-border/rounded-sm/shadow treatment as Vanguard's
-        // already-approved mid-page photo insert) reads as a deliberate
-        // framed photograph either way, cutout or not. Mobile keeps the
-        // original unframed floating cutout untouched.
-        <img
-          src={media.photo}
-          alt=""
-          className="relative z-10 w-[92vw] max-w-sm object-contain drop-shadow-[0_24px_50px_rgba(0,0,0,0.6)] md:aspect-[4/3] md:w-[66vw] md:max-w-3xl md:rounded-sm md:border md:border-[var(--color-gold)]/35 md:object-cover md:shadow-[0_24px_60px_rgba(0,0,0,0.6)]"
+    // Round 2 (2026-11-28), per Hero's direct follow-up on round 1's
+    // bordered-photo-only treatment: "keep the blue flurry background
+    // inside the border with the youth. outside the box use the black
+    // starry background found elsewhere on the site." Round 1 framed only
+    // the photo and left the video bleeding full-width behind it; now the
+    // video (and its tint) move inside the SAME frame as the photo, and the
+    // outer container goes back to a plain transparent background on
+    // desktop so StarField (rendered globally behind every route, see
+    // PhilosophyPage's Core Values cards for the same pattern) shows
+    // through outside the frame. md:min-h-0 replaces the fixed md:min-h
+    // from round 1 -- the frame below now sets its own height via
+    // aspect-ratio, so the outer container doesn't need to force one.
+    <div className="relative flex min-h-[46vh] items-center justify-center overflow-hidden px-6 py-10 md:min-h-0 md:overflow-visible md:py-16">
+      {/* `contents` (mobile): generates no box of its own, so video/overlay/
+          photo lay out exactly as direct children of the outer div above,
+          same as round 1 and the original build -- mobile untouched.
+          `md:block` cancels `contents` at the breakpoint, turning this into
+          the actual bordered card that contains video + photo together. */}
+      <div className="contents md:relative md:block md:aspect-[4/3] md:w-[min(85vw,900px)] md:overflow-hidden md:rounded-sm md:border md:border-[var(--color-gold)]/35 md:shadow-[0_0_60px_rgba(0,0,0,0.55)]">
+        <video
+          src={media.video}
+          autoPlay
+          loop
+          muted
+          playsInline
+          disablePictureInPicture
+          disableRemotePlayback
+          controlsList="nofullscreen nodownload noremoteplayback noplaybackrate"
+          aria-hidden="true"
+          tabIndex={-1}
+          className={`pointer-events-none absolute inset-0 h-full w-full object-cover ${media.videoFilter}`}
         />
-      )}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{ background: 'radial-gradient(ellipse 75% 70% at 50% 50%, rgba(11,11,13,0.25), rgba(11,11,13,0.8) 85%)' }}
+        />
+        {media.photo && (
+          // Round 1 gave the photo its own border/rounded/shadow (see git
+          // history); round 2 drops all of that from the photo itself,
+          // since the frame div above now supplies one shared border for
+          // video + photo together, per Hero's "keep... inside the border
+          // with the youth" -- a border on the photo alone, nested inside
+          // the frame's own border, would have doubled up. Mobile keeps the
+          // original unframed floating cutout untouched.
+          <img
+            src={media.photo}
+            alt=""
+            className="relative z-10 w-[92vw] max-w-sm object-contain drop-shadow-[0_24px_50px_rgba(0,0,0,0.6)] md:absolute md:inset-0 md:h-full md:w-full md:max-w-none md:object-cover md:drop-shadow-none"
+          />
+        )}
+      </div>
     </div>
   )
 }
