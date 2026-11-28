@@ -1,19 +1,54 @@
 import { Link } from 'react-router-dom'
+import classroomVideo from '../assets/hub/classroom-hub.mp4'
+import libraryVideo from '../assets/hub/library-hub.mp4'
+import bookstoreVideo from '../assets/hub/bookstore-hub.mp4'
 
 /**
- * The post-login hub, built 2026-11-27 per Hero's direct spec: shown after
- * a real sign-in (via AuthTransitionOverlay's redirect), four tiles out to
- * Library / Arcade / Bookstore / Classroom. Hero is designing the visual
- * treatment herself -- this is the routing/data shell only, deliberately
- * plain so it doesn't fight whatever she builds on top of it.
+ * The post-login hub, rebuilt 2026-11-28 ("constellation" round) per Hero's
+ * direct spec: "I've attached mp4 files for the hub constellation bookstore,
+ * library and classrooms... lets get the library prompt and then build the
+ * constellation." Replaces the original plain 2x2 grid of bordered
+ * rectangles (2026-11-27 build) with four tiles scattered like a
+ * constellation over the site's existing global StarField (App.jsx), joined
+ * by thin gold connecting lines -- the same cosmic visual language already
+ * used in TierPreview/Philosophy rather than a new motif.
  *
- * Tiles are data-driven (not one hardcoded block per destination) so each
- * lights up independently as Library/Arcade/Bookstore actually ship,
- * without a rewrite here. Classroom is real as of this round (routes to
- * the ported Classroom Doors); the other three are "coming soon" per
- * Hero's confirmed answer on Bookstore specifically (not a link-out, not
- * omitted -- a real tile from day one, just inert until built).
+ * Desktop (md:): tiles are absolute-positioned circles by percentage
+ * coordinates (POSITIONS below), with an SVG overlay drawing lines between
+ * them in sequence (classroom -> library -> bookstore -> arcade ->
+ * classroom), so the connecting lines always land exactly on each tile's
+ * center regardless of viewport size -- both are driven off the same
+ * POSITIONS data rather than hand-placed separately.
+ * Mobile (unprefixed): a plain vertical stack, same tiles, no absolute
+ * positioning or connecting lines -- a scattered constellation only works
+ * with room to scatter in; this is a new feature, not a reshape of an
+ * existing mobile-sensitive layout, but a simple stack is still the right
+ * call on a narrow screen rather than shrinking the whole diagram down.
+ *
+ * Three of the four tiles have real looping video assets (square-cropped by
+ * Claude from Hero's own AI-generated clips: a corridor toward a lit
+ * doorway for Classroom, a glowing neon portal for Library, the SOVE U
+ * pennant flag for Bookstore). Arcade has no asset yet, so it stays a plain
+ * dim placeholder -- "coming soon" per Hero's original spec is unchanged,
+ * only Classroom is a real destination.
  */
+const POSITIONS = {
+  classroom: { left: 20, top: 18 },
+  library: { left: 74, top: 14 },
+  bookstore: { left: 30, top: 68 },
+  arcade: { left: 76, top: 70 },
+}
+
+// Order the connecting lines are drawn in -- a loose quadrilateral linking
+// all four tiles once each, not every pair (a fully connected graph would
+// read as clutter, not a constellation).
+const LINKS = [
+  ['classroom', 'library'],
+  ['library', 'bookstore'],
+  ['bookstore', 'arcade'],
+  ['arcade', 'classroom'],
+]
+
 const TILES = [
   {
     key: 'classroom',
@@ -21,6 +56,7 @@ const TILES = [
     description: 'Step through the doors into a class.',
     to: '/classroom',
     comingSoon: false,
+    video: classroomVideo,
   },
   {
     key: 'library',
@@ -28,13 +64,7 @@ const TILES = [
     description: 'Coming soon.',
     to: null,
     comingSoon: true,
-  },
-  {
-    key: 'arcade',
-    label: 'Arcade',
-    description: 'Coming soon.',
-    to: null,
-    comingSoon: true,
+    video: libraryVideo,
   },
   {
     key: 'bookstore',
@@ -42,35 +72,145 @@ const TILES = [
     description: 'Coming soon.',
     to: null,
     comingSoon: true,
+    video: bookstoreVideo,
+  },
+  {
+    key: 'arcade',
+    label: 'Arcade',
+    description: 'Coming soon.',
+    to: null,
+    comingSoon: true,
+    video: null,
   },
 ]
 
+function TileMedia({ tile }) {
+  return (
+    <>
+      {tile.video ? (
+        <video
+          src={tile.video}
+          autoPlay
+          loop
+          muted
+          playsInline
+          disablePictureInPicture
+          disableRemotePlayback
+          controlsList="nofullscreen nodownload noremoteplayback noplaybackrate"
+          tabIndex={-1}
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        />
+      ) : (
+        <div className="absolute inset-0 bg-[var(--color-onyx-2)]" />
+      )}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--color-onyx)]/85 via-[var(--color-onyx)]/15 to-transparent" />
+    </>
+  )
+}
+
+function TileLabel({ tile }) {
+  return (
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center pb-4 text-center md:pb-5">
+      <span className="font-[var(--font-impact)] text-lg uppercase tracking-wide text-[var(--color-paper)] md:text-xl">
+        {tile.label}
+      </span>
+      {tile.comingSoon && (
+        <span className="mt-1 text-[10px] uppercase tracking-[0.2em] text-[var(--color-gold)]/70">
+          Coming soon
+        </span>
+      )}
+    </div>
+  )
+}
+
 export default function Hub() {
   return (
-    <div className="mx-auto max-w-4xl px-6 pb-20 pt-10">
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+    <div className="mx-auto max-w-5xl px-6 pb-20 pt-10">
+      <div className="mb-8 text-center md:mb-0">
+        <h1 className="font-[var(--font-impact)] text-2xl uppercase tracking-wide text-[var(--color-paper)] md:text-3xl">
+          Your Hub
+        </h1>
+        <p className="mt-2 text-sm text-[var(--color-titanium)]">Choose where to go.</p>
+      </div>
+
+      {/* Mobile: plain stack, no positioning/lines (see file comment). */}
+      <div className="mt-8 flex flex-col gap-5 md:hidden">
         {TILES.map((tile) =>
           tile.comingSoon ? (
             <div
               key={tile.key}
-              className="flex flex-col items-start justify-center rounded-sm border border-[var(--color-titanium)]/15 bg-[var(--color-onyx-2)]/30 px-6 py-10 opacity-60"
+              className="relative aspect-[16/10] overflow-hidden rounded-sm border border-[var(--color-titanium)]/15 opacity-70"
             >
-              <span className="text-lg text-[var(--color-paper)]">{tile.label}</span>
-              <span className="mt-2 text-xs uppercase tracking-wide text-[var(--color-titanium)]/60">
-                {tile.description}
-              </span>
+              <TileMedia tile={tile} />
+              <TileLabel tile={tile} />
             </div>
           ) : (
             <Link
               key={tile.key}
               to={tile.to}
-              className="flex flex-col items-start justify-center rounded-sm border border-[var(--color-gold)]/25 bg-[var(--color-onyx-2)]/60 px-6 py-10 transition-colors hover:border-[var(--color-gold)]/60"
+              className="relative aspect-[16/10] overflow-hidden rounded-sm border border-[var(--color-gold)]/35"
             >
-              <span className="text-lg text-[var(--color-paper)]">{tile.label}</span>
-              <span className="mt-2 text-xs text-[var(--color-titanium)]">{tile.description}</span>
+              <TileMedia tile={tile} />
+              <TileLabel tile={tile} />
             </Link>
           )
         )}
+      </div>
+
+      {/* Desktop: constellation layout -- SVG lines + absolute-positioned
+          circular tiles, both driven off the same POSITIONS percentages. */}
+      <div className="relative mt-4 hidden md:block md:h-[620px]">
+        <svg
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+        >
+          {LINKS.map(([a, b]) => (
+            <line
+              key={`${a}-${b}`}
+              x1={POSITIONS[a].left}
+              y1={POSITIONS[a].top}
+              x2={POSITIONS[b].left}
+              y2={POSITIONS[b].top}
+              stroke="var(--color-gold)"
+              strokeOpacity="0.3"
+              strokeWidth="0.15"
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
+        </svg>
+
+        {TILES.map((tile) => {
+          const pos = POSITIONS[tile.key]
+          const content = (
+            <>
+              <TileMedia tile={tile} />
+              <TileLabel tile={tile} />
+            </>
+          )
+          const sharedClasses =
+            'absolute h-44 w-44 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full shadow-[0_0_40px_rgba(0,0,0,0.5)] transition-transform duration-300'
+          const style = { left: `${pos.left}%`, top: `${pos.top}%` }
+
+          return tile.comingSoon ? (
+            <div
+              key={tile.key}
+              className={`${sharedClasses} border border-[var(--color-titanium)]/20 opacity-70`}
+              style={style}
+            >
+              {content}
+            </div>
+          ) : (
+            <Link
+              key={tile.key}
+              to={tile.to}
+              className={`${sharedClasses} border border-[var(--color-gold)]/40 hover:scale-105 hover:border-[var(--color-gold)]/70`}
+              style={style}
+            >
+              {content}
+            </Link>
+          )
+        })}
       </div>
     </div>
   )
