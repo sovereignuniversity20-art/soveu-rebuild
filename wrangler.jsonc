@@ -1,0 +1,15 @@
+{
+  // Cloudflare's Pages git-integration builds now deploy through the newer
+  // "Workers Assets" engine rather than classic Pages, which is why it
+  // rejects the old public/_redirects SPA wildcard ("/* /index.html 200")
+  // as an infinite loop -- that file format is legacy, and single-page-app
+  // fallback is now configured here instead. Added 2026-11-28 after the
+  // first Cloudflare deploy failed with exactly that error.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "soveu-rebuild",
+  "compatibility_date": "2026-11-28",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

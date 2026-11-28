@@ -1,9 +1,0 @@
-# Cloudflare Pages SPA fallback (also understood by Netlify, same syntax).
-# Added 2026-11-27 for the BrowserRouter migration: without this, a direct
-# hit or refresh on a client-side route like /philosophy or /tiers/rooted
-# 404s, because there's no actual file at that path -- only index.html,
-# which react-router then reads the URL from client-side. This tells the
-# host to serve index.html (status 200, not a redirect) for anything that
-# isn't a real static file, so every route resolves correctly whether a
-# crawler or a person lands on it directly.
-/*    /index.html   200

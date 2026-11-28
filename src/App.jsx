@@ -41,8 +41,9 @@ function HomeOrHub() {
  * page, which made every route but "/" invisible to search. That's no
  * longer a problem now that `base` is a fixed '/' (vite.config.js) instead
  * of a context-dependent repo subpath, and the host serves a real
- * SPA-fallback rewrite (see public/_redirects) so a direct hit on
- * /philosophy or /tiers/rooted resolves to index.html instead of 404ing.
+ * SPA-fallback rewrite (see wrangler.jsonc's assets.not_found_handling) so
+ * a direct hit on /philosophy or /tiers/rooted resolves to index.html
+ * instead of 404ing.
  * Hero.jsx's "Begin your path" link already uses a real scrollIntoView
  * call rather than an href="#tiers" anchor (done when HashRouter was first
  * adopted, to avoid colliding with the router's own hash usage), so no
