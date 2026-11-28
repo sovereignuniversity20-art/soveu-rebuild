@@ -323,8 +323,24 @@ export default function ApproachesToLearning() {
               // again, same as before that stretch was ever added. This is
               // also what closes the empty black gap Hero flagged between
               // this section and Paths: that gap was just this slide's own
+              // [SUPERSEDED same day, round 3 -- see below]
               // oversized height pushing past its content.
-              className="relative flex min-h-[112vh] w-full shrink-0 snap-center flex-col overflow-hidden bg-[var(--color-onyx)] md:min-h-0 md:items-center md:justify-center md:overflow-visible md:py-16"
+              //
+              // Round 3 (2026-11-28, same day): Hero's direct follow-up on
+              // round 2's enlarged, uncropped frame -- "getting better" but
+              // now too TALL: "scale it down to fit the height dimension of
+              // the other 2 slides. I want the user to slide between the 3
+              // slides while keeping everything in the same screen
+              // dimension." Cultural/Tech (HeroBleedSlide above) are
+              // min-h-[100vh] on every breakpoint, so this slide now matches
+              // that exactly on desktop (md:min-h-[100vh], not md:min-h-0)
+              // instead of growing to whatever height its uncropped photos
+              // need. md:overflow-visible removed -- content is sized to
+              // actually fit within 100vh now (see the frame below), so
+              // there's nothing that needs to spill past this slide's own
+              // box anymore, same as its siblings (plain overflow-hidden,
+              // inherited from the unprefixed class already on this div).
+              className="relative flex min-h-[112vh] w-full shrink-0 snap-center flex-col overflow-hidden bg-[var(--color-onyx)] md:min-h-[100vh] md:items-center md:justify-center md:py-10"
             >
               {/* Desktop-only framed container (2026-11-28, Hero's request):
                   "frame the top and bottom images, the lightbox text and
@@ -339,21 +355,24 @@ export default function ApproachesToLearning() {
                   of this frame, not 80% of the viewport) is what actually
                   shrinks everything back down -- no mobile classes touched,
                   so md: is the only thing gating all of this. */}
-              {/* md:h-[62vh] (round 1) replaced 2026-11-28 (round 2), per
-                  Hero's direct follow-up on that first pass: "frame too
-                  small! enlarge it. I still want the whole scene visible, I
-                  just want the place where the pictures edges are to have a
-                  border so it looks contained." A fixed height plus
-                  object-cover (round 1) was cropping both photos to fit --
-                  exactly what she's now saying not to do. Height removed
-                  entirely here: with the photos switched to aspect-ratio
-                  boxes + object-contain below, the frame's total height is
-                  now purely the sum of its own content (photo1's natural
-                  aspect, the panel, photo2's natural aspect), so nothing of
-                  either photo is cropped. md:max-w-4xl -> md:max-w-6xl plus
-                  md:w-[90vw] is the "enlarge it": a wider frame, same aspect
-                  math, renders both photos taller too. */}
-              <div className="relative flex w-full flex-col md:mx-auto md:w-[90vw] md:max-w-6xl md:overflow-hidden md:rounded-sm md:border md:border-[var(--color-gold)]/35 md:shadow-[0_0_70px_rgba(0,0,0,0.55)]">
+              {/* md:h-[62vh] (round 1) replaced 2026-11-28 (round 2) with no
+                  explicit height at all -- content-driven, which fixed
+                  round 1's cropping but made the frame grow far past one
+                  screen's height (~1500-1700px), taller than Cultural/Tech.
+                  Round 3 (same day): Hero's follow-up wants this matched to
+                  the other two slides' own 100vh, with the lightbox text
+                  kept at its current size and everything else scaled down
+                  proportionally to fit. Fixed height (calc(100vh-5rem),
+                  matching the outer slide's md:py-10) plus md:items-center
+                  (so this frame shrink-wraps to its actual content width
+                  instead of stretching to md:w-[90vw]/max-w-6xl, now that
+                  the photos below are height- not width-driven) replace the
+                  old sizing entirely -- see each photo's own comment for how
+                  they now split that fixed height while the panel stays
+                  unscaled. md:w-fit is what lets the gold border hug the
+                  photos' own (now narrower, since they're shorter) edges
+                  rather than leaving empty mat space inside the frame. */}
+              <div className="relative flex w-full flex-col md:h-[calc(100vh-5rem)] md:w-fit md:mx-auto md:items-center md:justify-center md:overflow-hidden md:rounded-sm md:border md:border-[var(--color-gold)]/35 md:shadow-[0_0_70px_rgba(0,0,0,0.55)]">
               {/* Rebuilt 2026-11-22 per Hero's direct follow-up: both photos
                   full-bleed, zoomed/enlarged, rather than small floating
                   boxes — a top/bottom split (Hero's pick among the layout
@@ -396,15 +415,17 @@ export default function ApproachesToLearning() {
                   the photo's z-30). */}
               <div className="pointer-events-none absolute inset-x-0 top-[4%] z-40 flex flex-col items-center text-center font-[var(--font-impact)] uppercase leading-[0.86] tracking-tight text-[var(--color-paper)] drop-shadow-[0_6px_20px_rgba(0,0,0,0.65)] md:top-[3%]">
                 {/* md:text-[5.5vw] (sized off the full viewport) swapped for a
-                    fixed md:text-5xl 2026-11-28: that vw sizing was tuned
-                    for the old edge-to-edge 155vh slide, where the frame WAS
-                    the viewport. Now the frame itself is capped at
-                    max-w-4xl, so vw-relative-to-viewport text was coming out
-                    oversized for its new, much narrower container -- large
-                    enough to run into the lightbox panel below regardless of
-                    how much vertical room the frame had. */}
+                    fixed size 2026-11-28: that vw sizing was tuned for the
+                    old edge-to-edge 155vh slide, where the frame WAS the
+                    viewport, and is wrong again now for the same reason each
+                    time the frame's own width changes independent of the
+                    viewport. md:text-6xl (round 2, tuned for the ~90vw/6xl
+                    frame) is too large for round 3's much narrower,
+                    height-driven frame (now roughly 530-680px wide instead
+                    of up to 1152px) -- dropped to md:text-4xl so both lines
+                    sit comfortably inside the new frame width. */}
                 {TITLE_LINES.land.map((line) => (
-                  <span key={line} className="text-[9.5vw] md:text-6xl">
+                  <span key={line} className="text-[9.5vw] md:text-4xl">
                     {line}
                   </span>
                 ))}
@@ -413,8 +434,21 @@ export default function ApproachesToLearning() {
               {/* md:aspect-[675/456] added 2026-11-28 (round 2): this photo's
                   own real dimensions, so the band's height is now driven by
                   the photo's actual content (via object-contain above)
-                  rather than splitting a fixed frame height in half. */}
-              <div className="relative z-30 flex-1 md:aspect-[675/456] md:flex-none md:w-full">
+                  rather than splitting a fixed frame height in half.
+                  Round 3 (same day): the frame itself is now a fixed
+                  calc(100vh-5rem) height (see the frame div's own comment),
+                  so this band's HEIGHT needs to come from flex-grow again
+                  (md:flex-[1.37], replacing md:flex-none) rather than from
+                  its own width -- md:w-full is dropped so aspect-ratio can
+                  compute this band's WIDTH from that flex-resolved height
+                  instead (auto width + aspect-ratio + a definite height is
+                  exactly the case aspect-ratio is built for). 1.37 is this
+                  photo's own height share relative to the garden photo
+                  below (778.9px : 570.2px at the frame's old round-2 width,
+                  ~1.37:1) -- carried forward so the two bands keep roughly
+                  the same relative proportions "scaled down" rather than an
+                  arbitrary new split. */}
+              <div className="relative z-30 flex-1 md:aspect-[675/456] md:flex-[1.37]">
                 {/* Mobile sizing dialed back further 2026-11-27 (same day,
                     follow-up round): the pre-enlargement baseline's own
                     h-[156%] (commit 29bcf91, used in an earlier pass today)
@@ -476,7 +510,14 @@ export default function ApproachesToLearning() {
                   container that same offset was heavy enough to cover the
                   text itself. z-20 still keeps this panel above the photo
                   band beneath it if the two ever end up close regardless. */}
-              <div className="relative z-20 mt-6 flex justify-center px-6 py-3 md:mb-0 md:mt-8">
+              {/* md:shrink-0 added round 3 (2026-11-28): the frame around this
+                  panel is now a fixed calc(100vh-5rem) height with the two
+                  photo bands as flex-grow items absorbing all the
+                  available space -- shrink-0 guarantees this panel never
+                  gets squeezed to make room for them, so the lightbox text
+                  stays exactly its current size, per Hero's explicit "keep
+                  the lightbox text the same size." */}
+              <div className="relative z-20 mt-6 flex justify-center px-6 py-3 md:mb-0 md:mt-8 md:shrink-0">
                 <div className="max-w-xs rounded-sm bg-[var(--color-onyx)]/35 px-4 py-3 text-center backdrop-blur-[2px] md:max-w-sm">
                   <p className="text-xs leading-relaxed text-[var(--color-paper)] drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)] md:text-sm">
                     {approach.body}
@@ -487,8 +528,15 @@ export default function ApproachesToLearning() {
               {/* md:aspect-[1200/594] added 2026-11-28 (round 2), same
                   reasoning as the tree-climb band above: full photo
                   visible via its own real aspect ratio, not cropped to a
-                  flex-1 share of an arbitrary frame height. */}
-              <div className="relative z-10 flex-1 md:aspect-[1200/594] md:flex-none md:w-full">
+                  flex-1 share of an arbitrary frame height.
+                  Round 3 (same day): same change as the tree-climb band --
+                  md:flex-1 (replacing md:flex-none) lets this band's height
+                  come from the frame's fixed calc(100vh-5rem) budget via
+                  flex-grow (its share relative to the tree-climb band's
+                  1.37 above, i.e. roughly 1:1.37, matching their original
+                  570px:779px proportions), md:w-full dropped so
+                  aspect-ratio computes width from that resolved height. */}
+              <div className="relative z-10 flex-1 md:aspect-[1200/594] md:flex-1">
                 {/* Same mobile-dialed-back / desktop-stretched split as the
                     tree photo above (h-[138%] baseline reduced to h-[108%]
                     for the same legibility reason). Desktop sizing swapped

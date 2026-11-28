@@ -126,13 +126,21 @@ export default function AuthTransitionOverlay() {
           the sides only -- Hero's direct follow-up: "showing a phone
           dimension crop on desktop... the background should just be a
           square border thats around all edges and the page should be 85%
-          vid 15% border." Round 2: constrain BOTH dimensions to 85% of the
-          viewport (md:h-[85%]/w-[85%]) instead of just one, so object-contain
-          fits the video inside an 85%-sized box with this div's own
-          bg-black forming an even margin on every side, not just left/right
-          -- and it still scales to whatever the viewport is, device to
-          device, since it's percentage-based rather than a fixed size.
-          Mobile keeps the original h-full w-full object-cover untouched. */}
+          vid 15% border." Round 2 constrained BOTH dimensions to 85% of the
+          viewport (md:h-[85%]/w-[85%]) but kept object-contain -- which
+          didn't actually fix anything visually: this source is portrait
+          (640x1138) and the 85% box is landscape (since the viewport is),
+          so object-contain still fit the video by HEIGHT alone inside that
+          box, leaving the same narrow "phone dimension" silhouette Hero was
+          already flagging, just slightly smaller. Round 3 (2026-11-28, same
+          day, after Hero's screen recording showed round 2 hadn't changed
+          anything): object-contain swapped for object-cover. The
+          85%-sized box (unchanged) still gives a uniform margin on all four
+          sides, but object-cover now CROPS the video to completely fill
+          that box in both dimensions -- the "full-screen burst" look Hero
+          asked to go back to, just inset within a bordered frame instead of
+          bleeding to the true edges. Mobile keeps the original h-full
+          w-full object-cover untouched. */}
       <video
         src={authTransitionVideo}
         autoPlay
@@ -143,7 +151,7 @@ export default function AuthTransitionOverlay() {
         controlsList="nofullscreen nodownload noremoteplayback noplaybackrate"
         tabIndex={-1}
         onEnded={handleVideoEnd}
-        className="pointer-events-none h-full w-full object-cover md:h-[85%] md:w-[85%] md:max-w-none md:object-contain"
+        className="pointer-events-none h-full w-full object-cover md:h-[85%] md:w-[85%] md:max-w-none md:object-cover"
       />
       <div
         className="pointer-events-none absolute inset-0 bg-black transition-opacity ease-in-out"
