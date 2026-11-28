@@ -53,16 +53,47 @@ function AuthProvider({ children }) {
     setProfile(data)
   }
 
+  // Consumes GoogleButton.jsx's sessionStorage marker and starts the
+  // transition. Pulled out 2026-11-28 (same-day follow-up to the hub-flash
+  // bug below) so both places that can observe a freshly-returned Google
+  // session call the exact same check -- removeItem makes a second call a
+  // guaranteed no-op, so calling it from both places is safe.
+  function consumePendingOAuthTransition() {
+    if (sessionStorage.getItem('soveu_oauth_pending')) {
+      sessionStorage.removeItem('soveu_oauth_pending')
+      setPlayAuthTransition(true)
+    }
+  }
+
   useEffect(() => {
     let active = true
 
     // Get whatever session already exists (e.g. page refresh with a
     // persisted session) before subscribing to future changes, so there's
     // no gap where the app briefly thinks nobody's signed in.
+    //
+    // Also checks the pending-OAuth marker here, not only in
+    // onAuthStateChange below (2026-11-28, Hero's direct "the soveu hub now
+    // shows really briefly before the login explosion vid"): when Google
+    // redirects back to this page, Supabase's client exchanges the URL's
+    // "?code=" for a session as part of its own init, before this effect
+    // even runs -- so THIS getSession() call, not the SIGNED_IN listener
+    // below, is what actually resolves that session first, on a fresh page
+    // load. It was setting `session` (and so `user`) truthy with no
+    // transition triggered yet, so "/" briefly rendered the real Hub
+    // (HomeOrHub in App.jsx) before onAuthStateChange's own SIGNED_IN check
+    // caught up a beat later and finally covered it with the overlay.
+    // Checking the marker right here closes that gap: `session` and
+    // `playAuthTransition` now both become true in the same batch, so the
+    // overlay is already covering the screen on the very first render where
+    // Hub would otherwise have appeared.
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (!active) return
       setSession(session)
-      if (session?.user) fetchProfile(session.user.id)
+      if (session?.user) {
+        fetchProfile(session.user.id)
+        consumePendingOAuthTransition()
+      }
       setLoading(false)
     })
 
@@ -83,10 +114,13 @@ function AuthProvider({ children }) {
       // before redirecting; checking for it here (rather than just trusting
       // 'SIGNED_IN' on its own, which is the bug being fixed) narrows this
       // back down to "a tab that just returned from a real Google consent
-      // screen," not any other reason this event can fire.
-      if (event === 'SIGNED_IN' && sessionStorage.getItem('soveu_oauth_pending')) {
-        sessionStorage.removeItem('soveu_oauth_pending')
-        setPlayAuthTransition(true)
+      // screen," not any other reason this event can fire. Kept alongside
+      // the same check in getSession() above as a safety net, in case the
+      // exchange is still in flight when that first call resolves (the
+      // marker is still unclaimed, so whichever of the two call sites sees
+      // it first is the one that fires -- never both).
+      if (event === 'SIGNED_IN') {
+        consumePendingOAuthTransition()
       }
       if (event === 'PASSWORD_RECOVERY') {
         // Deliberately rewrites the URL to a clean route rather than trying

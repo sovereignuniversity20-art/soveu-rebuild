@@ -92,19 +92,17 @@ function HeroBleedSlide({ approach, image, alt, bgVideo }) {
 
   return (
     <div className="relative flex min-h-[100vh] w-full shrink-0 snap-center flex-col items-center overflow-hidden bg-[var(--color-onyx)]">
-      {/* Tech slide only, desktop only (2026-11-28): the "arrows... visible
-          on the video backgrounds" Hero flagged turned out to be baked into
-          tech-bg.mp4's own footage, not a UI overlay of ours — the clip
-          shows a kid's monitor with a CAD/building-tool's own on-screen
-          icon toolbar (up/down arrows, a magnifier, a trash can), legible
-          even through the existing dimming. Confirmed via frame-by-frame
-          inspection of Hero's screen recording. Nothing in our markup
-          overlays those icons, so they can't be targeted/cropped out
-          individually — a light blur on just this video is what makes them
-          read as ambient texture instead of a readable toolbar, without
-          flattening the whole slide into mush. Scoped to `approach.key ===
-          'tech'` so Cultural Competence's clip (fine as-is) is untouched,
-          and to md: only per Hero's "dont change anything on mobile yet". */}
+      {/* Tech slide's video-level blur (md:scale-110 md:blur-md, added
+          2026-11-28) REMOVED 2026-11-28 (same day, follow-up): Hero sent a
+          screenshot showing it read as a large, distracting soft white/
+          orange wash across most of the right half of the slide, not a
+          subtle "ambient texture" treatment. The actual fix for the "arrows
+          visible" complaint was always the targeted PIL blur baked directly
+          into tech-cad-house.webp's own monitor-screen region (that part is
+          untouched and still does the real work here) -- this video-level
+          blur was an extra, and Hero's direct "remove the blur screen from
+          the sove thru tech slide" removes it. Tech's video now renders
+          exactly like Cultural Competence's (plain object-cover, no filter). */}
       <video
         src={bgVideo}
         autoPlay
@@ -115,9 +113,7 @@ function HeroBleedSlide({ approach, image, alt, bgVideo }) {
         disableRemotePlayback
         controlsList="nofullscreen nodownload noremoteplayback noplaybackrate"
         tabIndex={-1}
-        className={`pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-60 ${
-          approach.key === 'tech' ? 'md:scale-110 md:blur-md' : ''
-        }`}
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-60"
       />
 
       <div
@@ -340,7 +336,15 @@ export default function ApproachesToLearning() {
               // there's nothing that needs to spill past this slide's own
               // box anymore, same as its siblings (plain overflow-hidden,
               // inherited from the unprefixed class already on this div).
-              className="relative flex min-h-[112vh] w-full shrink-0 snap-center flex-col overflow-hidden bg-[var(--color-onyx)] md:min-h-[100vh] md:items-center md:justify-center md:py-10"
+              //
+              // md:py-10 -> md:py-6 (round 3, same-day follow-up): Hero's
+              // direct "enlarge the image frame just a little I think it can
+              // still take up more of the screen even though you did what I
+              // asked" -- the slide is already pinned to exactly 100vh (see
+              // above), so the only way to grow the frame further without
+              // breaking that is to recover some of the outer padding and
+              // hand it to the frame's own calc() budget below.
+              className="relative flex min-h-[112vh] w-full shrink-0 snap-center flex-col overflow-hidden bg-[var(--color-onyx)] md:min-h-[100vh] md:items-center md:justify-center md:py-6"
             >
               {/* Desktop-only framed container (2026-11-28, Hero's request):
                   "frame the top and bottom images, the lightbox text and
@@ -371,8 +375,21 @@ export default function ApproachesToLearning() {
                   they now split that fixed height while the panel stays
                   unscaled. md:w-fit is what lets the gold border hug the
                   photos' own (now narrower, since they're shorter) edges
-                  rather than leaving empty mat space inside the frame. */}
-              <div className="relative flex w-full flex-col md:h-[calc(100vh-5rem)] md:w-fit md:mx-auto md:items-center md:justify-center md:overflow-hidden md:rounded-sm md:border md:border-[var(--color-gold)]/35 md:shadow-[0_0_70px_rgba(0,0,0,0.55)]">
+                  rather than leaving empty mat space inside the frame.
+                  calc(100vh-5rem) -> calc(100vh-3rem) (round 3, same-day
+                  follow-up): matches the outer slide's md:py-6 (reduced from
+                  md:py-10), Hero's "enlarge the image frame just a little."
+                  md:overflow-hidden dropped: now that the title below is
+                  sized to match Cultural/Tech (md:text-[5.5vw], vs. the
+                  smaller fixed size this frame's own narrower width forced
+                  it to this morning), it needs room to bleed past this
+                  frame's edges the same way it bleeds past the photo on
+                  those two slides, rather than being clipped at the gold
+                  border. Nothing else here ever actually touched this box's
+                  own edges (both photos are exactly aspect-ratio-sized to
+                  fill it, no cropping needed), so dropping overflow-hidden
+                  doesn't expose anything that wasn't already contained. */}
+              <div className="relative flex w-full flex-col md:h-[calc(100vh-3rem)] md:w-fit md:mx-auto md:items-center md:justify-center md:rounded-sm md:border md:border-[var(--color-gold)]/35 md:shadow-[0_0_70px_rgba(0,0,0,0.55)]">
               {/* Rebuilt 2026-11-22 per Hero's direct follow-up: both photos
                   full-bleed, zoomed/enlarged, rather than small floating
                   boxes — a top/bottom split (Hero's pick among the layout
@@ -414,18 +431,23 @@ export default function ApproachesToLearning() {
                   whole slide, in front of the tree-climb photo (z-40 vs.
                   the photo's z-30). */}
               <div className="pointer-events-none absolute inset-x-0 top-[4%] z-40 flex flex-col items-center text-center font-[var(--font-impact)] uppercase leading-[0.86] tracking-tight text-[var(--color-paper)] drop-shadow-[0_6px_20px_rgba(0,0,0,0.65)] md:top-[3%]">
-                {/* md:text-[5.5vw] (sized off the full viewport) swapped for a
-                    fixed size 2026-11-28: that vw sizing was tuned for the
-                    old edge-to-edge 155vh slide, where the frame WAS the
-                    viewport, and is wrong again now for the same reason each
-                    time the frame's own width changes independent of the
-                    viewport. md:text-6xl (round 2, tuned for the ~90vw/6xl
-                    frame) is too large for round 3's much narrower,
-                    height-driven frame (now roughly 530-680px wide instead
-                    of up to 1152px) -- dropped to md:text-4xl so both lines
-                    sit comfortably inside the new frame width. */}
+                {/* md:text-[5.5vw] swapped for fixed sizes twice today, each
+                    time because the frame's own width kept changing
+                    independent of the viewport and a vw-relative-to-viewport
+                    size kept coming out wrong for whatever the frame was at
+                    that moment (md:text-6xl for round 2's ~90vw/6xl frame,
+                    then md:text-4xl once round 3 made the frame
+                    height-driven and much narrower, ~530-680px).
+                    Round 3 (same-day follow-up): Hero's direct "make land
+                    stewardship title big (same size as other title slides)"
+                    -- back to the literal md:text-[5.5vw] Cultural/Tech use,
+                    this time for real, since the frame above just lost its
+                    md:overflow-hidden specifically so this can bleed past
+                    the frame's own width onto the plain slide background
+                    exactly the way it already bleeds past the photo on
+                    those two slides, instead of needing to fit inside it. */}
                 {TITLE_LINES.land.map((line) => (
-                  <span key={line} className="text-[9.5vw] md:text-4xl">
+                  <span key={line} className="text-[9.5vw] md:text-[5.5vw]">
                     {line}
                   </span>
                 ))}
