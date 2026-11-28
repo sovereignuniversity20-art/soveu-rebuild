@@ -68,7 +68,12 @@ const TIER_MEDIA = {
 function TierTopMedia({ media }) {
   if (!media) return null
   return (
-    <div className="relative flex min-h-[46vh] items-center justify-center overflow-hidden px-6 py-10 md:min-h-[56vh]">
+    // md:min-h-[56vh] raised to md:min-h-[74vh] 2026-11-28 to give the much
+    // larger framed photo below room to breathe -- Hero: "make the images
+    // much larger so they work better with the backgrounds like the
+    // sovereign philosophy page header." Mobile's own min-h-[46vh] and
+    // everything else about this container is untouched.
+    <div className="relative flex min-h-[46vh] items-center justify-center overflow-hidden px-6 py-10 md:min-h-[74vh]">
       <video
         src={media.video}
         autoPlay
@@ -87,10 +92,23 @@ function TierTopMedia({ media }) {
         style={{ background: 'radial-gradient(ellipse 75% 70% at 50% 50%, rgba(11,11,13,0.25), rgba(11,11,13,0.8) 85%)' }}
       />
       {media.photo && (
+        // Desktop reworked 2026-11-28 per Hero's direct request: "much
+        // larger" (md:w-[46vw]/max-w-md -> md:w-[66vw]/max-w-3xl, closer to
+        // the Philosophy header photo's own md:w-[82vw] scale) and "go in a
+        // frame with the thin gold border so the edges look natural" --
+        // checked both source images directly (origins-map.webp is a clean
+        // alpha cutout, rooted-table.webp is only a partial cutout with
+        // real photo edges reaching its bottom corners), so at this much
+        // bigger size a plain floating object-contain cutout would show
+        // those raw edges. Swapping to a bordered, object-cover box (the
+        // same gold-border/rounded-sm/shadow treatment as Vanguard's
+        // already-approved mid-page photo insert) reads as a deliberate
+        // framed photograph either way, cutout or not. Mobile keeps the
+        // original unframed floating cutout untouched.
         <img
           src={media.photo}
           alt=""
-          className="relative z-10 w-[92vw] max-w-sm object-contain drop-shadow-[0_24px_50px_rgba(0,0,0,0.6)] md:w-[46vw] md:max-w-md"
+          className="relative z-10 w-[92vw] max-w-sm object-contain drop-shadow-[0_24px_50px_rgba(0,0,0,0.6)] md:aspect-[4/3] md:w-[66vw] md:max-w-3xl md:rounded-sm md:border md:border-[var(--color-gold)]/35 md:object-cover md:shadow-[0_24px_60px_rgba(0,0,0,0.6)]"
         />
       )}
     </div>

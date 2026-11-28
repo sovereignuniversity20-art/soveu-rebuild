@@ -111,7 +111,21 @@ export default function AuthTransitionOverlay() {
   if (!playAuthTransition) return null
 
   return (
-    <div className="fixed inset-0 z-[200] bg-black">
+    // md:flex/items-center/justify-center added 2026-11-28 so the letterboxed
+    // video (next comment) centers itself against this div's own bg-black
+    // rather than needing its own absolute positioning. Mobile unaffected:
+    // a plain block child in a `fixed inset-0` div lays out the same with or
+    // without these flex properties when the child is h-full w-full.
+    <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black">
+      {/* Source is only 640x1138 (confirmed via ffprobe, 2026-11-28, per
+          Hero's "is that a resolution issue?") -- on a desktop viewport,
+          object-cover's old h-full w-full was stretching this up roughly
+          3x to cover the full width, which is exactly what read as blurry.
+          There's no higher-resolution source to swap in, so object-contain
+          (md: only) trades the full-bleed cover for a letterboxed, undistorted
+          video at closer to its native scale -- solid black on either side
+          (this div's own bg-black) rather than a soft, stretched image.
+          Mobile keeps the original h-full w-full object-cover untouched. */}
       <video
         src={authTransitionVideo}
         autoPlay
@@ -122,7 +136,7 @@ export default function AuthTransitionOverlay() {
         controlsList="nofullscreen nodownload noremoteplayback noplaybackrate"
         tabIndex={-1}
         onEnded={handleVideoEnd}
-        className="pointer-events-none h-full w-full object-cover"
+        className="pointer-events-none h-full w-full object-cover md:h-full md:w-auto md:max-w-none md:object-contain"
       />
       <div
         className="pointer-events-none absolute inset-0 bg-black transition-opacity ease-in-out"

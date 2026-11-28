@@ -194,34 +194,59 @@ export default function PhilosophyPage() {
           treatment already used on TierPreview and Approaches to Learning. */}
       <div className="border-t border-[var(--color-gold)]/25">
         {CORE_VALUES.map((value) => (
+          // Desktop reworked 2026-11-28 (Hero: "resolution of the backgrounds
+          // is blurred, make them three smaller bordered sections that sit
+          // on top of the black starry background"). Confirmed via ffprobe:
+          // all 3 clips are only 480px-wide phone exports -- stretched by
+          // object-cover across a full-width 70vh section, that's a 3-4x
+          // upscale, which is exactly what read as blurry. Shrinking the
+          // display size (not just adding a border) is what actually fixes
+          // that, as a side effect of the smaller-card look Hero asked for.
+          // Mobile keeps the original full-bleed 70vh band untouched --
+          // nothing below here changes unless prefixed md:.
           <section
             key={value.title}
-            className="relative flex min-h-[70vh] items-center overflow-hidden px-6 py-20"
+            className="relative flex min-h-[70vh] items-center overflow-hidden px-6 py-20 md:min-h-0 md:justify-center md:px-6 md:py-16"
           >
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              disablePictureInPicture
-              disableRemotePlayback
-              controlsList="nofullscreen nodownload noremoteplayback noplaybackrate"
-              tabIndex={-1}
-              src={value.video}
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-            />
-            <div className="absolute inset-0 bg-[var(--color-onyx)]/55" />
-            <div
-              className="pointer-events-none absolute inset-0"
-              style={{ background: 'radial-gradient(ellipse 60% 55% at 50% 50%, rgba(11,11,13,0.6), transparent 72%)' }}
-            />
-            <div className="relative mx-auto max-w-2xl rounded-sm bg-[var(--color-onyx)]/40 px-6 py-8 text-center backdrop-blur-[2px] md:px-10 md:py-10">
-              <h3 className="font-[var(--font-display)] text-2xl font-semibold text-[var(--color-paper)] md:text-4xl">
-                {value.title}
-              </h3>
-              <p className="mt-4 text-base leading-relaxed text-[var(--color-titanium)] md:text-lg">
-                {value.body}
-              </p>
+            {/* `contents` (mobile): this div generates no box of its own, so
+                its children lay out exactly as if they were direct children
+                of `section`, same as before this wrapper existed -- mobile
+                is pixel-for-pixel unchanged. `md:block` cancels `contents`
+                at the breakpoint and turns this into the actual bordered
+                card: a fixed 16:9 frame, sized well under the viewport width
+                so StarField's starfield (rendered globally, behind every
+                route, App.jsx) shows as solid black-and-stars on either
+                side, per Hero's "sit on top of the black starry
+                background". */}
+            <div className="contents md:relative md:block md:aspect-video md:w-[min(90vw,620px)] md:overflow-hidden md:rounded-sm md:border md:border-[var(--color-gold)]/35 md:shadow-[0_0_55px_rgba(0,0,0,0.5)]">
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                disablePictureInPicture
+                disableRemotePlayback
+                controlsList="nofullscreen nodownload noremoteplayback noplaybackrate"
+                tabIndex={-1}
+                src={value.video}
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-[var(--color-onyx)]/55" />
+              <div
+                className="pointer-events-none absolute inset-0"
+                style={{ background: 'radial-gradient(ellipse 60% 55% at 50% 50%, rgba(11,11,13,0.6), transparent 72%)' }}
+              />
+              {/* In-flow on mobile (unchanged); on desktop this now overlays
+                  centered on top of the card instead of sitting in normal
+                  flow, so it doesn't add its own height to the frame. */}
+              <div className="relative mx-auto max-w-2xl rounded-sm bg-[var(--color-onyx)]/40 px-6 py-8 text-center backdrop-blur-[2px] md:absolute md:left-1/2 md:top-1/2 md:z-10 md:w-[85%] md:max-w-sm md:-translate-x-1/2 md:-translate-y-1/2 md:px-6 md:py-6">
+                <h3 className="font-[var(--font-display)] text-2xl font-semibold text-[var(--color-paper)] md:text-2xl">
+                  {value.title}
+                </h3>
+                <p className="mt-4 text-base leading-relaxed text-[var(--color-titanium)] md:mt-3 md:text-sm">
+                  {value.body}
+                </p>
+              </div>
             </div>
           </section>
         ))}

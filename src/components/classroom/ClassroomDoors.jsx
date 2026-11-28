@@ -230,12 +230,17 @@ export default function ClassroomDoors() {
                     style={{ filter: 'drop-shadow(0 0 18px rgba(232,200,116,0.28))' }}
                   />
                   {/* Class name as a nameplate on the door itself (2026-11-27,
-                      Hero's request), not below it -- sits inside the door's
-                      own gold-outlined panel, so it reads as a label rather
-                      than a caption. clamp() shrinks it and the block layout
-                      lets it wrap to a second line for longer titles instead
-                      of overflowing the door's width. */}
-                  <div className="pointer-events-none absolute left-1/2 top-[25%] w-[76%] -translate-x-1/2 text-center">
+                      Hero's request), not below it. Repositioned 2026-11-28:
+                      top-[25%] originally sat right on top of door-1's small
+                      gold plaque icon and crowded door-2's handle line --
+                      checked both door assets directly (PIL crops) and
+                      top-[9%] is the clean open panel on both, well above
+                      the plaque (~24-28% on door-1) and the handle
+                      (~29-33% on both). clamp() shrinks the text and the
+                      block layout lets it wrap to a second or third line
+                      for longer titles instead of overflowing the door's
+                      width or spilling into the plaque/handle zone below. */}
+                  <div className="pointer-events-none absolute left-1/2 top-[9%] w-[70%] -translate-x-1/2 text-center">
                     <span
                       className="block font-serif leading-tight text-[var(--color-paper)]/90"
                       style={{ fontSize: 'clamp(7.5px, 1.85vw, 13px)', textShadow: '0 0 6px rgba(232,200,116,0.35)' }}
