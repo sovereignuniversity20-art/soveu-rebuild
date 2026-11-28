@@ -53,14 +53,35 @@ function AuthProvider({ children }) {
     setProfile(data)
   }
 
-  // Consumes GoogleButton.jsx's sessionStorage marker and starts the
-  // transition. Pulled out 2026-11-28 (same-day follow-up to the hub-flash
-  // bug below) so both places that can observe a freshly-returned Google
-  // session call the exact same check -- removeItem makes a second call a
-  // guaranteed no-op, so calling it from both places is safe.
-  function consumePendingOAuthTransition() {
-    if (sessionStorage.getItem('soveu_oauth_pending')) {
-      sessionStorage.removeItem('soveu_oauth_pending')
+  // Consumes the shared 'soveu_auth_transition_pending' sessionStorage
+  // marker and starts the transition. Pulled out 2026-11-28 (same-day
+  // follow-up to the hub-flash bug below) so both places that can observe a
+  // freshly-returned Google session call the exact same check -- removeItem
+  // makes a second call a guaranteed no-op, so calling it from both places
+  // is safe.
+  //
+  // Renamed from consumePendingOAuthTransition 2026-11-28 (round 6) and
+  // widened to cover ALL sign-in paths, not just Google's. Hero's direct "the
+  // header 'SoveU Hub' shows before explosion vid" turned out to be the same
+  // bug class as the original hub-flash fix below, just via a different
+  // door: LogIn.jsx used to call setPlayAuthTransition(true) itself, AFTER
+  // `await signIn(...)` resolved -- but Supabase's onAuthStateChange 'SIGNED_IN'
+  // listener (which sets `session`, making Nav switch to "SoveU Hub") fires
+  // as its own, separate callback that can land in an earlier React commit
+  // than LogIn.jsx's own post-await continuation. That gap let Nav's header
+  // text paint signed-in before the overlay existed to cover it -- the exact
+  // same class of race as the OAuth case, just between two different async
+  // callbacks instead of two different getSession()/onAuthStateChange call
+  // sites. Fix is the same pattern already proven for Google: set a marker
+  // *synchronously*, before the async call that can trigger SIGNED_IN, so
+  // whichever fires first (the listener, or the call site's own
+  // post-success code) finds it and flips `playAuthTransition` in lockstep
+  // with `session` rather than a beat later. LogIn.jsx/SignUp.jsx now set
+  // this same marker synchronously before calling signIn/signUp, instead of
+  // calling setPlayAuthTransition(true) directly after.
+  function consumePendingAuthTransition() {
+    if (sessionStorage.getItem('soveu_auth_transition_pending')) {
+      sessionStorage.removeItem('soveu_auth_transition_pending')
       setPlayAuthTransition(true)
     }
   }
@@ -92,7 +113,7 @@ function AuthProvider({ children }) {
       setSession(session)
       if (session?.user) {
         fetchProfile(session.user.id)
-        consumePendingOAuthTransition()
+        consumePendingAuthTransition()
       }
       setLoading(false)
     })
@@ -120,7 +141,7 @@ function AuthProvider({ children }) {
       // marker is still unclaimed, so whichever of the two call sites sees
       // it first is the one that fires -- never both).
       if (event === 'SIGNED_IN') {
-        consumePendingOAuthTransition()
+        consumePendingAuthTransition()
       }
       if (event === 'PASSWORD_RECOVERY') {
         // Deliberately rewrites the URL to a clean route rather than trying
@@ -175,6 +196,7 @@ function AuthProvider({ children }) {
     signOut: () => supabase.auth.signOut(),
     playAuthTransition,
     setPlayAuthTransition,
+    consumePendingAuthTransition,
     // Password recovery (added 2026-11-27). redirectTo is deliberately the
     // bare deploy base path, NOT "#/reset-password" -- appending our own
     // route path ahead of Supabase's own recovery-token hash would create

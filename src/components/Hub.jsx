@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import classroomVideo from '../assets/hub/classroom-hub.mp4'
 import libraryVideo from '../assets/hub/library-hub.mp4'
 import bookstoreVideo from '../assets/hub/bookstore-hub.mp4'
+import arcadeVideo from '../assets/hub/arcade-hub.mp4'
 
 /**
  * The post-login hub, rebuilt 2026-11-28 ("constellation" round) per Hero's
@@ -25,12 +26,15 @@ import bookstoreVideo from '../assets/hub/bookstore-hub.mp4'
  * existing mobile-sensitive layout, but a simple stack is still the right
  * call on a narrow screen rather than shrinking the whole diagram down.
  *
- * Three of the four tiles have real looping video assets (square-cropped by
- * Claude from Hero's own AI-generated clips: a corridor toward a lit
- * doorway for Classroom, a glowing neon portal for Library, the SOVE U
- * pennant flag for Bookstore). Arcade has no asset yet, so it stays a plain
- * dim placeholder -- "coming soon" per Hero's original spec is unchanged,
- * only Classroom is a real destination.
+ * All four tiles now have real looping video assets: a corridor toward a lit
+ * doorway for Classroom, the SOVE U pennant flag for Bookstore, worn oak
+ * library shelves under a reading lamp for Library (Hero's own 2026-11-28
+ * upload, replacing an earlier AI-generated placeholder clip that read as
+ * "phony"), and the glowing neon portal clip -- originally mis-assigned to
+ * Library -- moved to Arcade, since its lit-threshold/arcade-cabinet glow
+ * reads as an arcade entrance rather than a library. "Coming soon" per
+ * Hero's original spec still applies to Library, Bookstore, and Arcade --
+ * only Classroom is a real destination so far.
  */
 // Nudged 2026-11-28 alongside the tile-size bump below: bigger circles need
 // a bit more top/bottom clearance at these percentages (against the
@@ -83,7 +87,7 @@ const TILES = [
     description: 'Coming soon.',
     to: null,
     comingSoon: true,
-    video: null,
+    video: arcadeVideo,
   },
 ]
 

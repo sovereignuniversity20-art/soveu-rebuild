@@ -64,20 +64,15 @@ export default function AuthTransitionOverlay() {
     return id
   }
 
-  // Preload the clip as soon as the app loads, 2026-11-28 -- Hero's direct
-  // "login animation vid is better but there is a delay before it shows and
-  // there wasnt before." The video tag itself only exists in the DOM once
-  // `playAuthTransition` is true (see the early return below), so until
-  // now the browser never fetched this 2.5MB file until the exact moment it
-  // needed to start playing. That fetch-then-decode gap always existed; it
-  // just used to be covered by the hub-flash bug (Hub was visible on screen
-  // the whole time, so the still-loading video wasn't noticeable). Fixing
-  // that bug (see AuthContext.jsx's consumePendingOAuthTransition) made this
-  // overlay's own solid black background the only thing on screen during
-  // that same gap, which is what actually turned it into a visible delay.
-  // This effect has no dependency on `playAuthTransition` and runs once for
-  // the component's whole (effectively permanent -- see the file comment
-  // below) lifetime, so the fetch starts well before anyone signs in.
+  const videoRef = useRef(null)
+
+  // Preload the clip as soon as the app loads, 2026-11-28 (round 5) -- Hero's
+  // direct "login animation vid is better but there is a delay before it
+  // shows and there wasnt before." The video tag itself only existed in the
+  // DOM once `playAuthTransition` was true (the early return below used to
+  // sit above this whole component's JSX), so until that round the browser
+  // never fetched this 2.5MB file until the exact moment it needed to start
+  // playing. This preload link fixed the NETWORK half of that gap.
   useEffect(() => {
     const link = document.createElement('link')
     link.rel = 'preload'
@@ -88,14 +83,47 @@ export default function AuthTransitionOverlay() {
     return () => link.remove()
   }, [])
 
+  // Round 6 (same-day follow-up): Hero still saw "a slight delay before
+  // login animation" after the preload fix above. The remaining gap wasn't
+  // the network fetch (already solved) -- it was DECODE startup. The <video>
+  // element itself used to only exist in the DOM once `playAuthTransition`
+  // flipped true (see the removed early-return, now below this component's
+  // whole JSX instead -- see that comment), so every sign-in mounted a brand
+  // new <video> tag from scratch: even with bytes already cached by the
+  // preload link, the browser still has to spin up a fresh decode pipeline
+  // and reach readyState HAVE_CURRENT_DATA before the first frame can paint,
+  // which takes a beat and shows as a blank black screen (the overlay's own
+  // bg-black) in the meantime.
+  // Fixed by never unmounting the <video> at all: it's now rendered
+  // unconditionally (always present in the DOM, see the JSX below), with
+  // autoPlay removed and preload="auto" instead, so the browser starts
+  // decoding this exact element as soon as the whole app mounts -- the same
+  // decoder pipeline is simply reused every time someone signs in, rather
+  // than rebuilt. Playback itself is now driven imperatively (videoRef
+  // .currentTime reset + .play()) the moment `playAuthTransition` turns
+  // true, instead of relying on the `autoPlay` attribute, which only ever
+  // fires once, on mount.
   useEffect(() => {
     if (!playAuthTransition) {
       clearAllTimers()
       setBlacked(false)
       advancedRef.current = false
+      if (videoRef.current) {
+        videoRef.current.pause()
+      }
       return
     }
     advancedRef.current = false
+    if (videoRef.current) {
+      videoRef.current.currentTime = 0
+      // Muted autoplay is allowed by every major browser's autoplay policy
+      // regardless of user-gesture history, so this reliably succeeds even
+      // though it's called from a React effect rather than inside a click
+      // handler. .catch() just guards against an unrelated runtime error
+      // (e.g. the element unmounting mid-play) becoming an unhandled promise
+      // rejection in the console.
+      videoRef.current.play().catch(() => {})
+    }
     // Safety net: if the video somehow never fires 'ended' (a browser
     // autoplay quirk, a corrupt frame), don't leave the user staring at a
     // frozen clip forever -- force the same handoff after a little past the
@@ -132,15 +160,32 @@ export default function AuthTransitionOverlay() {
     }, FADE_MS + FADE_SLACK_MS)
   }
 
-  if (!playAuthTransition) return null
-
+  // Round 6: no longer `if (!playAuthTransition) return null`. The whole
+  // point of this round's fix is that the <video> below stays mounted at all
+  // times (see the decode-startup comment above), so the component itself
+  // has to stay mounted too -- it's hidden instead via opacity+
+  // pointer-events whenever it isn't actively playing, rather than being
+  // removed from the DOM. `invisible` isn't used here (it would stop the
+  // video from decoding/buffering in some browsers, the exact cost this
+  // round is trying to avoid) -- opacity-0 keeps it fully "live" while
+  // showing nothing. Deliberately NO opacity transition on this outer div --
+  // it has to appear/disappear instantly the moment `playAuthTransition`
+  // flips (otherwise a sign-in would show a 150ms gap of whatever's
+  // underneath before the cover-up finishes fading in, reintroducing the
+  // exact flash this whole overlay exists to prevent). The choreographed
+  // fade is the separate inner `blacked` div below, which already has its
+  // own transition and is unaffected by this.
   return (
     // md:flex/items-center/justify-center added 2026-11-28 so the letterboxed
     // video (next comment) centers itself against this div's own bg-black
     // rather than needing its own absolute positioning. Mobile unaffected:
     // a plain block child in a `fixed inset-0` div lays out the same with or
     // without these flex properties when the child is h-full w-full.
-    <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black">
+    <div
+      className={`fixed inset-0 z-[200] flex items-center justify-center bg-black ${
+        playAuthTransition ? '' : 'pointer-events-none opacity-0'
+      }`}
+    >
       {/* Source is only 640x1138 (confirmed via ffprobe, 2026-11-28, per
           Hero's "is that a resolution issue?") -- on a desktop viewport,
           object-cover's old h-full w-full was stretching this up roughly
@@ -166,8 +211,9 @@ export default function AuthTransitionOverlay() {
           bleeding to the true edges. Mobile keeps the original h-full
           w-full object-cover untouched. */}
       <video
+        ref={videoRef}
         src={authTransitionVideo}
-        autoPlay
+        preload="auto"
         muted
         playsInline
         disablePictureInPicture

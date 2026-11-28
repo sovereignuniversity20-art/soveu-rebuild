@@ -6,7 +6,7 @@ import { Field } from './SignUp'
 import GoogleButton from './GoogleButton'
 
 export default function LogIn() {
-  const { signIn, setPlayAuthTransition } = useAuth()
+  const { signIn, consumePendingAuthTransition } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState(null)
@@ -16,19 +16,30 @@ export default function LogIn() {
     e.preventDefault()
     setError(null)
     setSubmitting(true)
+    // Marker set *before* calling signIn (2026-11-28, round 6) -- not after
+    // it resolves. Supabase's 'SIGNED_IN' listener (AuthContext.jsx) can fire
+    // as its own callback before this function's own post-await code runs,
+    // which was letting Nav's header switch to "SoveU Hub" a beat before the
+    // transition overlay existed to cover it ("the header 'SoveU Hub' shows
+    // before explosion vid"). Setting this marker synchronously, up front,
+    // means whichever fires first -- the listener, or this function's own
+    // success branch below -- finds it and starts the transition in lockstep
+    // with `session` updating, same fix already proven for Google OAuth.
+    sessionStorage.setItem('soveu_auth_transition_pending', '1')
     const { error } = await signIn(email, password)
     setSubmitting(false)
     if (error) {
+      // Sign-in didn't actually happen -- clear the marker rather than
+      // leaving it to fire on some unrelated later sign-in in this tab.
+      sessionStorage.removeItem('soveu_auth_transition_pending')
       setError(error.message)
       return
     }
-    // Triggered explicitly here, right where a real login just succeeded
-    // (changed 2026-11-27 -- was keyed off the global 'SIGNED_IN' auth
-    // event, which also fires on tab refocus/token refresh and was replaying
-    // the transition on every reload). No navigate() needed either way --
-    // AuthTransitionOverlay (mounted in App.jsx) owns the redirect to /hub
-    // once the transition plays.
-    setPlayAuthTransition(true)
+    // Fallback only: normally the 'SIGNED_IN' listener above already
+    // consumed the marker by the time this line runs. Idempotent either way
+    // (removeItem makes a second call a no-op), so this just guarantees the
+    // transition still plays even if the listener hasn't fired yet.
+    consumePendingAuthTransition()
   }
 
   return (

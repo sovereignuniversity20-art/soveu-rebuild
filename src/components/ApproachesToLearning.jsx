@@ -384,17 +384,55 @@ export default function ApproachesToLearning() {
                   outer slide's md:py-2 (reduced again from md:py-6), Hero's
                   "enlarge the bounding box on land stewardship slide to
                   frame the images" -- same lever as round 3, pushed further.
-                  md:overflow-hidden dropped: now that the title below is
-                  sized to match Cultural/Tech (md:text-[5.5vw], vs. the
-                  smaller fixed size this frame's own narrower width forced
-                  it to this morning), it needs room to bleed past this
-                  frame's edges the same way it bleeds past the photo on
-                  those two slides, rather than being clipped at the gold
-                  border. Nothing else here ever actually touched this box's
-                  own edges (both photos are exactly aspect-ratio-sized to
-                  fill it, no cropping needed), so dropping overflow-hidden
-                  doesn't expose anything that wasn't already contained. */}
-              <div className="relative flex w-full flex-col md:h-[calc(100vh-1rem)] md:w-fit md:mx-auto md:items-center md:justify-center md:rounded-sm md:border md:border-[var(--color-gold)]/35 md:shadow-[0_0_70px_rgba(0,0,0,0.55)]">
+                  md:overflow-hidden dropped round 4: the title below (now
+                  sized to match Cultural/Tech, md:text-[5.5vw]) needed room
+                  to bleed past this frame's edges horizontally, the same way
+                  it bleeds past the photo on those two slides, rather than
+                  being clipped at the gold border.
+                  Round 5 (same-day follow-up): dropping overflow-hidden
+                  entirely turned out to ALSO uncover a pre-existing vertical
+                  bug it had been silently hiding -- the two photo bands
+                  below (flex-[1.37]/flex-1 sharing this fixed height) each
+                  have a flex item's default min-height:auto, which refuses
+                  to let a child with intrinsic image content shrink below
+                  its own aspect-ratio-driven natural height. That meant the
+                  bands were never actually being compressed to fit the
+                  flex-resolved share of this box's fixed height -- they were
+                  rendering at their natural (larger) height and spilling
+                  past the frame's bottom edge, with the gold border's
+                  bottom/corner then sitting God-knows-where relative to the
+                  actual visible content ("the border should not have
+                  anything outside of it"). The actual bug turned out to be
+                  one level deeper than the min-h-0 fix above addresses: this
+                  box's own md:w-fit was asking the browser to size the frame
+                  to its widest child's natural width, while that child's
+                  width was itself computed FROM an md:aspect-[...] ratio
+                  applied to a flex-resolved HEIGHT that depends on this same
+                  box's total height split across siblings -- a genuine
+                  circular dependency (frame width needs child width; child
+                  width needs child height; child height needs the frame's
+                  total height, divided by flex-grow against siblings whose
+                  own widths also feed back into the same fit-content
+                  calculation). Chromium's fallback for that cycle produced a
+                  wider "natural" width estimate for the photo bands than the
+                  fit-content frame actually ended up rendering at --
+                  confirmed directly via getBoundingClientRect(): the frame
+                  box measured 434px wide, but its own child <img> measured
+                  569px, 135px wider than its own parent, explaining exactly
+                  the "stuff outside the border" Hero described. Fixed by
+                  breaking the cycle instead of patching the symptom: the
+                  frame now gets an explicit width (not fit-content, so no
+                  child-width lookup is ever needed to size it), and both
+                  photo bands below are simple md:w-full (100% of that now-
+                  definite width) rather than aspect-ratio-driven -- see each
+                  band's own updated comment. object-contain still guarantees
+                  the "entire scene" shows with nothing cropped (it only ever
+                  shrinks content to fit a definite box, never grows it past
+                  one), but now that box is actually bounded, so there's
+                  nothing left to spill past the gold border on any edge.
+                  overflow stays plain default (visible) so the title can
+                  still bleed past the sides on purpose, same as before. */}
+              <div className="relative flex w-full flex-col md:h-[calc(100vh-1rem)] md:w-[clamp(380px,32vw,620px)] md:mx-auto md:items-center md:justify-center md:rounded-sm md:border md:border-[var(--color-gold)]/35 md:shadow-[0_0_70px_rgba(0,0,0,0.55)]">
               {/* Rebuilt 2026-11-22 per Hero's direct follow-up: both photos
                   full-bleed, zoomed/enlarged, rather than small floating
                   boxes — a top/bottom split (Hero's pick among the layout
@@ -475,7 +513,18 @@ export default function ApproachesToLearning() {
                   ~1.37:1) -- carried forward so the two bands keep roughly
                   the same relative proportions "scaled down" rather than an
                   arbitrary new split. */}
-              <div className="relative z-30 flex-1 md:aspect-[675/456] md:flex-[1.37]">
+              {/* md:aspect-[675/456] (round 2's fix for cropping) dropped
+                  round 5: it was the source of the frame-overflow bug (see
+                  the frame's own comment above) -- the band's width was
+                  being derived from this ratio against a flex-resolved
+                  height, feeding back into the frame's now-removed
+                  md:w-fit. Replaced with plain md:w-full, since the frame
+                  has an explicit width now: the band simply fills it, full
+                  height comes from md:flex-[1.37] as before, and
+                  object-contain on the image below still shows the whole
+                  photo letterboxed within whatever box that resolves to --
+                  no cropping, no overflow, no circular sizing. */}
+              <div className="relative z-30 flex-1 md:w-full md:min-h-0 md:flex-[1.37]">
                 {/* Mobile sizing dialed back further 2026-11-27 (same day,
                     follow-up round): the pre-enlargement baseline's own
                     h-[156%] (commit 29bcf91, used in an earlier pass today)
@@ -563,7 +612,10 @@ export default function ApproachesToLearning() {
                   1.37 above, i.e. roughly 1:1.37, matching their original
                   570px:779px proportions), md:w-full dropped so
                   aspect-ratio computes width from that resolved height. */}
-              <div className="relative z-10 flex-1 md:aspect-[1200/594] md:flex-1">
+              {/* md:aspect-[1200/594] dropped round 5, same reasoning as the
+                  tree-climb band above -- md:w-full instead, now that the
+                  frame has an explicit width. */}
+              <div className="relative z-10 flex-1 md:w-full md:min-h-0 md:flex-1">
                 {/* Same mobile-dialed-back / desktop-stretched split as the
                     tree photo above (h-[138%] baseline reduced to h-[108%]
                     for the same legibility reason). Desktop sizing swapped

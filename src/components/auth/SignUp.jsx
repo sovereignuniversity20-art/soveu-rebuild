@@ -5,7 +5,7 @@ import AuthLayout from './AuthLayout'
 import GoogleButton from './GoogleButton'
 
 export default function SignUp() {
-  const { signUp, setPlayAuthTransition } = useAuth()
+  const { signUp, consumePendingAuthTransition } = useAuth()
   const [displayName, setDisplayName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -25,9 +25,17 @@ export default function SignUp() {
       return
     }
     setSubmitting(true)
+    // Marker set before calling signUp, same fix as LogIn.jsx (2026-11-28,
+    // round 6) and for the same reason: if Supabase hands back an immediate
+    // session (confirmation off), 'SIGNED_IN' can fire before this function's
+    // own post-await code does. Cleared below in both the error and
+    // confirmation-required branches, since neither of those should play the
+    // transition.
+    sessionStorage.setItem('soveu_auth_transition_pending', '1')
     const { data, error } = await signUp(email, password, displayName)
     setSubmitting(false)
     if (error) {
+      sessionStorage.removeItem('soveu_auth_transition_pending')
       setError(error.message)
       return
     }
@@ -36,20 +44,21 @@ export default function SignUp() {
     // signup itself succeeded. Show a clear "check your inbox" state rather
     // than silently redirecting into a logged-out app.
     if (!data.session) {
+      sessionStorage.removeItem('soveu_auth_transition_pending')
       setConfirmSent(true)
       return
     }
     // This only runs if Supabase handed back an immediate session (email
     // confirmation off, or already satisfied) -- the far more common path
     // for this project (confirmation required) is the early return above.
-    // Triggered explicitly (changed 2026-11-27, same reasoning as LogIn.jsx)
-    // rather than via the global 'SIGNED_IN' event, which also fires on
-    // unrelated session restores. No navigate() needed -- AuthTransitionOverlay
-    // owns the redirect to /hub once the transition plays. The far more
-    // common "confirmation required" path doesn't reach here at all; the
-    // transition for that account instead plays the next time they actually
-    // log in after confirming, via LogIn.jsx's own trigger above.
-    setPlayAuthTransition(true)
+    // Fallback only, same as LogIn.jsx: normally 'SIGNED_IN' already consumed
+    // the marker by the time this runs. No navigate() needed either way --
+    // AuthTransitionOverlay owns the redirect to /hub once the transition
+    // plays. The far more common "confirmation required" path doesn't reach
+    // here at all; the transition for that account instead plays the next
+    // time they actually log in after confirming, via LogIn.jsx's own
+    // trigger.
+    consumePendingAuthTransition()
   }
 
   if (confirmSent) {
