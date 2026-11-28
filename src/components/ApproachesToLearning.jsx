@@ -337,14 +337,17 @@ export default function ApproachesToLearning() {
               // box anymore, same as its siblings (plain overflow-hidden,
               // inherited from the unprefixed class already on this div).
               //
-              // md:py-10 -> md:py-6 (round 3, same-day follow-up): Hero's
-              // direct "enlarge the image frame just a little I think it can
-              // still take up more of the screen even though you did what I
-              // asked" -- the slide is already pinned to exactly 100vh (see
-              // above), so the only way to grow the frame further without
-              // breaking that is to recover some of the outer padding and
-              // hand it to the frame's own calc() budget below.
-              className="relative flex min-h-[112vh] w-full shrink-0 snap-center flex-col overflow-hidden bg-[var(--color-onyx)] md:min-h-[100vh] md:items-center md:justify-center md:py-6"
+              // md:py-10 -> md:py-6 (round 3) -> md:py-2 (round 4, same-day
+              // follow-up): Hero asked twice, same direction both times --
+              // "enlarge the image frame just a little" (round 3), then
+              // "enlarge the bounding box on land stewardship slide to frame
+              // the images" (round 4). The slide is pinned to exactly 100vh
+              // (see above), so the only way to grow the frame further
+              // without breaking that is recovering more of the outer
+              // padding and handing it to the frame's own calc() budget
+              // below -- down to a thin 0.5rem/side margin, as far as this
+              // lever goes before the frame would touch the viewport edges.
+              className="relative flex min-h-[112vh] w-full shrink-0 snap-center flex-col overflow-hidden bg-[var(--color-onyx)] md:min-h-[100vh] md:items-center md:justify-center md:py-2"
             >
               {/* Desktop-only framed container (2026-11-28, Hero's request):
                   "frame the top and bottom images, the lightbox text and
@@ -376,9 +379,11 @@ export default function ApproachesToLearning() {
                   unscaled. md:w-fit is what lets the gold border hug the
                   photos' own (now narrower, since they're shorter) edges
                   rather than leaving empty mat space inside the frame.
-                  calc(100vh-5rem) -> calc(100vh-3rem) (round 3, same-day
-                  follow-up): matches the outer slide's md:py-6 (reduced from
-                  md:py-10), Hero's "enlarge the image frame just a little."
+                  calc(100vh-5rem) -> calc(100vh-3rem) (round 3) ->
+                  calc(100vh-1rem) (round 4, same-day follow-up): matches the
+                  outer slide's md:py-2 (reduced again from md:py-6), Hero's
+                  "enlarge the bounding box on land stewardship slide to
+                  frame the images" -- same lever as round 3, pushed further.
                   md:overflow-hidden dropped: now that the title below is
                   sized to match Cultural/Tech (md:text-[5.5vw], vs. the
                   smaller fixed size this frame's own narrower width forced
@@ -389,7 +394,7 @@ export default function ApproachesToLearning() {
                   own edges (both photos are exactly aspect-ratio-sized to
                   fill it, no cropping needed), so dropping overflow-hidden
                   doesn't expose anything that wasn't already contained. */}
-              <div className="relative flex w-full flex-col md:h-[calc(100vh-3rem)] md:w-fit md:mx-auto md:items-center md:justify-center md:rounded-sm md:border md:border-[var(--color-gold)]/35 md:shadow-[0_0_70px_rgba(0,0,0,0.55)]">
+              <div className="relative flex w-full flex-col md:h-[calc(100vh-1rem)] md:w-fit md:mx-auto md:items-center md:justify-center md:rounded-sm md:border md:border-[var(--color-gold)]/35 md:shadow-[0_0_70px_rgba(0,0,0,0.55)]">
               {/* Rebuilt 2026-11-22 per Hero's direct follow-up: both photos
                   full-bleed, zoomed/enlarged, rather than small floating
                   boxes — a top/bottom split (Hero's pick among the layout

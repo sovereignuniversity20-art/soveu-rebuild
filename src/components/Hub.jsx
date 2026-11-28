@@ -32,11 +32,14 @@ import bookstoreVideo from '../assets/hub/bookstore-hub.mp4'
  * dim placeholder -- "coming soon" per Hero's original spec is unchanged,
  * only Classroom is a real destination.
  */
+// Nudged 2026-11-28 alongside the tile-size bump below: bigger circles need
+// a bit more top/bottom clearance at these percentages (against the
+// container's own height, bumped the same round) to avoid clipping.
 const POSITIONS = {
   classroom: { left: 20, top: 18 },
-  library: { left: 74, top: 14 },
-  bookstore: { left: 30, top: 68 },
-  arcade: { left: 76, top: 70 },
+  library: { left: 74, top: 18 },
+  bookstore: { left: 30, top: 66 },
+  arcade: { left: 76, top: 68 },
 }
 
 // Order the connecting lines are drawn in -- a loose quadrilateral linking
@@ -159,7 +162,7 @@ export default function Hub() {
 
       {/* Desktop: constellation layout -- SVG lines + absolute-positioned
           circular tiles, both driven off the same POSITIONS percentages. */}
-      <div className="relative mt-4 hidden md:block md:h-[620px]">
+      <div className="relative mt-4 hidden md:block md:h-[700px]">
         <svg
           className="pointer-events-none absolute inset-0 h-full w-full"
           viewBox="0 0 100 100"
@@ -188,8 +191,11 @@ export default function Hub() {
               <TileLabel tile={tile} />
             </>
           )
+          // h-44 w-44 (176px) -> h-[220px] w-[220px] 2026-11-28, Hero's
+          // direct "lets make the hub icons 25% larger- they look great
+          // otherwise" (176 * 1.25 = 220).
           const sharedClasses =
-            'absolute h-44 w-44 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full shadow-[0_0_40px_rgba(0,0,0,0.5)] transition-transform duration-300'
+            'absolute h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full shadow-[0_0_40px_rgba(0,0,0,0.5)] transition-transform duration-300'
           const style = { left: `${pos.left}%`, top: `${pos.top}%` }
 
           return tile.comingSoon ? (

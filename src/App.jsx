@@ -12,6 +12,7 @@ import LogIn from './components/auth/LogIn'
 import ForgotPassword from './components/auth/ForgotPassword'
 import ResetPassword from './components/auth/ResetPassword'
 import AuthTransitionOverlay from './components/auth/AuthTransitionOverlay'
+import BackToTop from './components/BackToTop'
 import Hub from './components/Hub'
 import ClassroomDoors from './components/classroom/ClassroomDoors'
 import ClassDetail from './components/classroom/ClassDetail'
@@ -62,6 +63,11 @@ function App() {
            * to survive whatever route it's covering mid-transition. See
            * AuthTransitionOverlay.jsx. */}
           <AuthTransitionOverlay />
+          {/* Fixed, floating, scroll-triggered -- lives globally (2026-11-28,
+           * see BackToTop.jsx's own comment) rather than per-page, so it
+           * covers Philosophy (Hero's explicit second ask) and everywhere
+           * else without a separate import on each page. */}
+          <BackToTop />
           <div className="relative min-h-screen overflow-x-hidden">
             <StarField />
             <Grain />

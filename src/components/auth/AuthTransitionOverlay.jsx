@@ -64,6 +64,30 @@ export default function AuthTransitionOverlay() {
     return id
   }
 
+  // Preload the clip as soon as the app loads, 2026-11-28 -- Hero's direct
+  // "login animation vid is better but there is a delay before it shows and
+  // there wasnt before." The video tag itself only exists in the DOM once
+  // `playAuthTransition` is true (see the early return below), so until
+  // now the browser never fetched this 2.5MB file until the exact moment it
+  // needed to start playing. That fetch-then-decode gap always existed; it
+  // just used to be covered by the hub-flash bug (Hub was visible on screen
+  // the whole time, so the still-loading video wasn't noticeable). Fixing
+  // that bug (see AuthContext.jsx's consumePendingOAuthTransition) made this
+  // overlay's own solid black background the only thing on screen during
+  // that same gap, which is what actually turned it into a visible delay.
+  // This effect has no dependency on `playAuthTransition` and runs once for
+  // the component's whole (effectively permanent -- see the file comment
+  // below) lifetime, so the fetch starts well before anyone signs in.
+  useEffect(() => {
+    const link = document.createElement('link')
+    link.rel = 'preload'
+    link.as = 'video'
+    link.href = authTransitionVideo
+    link.type = 'video/mp4'
+    document.head.appendChild(link)
+    return () => link.remove()
+  }, [])
+
   useEffect(() => {
     if (!playAuthTransition) {
       clearAllTimers()

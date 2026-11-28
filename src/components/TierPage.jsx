@@ -67,6 +67,41 @@ const TIER_MEDIA = {
 /** Full-bleed photo-over-video block for the "top paragraph -> What is X?" gap. */
 function TierTopMedia({ media }) {
   if (!media) return null
+
+  // Video-only case (Vanguard: `photo: null`) reverted 2026-11-28 to its
+  // original full-bleed treatment, per Hero's direct "revert the vanguard
+  // vid back to full screen width I didnt say to change that": round 2's
+  // bordered frame (below) was built specifically to fix Origins/Rooted's
+  // photo-inside-a-border problem ("keep the blue flurry background inside
+  // the border with the youth") -- Vanguard has no photo to frame, so it
+  // never needed or asked for that treatment, and got swept into it only
+  // because this component didn't distinguish the two cases. No border, no
+  // width cap -- full width/height, same as every other full-bleed video
+  // background on the site.
+  if (!media.photo) {
+    return (
+      <div className="relative min-h-[46vh] overflow-hidden md:min-h-[70vh]">
+        <video
+          src={media.video}
+          autoPlay
+          loop
+          muted
+          playsInline
+          disablePictureInPicture
+          disableRemotePlayback
+          controlsList="nofullscreen nodownload noremoteplayback noplaybackrate"
+          aria-hidden="true"
+          tabIndex={-1}
+          className={`pointer-events-none absolute inset-0 h-full w-full object-cover ${media.videoFilter}`}
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{ background: 'radial-gradient(ellipse 75% 70% at 50% 50%, rgba(11,11,13,0.25), rgba(11,11,13,0.8) 85%)' }}
+        />
+      </div>
+    )
+  }
+
   return (
     // Round 2 (2026-11-28), per Hero's direct follow-up on round 1's
     // bordered-photo-only treatment: "keep the blue flurry background
@@ -104,20 +139,18 @@ function TierTopMedia({ media }) {
           className="pointer-events-none absolute inset-0"
           style={{ background: 'radial-gradient(ellipse 75% 70% at 50% 50%, rgba(11,11,13,0.25), rgba(11,11,13,0.8) 85%)' }}
         />
-        {media.photo && (
-          // Round 1 gave the photo its own border/rounded/shadow (see git
-          // history); round 2 drops all of that from the photo itself,
-          // since the frame div above now supplies one shared border for
-          // video + photo together, per Hero's "keep... inside the border
-          // with the youth" -- a border on the photo alone, nested inside
-          // the frame's own border, would have doubled up. Mobile keeps the
-          // original unframed floating cutout untouched.
-          <img
-            src={media.photo}
-            alt=""
-            className="relative z-10 w-[92vw] max-w-sm object-contain drop-shadow-[0_24px_50px_rgba(0,0,0,0.6)] md:absolute md:inset-0 md:h-full md:w-full md:max-w-none md:object-cover md:drop-shadow-none"
-          />
-        )}
+        {/* Round 1 gave the photo its own border/rounded/shadow (see git
+            history); round 2 drops all of that from the photo itself,
+            since the frame div above now supplies one shared border for
+            video + photo together, per Hero's "keep... inside the border
+            with the youth" -- a border on the photo alone, nested inside
+            the frame's own border, would have doubled up. Mobile keeps the
+            original unframed floating cutout untouched. */}
+        <img
+          src={media.photo}
+          alt=""
+          className="relative z-10 w-[92vw] max-w-sm object-contain drop-shadow-[0_24px_50px_rgba(0,0,0,0.6)] md:absolute md:inset-0 md:h-full md:w-full md:max-w-none md:object-cover md:drop-shadow-none"
+        />
       </div>
     </div>
   )
