@@ -55,9 +55,18 @@ const TIER_MEDIA = {
   origins: {
     // `mobilePhotoFit: 'height'` -- round 7 (2026-11-28), Hero's direct "move
     // image of girls at table down to bottom of background where the girls
-    // legs cut off, same rules as everywhere else": see TierTopMedia's photo
-    // className below for what this actually changes.
-    topMedia: { photo: originsMapPhoto, video: originsSectionVideo, videoFilter: '', mobilePhotoFit: 'height' },
+    // legs cut off, same rules as everywhere else" -- CHANGED to 'width'
+    // round 9 (same day), her direct follow-up: height-based zoom (122% of
+    // container height, width auto) cropped symmetrically off both left and
+    // right edges to get there, and this photo's left-side adult is close
+    // enough to that edge in the original frame that the crop took most of
+    // them out, leaving just an arm/hand -- "left girl is cut off, scale
+    // down to fit frame." Width mode (same as Rooted below) sizes by width
+    // instead (100%, i.e. edge-to-edge, height auto) so nobody is cropped
+    // off left or right; it's a shallower crop overall (some open background
+    // may show above the photo now, since this photo's 4:3 ratio no longer
+    // needs to stretch past the container's own height to reach full width).
+    topMedia: { photo: originsMapPhoto, video: originsSectionVideo, videoFilter: '', mobilePhotoFit: 'width' },
   },
   rooted: {
     // `mobilePhotoFit: 'width'` -- round 7, Hero's direct "scale image of
