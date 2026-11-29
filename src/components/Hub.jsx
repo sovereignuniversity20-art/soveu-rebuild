@@ -33,8 +33,8 @@ import arcadeVideo from '../assets/hub/arcade-hub.mp4'
  * "phony"), and the glowing neon portal clip -- originally mis-assigned to
  * Library -- moved to Arcade, since its lit-threshold/arcade-cabinet glow
  * reads as an arcade entrance rather than a library. "Coming soon" per
- * Hero's original spec still applies to Library, Bookstore, and Arcade --
- * only Classroom is a real destination so far.
+ * Hero's original spec still applies to Library and Bookstore. Arcade
+ * went live 2026-11-29 (build order step 8) -- see ArcadePage.jsx.
  */
 // Nudged 2026-11-28 alongside the tile-size bump below: bigger circles need
 // a bit more top/bottom clearance at these percentages (against the
@@ -84,9 +84,9 @@ const TILES = [
   {
     key: 'arcade',
     label: 'Arcade',
-    description: 'Coming soon.',
-    to: null,
-    comingSoon: true,
+    description: 'Step up and play.',
+    to: '/arcade',
+    comingSoon: false,
     video: arcadeVideo,
   },
 ]

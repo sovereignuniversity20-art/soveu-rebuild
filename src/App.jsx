@@ -17,6 +17,7 @@ import Hub from './components/Hub'
 import ClassroomDoors from './components/classroom/ClassroomDoors'
 import ClassDetail from './components/classroom/ClassDetail'
 import ModulePage from './components/classroom/ModulePage'
+import ArcadePage from './components/arcade/ArcadePage'
 import { AuthProvider, useAuth } from './lib/AuthContext'
 import { BlackFadeProvider } from './lib/BlackFadeContext'
 
@@ -97,6 +98,9 @@ function App() {
                 <Route path="/classroom" element={<ClassroomDoors />} />
                 <Route path="/classroom/:slug" element={<ClassDetail />} />
                 <Route path="/classroom/:slug/module/:orderIndex" element={<ModulePage />} />
+                {/* Arcade (build order step 8, 2026-11-29). Fully open --
+                 * no tier gate, per Hero's call during planning. */}
+                <Route path="/arcade" element={<ArcadePage />} />
               </Routes>
               <Footer />
             </div>
