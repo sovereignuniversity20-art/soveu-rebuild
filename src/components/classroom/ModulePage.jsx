@@ -3,16 +3,23 @@ import { Link, useParams } from 'react-router-dom'
 
 import { fetchClassBySlug, fetchModuleContent, fetchModules } from '../../lib/classroom'
 import { useAuth } from '../../lib/AuthContext'
+import { CLASSROOM_MODULES } from '../../lib/classroomModules'
 
 /**
- * A single module's "paired scene" -- deliberately minimal for now (title +
- * plain body text). The full bookshelf/whiteboard/assessment-surface
- * treatment per module is still an open item (see the plan doc's Classroom
- * content-model section); this is the real, RLS-gated reading surface the
- * rest of that can build on top of. `content_type: 'custom'` modules (the
- * `component_key` escape hatch) aren't wired to real components yet either
- * -- none exist in the seeded data, so that's for whenever Hero's first
- * custom module is ready.
+ * A single module's "paired scene" -- deliberately minimal for `standard`
+ * modules (title + plain body text). The full bookshelf/whiteboard/
+ * assessment-surface treatment per module is still an open item (see the
+ * plan doc's Classroom content-model section); this is the real,
+ * RLS-gated reading surface the rest of that can build on top of.
+ *
+ * `content_type: 'custom'` modules (the `component_key` escape hatch) got
+ * their first real implementation 2026-11-29, for "The Ancient
+ * Astrologer's Almanac" class's 9 Lovable-built modules -- see
+ * classroomModules.js for the registry and the self-hosting reasoning.
+ * Still gated through the exact same real RLS read below (fetchModuleContent
+ * against module_content -- a 'custom' module still has its own, mostly
+ * empty, module_content row purely so that gate has something to check);
+ * only the *display* branches differently once that gate passes.
  *
  * This is also where the preview/tier wall actually bites: the component
  * tries the real RLS-gated read and shows a sign-up/upgrade wall on
@@ -66,6 +73,10 @@ export default function ModulePage() {
 
   const currentModule = modules?.find((m) => String(m.order_index) === String(orderIndex))
   const backLink = `/classroom/${slug}`
+  const embed = currentModule?.content_type === 'custom' ? CLASSROOM_MODULES[currentModule.component_key] : null
+  const embedSrc = embed
+    ? `${embed.embedPath}${user?.id ? `?learner=${encodeURIComponent(user.id)}` : ''}`
+    : null
 
   if (status === 'loading' || !klass) {
     return (
@@ -126,7 +137,7 @@ export default function ModulePage() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-6 py-20">
+    <div className={`mx-auto px-6 py-20 ${embed ? 'max-w-5xl' : 'max-w-2xl'}`}>
       <Link to={backLink} className="text-xs uppercase tracking-wide text-[var(--color-titanium)]/60 hover:text-[var(--color-gold)]">
         ← {klass.title}
       </Link>
@@ -134,21 +145,35 @@ export default function ModulePage() {
         {currentModule?.title || 'Module'}
       </h1>
 
-      <div className="mt-8 rounded-sm border border-[var(--color-titanium)]/20 bg-[var(--color-onyx-2)]/50 p-6">
-        {status === 'empty' && (
-          <p className="text-sm text-[var(--color-titanium)]">
-            This module doesn't have content yet.
-          </p>
-        )}
-        {status === 'ok' && content?.body?.text && (
-          <p className="text-sm leading-relaxed text-[var(--color-paper)]">{content.body.text}</p>
-        )}
-        {status === 'ok' && content?.video_url && (
-          <p className="mt-4 text-xs text-[var(--color-titanium)]">
-            Video attached (player not built yet): {content.video_url}
-          </p>
-        )}
-      </div>
+      {embed ? (
+        // Full-width, no maximize toggle (Hero's call during planning --
+        // these are learning flows to sit in the page like a lesson, not
+        // games to pop in and out of, unlike Arcade's cabinet screen).
+        <div className="mt-8 h-[80vh] w-full overflow-hidden rounded-sm border border-[var(--color-gold)]/25 shadow-[0_0_70px_rgba(0,0,0,0.45)]">
+          <iframe
+            key={currentModule.component_key}
+            src={embedSrc}
+            title={currentModule.title}
+            className="h-full w-full border-0"
+          />
+        </div>
+      ) : (
+        <div className="mt-8 rounded-sm border border-[var(--color-titanium)]/20 bg-[var(--color-onyx-2)]/50 p-6">
+          {status === 'empty' && (
+            <p className="text-sm text-[var(--color-titanium)]">
+              This module doesn't have content yet.
+            </p>
+          )}
+          {status === 'ok' && content?.body?.text && (
+            <p className="text-sm leading-relaxed text-[var(--color-paper)]">{content.body.text}</p>
+          )}
+          {status === 'ok' && content?.video_url && (
+            <p className="mt-4 text-xs text-[var(--color-titanium)]">
+              Video attached (player not built yet): {content.video_url}
+            </p>
+          )}
+        </div>
+      )}
     </div>
   )
 }
