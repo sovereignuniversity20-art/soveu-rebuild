@@ -429,10 +429,40 @@ export default function ApproachesToLearning() {
                   the "entire scene" shows with nothing cropped (it only ever
                   shrinks content to fit a definite box, never grows it past
                   one), but now that box is actually bounded, so there's
-                  nothing left to spill past the gold border on any edge.
-                  overflow stays plain default (visible) so the title can
-                  still bleed past the sides on purpose, same as before. */}
-              <div className="relative flex w-full flex-col md:h-[calc(100vh-1rem)] md:w-[clamp(380px,32vw,620px)] md:mx-auto md:items-center md:justify-center md:rounded-sm md:border md:border-[var(--color-gold)]/35 md:shadow-[0_0_70px_rgba(0,0,0,0.55)]">
+                  nothing left to spill past the gold border on any edge --
+                  from THAT bug. A real round-7 follow-up (Hero, after
+                  actually testing: "the girl on tree and farm scene still
+                  outside of border") turned out to be a second, completely
+                  different overflow source the round-6 fix never touched:
+                  each photo band's own ParallaxArtifact (see each band's
+                  comment, depth 100/140) drifts its image via a Framer
+                  Motion `transform: translateY(...)`, independent of
+                  layout -- getBoundingClientRect() (what round 6's fix was
+                  verified against) reports an element's un-transformed
+                  layout box, so that verification never saw this: the photo's
+                  LAYOUT box genuinely does match the frame now, but its
+                  PAINTED position still drifts up to 140px above or below
+                  that box as the user scrolls, with nothing clipping it once
+                  it leaves the box's bounds. Cultural/Tech's own frames never
+                  showed this because they still have their own
+                  overflow-hidden intact -- Land Stewardship is the only slide
+                  that ever had it removed (for the title-bleed reason above),
+                  which incidentally uncovered this too. Fixed below by
+                  splitting overflow per axis: overflow-x stays visible (the
+                  title still needs to bleed horizontally), overflow-y is
+                  hidden (clips the parallax drift vertically, same
+                  protection the other two slides already have). This does
+                  NOT reintroduce the round-6 bug: per spec, mixing
+                  visible/hidden across axes forces the "visible" axis to
+                  compute as "auto" rather than true "visible" -- but "auto"
+                  only matters (shows a scrollbar, clips differently) when
+                  there's actual LAYOUT overflow to scroll to, and there is
+                  none here (round 6 already eliminated that); a
+                  transform-only paint overflow, like this parallax drift,
+                  has no effect on an element's scrollable-overflow area per
+                  the CSS Transforms spec, so "auto" clips it exactly like
+                  plain "hidden" would, with no scrollbar ever appearing. */}
+              <div className="relative flex w-full flex-col md:h-[calc(100vh-1rem)] md:w-[clamp(380px,32vw,620px)] md:mx-auto md:items-center md:justify-center md:overflow-x-visible md:overflow-y-hidden md:rounded-sm md:border md:border-[var(--color-gold)]/35 md:shadow-[0_0_70px_rgba(0,0,0,0.55)]">
               {/* Rebuilt 2026-11-22 per Hero's direct follow-up: both photos
                   full-bleed, zoomed/enlarged, rather than small floating
                   boxes — a top/bottom split (Hero's pick among the layout
@@ -524,7 +554,29 @@ export default function ApproachesToLearning() {
                   object-contain on the image below still shows the whole
                   photo letterboxed within whatever box that resolves to --
                   no cropping, no overflow, no circular sizing. */}
-              <div className="relative z-30 flex-1 md:w-full md:min-h-0 md:flex-[1.37]">
+              {/* aspect-[675/456] added round 7 (mobile only, no md: prefix --
+                  cancelled with md:aspect-auto below so desktop keeps round
+                  6's explicit-width/no-aspect-ratio fix): Hero's direct
+                  "land stewardship not visible at all" on mobile turned out
+                  to be this band (and the garden band below) rendering at
+                  effectively ZERO height. flex-1 alone only distributes
+                  space a container is actually growing INTO -- this band's
+                  only child (the ParallaxArtifact photo) is `absolute`
+                  positioned, same as every other ParallaxArtifact usage,
+                  which means it contributes nothing to this band's own auto
+                  height. With no explicit height of its own and nothing to
+                  grow into (the frame around all of this has no height set
+                  on mobile either -- only md:h-[calc(100vh-1rem)]), flex-1
+                  resolved to ~0px on a real phone. That collapsed the whole
+                  frame down to roughly just the text panel's own height,
+                  which put the absolutely-positioned title (top-[4%] of this
+                  now-tiny frame) right on top of the text panel instead of
+                  over a photo with real room below it. A fixed aspect-ratio
+                  gives the band a real, non-zero height independent of
+                  flex-grow or its child's own positioning -- same ratio
+                  this band itself used at md: before round 6 (675/456, this
+                  photo's own real dimensions). */}
+              <div className="relative z-30 flex-1 aspect-[675/456] md:aspect-auto md:w-full md:min-h-0 md:flex-[1.37]">
                 {/* Mobile sizing dialed back further 2026-11-27 (same day,
                     follow-up round): the pre-enlargement baseline's own
                     h-[156%] (commit 29bcf91, used in an earlier pass today)
@@ -615,7 +667,11 @@ export default function ApproachesToLearning() {
               {/* md:aspect-[1200/594] dropped round 5, same reasoning as the
                   tree-climb band above -- md:w-full instead, now that the
                   frame has an explicit width. */}
-              <div className="relative z-10 flex-1 md:w-full md:min-h-0 md:flex-1">
+              {/* aspect-[1200/594] added round 7, mobile only -- same
+                  zero-height fix and reasoning as the tree-climb band
+                  above, same ratio this band itself used at md: before
+                  round 6. */}
+              <div className="relative z-10 flex-1 aspect-[1200/594] md:aspect-auto md:w-full md:min-h-0 md:flex-1">
                 {/* Same mobile-dialed-back / desktop-stretched split as the
                     tree photo above (h-[138%] baseline reduced to h-[108%]
                     for the same legibility reason). Desktop sizing swapped

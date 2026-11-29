@@ -137,7 +137,7 @@ export default function Hub() {
         <h1 className="font-[var(--font-impact)] text-2xl uppercase tracking-wide text-[var(--color-paper)] md:text-3xl">
           Your Hub
         </h1>
-        <p className="mt-2 text-sm text-[var(--color-titanium)]">Choose where to go.</p>
+        <p className="mt-2 text-sm text-[var(--color-titanium)]">Select a Destination</p>
       </div>
 
       {/* Mobile: plain stack, no positioning/lines (see file comment). */}

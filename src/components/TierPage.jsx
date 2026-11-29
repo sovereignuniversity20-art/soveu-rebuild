@@ -53,10 +53,19 @@ const BACKGROUND_FILTERS = {
  */
 const TIER_MEDIA = {
   origins: {
-    topMedia: { photo: originsMapPhoto, video: originsSectionVideo, videoFilter: '' },
+    // `mobilePhotoFit: 'height'` -- round 7 (2026-11-28), Hero's direct "move
+    // image of girls at table down to bottom of background where the girls
+    // legs cut off, same rules as everywhere else": see TierTopMedia's photo
+    // className below for what this actually changes.
+    topMedia: { photo: originsMapPhoto, video: originsSectionVideo, videoFilter: '', mobilePhotoFit: 'height' },
   },
   rooted: {
-    topMedia: { photo: rootedTablePhoto, video: rootedSectionVideo, videoFilter: '' },
+    // `mobilePhotoFit: 'width'` -- round 7, Hero's direct "scale image of
+    // youth up to meet vertical background border, keep image on bottom
+    // edge of background frame": unlike Origins, the ask here is specifically
+    // about reaching the left/right edges, so this one scales by width
+    // instead of height (both still bottom-anchored).
+    topMedia: { photo: rootedTablePhoto, video: rootedSectionVideo, videoFilter: '', mobilePhotoFit: 'width' },
   },
   vanguard: {
     topMedia: { photo: null, video: vanguardSectionVideo, videoFilter: 'brightness-[0.65] saturate-[0.85]' },
@@ -144,12 +153,40 @@ function TierTopMedia({ media }) {
             since the frame div above now supplies one shared border for
             video + photo together, per Hero's "keep... inside the border
             with the youth" -- a border on the photo alone, nested inside
-            the frame's own border, would have doubled up. Mobile keeps the
-            original unframed floating cutout untouched. */}
+            the frame's own border, would have doubled up.
+
+            Round 7 (2026-11-28) changes the mobile treatment again, per
+            Hero's direct per-tier asks. Previously the photo sat in normal
+            flow (`relative`, intrinsic size, centered by the flex container
+            above) -- a plain floating cutout with no cropping. Now it's
+            `absolute`, anchored to the bottom of the outer `relative
+            min-h-[46vh] overflow-hidden` container, and deliberately
+            oversized past one edge so that edge bleeds off and gets clipped
+            by that `overflow-hidden` -- the same bottom-anchored,
+            oversized-and-cropped technique already used for the photo bands
+            in ApproachesToLearning's Land Stewardship slide.
+
+            Origins ("move image of girls at table down to bottom... where
+            the girls legs cut off") scales by HEIGHT (122% of the
+            container, width auto) so the excess gets clipped off the TOP,
+            pushing the visible crop down until the legs sit right at the
+            bottom edge. Rooted ("scale image of youth up to meet vertical
+            background border... bottom edge") scales by WIDTH instead
+            (100%, i.e. edge-to-edge, height auto) since that ask was
+            specifically about reaching the left/right edges, not about
+            cropping; bottom-anchoring is shared by both. md:absolute
+            md:inset-0 (+ md:translate-x-0 to zero out Origins' centering
+            transform) restores the original desktop treatment untouched --
+            a full-frame md:object-cover photo, no cropping logic needed
+            there since the frame itself already clips via overflow-hidden. */}
         <img
           src={media.photo}
           alt=""
-          className="relative z-10 w-[92vw] max-w-sm object-contain drop-shadow-[0_24px_50px_rgba(0,0,0,0.6)] md:absolute md:inset-0 md:h-full md:w-full md:max-w-none md:object-cover md:drop-shadow-none"
+          className={`absolute bottom-0 z-10 max-w-none object-contain drop-shadow-[0_24px_50px_rgba(0,0,0,0.6)] md:absolute md:inset-0 md:h-full md:w-full md:max-w-none md:translate-x-0 md:object-cover md:drop-shadow-none ${
+            media.mobilePhotoFit === 'width'
+              ? 'inset-x-0 h-auto w-full'
+              : 'left-1/2 h-[122%] w-auto -translate-x-1/2'
+          }`}
         />
       </div>
     </div>
