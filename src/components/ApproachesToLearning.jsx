@@ -87,11 +87,12 @@ const TITLE_LINES = {
  * sits in a small frosted panel overlaid directly on the lower part of the
  * photo, not below it in normal document flow.
  */
-function HeroBleedSlide({ approach, image, alt, bgVideo }) {
+function HeroBleedSlide({ approach, image, alt, bgVideo, arrows }) {
   const lines = TITLE_LINES[approach.key] ?? [approach.name]
 
   return (
     <div className="relative flex min-h-[100vh] w-full shrink-0 snap-center flex-col items-center overflow-hidden bg-[var(--color-onyx)]">
+      {arrows}
       {/* Tech slide's video-level blur (md:scale-110 md:blur-md, added
           2026-11-28) REMOVED 2026-11-28 (same day, follow-up): Hero sent a
           screenshot showing it read as a large, distracting soft white/
@@ -227,31 +228,6 @@ export default function ApproachesToLearning() {
       </div>
 
       <div className="relative mt-8">
-        {/* Left/right arrow controls (2026-11-23, replacing the dot nav +
-            below-track arrow row): semi-transparent arrows pinned to the
-            vertical center of the slide track itself, left and right edges,
-            rather than a separate control row underneath. Movement is still
-            only via these arrows or a native swipe/drag on the track — no
-            scroll-jacking, per Hero's original 2026-11-14 direction. */}
-        <button
-          type="button"
-          onClick={() => goTo(active - 1)}
-          disabled={active === 0}
-          aria-label="Previous approach"
-          className="absolute left-3 top-1/2 z-40 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--color-onyx)]/30 text-3xl text-[var(--color-paper)]/50 backdrop-blur-sm transition-opacity hover:text-[var(--color-paper)]/80 disabled:opacity-0 md:left-6"
-        >
-          &#8592;
-        </button>
-        <button
-          type="button"
-          onClick={() => goTo(active + 1)}
-          disabled={active === APPROACHES.length - 1}
-          aria-label="Next approach"
-          className="absolute right-3 top-1/2 z-40 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--color-onyx)]/30 text-3xl text-[var(--color-paper)]/50 backdrop-blur-sm transition-opacity hover:text-[var(--color-paper)]/80 disabled:opacity-0 md:right-6"
-        >
-          &#8594;
-        </button>
-
         <div
           ref={trackRef}
           onScroll={handleScroll}
@@ -265,7 +241,72 @@ export default function ApproachesToLearning() {
           // stretched to the tallest sibling.
           className="flex items-start snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-        {APPROACHES.map((approach) => {
+        {/* Left/right arrow controls (2026-11-23, replacing the dot nav +
+            below-track arrow row): semi-transparent arrows, left and right
+            edges. Movement is still only via these arrows or a native
+            swipe/drag on the track -- no scroll-jacking, per Hero's original
+            2026-11-14 direction.
+
+            Round 8 (2026-11-28, same day): moved from one shared pair
+            rendered ONCE outside the track to one pair rendered PER SLIDE,
+            inside each slide's own root div -- Hero's direct "approaches
+            arrow and back to top arrow overlapping" on mobile turned out to
+            trace back to how these were positioned before: `top-1/2` inside
+            a single wrapper that contained ALL THREE slides side by side,
+            whose own height (as a block wrapping a `flex items-start` row)
+            is the MAX of the three slides' heights -- so the arrows' vertical
+            center was pinned to the center of whichever slide happened to be
+            tallest (Land Stewardship, 112vh), regardless of which slide was
+            actually scrolled into view, or what was at that exact pixel
+            inside it. That's also why this kept resurfacing in different
+            shapes each round (BackToTop, now the body text too, after round
+            8's own frame-height fix below changed where Land Stewardship's
+            content sits) -- the arrows were never actually centered on
+            visible content, just on a fixed, coincidental pixel offset.
+            Each slide already renders its own `relative` root box sized to
+            its own real content (100vh for Cultural/Tech, 112vh for Land
+            Stewardship) -- rendering one arrow pair inside EACH of those,
+            instead of once outside all of them, means `top-1/2` now always
+            means that specific slide's own vertical center, and only one
+            pair is ever on screen at a time anyway (the other slides' pairs
+            scroll off with them, same as the rest of their content). */}
+        {APPROACHES.map((approach, index) => {
+          // Land Stewardship's own slide (945px on a typical phone, 112vh)
+          // keeps a `top-1/2` landing spot -- round 8's own frame-fill fix
+          // above redistributed its content so the text panel now sits
+          // right across that 42.5%-60%-of-slide-height band, which
+          // `top-1/2` falls inside. Cultural/Tech never had this problem
+          // (their own vertical center sits over empty photo, same as
+          // before), so only Land gets a different mobile-only offset --
+          // top-[26%], inside the tree-climb photo above the panel, well
+          // clear of both the title (top-[4%], roughly two line-heights at
+          // 9.5vw each) and the text panel. md:top-1/2 either way -- Hero's
+          // "leave everything else as is" on desktop, which never had this
+          // issue since the frame's fixed desktop layout doesn't move.
+          const mobileTop = approach.key === 'land' ? 'top-[26%]' : 'top-1/2'
+          const arrows = (
+            <>
+              <button
+                type="button"
+                onClick={() => goTo(index - 1)}
+                disabled={index === 0}
+                aria-label="Previous approach"
+                className={`absolute left-3 ${mobileTop} z-40 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--color-onyx)]/30 text-3xl text-[var(--color-paper)]/50 backdrop-blur-sm transition-opacity hover:text-[var(--color-paper)]/80 disabled:opacity-0 md:left-6 md:top-1/2`}
+              >
+                &#8592;
+              </button>
+              <button
+                type="button"
+                onClick={() => goTo(index + 1)}
+                disabled={index === APPROACHES.length - 1}
+                aria-label="Next approach"
+                className={`absolute right-3 ${mobileTop} z-40 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--color-onyx)]/30 text-3xl text-[var(--color-paper)]/50 backdrop-blur-sm transition-opacity hover:text-[var(--color-paper)]/80 disabled:opacity-0 md:right-6 md:top-1/2`}
+              >
+                &#8594;
+              </button>
+            </>
+          )
+
           if (approach.key === 'cultural') {
             return (
               <HeroBleedSlide
@@ -274,6 +315,7 @@ export default function ApproachesToLearning() {
                 image={cultureMaskGirl}
                 alt="A young girl holding a carved, beaded African mask up to her face"
                 bgVideo={culturalBgVideo}
+                arrows={arrows}
               />
             )
           }
@@ -286,6 +328,7 @@ export default function ApproachesToLearning() {
                 image={techCadHouse}
                 alt="A boy wearing a coat and headphones, viewed from behind, working at a computer"
                 bgVideo={techBgVideo}
+                arrows={arrows}
               />
             )
           }
@@ -349,6 +392,7 @@ export default function ApproachesToLearning() {
               // lever goes before the frame would touch the viewport edges.
               className="relative flex min-h-[112vh] w-full shrink-0 snap-center flex-col overflow-hidden bg-[var(--color-onyx)] md:min-h-[100vh] md:items-center md:justify-center md:py-2"
             >
+              {arrows}
               {/* Desktop-only framed container (2026-11-28, Hero's request):
                   "frame the top and bottom images, the lightbox text and
                   the burst background in a frame with a thin gold border,
@@ -362,6 +406,33 @@ export default function ApproachesToLearning() {
                   of this frame, not 80% of the viewport) is what actually
                   shrinks everything back down -- no mobile classes touched,
                   so md: is the only thing gating all of this. */}
+              {/* Round 8 (2026-11-28, same day): Hero's direct follow-up on
+                  round 7's overflow-x-visible/overflow-y-hidden axis-split --
+                  "let 'land stewardship' title text extend outside the
+                  border" (it had stopped doing so). The axis-split's own
+                  reasoning (in the long comment below) assumed overflow-x
+                  computing to "auto" would behave just like true "visible"
+                  for the title, since there was supposedly no genuine LAYOUT
+                  overflow on that axis -- that assumption was wrong. The
+                  title's own text IS wider than this frame at this size
+                  (that's the whole point of letting it bleed), which is
+                  real layout overflow, and "auto" clips real layout overflow
+                  visually exactly like "hidden" does (it only adds a
+                  scrollbar if one is needed, it does not paint content
+                  outside the box) -- so round 7 silently reintroduced the
+                  round-4 clipping bug it was never trying to touch.
+                  Fixed by not mixing overflow axes on this frame at all: the
+                  frame goes back to genuinely unset/visible overflow (the
+                  title can bleed past it on every axis again, same as
+                  Cultural/Tech's own title-over-photo treatment), and the
+                  parallax-drift clipping round 7 actually needed moves down
+                  to each photo band's own wrapper div instead (md:overflow-
+                  hidden on each, see their own comments below) -- those
+                  bands' box edges already align exactly with the frame's
+                  left/right/top/bottom border (full width, heights summing
+                  to the frame's fixed height), so clipping at that level is
+                  visually identical to clipping at the frame level for the
+                  photos, without ever touching the title's own overflow. */}
               {/* md:h-[62vh] (round 1) replaced 2026-11-28 (round 2) with no
                   explicit height at all -- content-driven, which fixed
                   round 1's cropping but made the frame grow far past one
@@ -462,7 +533,30 @@ export default function ApproachesToLearning() {
                   has no effect on an element's scrollable-overflow area per
                   the CSS Transforms spec, so "auto" clips it exactly like
                   plain "hidden" would, with no scrollbar ever appearing. */}
-              <div className="relative flex w-full flex-col md:h-[calc(100vh-1rem)] md:w-[clamp(380px,32vw,620px)] md:mx-auto md:items-center md:justify-center md:overflow-x-visible md:overflow-y-hidden md:rounded-sm md:border md:border-[var(--color-gold)]/35 md:shadow-[0_0_70px_rgba(0,0,0,0.55)]">
+              {/* flex-1 md:flex-none added round 8: this frame div is the
+                  OUTER slide's only child, and the outer slide is itself
+                  `flex flex-col` -- but a flex container's default main-axis
+                  (vertical, since flex-col) sizing for a child comes from
+                  flex-grow/shrink/basis, NOT from the "stretch" behavior
+                  that only applies to the cross-axis. With no flex-grow of
+                  its own, this frame was sizing to its exact content height
+                  (title + both photo bands + text panel) and just sitting
+                  at the top of the slide's min-h-[112vh] box, leaving
+                  whatever was left over as dead space below it -- the real
+                  cause of Hero's "bunch of empty space at the bottom"
+                  (min-h-[260px]/[190px] on the bands below, round 8's own
+                  fix for the aspect-ratio regression, grew the frame's
+                  content height from round 7's collapsed-near-0 total, but
+                  didn't make the frame itself stretch to fill the slide,
+                  so the gap just became visible instead of going away).
+                  flex-1 makes this frame actually grow to fill the slide's
+                  full height, which is what lets the bands' own flex-1
+                  below do anything at all -- both levels needed it, not
+                  just the bands. md:flex-none at desktop: the frame already
+                  gets an explicit md:h-[calc(100vh-1rem)] and is centered
+                  within the slide via the slide's own md:items-center
+                  md:justify-center, the same as before this round. */}
+              <div className="relative flex w-full flex-1 flex-col md:h-[calc(100vh-1rem)] md:w-[clamp(380px,32vw,620px)] md:mx-auto md:flex-none md:items-center md:justify-center md:rounded-sm md:border md:border-[var(--color-gold)]/35 md:shadow-[0_0_70px_rgba(0,0,0,0.55)]">
               {/* Rebuilt 2026-11-22 per Hero's direct follow-up: both photos
                   full-bleed, zoomed/enlarged, rather than small floating
                   boxes — a top/bottom split (Hero's pick among the layout
@@ -554,29 +648,29 @@ export default function ApproachesToLearning() {
                   object-contain on the image below still shows the whole
                   photo letterboxed within whatever box that resolves to --
                   no cropping, no overflow, no circular sizing. */}
-              {/* aspect-[675/456] added round 7 (mobile only, no md: prefix --
-                  cancelled with md:aspect-auto below so desktop keeps round
-                  6's explicit-width/no-aspect-ratio fix): Hero's direct
-                  "land stewardship not visible at all" on mobile turned out
-                  to be this band (and the garden band below) rendering at
-                  effectively ZERO height. flex-1 alone only distributes
-                  space a container is actually growing INTO -- this band's
-                  only child (the ParallaxArtifact photo) is `absolute`
-                  positioned, same as every other ParallaxArtifact usage,
-                  which means it contributes nothing to this band's own auto
-                  height. With no explicit height of its own and nothing to
-                  grow into (the frame around all of this has no height set
-                  on mobile either -- only md:h-[calc(100vh-1rem)]), flex-1
-                  resolved to ~0px on a real phone. That collapsed the whole
-                  frame down to roughly just the text panel's own height,
-                  which put the absolutely-positioned title (top-[4%] of this
-                  now-tiny frame) right on top of the text panel instead of
-                  over a photo with real room below it. A fixed aspect-ratio
-                  gives the band a real, non-zero height independent of
-                  flex-grow or its child's own positioning -- same ratio
-                  this band itself used at md: before round 6 (675/456, this
-                  photo's own real dimensions). */}
-              <div className="relative z-30 flex-1 aspect-[675/456] md:aspect-auto md:w-full md:min-h-0 md:flex-[1.37]">
+              {/* aspect-[675/456] (round 7's fix for "land stewardship not
+                  visible at all" -- this band collapsing to ~0 height on
+                  mobile since its only child is `absolute`-positioned and
+                  flex-1 alone has nothing to grow into without a definite
+                  container height) REPLACED round 8 with a min-height FLOOR
+                  instead: aspect-ratio turned out to force a genuinely FIXED
+                  height (once a flex item's cross-size is definite via
+                  stretch, aspect-ratio determines its flex-basis outright,
+                  which is exactly why it fixed the collapse -- but that also
+                  means flex-grow no longer has any effect, so the band
+                  stopped filling the slide's 112vh container the way it did
+                  pre-round-7, leaving Hero's reported "bunch of empty space
+                  at the bottom"). min-h-[260px] (this photo's own
+                  round-7-verified good size at a typical phone width) is a
+                  floor flex-grow still respects and can grow past -- same
+                  real anti-collapse guarantee, but flex-1 actually fills
+                  the container's available height again like it used to.
+                  md:overflow-hidden added round 8 too: this band's own box
+                  (full frame width, flex-resolved share of the frame's
+                  height) now does the vertical parallax-drift clipping that
+                  round 7 had put on the frame itself -- see the frame's own
+                  round-8 comment above for why that moved down here. */}
+              <div className="relative z-30 flex-1 min-h-[260px] md:min-h-0 md:w-full md:flex-[1.37] md:overflow-hidden">
                 {/* Mobile sizing dialed back further 2026-11-27 (same day,
                     follow-up round): the pre-enlargement baseline's own
                     h-[156%] (commit 29bcf91, used in an earlier pass today)
@@ -667,11 +761,13 @@ export default function ApproachesToLearning() {
               {/* md:aspect-[1200/594] dropped round 5, same reasoning as the
                   tree-climb band above -- md:w-full instead, now that the
                   frame has an explicit width. */}
-              {/* aspect-[1200/594] added round 7, mobile only -- same
-                  zero-height fix and reasoning as the tree-climb band
-                  above, same ratio this band itself used at md: before
-                  round 6. */}
-              <div className="relative z-10 flex-1 aspect-[1200/594] md:aspect-auto md:w-full md:min-h-0 md:flex-1">
+              {/* aspect-[1200/594] (round 7's zero-height fix, same reasoning
+                  as the tree-climb band above) REPLACED round 8 with the
+                  same min-height-floor-plus-flex-grow fix, same reasoning:
+                  190px is this photo's own round-7-verified good size.
+                  md:overflow-hidden added round 8, same reasoning as the
+                  band above -- parallax clipping moved here from the frame. */}
+              <div className="relative z-10 flex-1 min-h-[190px] md:min-h-0 md:w-full md:flex-1 md:overflow-hidden">
                 {/* Same mobile-dialed-back / desktop-stretched split as the
                     tree photo above (h-[138%] baseline reduced to h-[108%]
                     for the same legibility reason). Desktop sizing swapped
