@@ -1,0 +1,354 @@
+{
+  "_status": "DRAFT for Hero's approval (2026-11-30). Not in Supabase yet. Once approved, this becomes module_content.body for The Living Systems of the Human Body, Module 1.",
+  "classSlug": "living-systems-of-the-human-body",
+  "moduleOrder": 1,
+  "title": "The Body as a System",
+  "body": {
+    "blocks": [
+      {
+        "type": "meta",
+        "identity": "Today you think like a **physiologist**: a scientist who studies how a living body works as a whole.",
+        "minutes": "About 45 minutes. Explorer adds 15 to 20.",
+        "realWorld": "Why does a cold in your nose make your whole body tired?",
+        "softSkills": [
+          "Critical thinking",
+          "Communication"
+        ],
+        "career": "Physiologist, featuring Dr. Ernest Everett Just"
+      },
+      {
+        "type": "callout",
+        "variant": "ritual",
+        "title": "Opening breath",
+        "text": "Sit tall. Breathe in slowly through your nose for a count of four. Breathe out for a count of four. Do it three times.\n\nNotice what moved: your chest, your belly, maybe your shoulders. You just used more than one body system at the same time."
+      },
+      {
+        "type": "phase",
+        "phase": "engage",
+        "minutes": "5 to 10 min",
+        "title": "The case of the cold that took over"
+      },
+      {
+        "type": "paragraph",
+        "text": "Imagine this. You wake up with a stuffy nose. By lunch, your head feels hot, your legs feel heavy, and all you want to do is lie down.\n\nHere is the mystery: the cold germs are in your nose. So why does your *whole body* feel it?"
+      },
+      {
+        "type": "reflection",
+        "promptId": "hb-m1-hypothesis",
+        "prompt": "Make your best guess. Why does a cold in your nose make your whole body tired?",
+        "hint": "A careful guess is called a **hypothesis**. You will come back to it at the end of this module.",
+        "placeholder": "I think..."
+      },
+      {
+        "type": "phase",
+        "phase": "explore",
+        "minutes": "15 to 20 min",
+        "title": "Systems all around you"
+      },
+      {
+        "type": "paragraph",
+        "text": "A **system** is a group of parts that work together to do an important job. Each part has a role. If one part stops working, the whole system feels it."
+      },
+      {
+        "type": "list",
+        "items": [
+          "A traffic system has lights, signs, roads, and drivers. If the lights go out, cars get stuck.",
+          "A family is a system. People share the work of caring for one another.",
+          "A school is a system. Teachers, scholars, cooks, and bus drivers all help learning happen."
+        ]
+      },
+      {
+        "type": "callout",
+        "variant": "think",
+        "title": "Think about it",
+        "text": "What happens at a busy corner when the traffic lights stop working? Which other parts of the system have to change?"
+      },
+      {
+        "type": "heading",
+        "text": "Your body is a system too"
+      },
+      {
+        "type": "paragraph",
+        "text": "Your body is made of many **body systems**, and each one has a job. Here is the big idea of this whole course: **no part of your body works alone.** Your brain, heart, lungs, stomach, and skin are always sending messages and sharing what they need."
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Nervous system** (brain, spinal cord, nerves): helps you think, feel, remember, and send messages.",
+          "**Circulatory system** (heart, blood, blood vessels): moves blood that carries oxygen and energy from food to every part of you.",
+          "**Respiratory system** (nose, airways, lungs): brings oxygen in and lets carbon dioxide out.",
+          "**Digestive system** (mouth, stomach, intestines): breaks food down so your body can use it.",
+          "**Integumentary system**, your skin system (skin, hair, nails): protects you and helps you sense the world."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Build your System Web"
+      },
+      {
+        "type": "paragraph",
+        "text": "This is the first page of a web you will keep growing all course long."
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "Draw five circles on paper. Label them Brain, Heart, Lungs, Stomach, and Skin.",
+          "Draw a line between two circles that help each other.",
+          "On each line, write how they help. For example: *The lungs bring in oxygen, and the heart pumps it to the brain.*",
+          "Try to give every circle at least two lines."
+        ]
+      },
+      {
+        "type": "callout",
+        "variant": "remember",
+        "title": "Sankofa",
+        "text": "**Sankofa** is an Adinkra symbol of the Akan people of Ghana. It means “go back and get it”: learn from the past to build the future. In every module you will go back to your System Web and add what you learned. Keep it somewhere safe."
+      },
+      {
+        "type": "reflection",
+        "promptId": "hb-m1-system-web",
+        "prompt": "Write two connections from your System Web.",
+        "placeholder": "The ___ helps the ___ by ___."
+      },
+      {
+        "type": "phase",
+        "phase": "explain",
+        "minutes": "10 min",
+        "title": "An organ is an organ through other organs"
+      },
+      {
+        "type": "artifact",
+        "artifact": {
+          "type": "quote",
+          "original": "Umuntu ngumuntu ngabantu",
+          "lang": "zu",
+          "text": "A person is a person through other persons.",
+          "creditLine": "Zulu proverb at the heart of Ubuntu, a philosophy shared across Southern Africa. In Xhosa: umntu ngumntu ngabantu.",
+          "sourceUrl": "https://iep.utm.edu/hunhu/"
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "Ubuntu teaches that we become who we are through our community. Your body works the same way. Your heart needs oxygen from your lungs. Your lungs need signals from your brain to breathe. Your brain needs blood from your heart to think.\n\nIn this course, we say it like this: **an organ is an organ through other organs.** Scientists have a word for this idea: **interdependence**, which means the parts depend on each other."
+      },
+      {
+        "type": "vocab",
+        "terms": [
+          {
+            "term": "System",
+            "meaning": "A group of parts that work together to do a job."
+          },
+          {
+            "term": "Organ",
+            "meaning": "A body part with a special job, like the heart or a lung."
+          },
+          {
+            "term": "Body system",
+            "meaning": "A team of organs that share one big job, like breathing or moving blood."
+          },
+          {
+            "term": "Interdependence",
+            "meaning": "When parts depend on each other. An organ is an organ through other organs."
+          },
+          {
+            "term": "Homeostasis",
+            "meaning": "Keeping the inside of the body steady and balanced, even when things outside change.",
+            "layer": "explorer"
+          },
+          {
+            "term": "Feedback loop",
+            "meaning": "A cycle where the body senses a change, then responds to it.",
+            "layer": "explorer"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Solving the case"
+      },
+      {
+        "type": "paragraph",
+        "text": "Back to the mystery. When cold germs get into your nose, your **immune system**, your body's defense team, fights them. Immune cells send chemical messages through your body. When those messages reach your brain, your brain raises your temperature into a **fever** and makes you feel tired and less hungry.\n\nThat tiredness is not your body failing. It is your body working as a team. Resting saves energy for the fight, and a fever helps your body fight the infection. One problem in one place, and the whole system responds."
+      },
+      {
+        "type": "callout",
+        "variant": "deeper",
+        "layer": "explorer",
+        "title": "Go deeper: how the body stays balanced",
+        "text": "Your body works hard to keep its inside steady. This is called **homeostasis**. Body temperature is a good example. Its **set point** is about 37°C (98.6°F), and it moves a little above and below that during the day.\n\nWhen you run on a hot day, your temperature rises. Nerve cells in your skin and brain sense the change. A control center in your brain called the **hypothalamus** compares it to the set point and sends out signals. Your sweat glands release sweat, and blood vessels near your skin widen so heat can escape. As you cool down, the signals ease off.\n\nThis is a **negative feedback loop**: the body senses a change and responds to reverse it. During a fever, the same system raises its set point on purpose."
+      },
+      {
+        "type": "list",
+        "layer": "explorer",
+        "ordered": true,
+        "items": [
+          "**Sensor:** notices the change. Nerve cells sense heat.",
+          "**Control center:** compares the change to the set point. The hypothalamus does this.",
+          "**Effector:** acts to undo the change. Sweat glands and blood vessels in the skin cool you down."
+        ]
+      },
+      {
+        "type": "phase",
+        "phase": "express",
+        "minutes": "15 min",
+        "title": "Show what you know"
+      },
+      {
+        "type": "choices",
+        "title": "Choose one way to show how your body systems work as a team.",
+        "options": [
+          {
+            "title": "Sketchnote",
+            "text": "Redraw your System Web as a sketchnote with labels, arrows, and small pictures."
+          },
+          {
+            "title": "30-second explainer",
+            "text": "Record yourself explaining interdependence, using the cold mystery as your example."
+          },
+          {
+            "title": "Captioned meme",
+            "text": "Make a meme where two organs talk to each other. The caption has to be scientifically true."
+          },
+          {
+            "title": "String model",
+            "text": "Connect five labeled cups or cards with string. Pull one string and watch what else moves."
+          },
+          {
+            "title": "Griot teach-back",
+            "text": "A griot carries knowledge forward by telling it. Teach someone at home how your body is a team, then ask them one question about it."
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "phase": "empower",
+        "minutes": "10 min, plus time at home",
+        "title": "Bring it home"
+      },
+      {
+        "type": "paragraph",
+        "text": "Show your System Web to an elder or a grown-up at home. Ask them: *When have you noticed one part of your body affect another?* Maybe stress gave them a stomachache, or a long walk made them hungry and sleepy.\n\nAdd their example to your web as a new connection. You just learned from a primary source: a person's own experience."
+      },
+      {
+        "type": "career",
+        "role": "Physiologist",
+        "text": "A **physiologist** is a scientist who studies how living bodies work, from single cells to whole systems. Physiologists work in labs, hospitals, universities, and sports science.\n\n**Dr. Ernest Everett Just** (1883 to 1941) was a Black biologist who taught physiology at Howard University and did his research at the Marine Biological Laboratory in Woods Hole, Massachusetts. He believed in studying whole, living cells in natural conditions, not only pieces taken apart. After studying the details, he wrote, we return to “the whole pattern woven out of these.” In 1915 he became the first person to receive the NAACP's Spingarn Medal."
+      },
+      {
+        "type": "heading",
+        "text": "Check your thinking"
+      },
+      {
+        "type": "quiz",
+        "promptId": "hb-m1-quick-check",
+        "title": "Quick check",
+        "questions": [
+          {
+            "q": "What is a system?",
+            "options": [
+              "One part that does a job by itself",
+              "A group of parts that work together to do a job",
+              "A list of body parts",
+              "A kind of exercise"
+            ],
+            "answer": 1,
+            "explain": "A system has parts, and each part has a role in the bigger job."
+          },
+          {
+            "q": "Which sentence shows two body systems helping each other?",
+            "options": [
+              "The lungs bring in oxygen, and the heart pumps it around the body.",
+              "The heart works best when the lungs stop.",
+              "The skin keeps you healthy all by itself.",
+              "The stomach only matters when you are hungry."
+            ],
+            "answer": 0,
+            "explain": "The respiratory and circulatory systems share the job of getting oxygen to every part of you."
+          },
+          {
+            "q": "Why does a cold in your nose make your whole body tired?",
+            "options": [
+              "The germs travel down to your legs.",
+              "Your body is breaking down.",
+              "Your immune system sends messages to your brain, and your brain tells your body to rest and fight.",
+              "Your nose controls your energy."
+            ],
+            "answer": 2,
+            "explain": "Tiredness during a cold is a team response. It saves energy for fighting the infection."
+          },
+          {
+            "layer": "explorer",
+            "q": "You run on a hot day and start to sweat. In the feedback loop, what are your sweat glands?",
+            "options": [
+              "The sensor",
+              "The control center",
+              "The effector",
+              "The set point"
+            ],
+            "answer": 2,
+            "explain": "The effector acts to undo the change. Sweat cools you back toward your set point."
+          }
+        ]
+      },
+      {
+        "type": "reflection",
+        "promptId": "hb-m1-exit-ticket",
+        "variant": "exit_ticket",
+        "prompt": "A friend says, “A cold is just a nose problem.” Do you agree? Use the word **interdependence** in your answer.",
+        "hint": "Look back at your hypothesis from the start. Did your thinking change?"
+      },
+      {
+        "type": "callout",
+        "variant": "remember",
+        "title": "Remember this",
+        "text": "Your body is a team of systems. When one part changes, the whole system feels it. An organ is an organ through other organs."
+      },
+      {
+        "type": "sources",
+        "items": [
+          {
+            "label": "OpenStax, Anatomy and Physiology 2e, 1.5 Homeostasis",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-5-homeostasis"
+          },
+          {
+            "label": "Lumen Learning, Homeostasis: sensor, control center, effector",
+            "url": "https://courses.lumenlearning.com/suny-ulster-ap1/chapter/homeostasis/"
+          },
+          {
+            "label": "Britannica, How does the human body maintain its temperature?",
+            "url": "https://www.britannica.com/story/how-does-the-human-body-maintain-its-temperature"
+          },
+          {
+            "label": "OpenStax, Introduction to Behavioral Neuroscience, 17.2 The immune system and behavior",
+            "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/17-2-what-does-your-immune-system-have-to-do-with-your-behavior"
+          },
+          {
+            "label": "Dantzer, Cytokine-induced sickness behavior (PubMed)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12615196/"
+          },
+          {
+            "label": "Internet Encyclopedia of Philosophy, Hunhu/Ubuntu in the Traditional Thought of Southern Africa",
+            "url": "https://iep.utm.edu/hunhu/"
+          },
+          {
+            "label": "National Park Service, African Burial Ground: Adinkra Symbols Explained",
+            "url": "https://www.nps.gov/afbg/learn/historyculture/adinkra-symbols.htm"
+          },
+          {
+            "label": "Smithsonian NMAAHC, Sankofa: “Go back and get it”",
+            "url": "https://nmaahc.si.edu/sites/default/files/downloads/resources/kwanzaa_coloring_pages.pdf"
+          },
+          {
+            "label": "Marine Biological Laboratory, Ernest Everett Just",
+            "url": "https://mbl.edu/about/diversity-inclusion/legacy-leadership/ernest-everett-just"
+          },
+          {
+            "label": "ASU Embryo Project, Ernest Everett Just (1883 to 1941)",
+            "url": "https://embryo.asu.edu/pages/ernest-everett-just-1883-1941"
+          }
+        ]
+      }
+    ]
+  }
+}

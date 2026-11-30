@@ -15,13 +15,18 @@
  * planning) -- these are learning flows meant to sit in the page like a
  * lesson, not something to pop in and out of.
  *
- * `?learner=<supabase user id>` is appended to the iframe src by
- * ModulePage.jsx itself (not stored here), so each module's own vault
- * submission system -- previously a random anonymous per-browser key --
- * attributes reflections in Hero's shared Make.com vault to the real
- * logged-in student instead. See each module repo's own learner-identity
- * file (patched locally, not pushed back to that repo's GitHub remote)
- * for the override logic.
+ * Saving scholar work (2026-11-30, vault Phase 1): each app's build copy
+ * includes src/soveu-vault-bridge.ts (local patch, never pushed back to the
+ * Lovable repo), which intercepts the app's Make.com webhook fetch and
+ * posts the entry to this page instead. EmbeddedActivity.jsx validates the
+ * message and saves it to the signed-in scholar's own vault_entries rows.
+ * Nothing leaves for Make.com, and no user ID goes into the iframe URL
+ * (this replaces the short-lived `?learner=` approach, reverted before it
+ * shipped).
+ *
+ * Embeds can also appear inside a standard module as an `activity` content
+ * block (ContentBlocks.jsx), which is how the Human Body course will use
+ * them: lesson copy around one or two apps.
  */
 export const CLASSROOM_MODULES = {
   'sky-ancestor-archive': { embedPath: '/classroom-modules/sky-ancestor-archive/' },

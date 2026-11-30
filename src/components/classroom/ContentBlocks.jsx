@@ -1,0 +1,536 @@
+import { Fragment, useState } from 'react'
+import { Link } from 'react-router-dom'
+
+import { useAuth } from '../../lib/AuthContext'
+import { CLASSROOM_MODULES } from '../../lib/classroomModules'
+import { blockVisibleIn } from '../../lib/learningLayer'
+import { saveVaultEntry } from '../../lib/vault'
+import EmbeddedActivity from './EmbeddedActivity'
+
+/**
+ * Flexible content blocks (2026-11-30, Hero's decision for the Human Body
+ * course and every course after it). A module's `module_content.body` holds
+ * `{ blocks: [...] }`; each block is one of the types below, and any block
+ * can carry `layer: 'foundations' | 'explorer'` to show in only one layer.
+ *
+ * Text fields support **bold** and *italic* only. They're parsed into React
+ * elements, never injected as HTML, so content can't carry scripts.
+ *
+ * Block types: meta, phase, heading, paragraph, list, callout, artifact,
+ * vocab, activity, reflection, quiz, choices, career, sources.
+ */
+
+const PHASES = {
+  engage: 'Engage',
+  explore: 'Explore',
+  explain: 'Explain',
+  express: 'Express',
+  empower: 'Empower',
+}
+
+function Inline({ text }) {
+  if (!text) return null
+  const parts = String(text).split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g)
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**')) return <strong key={i}>{part.slice(2, -2)}</strong>
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) return <em key={i}>{part.slice(1, -1)}</em>
+    return <Fragment key={i}>{part}</Fragment>
+  })
+}
+
+function Paragraphs({ text, className = '' }) {
+  return String(text || '')
+    .split(/\n{2,}/)
+    .map((p, i) => (
+      <p key={i} className={`${i > 0 ? 'mt-3' : ''} ${className}`}>
+        <Inline text={p} />
+      </p>
+    ))
+}
+
+const bodyText = 'text-base leading-relaxed text-[var(--color-titanium)] md:text-[1.05rem]'
+
+function MetaBlock({ block }) {
+  return (
+    <div className="rounded-sm border border-[var(--color-gold)]/30 bg-[var(--color-onyx-2)]/60 p-5">
+      {block.identity && (
+        <p className="font-[var(--font-display)] text-xl text-[var(--color-paper)] md:text-2xl">
+          <Inline text={block.identity} />
+        </p>
+      )}
+      <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+        {block.minutes && (
+          <div>
+            <dt className="text-xs uppercase tracking-wide text-[var(--color-gold)]/90">Time</dt>
+            <dd className="mt-1 text-[var(--color-titanium)]">{block.minutes}</dd>
+          </div>
+        )}
+        {block.realWorld && (
+          <div>
+            <dt className="text-xs uppercase tracking-wide text-[var(--color-gold)]/90">Real-world problem</dt>
+            <dd className="mt-1 text-[var(--color-titanium)]">
+              <Inline text={block.realWorld} />
+            </dd>
+          </div>
+        )}
+        {block.softSkills?.length > 0 && (
+          <div>
+            <dt className="text-xs uppercase tracking-wide text-[var(--color-gold)]/90">Skills you build</dt>
+            <dd className="mt-1 text-[var(--color-titanium)]">{block.softSkills.join(', ')}</dd>
+          </div>
+        )}
+        {block.career && (
+          <div>
+            <dt className="text-xs uppercase tracking-wide text-[var(--color-gold)]/90">Career connection</dt>
+            <dd className="mt-1 text-[var(--color-titanium)]">
+              <Inline text={block.career} />
+            </dd>
+          </div>
+        )}
+      </dl>
+    </div>
+  )
+}
+
+function PhaseBlock({ block }) {
+  return (
+    <div className="border-t border-[var(--color-gold)]/30 pt-8">
+      <p className="text-xs uppercase tracking-[0.2em] text-[var(--color-gold)]">
+        {PHASES[block.phase] || block.phase}
+        {block.minutes ? <span className="text-[var(--color-titanium)]/70"> ({block.minutes})</span> : null}
+      </p>
+      {block.title && (
+        <h2 className="mt-2 font-[var(--font-display)] text-2xl font-semibold text-[var(--color-paper)] md:text-3xl">
+          <Inline text={block.title} />
+        </h2>
+      )}
+    </div>
+  )
+}
+
+const CALLOUT_STYLES = {
+  ritual: 'border-[var(--color-gold)]/40 bg-[var(--color-onyx-2)]/70',
+  mystery: 'border-[var(--color-gold)]/50 bg-[var(--color-onyx-2)]/70',
+  remember: 'border-[var(--color-titanium)]/30 bg-[var(--color-onyx-2)]/40',
+  think: 'border-[var(--color-titanium)]/30 bg-transparent',
+  deeper: 'border-dashed border-[var(--color-gold)]/40 bg-transparent',
+}
+
+function CalloutBlock({ block }) {
+  return (
+    <aside className={`rounded-sm border p-5 ${CALLOUT_STYLES[block.variant] || CALLOUT_STYLES.remember}`}>
+      {block.title && (
+        <p className="font-[var(--font-display)] text-lg font-semibold text-[var(--color-paper)]">
+          <Inline text={block.title} />
+        </p>
+      )}
+      <div className={`${block.title ? 'mt-2' : ''} ${bodyText}`}>
+        <Paragraphs text={block.text} />
+      </div>
+      {block.items?.length > 0 && (
+        <ul className="mt-3 space-y-1.5">
+          {block.items.map((item, i) => (
+            <li key={i} className={`flex gap-3 ${bodyText}`}>
+              <span className="mt-[0.65em] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-gold)]" />
+              <span>
+                <Inline text={item} />
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </aside>
+  )
+}
+
+function ListBlock({ block }) {
+  const Tag = block.ordered ? 'ol' : 'ul'
+  return (
+    <Tag className="space-y-2">
+      {block.items.map((item, i) => (
+        <li key={i} className={`flex gap-3 ${bodyText}`}>
+          {block.ordered ? (
+            <span className="w-5 shrink-0 font-semibold text-[var(--color-gold)]">{i + 1}.</span>
+          ) : (
+            <span className="mt-[0.65em] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-gold)]" />
+          )}
+          <span>
+            <Inline text={item} />
+          </span>
+        </li>
+      ))}
+    </Tag>
+  )
+}
+
+/**
+ * An artifact with its credit. Phase 1 carries the artifact inline in the
+ * block; once the artifacts table is populated, blocks can reference one by
+ * slug and this will look it up instead.
+ */
+function ArtifactBlock({ block }) {
+  const a = block.artifact || {}
+  const credit = (a.creditLine || a.sourceUrl) && (
+    <figcaption className="mt-3 text-xs text-[var(--color-titanium)]/80">
+      {a.creditLine}
+      {a.sourceUrl && (
+        <>
+          {a.creditLine ? ' ' : ''}
+          <a href={a.sourceUrl} target="_blank" rel="noreferrer" className="text-[var(--color-gold)] hover:underline">
+            Source
+          </a>
+        </>
+      )}
+    </figcaption>
+  )
+
+  if (a.type === 'quote') {
+    return (
+      <figure className="border-l-2 border-[var(--color-gold)] py-2 pl-5">
+        {a.original && (
+          <p lang={a.lang} className="font-[var(--font-display)] text-2xl italic text-[var(--color-gold)] md:text-3xl">
+            {a.original}
+          </p>
+        )}
+        <blockquote className="mt-2 font-[var(--font-display)] text-xl text-[var(--color-paper)] md:text-2xl">
+          <Inline text={a.text} />
+        </blockquote>
+        {credit}
+      </figure>
+    )
+  }
+
+  if (a.type === 'image' && a.mediaUrl) {
+    return (
+      <figure>
+        <img src={a.mediaUrl} alt={a.altText || ''} className="w-full rounded-sm" loading="lazy" />
+        {a.title && <p className="mt-2 text-sm text-[var(--color-paper)]">{a.title}</p>}
+        {credit}
+      </figure>
+    )
+  }
+  return null
+}
+
+function VocabBlock({ block, layer }) {
+  const terms = block.terms.filter((t) => blockVisibleIn(t, layer))
+  return (
+    <dl className="grid gap-4 sm:grid-cols-2">
+      {terms.map((t) => (
+        <div key={t.term} className="rounded-sm border border-[var(--color-titanium)]/20 p-4">
+          <dt className="font-[var(--font-display)] text-lg font-semibold text-[var(--color-gold)]">{t.term}</dt>
+          <dd className={`mt-1 ${bodyText}`}>
+            <Inline text={t.meaning} />
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+function GuestNote() {
+  return (
+    <p className="mt-2 text-xs text-[var(--color-titanium)]">
+      You are previewing as a guest, so this is not kept.{' '}
+      <Link to="/signup" className="text-[var(--color-gold)] hover:underline">
+        Create an account
+      </Link>{' '}
+      to save your work to your vault.
+    </p>
+  )
+}
+
+function ReflectionBlock({ block, where }) {
+  const { user } = useAuth()
+  const [text, setText] = useState('')
+  const [status, setStatus] = useState(null) // saving | saved | error | guest
+
+  async function handleSave() {
+    if (!text.trim()) return
+    if (!user) {
+      setStatus('guest')
+      return
+    }
+    setStatus('saving')
+    const { ok } = await saveVaultEntry(
+      {
+        source_app: 'soveu-classroom',
+        module_id: null,
+        entry_type: 'reflection',
+        prompt_id: block.promptId,
+        tags: block.variant ? [block.variant] : [],
+        content: { prompt: block.prompt, response: text.trim() },
+        vault_version: '1.0',
+        client_timestamp: new Date().toISOString(),
+      },
+      where
+    )
+    setStatus(ok ? 'saved' : 'error')
+  }
+
+  const id = `reflection-${block.promptId}`
+  return (
+    <div className="rounded-sm border border-[var(--color-titanium)]/25 bg-[var(--color-onyx-2)]/40 p-5">
+      {block.variant === 'exit_ticket' && (
+        <p className="text-xs uppercase tracking-wide text-[var(--color-gold)]/90">Exit ticket</p>
+      )}
+      <label htmlFor={id} className="mt-1 block font-[var(--font-display)] text-lg text-[var(--color-paper)]">
+        <Inline text={block.prompt} />
+      </label>
+      {block.hint && (
+        <p className="mt-1 text-sm text-[var(--color-titanium)]/80">
+          <Inline text={block.hint} />
+        </p>
+      )}
+      <textarea
+        id={id}
+        value={text}
+        onChange={(e) => {
+          setText(e.target.value)
+          if (status === 'saved') setStatus(null)
+        }}
+        rows={4}
+        maxLength={4000}
+        placeholder={block.placeholder || 'Write your thinking here...'}
+        className="mt-3 w-full rounded-sm border border-[var(--color-titanium)]/30 bg-[var(--color-onyx)] p-3 text-sm text-[var(--color-paper)] placeholder:text-[var(--color-titanium)]/50 focus:border-[var(--color-gold)] focus:outline-none"
+      />
+      <div className="mt-2 flex items-center justify-between gap-3">
+        <p aria-live="polite" className="text-xs text-[var(--color-titanium)]">
+          {status === 'saved' && 'Saved to your vault.'}
+          {status === 'error' && 'That could not be saved. Please try again.'}
+        </p>
+        <button
+          type="button"
+          onClick={handleSave}
+          disabled={!text.trim() || status === 'saving'}
+          className="rounded-sm bg-[var(--color-gold)] px-4 py-2 text-sm font-medium text-[var(--color-ink-on-gold)] hover:bg-[var(--color-gold-bright)] disabled:opacity-40"
+        >
+          {status === 'saving' ? 'Saving...' : 'Save to my vault'}
+        </button>
+      </div>
+      {status === 'guest' && <GuestNote />}
+    </div>
+  )
+}
+
+function QuizBlock({ block, where, layer }) {
+  const { user } = useAuth()
+  const [chosen, setChosen] = useState({})
+  const [saveStatus, setSaveStatus] = useState(null)
+  const questions = block.questions.filter((q) => blockVisibleIn(q, layer))
+  const total = questions.length
+
+  async function choose(qi, oi) {
+    if (chosen[qi] !== undefined) return
+    const next = { ...chosen, [qi]: oi }
+    setChosen(next)
+    if (Object.keys(next).length === total) {
+      const score = questions.reduce((n, q, i) => n + (next[i] === q.answer ? 1 : 0), 0)
+      if (!user) {
+        setSaveStatus('guest')
+        return
+      }
+      const { ok } = await saveVaultEntry(
+        {
+          source_app: 'soveu-classroom',
+          module_id: null,
+          entry_type: 'quiz',
+          prompt_id: block.promptId,
+          tags: [],
+          content: {
+            score,
+            total,
+            layer,
+            answers: questions.map((q, i) => ({
+              question: q.q,
+              chosen: q.options[next[i]],
+              correct: next[i] === q.answer,
+            })),
+          },
+          vault_version: '1.0',
+          client_timestamp: new Date().toISOString(),
+        },
+        where
+      )
+      setSaveStatus(ok ? 'saved' : 'error')
+    }
+  }
+
+  const answered = Object.keys(chosen).length
+  const score = questions.reduce((n, q, i) => n + (chosen[i] === q.answer ? 1 : 0), 0)
+
+  return (
+    <div className="rounded-sm border border-[var(--color-gold)]/30 p-5">
+      {block.title && <p className="font-[var(--font-display)] text-xl text-[var(--color-paper)]">{block.title}</p>}
+      <ol className="mt-4 space-y-6">
+        {questions.map((q, qi) => (
+          <li key={qi}>
+            <p className="text-base text-[var(--color-paper)]">
+              <span className="mr-2 font-semibold text-[var(--color-gold)]">{qi + 1}.</span>
+              <Inline text={q.q} />
+            </p>
+            <div className="mt-3 grid gap-2">
+              {q.options.map((opt, oi) => {
+                const picked = chosen[qi] === oi
+                const done = chosen[qi] !== undefined
+                const right = oi === q.answer
+                const tone = !done
+                  ? 'border-[var(--color-titanium)]/30 hover:border-[var(--color-gold)]'
+                  : right
+                    ? 'border-[var(--color-gold)] text-[var(--color-paper)]'
+                    : picked
+                      ? 'border-red-400/70 text-[var(--color-titanium)]'
+                      : 'border-[var(--color-titanium)]/15 text-[var(--color-titanium)]/60'
+                return (
+                  <button
+                    key={oi}
+                    type="button"
+                    disabled={done}
+                    onClick={() => choose(qi, oi)}
+                    aria-pressed={picked}
+                    className={`rounded-sm border px-4 py-2.5 text-left text-sm text-[var(--color-titanium)] transition-colors ${tone}`}
+                  >
+                    {opt}
+                    {done && right && <span className="ml-2 text-[var(--color-gold)]">(correct)</span>}
+                  </button>
+                )
+              })}
+            </div>
+            {chosen[qi] !== undefined && q.explain && (
+              <p className="mt-2 text-sm leading-relaxed text-[var(--color-titanium)]">
+                <Inline text={q.explain} />
+              </p>
+            )}
+          </li>
+        ))}
+      </ol>
+      {answered === total && (
+        <p aria-live="polite" className="mt-5 text-sm text-[var(--color-paper)]">
+          You got {score} of {total}.{' '}
+          {saveStatus === 'saved' && <span className="text-[var(--color-titanium)]">Saved to your vault.</span>}
+          {saveStatus === 'error' && <span className="text-[var(--color-titanium)]">Your score could not be saved.</span>}
+        </p>
+      )}
+      {saveStatus === 'guest' && <GuestNote />}
+    </div>
+  )
+}
+
+function ChoicesBlock({ block }) {
+  return (
+    <div>
+      {block.title && <p className="font-[var(--font-display)] text-lg text-[var(--color-paper)]">{block.title}</p>}
+      <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+        {block.options.map((o) => (
+          <li key={o.title} className="rounded-sm border border-[var(--color-titanium)]/25 p-4">
+            <p className="font-semibold text-[var(--color-gold)]">{o.title}</p>
+            <p className={`mt-1 text-sm leading-relaxed text-[var(--color-titanium)]`}>
+              <Inline text={o.text} />
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+function CareerBlock({ block }) {
+  return (
+    <aside className="rounded-sm border border-[var(--color-gold)]/30 bg-[var(--color-onyx-2)]/60 p-5">
+      <p className="text-xs uppercase tracking-wide text-[var(--color-gold)]/90">Career spotlight</p>
+      <p className="mt-1 font-[var(--font-display)] text-xl text-[var(--color-paper)]">{block.role}</p>
+      <div className={`mt-2 ${bodyText}`}>
+        <Paragraphs text={block.text} />
+      </div>
+    </aside>
+  )
+}
+
+function SourcesBlock({ block }) {
+  return (
+    <div className="border-t border-[var(--color-titanium)]/20 pt-6">
+      <p className="text-xs uppercase tracking-wide text-[var(--color-titanium)]/80">Sources</p>
+      <ul className="mt-3 space-y-1.5 text-sm">
+        {block.items.map((s) => (
+          <li key={s.url}>
+            <a href={s.url} target="_blank" rel="noreferrer" className="text-[var(--color-titanium)] underline decoration-[var(--color-gold)]/40 hover:text-[var(--color-gold)]">
+              {s.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+function ActivityBlock({ block, where }) {
+  const entry = CLASSROOM_MODULES[block.componentKey]
+  if (!entry) return null
+  return (
+    <div>
+      {block.title && <p className="mb-3 font-[var(--font-display)] text-lg text-[var(--color-paper)]">{block.title}</p>}
+      <EmbeddedActivity
+        src={entry.embedPath}
+        title={block.title || block.componentKey}
+        componentKey={block.componentKey}
+        classSlug={where.classSlug}
+        moduleOrder={where.moduleOrder}
+        heightClass="h-[70vh]"
+      />
+    </div>
+  )
+}
+
+export default function ContentBlocks({ blocks, layer, where }) {
+  const visible = (blocks || []).filter((b) => blockVisibleIn(b, layer))
+  return (
+    <div className="space-y-8">
+      {visible.map((block, i) => {
+        const key = block.id || `${block.type}-${i}`
+        switch (block.type) {
+          case 'meta':
+            return <MetaBlock key={key} block={block} />
+          case 'phase':
+            return <PhaseBlock key={key} block={block} />
+          case 'heading':
+            return (
+              <h3 key={key} className="font-[var(--font-display)] text-xl font-semibold text-[var(--color-paper)] md:text-2xl">
+                <Inline text={block.text} />
+              </h3>
+            )
+          case 'paragraph':
+            return (
+              <div key={key} className={bodyText}>
+                <Paragraphs text={block.text} />
+              </div>
+            )
+          case 'list':
+            return <ListBlock key={key} block={block} />
+          case 'callout':
+            return <CalloutBlock key={key} block={block} />
+          case 'artifact':
+            return <ArtifactBlock key={key} block={block} />
+          case 'vocab':
+            return <VocabBlock key={key} block={block} layer={layer} />
+          case 'activity':
+            return <ActivityBlock key={key} block={block} where={where} />
+          case 'reflection':
+            return <ReflectionBlock key={key} block={block} where={where} />
+          case 'quiz':
+            // Keyed by layer too: switching layers changes the question set,
+            // so answers in progress reset rather than pointing at the wrong
+            // question.
+            return <QuizBlock key={`${key}-${layer}`} block={block} where={where} layer={layer} />
+          case 'choices':
+            return <ChoicesBlock key={key} block={block} />
+          case 'career':
+            return <CareerBlock key={key} block={block} />
+          case 'sources':
+            return <SourcesBlock key={key} block={block} />
+          default:
+            return null
+        }
+      })}
+    </div>
+  )
+}

@@ -4,8 +4,8 @@ import { Link, useParams } from 'react-router-dom'
 import { fetchClassBySlug, fetchModuleContent, fetchModules } from '../../lib/classroom'
 import { useAuth } from '../../lib/AuthContext'
 import { CLASSROOM_MODULES } from '../../lib/classroomModules'
-import { useReadingTheme } from '../../lib/readingTheme'
-import ReadingThemeToggle from '../ReadingThemeToggle'
+import EmbeddedActivity from './EmbeddedActivity'
+import ModuleReader from './ModuleReader'
 
 /**
  * A single module's "paired scene" -- deliberately minimal for `standard`
@@ -26,11 +26,16 @@ import ReadingThemeToggle from '../ReadingThemeToggle'
  * This is also where the preview/tier wall actually bites: the component
  * tries the real RLS-gated read and shows a sign-up/upgrade wall on
  * `access_denied` rather than guessing in advance.
+ *
+ * 2026-11-30: `standard` modules now render structured content blocks via
+ * ModuleReader (falling back to the old plain `body.text`), and `custom`
+ * embeds go through EmbeddedActivity, which saves the app's entries to the
+ * signed-in scholar's vault over postMessage. The `?learner=` query param
+ * is gone; no user ID goes into a URL.
  */
 export default function ModulePage() {
   const { slug, orderIndex } = useParams()
   const { user } = useAuth()
-  const { isLight, toggle } = useReadingTheme()
   const [klass, setKlass] = useState(null)
   const [modules, setModules] = useState(null)
   const [content, setContent] = useState(null)
@@ -77,9 +82,7 @@ export default function ModulePage() {
   const currentModule = modules?.find((m) => String(m.order_index) === String(orderIndex))
   const backLink = `/classroom/${slug}`
   const embed = currentModule?.content_type === 'custom' ? CLASSROOM_MODULES[currentModule.component_key] : null
-  const embedSrc = embed
-    ? `${embed.embedPath}${user?.id ? `?learner=${encodeURIComponent(user.id)}` : ''}`
-    : null
+  const where = { classSlug: slug, moduleOrder: currentModule?.order_index ?? null }
 
   if (status === 'loading' || !klass) {
     return (
@@ -152,38 +155,17 @@ export default function ModulePage() {
         // Full-width, no maximize toggle (Hero's call during planning --
         // these are learning flows to sit in the page like a lesson, not
         // games to pop in and out of, unlike Arcade's cabinet screen).
-        <div className="mt-8 h-[80vh] w-full overflow-hidden rounded-sm border border-[var(--color-gold)]/25 shadow-[0_0_70px_rgba(0,0,0,0.45)]">
-          <iframe
-            key={currentModule.component_key}
-            src={embedSrc}
+        <div className="mt-8">
+          <EmbeddedActivity
+            src={embed.embedPath}
             title={currentModule.title}
-            className="h-full w-full border-0"
+            componentKey={currentModule.component_key}
+            classSlug={where.classSlug}
+            moduleOrder={where.moduleOrder}
           />
         </div>
       ) : (
-        // Scoped light-reading mode lives here only -- this is the actual
-        // text-heavy reading surface. The embed/iframe branch above is
-        // someone else's standalone app and isn't affected by this toggle.
-        <div className={`-mx-6 px-6 bg-[var(--color-onyx)] ${isLight ? 'reading-light' : ''}`}>
-          <div className="mt-6 flex justify-end">
-            <ReadingThemeToggle isLight={isLight} onToggle={toggle} />
-          </div>
-          <div className="mt-2 rounded-sm border border-[var(--color-titanium)]/20 bg-[var(--color-onyx-2)]/50 p-6">
-            {status === 'empty' && (
-              <p className="text-sm text-[var(--color-titanium)]">
-                This module doesn't have content yet.
-              </p>
-            )}
-            {status === 'ok' && content?.body?.text && (
-              <p className="text-sm leading-relaxed text-[var(--color-paper)]">{content.body.text}</p>
-            )}
-            {status === 'ok' && content?.video_url && (
-              <p className="mt-4 text-xs text-[var(--color-titanium)]">
-                Video attached (player not built yet): {content.video_url}
-              </p>
-            )}
-          </div>
-        </div>
+        <ModuleReader body={content?.body} videoUrl={content?.video_url} where={where} empty={status === 'empty'} />
       )}
     </div>
   )

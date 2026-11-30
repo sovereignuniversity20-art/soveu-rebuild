@@ -144,6 +144,19 @@ export default function Nav() {
           Classroom
         </Link>
 
+        {/* My Vault (2026-11-30, vault Phase 1): the signed-in scholar's own
+            archive of reflections and activity entries. Signed-in only,
+            since the vault is per-account. */}
+        {!loading && user && (
+          <Link
+            to="/vault"
+            onClick={() => setOpen(false)}
+            className="rounded-sm px-2 py-2 text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]"
+          >
+            My Vault
+          </Link>
+        )}
+
         {!loading && (
           <>
             {user ? (

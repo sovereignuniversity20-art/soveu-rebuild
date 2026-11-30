@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
@@ -18,6 +19,14 @@ import ClassroomDoors from './components/classroom/ClassroomDoors'
 import ClassDetail from './components/classroom/ClassDetail'
 import ModulePage from './components/classroom/ModulePage'
 import ArcadePage from './components/arcade/ArcadePage'
+import MyVaultPage from './components/vault/MyVaultPage'
+
+// Dev-only draft previews (2026-11-30): Vite replaces import.meta.env.DEV
+// with `false` in production builds, so this lazy import and the drafts it
+// pulls in are dropped from the production bundle entirely.
+const DraftModulePreview = import.meta.env.DEV
+  ? lazy(() => import('./components/classroom/DraftModulePreview'))
+  : null
 import { AuthProvider, useAuth } from './lib/AuthContext'
 import { BlackFadeProvider } from './lib/BlackFadeContext'
 
@@ -101,6 +110,17 @@ function App() {
                 {/* Arcade (build order step 8, 2026-11-29). Fully open --
                  * no tier gate, per Hero's call during planning. */}
                 <Route path="/arcade" element={<ArcadePage />} />
+                <Route path="/vault" element={<MyVaultPage />} />
+                {DraftModulePreview && (
+                  <Route
+                    path="/preview/:draftKey"
+                    element={
+                      <Suspense fallback={null}>
+                        <DraftModulePreview />
+                      </Suspense>
+                    }
+                  />
+                )}
               </Routes>
               <Footer />
             </div>
