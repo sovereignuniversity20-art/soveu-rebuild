@@ -152,9 +152,9 @@ export default function ModulePage() {
       </h1>
 
       {embed ? (
-        // Full-width, no maximize toggle (Hero's call during planning --
-        // these are learning flows to sit in the page like a lesson, not
-        // games to pop in and out of, unlike Arcade's cabinet screen).
+        // Sits full-width in the page like a lesson, with an Arcade-style
+        // enlarge button (added 2026-11-30 at Hero's request; it replaces
+        // the earlier no-maximize planning call).
         <div className="mt-8">
           <EmbeddedActivity
             src={embed.embedPath}
