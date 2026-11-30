@@ -64,7 +64,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.85 }}
-          className="mt-10 inline-flex items-center rounded-sm bg-[var(--color-gold)] px-8 py-4 text-sm font-medium tracking-wide text-[var(--color-onyx)] transition-colors hover:bg-[var(--color-gold-bright)]"
+          className="mt-10 inline-flex items-center rounded-sm bg-[var(--color-gold)] px-8 py-4 text-sm font-medium tracking-wide text-[var(--color-ink-on-gold)] transition-colors hover:bg-[var(--color-gold-bright)]"
         >
           Begin your path
         </motion.button>

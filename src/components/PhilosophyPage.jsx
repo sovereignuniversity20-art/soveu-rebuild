@@ -1,6 +1,8 @@
 import { useRef } from 'react'
 import NetworkTexture from './NetworkTexture'
 import ParallaxArtifact from './ParallaxArtifact'
+import ReadingThemeToggle from './ReadingThemeToggle'
+import { useReadingTheme } from '../lib/readingTheme'
 import kidsTable from '../assets/philosophy/kids-table.webp'
 import cultureWoodFigures from '../assets/approaches/culture-wood-figures.webp'
 import cultureKing from '../assets/approaches/culture-king.webp'
@@ -33,6 +35,7 @@ import criticalBg from '../assets/philosophy/video/critical-bg.mp4'
  */
 export default function PhilosophyPage() {
   const missionRef = useRef(null)
+  const { isLight, toggle } = useReadingTheme()
 
   return (
     <main className="relative">
@@ -93,6 +96,24 @@ export default function PhilosophyPage() {
           sits at the section's left edge, the king illumination (Mansa
           Musa) at the right edge, same as Rosetta Stone/bronze altar-group
           in Narrative. */}
+      {/* Scoped light-reading mode (2026-11-29): wraps just the text-heavy
+          reading block below -- Mission/definitions through the mission
+          pull-quote -- not the Hero or Core Values video sections, which
+          stay in the dark cosmic treatment on purpose. See index.css's
+          `.reading-light` and claude/soveu-seo-ada-darkmode-ux-security-plan.md
+          ("Option C"). NetworkTexture is already fully var(--color-*)-driven
+          so it adapts automatically; the two ParallaxArtifact photos are
+          full-color images at low opacity and read fine against either
+          background. */}
+      {/* bg-[var(--color-onyx)] on this wrapper (not just relying on each
+          inner section's own bg) matters: `.reading-light` only overrides
+          CSS custom properties for descendants -- <body>'s own background
+          would otherwise still show through any gap, since body is an
+          ancestor of this div, not inside it. */}
+      <div className={`bg-[var(--color-onyx)] ${isLight ? 'reading-light' : ''}`}>
+      <div className="relative z-10 mx-auto flex max-w-2xl justify-end px-6 pt-10">
+        <ReadingThemeToggle isLight={isLight} onToggle={toggle} />
+      </div>
       <section
         ref={missionRef}
         className="relative overflow-hidden bg-[var(--color-onyx)] px-6 py-24"
@@ -182,6 +203,7 @@ export default function PhilosophyPage() {
           </p>
         </div>
       </section>
+      </div>
 
       {/* Core Values — 3 parallel values, not a sequence, so no numbering
           (design rule: only number real sequences). Rebuilt 2026-11-25:

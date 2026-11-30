@@ -4,6 +4,8 @@ import { Link, useParams } from 'react-router-dom'
 import { fetchClassBySlug, fetchModuleContent, fetchModules } from '../../lib/classroom'
 import { useAuth } from '../../lib/AuthContext'
 import { CLASSROOM_MODULES } from '../../lib/classroomModules'
+import { useReadingTheme } from '../../lib/readingTheme'
+import ReadingThemeToggle from '../ReadingThemeToggle'
 
 /**
  * A single module's "paired scene" -- deliberately minimal for `standard`
@@ -28,6 +30,7 @@ import { CLASSROOM_MODULES } from '../../lib/classroomModules'
 export default function ModulePage() {
   const { slug, orderIndex } = useParams()
   const { user } = useAuth()
+  const { isLight, toggle } = useReadingTheme()
   const [klass, setKlass] = useState(null)
   const [modules, setModules] = useState(null)
   const [content, setContent] = useState(null)
@@ -102,14 +105,14 @@ export default function ModulePage() {
           {user ? (
             <Link
               to="/tiers/rooted"
-              className="rounded-sm bg-[var(--color-gold)] px-5 py-3 text-sm font-medium text-[var(--color-onyx)] hover:bg-[var(--color-gold-bright)]"
+              className="rounded-sm bg-[var(--color-gold)] px-5 py-3 text-sm font-medium text-[var(--color-ink-on-gold)] hover:bg-[var(--color-gold-bright)]"
             >
               See membership tiers
             </Link>
           ) : (
             <Link
               to="/signup"
-              className="rounded-sm bg-[var(--color-gold)] px-5 py-3 text-sm font-medium text-[var(--color-onyx)] hover:bg-[var(--color-gold-bright)]"
+              className="rounded-sm bg-[var(--color-gold)] px-5 py-3 text-sm font-medium text-[var(--color-ink-on-gold)] hover:bg-[var(--color-gold-bright)]"
             >
               Create free account
             </Link>
@@ -158,20 +161,28 @@ export default function ModulePage() {
           />
         </div>
       ) : (
-        <div className="mt-8 rounded-sm border border-[var(--color-titanium)]/20 bg-[var(--color-onyx-2)]/50 p-6">
-          {status === 'empty' && (
-            <p className="text-sm text-[var(--color-titanium)]">
-              This module doesn't have content yet.
-            </p>
-          )}
-          {status === 'ok' && content?.body?.text && (
-            <p className="text-sm leading-relaxed text-[var(--color-paper)]">{content.body.text}</p>
-          )}
-          {status === 'ok' && content?.video_url && (
-            <p className="mt-4 text-xs text-[var(--color-titanium)]">
-              Video attached (player not built yet): {content.video_url}
-            </p>
-          )}
+        // Scoped light-reading mode lives here only -- this is the actual
+        // text-heavy reading surface. The embed/iframe branch above is
+        // someone else's standalone app and isn't affected by this toggle.
+        <div className={`-mx-6 px-6 bg-[var(--color-onyx)] ${isLight ? 'reading-light' : ''}`}>
+          <div className="mt-6 flex justify-end">
+            <ReadingThemeToggle isLight={isLight} onToggle={toggle} />
+          </div>
+          <div className="mt-2 rounded-sm border border-[var(--color-titanium)]/20 bg-[var(--color-onyx-2)]/50 p-6">
+            {status === 'empty' && (
+              <p className="text-sm text-[var(--color-titanium)]">
+                This module doesn't have content yet.
+              </p>
+            )}
+            {status === 'ok' && content?.body?.text && (
+              <p className="text-sm leading-relaxed text-[var(--color-paper)]">{content.body.text}</p>
+            )}
+            {status === 'ok' && content?.video_url && (
+              <p className="mt-4 text-xs text-[var(--color-titanium)]">
+                Video attached (player not built yet): {content.video_url}
+              </p>
+            )}
+          </div>
         </div>
       )}
     </div>

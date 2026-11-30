@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom'
 import { TIERS, TIER_ORDER } from '../data/tierContent'
 import { LIVE_PLAN_KEYS, startCheckout } from '../lib/checkout'
 import { useAuth } from '../lib/AuthContext'
+import { useReadingTheme } from '../lib/readingTheme'
+import ReadingThemeToggle from './ReadingThemeToggle'
 
 import originsIcon from '../assets/tier-icons/origins-icon.webp'
 import rootedIcon from '../assets/tier-icons/rooted-icon.webp'
@@ -240,6 +242,7 @@ function TierFramedPhoto({ src }) {
 export default function TierPage({ tier: tierKey }) {
   const tier = TIERS[tierKey]
   const { user } = useAuth()
+  const { isLight, toggle } = useReadingTheme()
   const [joinMessage, setJoinMessage] = useState(null)
   const [needsAuth, setNeedsAuth] = useState(false)
   const [checkoutLoading, setCheckoutLoading] = useState(false)
@@ -322,6 +325,24 @@ export default function TierPage({ tier: tierKey }) {
 
       <TierTopMedia media={TIER_MEDIA[tierKey]?.topMedia} />
 
+      {/* Scoped light-reading mode (2026-11-29): wraps the whole explainer
+          body -- sections/bullets, Investment pricing, closing CTA, the
+          other-tiers links -- not the hero or TierTopMedia's full-bleed
+          video/photo sections above, which stay dark on purpose. Gold CTA
+          buttons in here use the fixed --color-ink-on-gold text token (see
+          index.css), so they stay legible in both themes. */}
+      {/* bg-[var(--color-onyx)] here (not just on inner panels) matters:
+          `.reading-light` only overrides the CSS custom properties for
+          this element's descendants -- it does nothing for <body>'s own
+          background showing through any gaps, since body is an ancestor,
+          not a descendant. Painting the full region explicitly is what
+          actually makes the light background show up edge-to-edge. */}
+      <div className={`bg-[var(--color-onyx)] ${isLight ? 'reading-light' : ''}`}>
+      <div className="relative mx-auto max-w-3xl px-6 pt-10 md:px-0">
+        <div className="flex justify-end">
+          <ReadingThemeToggle isLight={isLight} onToggle={toggle} />
+        </div>
+      </div>
       <div className="relative mx-auto max-w-3xl space-y-16 px-6 py-16 md:px-0">
         {tier.sections.map((section) => (
           <section key={section.title}>
@@ -407,7 +428,7 @@ export default function TierPage({ tier: tierKey }) {
                     type="button"
                     disabled={checkoutLoading}
                     onClick={() => handleJoin(plan.key, plan.name)}
-                    className="mt-6 rounded-sm bg-[var(--color-gold)] px-5 py-3 text-sm font-medium text-[var(--color-onyx)] transition-colors hover:bg-[var(--color-gold-bright)] disabled:opacity-60"
+                    className="mt-6 rounded-sm bg-[var(--color-gold)] px-5 py-3 text-sm font-medium text-[var(--color-ink-on-gold)] transition-colors hover:bg-[var(--color-gold-bright)] disabled:opacity-60"
                   >
                     {checkoutLoading ? 'Redirecting...' : `Choose ${plan.name}`}
                   </button>
@@ -429,7 +450,7 @@ export default function TierPage({ tier: tierKey }) {
             (tierKey === 'origins' ? (
               <Link
                 to="/signup"
-                className="mt-6 inline-block rounded-sm bg-[var(--color-gold)] px-6 py-3 text-sm font-medium text-[var(--color-onyx)] transition-colors hover:bg-[var(--color-gold-bright)]"
+                className="mt-6 inline-block rounded-sm bg-[var(--color-gold)] px-6 py-3 text-sm font-medium text-[var(--color-ink-on-gold)] transition-colors hover:bg-[var(--color-gold-bright)]"
               >
                 {tier.closing.cta}
               </Link>
@@ -438,7 +459,7 @@ export default function TierPage({ tier: tierKey }) {
                 type="button"
                 disabled={checkoutLoading}
                 onClick={() => handleJoin(tierKey, tier.name)}
-                className="mt-6 rounded-sm bg-[var(--color-gold)] px-6 py-3 text-sm font-medium text-[var(--color-onyx)] transition-colors hover:bg-[var(--color-gold-bright)] disabled:opacity-60"
+                className="mt-6 rounded-sm bg-[var(--color-gold)] px-6 py-3 text-sm font-medium text-[var(--color-ink-on-gold)] transition-colors hover:bg-[var(--color-gold-bright)] disabled:opacity-60"
               >
                 {checkoutLoading ? 'Redirecting...' : tier.closing.cta}
               </button>
@@ -470,6 +491,7 @@ export default function TierPage({ tier: tierKey }) {
             ))}
           </div>
         </section>
+      </div>
       </div>
     </main>
   )

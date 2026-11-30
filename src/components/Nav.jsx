@@ -166,7 +166,7 @@ export default function Nav() {
                 <Link
                   to="/signup"
                   onClick={() => setOpen(false)}
-                  className="mt-1 rounded-sm bg-[var(--color-gold)] px-2 py-2 text-center font-medium text-[var(--color-onyx)] transition-colors hover:bg-[var(--color-gold-bright)]"
+                  className="mt-1 rounded-sm bg-[var(--color-gold)] px-2 py-2 text-center font-medium text-[var(--color-ink-on-gold)] transition-colors hover:bg-[var(--color-gold-bright)]"
                 >
                   Sign up
                 </Link>

@@ -112,7 +112,7 @@ export default function SignUp() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-sm bg-[var(--color-gold)] py-3 text-sm font-medium tracking-wide text-[var(--color-onyx)] transition-colors hover:bg-[var(--color-gold-bright)] disabled:opacity-50"
+          className="w-full rounded-sm bg-[var(--color-gold)] py-3 text-sm font-medium tracking-wide text-[var(--color-ink-on-gold)] transition-colors hover:bg-[var(--color-gold-bright)] disabled:opacity-50"
         >
           {submitting ? 'Creating account...' : 'Create account'}
         </button>

@@ -24,9 +24,40 @@
   --color-indigo-bright: #7478c9;
   --color-paper: #ece6d8;
 
+  /* Fixed, never swapped by .reading-light below: the dark ink color used
+     specifically for text sitting on a solid gold button/chip background
+     (bg-[var(--color-gold)]). This used to just reuse --color-onyx (same
+     hex value, coincidentally also "dark"), but reading-light inverts
+     --color-onyx to a light value for page backgrounds/text -- which broke
+     light-text-on-gold-button contrast. Decoupled 2026-11-29 so gold CTAs
+     stay legible in both themes without changing dark mode's appearance at
+     all (same #0b0b0d value as --color-onyx always was). */
+  --color-ink-on-gold: #0b0b0d;
+
   --font-display: 'Fraunces', Georgia, serif;
   --font-body: 'Space Grotesk', Helvetica, Arial, sans-serif;
   --font-impact: 'Anton', 'Arial Narrow', sans-serif;
+}
+
+/* Light reading mode (2026-11-29) -- a SCOPED, not site-wide, light theme
+   for the text-heavy portions of Philosophy, the /tiers/* explainer pages,
+   and the Classroom module reader, per Hero's approved "Option C" in
+   claude/soveu-seo-ada-darkmode-ux-security-plan.md. The cosmic hero/video/
+   door showcase sections on those same pages stay in the dark treatment on
+   purpose and are never wrapped in this class -- see each page component
+   for exactly which sections are in vs. out of scope. Applied via the
+   `reading-light` class from src/lib/readingTheme.js + ReadingThemeToggle,
+   toggled per-visitor and persisted in localStorage, not a global site
+   setting. Overriding these custom properties on a wrapping element is
+   enough -- every component already reads colors via var(--color-*), so
+   nothing else needs to change to pick up the override within this scope. */
+.reading-light {
+  --color-onyx: #f7f3ea;
+  --color-onyx-2: #efe8d8;
+  --color-paper: #241f17;
+  --color-titanium: #4a443c;
+  --color-gold: #8a6420;
+  --color-gold-bright: #6e4f16;
 }
 
 html, body, #root {
