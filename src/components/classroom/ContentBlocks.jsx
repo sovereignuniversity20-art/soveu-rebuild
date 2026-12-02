@@ -6,7 +6,7 @@ import { CLASSROOM_MODULES } from '../../lib/classroomModules'
 import { blockVisibleIn } from '../../lib/learningLayer'
 import { saveVaultEntry } from '../../lib/vault'
 import EmbeddedActivity from './EmbeddedActivity'
-import { Credit, HotspotsBlock, SystemsBlock } from './MediaBlocks'
+import { Credit, HotspotsBlock, SystemsBlock, VideoBlock } from './MediaBlocks'
 import SystemWeb from './SystemWeb'
 
 /**
@@ -594,6 +594,8 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <RevealBlock key={key} block={block} />
           case 'systems':
             return <SystemsBlock key={key} block={block} />
+          case 'video':
+            return <VideoBlock key={key} block={block} />
           case 'hotspots':
             return <HotspotsBlock key={key} block={block} />
           case 'systemweb':

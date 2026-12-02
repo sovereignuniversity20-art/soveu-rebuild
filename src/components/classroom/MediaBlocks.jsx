@@ -168,3 +168,20 @@ export function HotspotsBlock({ block }) {
     </figure>
   )
 }
+
+/** One looping clip with a caption (2026-12-02), e.g. next to a ritual. */
+export function VideoBlock({ block }) {
+  const reduced = usePrefersReducedMotion()
+  return (
+    <figure className="mx-auto max-w-sm overflow-hidden rounded-sm border border-[var(--color-titanium)]/20 bg-[#0b1020]">
+      <div className="aspect-square w-full">
+        {reduced ? (
+          <img src={block.poster} alt={block.alt || ''} className="h-full w-full object-cover" loading="lazy" />
+        ) : (
+          <LoopVideo src={block.src} poster={block.poster} />
+        )}
+      </div>
+      {block.caption && <figcaption className="p-3 text-sm text-[var(--color-titanium)]">{block.caption}</figcaption>}
+    </figure>
+  )
+}

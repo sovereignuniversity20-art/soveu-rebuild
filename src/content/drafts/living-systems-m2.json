@@ -23,6 +23,13 @@
         "text": "Sit tall. Breathe in slowly for a count of four. Breathe out for a count of four. Do it three times.\n\nNow stop paying attention to your breath. It keeps going anyway. A part of your brain called the **brainstem** keeps you breathing, even while you sleep. Today you meet the system that runs it."
       },
       {
+        "type": "video",
+        "src": "/media/human-body/systems/nervous-breathing.mp4",
+        "poster": "/media/human-body/systems/nervous-breathing.jpg",
+        "alt": "A glowing outline of a head and chest showing the brain, spinal cord, and nerves reaching the ribs.",
+        "caption": "Your nervous system tells your body when to breathe, even while you sleep."
+      },
+      {
         "type": "phase",
         "phase": "engage",
         "minutes": "5 to 10 min",
