@@ -23,7 +23,7 @@ import { fetchLatestVaultEntry, saveVaultEntry } from '../../lib/vault'
 const MEDIA = '/media/human-body/systems'
 export const ORGANS = {
   brain: { label: 'Brain', system: 'Nervous', color: '#8b7cf6', image: `${MEDIA}/brain.jpg` },
-  'spinal-cord': { label: 'Spinal Cord', system: 'Nervous', color: '#a99df8' },
+  'spinal-cord': { label: 'Spinal Cord', system: 'Nervous', color: '#a99df8', image: `${MEDIA}/spinal-cord.jpg` },
   heart: { label: 'Heart', system: 'Circulatory', color: '#e5554f', image: `${MEDIA}/heart.jpg` },
   lungs: { label: 'Lungs', system: 'Respiratory', color: '#6cc3e6', image: `${MEDIA}/lungs.jpg` },
   stomach: { label: 'Stomach', system: 'Digestive', color: '#4fb47c', image: `${MEDIA}/stomach.jpg` },
