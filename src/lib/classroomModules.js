@@ -38,4 +38,11 @@ export const CLASSROOM_MODULES = {
   'nasa-life': { embedPath: '/classroom-modules/nasa-life/' },
   'your-cosmic-sovereign-universe': { embedPath: '/classroom-modules/your-cosmic-sovereign-universe/' },
   'sovereign-paths': { embedPath: '/classroom-modules/sovereign-paths/' },
+
+  // The Living Systems of the Human Body (2026-12-01). Used as `activity`
+  // content blocks inside lessons rather than as whole-module embeds.
+  // Build copies are patched locally: basename, self-hosted fonts, brown
+  // skin by default, and a sendToVault() call when a scholar finishes.
+  'signal-explorer': { embedPath: '/classroom-modules/signal-explorer/' }, // repo: nervous-system-network
+  'brain-explorer': { embedPath: '/classroom-modules/brain-explorer/' }, // repo: mindscapes-interactive
 }
