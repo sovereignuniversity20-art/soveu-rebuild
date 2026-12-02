@@ -514,11 +514,21 @@ function ChoicesBlock({ block }) {
 
 function CareerBlock({ block }) {
   return (
-    <aside className="rounded-sm border border-[var(--color-gold)]/30 bg-[var(--color-onyx-2)]/60 p-5">
-      <p className="text-xs uppercase tracking-wide text-[var(--color-gold)]/90">Career spotlight</p>
-      <p className="mt-1 font-display text-xl text-[var(--color-paper)]">{block.role}</p>
-      <div className={`mt-2 ${bodyText}`}>
-        <Paragraphs text={block.text} />
+    <aside className="overflow-hidden rounded-sm border border-[var(--color-gold)]/30 bg-[var(--color-onyx-2)]/60">
+      {block.image && (
+        <figure className="border-b border-[var(--color-gold)]/20">
+          <img src={block.image.src} alt={block.image.alt || ''} className="w-full object-cover" loading="lazy" />
+          <div className="px-5 pb-1">
+            <Credit credit={block.image.credit} />
+          </div>
+        </figure>
+      )}
+      <div className="p-5">
+        <p className="text-xs uppercase tracking-wide text-[var(--color-gold)]/90">Career spotlight</p>
+        <p className="mt-1 font-display text-xl text-[var(--color-paper)]">{block.role}</p>
+        <div className={`mt-2 ${bodyText}`}>
+          <Paragraphs text={block.text} />
+        </div>
       </div>
     </aside>
   )
