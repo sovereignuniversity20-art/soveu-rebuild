@@ -556,7 +556,6 @@ function ActivityBlock({ block, where }) {
   if (!entry) return null
   return (
     <div>
-      {block.title && <p className="mb-3 font-display text-lg text-[var(--color-paper)]">{block.title}</p>}
       <EmbeddedActivity
         src={entry.embedPath}
         title={block.title || block.componentKey}
