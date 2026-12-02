@@ -40,6 +40,20 @@
         "text": "About 3,600 years ago in Egypt, a scribe copied a doctor’s guide to treating injuries, which came from even older texts. Today we call it the **Edwin Smith Surgical Papyrus**. It describes 48 injury cases, in order from the head down. It also holds the oldest known written word for “brain.”\n\nIn one case, a man had hurt a bone in his neck. The doctor examined him and wrote that he could not feel his arms or his legs.\n\nHere is the mystery: the injury was in his *neck*. So why did his arms and legs stop feeling?"
       },
       {
+        "type": "image",
+        "src": "/media/human-body/edwin-smith-papyrus-vi-vii.webp",
+        "alt": "Two columns of tan papyrus filled with lines of handwritten Egyptian script in black ink, with some lines in red.",
+        "caption": "This is part of the real Edwin Smith Papyrus. It is written in hieratic, a flowing, handwritten form of hieroglyphs, and it reads from right to left. These two columns describe injuries to the face. The neck case comes three columns later.",
+        "credit": {
+          "text": "Edwin Smith Papyrus, columns VI and VII, photo via",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edwin_Smith_Papyrus_v2.jpg",
+          "sourceLabel": "Wikimedia Commons",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "licenseLabel": "public domain",
+          "adapted": "Scan cleaned up by Jeff Dahl."
+        }
+      },
+      {
         "type": "reflection",
         "promptId": "hb-m2-hypothesis",
         "prompt": "Make your best guess. Why would a neck injury change how the arms and legs feel?",
