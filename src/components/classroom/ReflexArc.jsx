@@ -76,26 +76,26 @@ export default function ReflexArc({ block }) {
           {/* Brain and spinal cord */}
           <g>
             <path
-              d="M478 56c-6-22 14-38 34-34 8-14 34-16 44-2 20-4 36 12 30 30 12 10 6 32-12 32-6 12-26 16-38 8-12 10-34 8-40-6-16 2-26-14-18-28z"
+              d="M486 58c-8-22 12-40 34-36 10-14 36-14 46 2 20-2 34 16 26 32 12 12 2 34-16 32-8 12-28 14-38 4-14 10-36 6-40-8-16 0-24-14-12-26z"
               fill="#efe3f8"
               stroke={BRAIN}
               strokeWidth="2"
             />
-            <path d="M500 50c10 4 18-4 26 2M532 40c8 8 20 2 28 10M506 72c12-6 22 4 32-2M548 70c8 4 16-2 22 4" fill="none" stroke={BRAIN} strokeWidth="1.5" opacity="0.6" />
-            <rect x="507" y="84" width="26" height="272" rx="13" fill="#f6ecd6" stroke="#b9975b" strokeWidth="2" />
-            {/* gray matter where the reflex turns around */}
-            <path d="M512 246c6-6 10-2 8 4 2-6 8-6 8 0 0 6-6 6-8 2-2 4-8 4-8-6z" fill="#c9b48a" />
-            <text x="546" y="214" fontSize="15" fill="#5a4a33" fontFamily="inherit">Spinal cord</text>
-            <text x="596" y="34" fontSize="15" fill={BRAIN} textAnchor="end" fontFamily="inherit">Brain</text>
+            <path d="M504 50c10 4 18-4 26 2M538 38c8 8 20 2 28 10M510 74c12-6 22 4 32-2M552 70c8 4 16-2 22 4" fill="none" stroke={BRAIN} strokeWidth="1.5" opacity="0.6" />
+            <rect x="520" y="92" width="26" height="270" rx="13" fill="#f6ecd6" stroke="#b9975b" strokeWidth="2" />
+            <path d="M525 250c6-6 10-2 8 4 2-6 8-6 8 0 0 6-6 6-8 2-2 4-8 4-8-6z" fill="#c9b48a" />
+            <text x="556" y="204" fontSize="15" fill="#5a4a33" fontFamily="inherit">Spinal</text>
+            <text x="556" y="222" fontSize="15" fill="#5a4a33" fontFamily="inherit">cord</text>
+            <text x="470" y="44" fontSize="15" fill={BRAIN} textAnchor="end" fontFamily="inherit">Brain</text>
           </g>
 
-          {/* The pan */}
+          {/* The hot pan (handle to the left, out from under the arm) */}
           <g>
-            <rect x="48" y="320" width="158" height="18" rx="5" fill="#2f2f2f" />
-            <path d="M206 329 L282 322" stroke="#2f2f2f" strokeWidth="9" strokeLinecap="round" />
-            {[78, 118, 158].map((x) => (
-              <path key={x} d={`M${x} 312c-8-8 8-14 0-22s8-14 0-22`} fill="none" stroke="#e4572e" strokeWidth="3" strokeLinecap="round">
-                {animate && <animate attributeName="opacity" values="0.25;0.9;0.25" dur="1.4s" repeatCount="indefinite" begin={`${(x - 78) / 160}s`} />}
+            <rect x="66" y="334" width="170" height="16" rx="5" fill="#2f2f2f" />
+            <path d="M66 342 L14 336" stroke="#2f2f2f" strokeWidth="9" strokeLinecap="round" />
+            {[78, 96].map((x, i) => (
+              <path key={x} d={`M${x} 326c-7-7 7-12 0-19s7-12 0-19`} fill="none" stroke="#e4572e" strokeWidth="3" strokeLinecap="round">
+                {animate && <animate attributeName="opacity" values="0.25;0.9;0.25" dur="1.4s" repeatCount="indefinite" begin={`${i * 0.4}s`} />}
               </path>
             ))}
           </g>
@@ -108,22 +108,27 @@ export default function ReflexArc({ block }) {
                 type="rotate"
                 dur={LOOP}
                 repeatCount="indefinite"
-                values="0 486 250;0 486 250;-10 486 250;-10 486 250;0 486 250"
+                values="0 516 246;0 516 246;-11 516 246;-11 516 246;0 516 246"
                 keyTimes="0;0.47;0.55;0.88;1"
               />
             )}
-            <path d="M486 250 L320 262" stroke={SKIN} strokeWidth="46" strokeLinecap="round" />
-            <path d="M322 262 L172 280" stroke={SKIN} strokeWidth="36" strokeLinecap="round" />
-            <ellipse cx="132" cy="288" rx="44" ry="20" fill={SKIN} />
-            <ellipse cx="150" cy="270" rx="16" ry="9" fill={SKIN} transform="rotate(-25 150 270)" />
-            <path d="M486 250 L320 262 M322 262 L172 280" stroke={SKIN_DARK} strokeWidth="1" opacity="0.25" />
+            {/* upper arm and forearm */}
+            <path d="M512 246 L360 268" stroke={SKIN} strokeWidth="44" strokeLinecap="round" />
+            <path d="M362 268 L204 304" stroke={SKIN} strokeWidth="34" strokeLinecap="round" />
+            {/* hand: palm, four fingers resting on the pan, thumb */}
+            <path d="M212 292 C 196 290, 170 296, 150 306 C 136 314, 132 326, 150 330 L 196 326 C 214 322, 222 304, 212 292 Z" fill={SKIN} />
+            {[[150, 326, 112, 332], [152, 320, 110, 322], [154, 313, 114, 312], [158, 307, 122, 302]].map(([x1, y1, x2, y2]) => (
+              <path key={`${x1}-${y1}`} d={`M${x1} ${y1} L${x2} ${y2}`} stroke={SKIN} strokeWidth="10" strokeLinecap="round" />
+            ))}
+            <path d="M196 296 L176 280" stroke={SKIN} strokeWidth="11" strokeLinecap="round" />
+            <path d="M512 246 L360 268 L204 304" fill="none" stroke={SKIN_DARK} strokeWidth="1" opacity="0.25" />
             {/* biceps: the muscle that pulls the hand away */}
-            <ellipse cx="404" cy="240" rx="50" ry="14" fill="#b5654a" opacity="0.9" />
+            <ellipse cx="440" cy="240" rx="52" ry="13" fill="#b5654a" opacity="0.9" />
 
-            <path id="reflex-sense" d="M96 294 C 200 300, 320 284, 470 268 L 516 262" fill="none" stroke={SENSE} strokeWidth="4" strokeLinecap="round" opacity={lit} />
-            <path id="reflex-motor" d="M524 250 L 486 246 C 460 244, 440 240, 412 238" fill="none" stroke={MOTOR} strokeWidth="4" strokeLinecap="round" opacity={lit} />
+            <path id="reflex-sense" d="M116 326 C 200 326, 300 296, 380 282 C 440 272, 490 262, 532 258" fill="none" stroke={SENSE} strokeWidth="4" strokeLinecap="round" opacity={lit} />
+            <path id="reflex-motor" d="M534 244 L 500 238 C 476 236, 456 236, 432 238" fill="none" stroke={MOTOR} strokeWidth="4" strokeLinecap="round" opacity={lit} />
           </g>
-          <path id="reflex-brain" d="M520 252 L 520 92" fill="none" stroke={BRAIN} strokeWidth="4" strokeLinecap="round" strokeDasharray="2 8" opacity={lit} />
+          <path id="reflex-brain" d="M533 256 L 533 100" fill="none" stroke={BRAIN} strokeWidth="4" strokeLinecap="round" strokeDasharray="2 8" opacity={lit} />
 
           {animate && (
             <>
@@ -134,16 +139,16 @@ export default function ReflexArc({ block }) {
           )}
 
           {/* "Ouch!" arrives last */}
-          <text x="600" y="104" textAnchor="end" fontSize="22" fontWeight="700" fill={BRAIN} fontFamily="inherit" opacity={animate ? 0 : 1}>
+          <text x="470" y="92" textAnchor="end" fontSize="24" fontWeight="700" fill={BRAIN} fontFamily="inherit" opacity={animate ? 0 : 1}>
             “Ouch!”
             {animate && <animate attributeName="opacity" dur={LOOP} repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.72;0.75;0.94;1" />}
           </text>
 
-          <Marker n="1" x={92} y={252} color="#e4572e" />
-          <Marker n="2" x={268} y={318} color={SENSE} />
-          <Marker n="3" x={570} y={250} color={MOTOR} />
-          <Marker n="4" x={404} y={204} color={MOTOR} />
-          <Marker n="5" x={470} y={130} color={BRAIN} />
+          <Marker n="1" x={124} y={270} color="#e4572e" />
+          <Marker n="2" x={300} y={336} color={SENSE} />
+          <Marker n="3" x={584} y={256} color={MOTOR} />
+          <Marker n="4" x={440} y={204} color={MOTOR} />
+          <Marker n="5" x={500} y={150} color={BRAIN} />
         </svg>
         {animate && <MotionToggle paused={paused} onToggle={toggle} />}
       </div>

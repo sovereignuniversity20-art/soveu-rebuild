@@ -17,6 +17,19 @@
         "career": "Neurosurgeon, featuring Dr. Alexa Canady"
       },
       {
+        "type": "image",
+        "src": "/media/human-body/neurosurgery-walter-reed-2026.webp",
+        "alt": "A surgeon in blue scrubs works beneath a large surgical microscope during brain surgery, holding fine instruments, while a teammate’s gloved hand rinses the area with a syringe.",
+        "caption": "A neurosurgery team at Walter Reed National Military Medical Center removes a brain tumor in 2026, working through a surgical microscope.",
+        "credit": {
+          "text": "Photo by Ricardo Reyes-Guevara, Walter Reed National Military Medical Center, via",
+          "sourceUrl": "https://www.dvidshub.net/image/9552684",
+          "sourceLabel": "DVIDS",
+          "licenseUrl": "https://www.dvidshub.net/about/copyright",
+          "licenseLabel": "public domain"
+        }
+      },
+      {
         "type": "callout",
         "variant": "ritual",
         "title": "Opening breath",
@@ -136,6 +149,23 @@
         ]
       },
       {
+        "type": "image",
+        "src": "/media/human-body/warrior-games-2026-starting-blocks.webp",
+        "alt": "Two sprinters set up in their starting blocks on a red track before a 100-meter race, with other athletes, including a wheelchair racer, waiting behind them.",
+        "caption": "Sprinters get ready in their starting blocks at the 2026 Warrior Games in San Antonio, Texas, where wounded, ill, and injured service members and veterans compete in adaptive sports.",
+        "credit": {
+          "text": "U.S. Army Reserve photo by Spc. Uriel Delgado, via",
+          "sourceUrl": "https://www.dvidshub.net/image/9758177",
+          "sourceLabel": "DVIDS",
+          "licenseUrl": "https://www.dvidshub.net/about/copyright",
+          "licenseLabel": "public domain"
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "A sprinter’s start works like your ruler catch. The sound of the starting gun travels from the ears to the brain, the brain decides to go, and the message races down the spinal cord to the leg muscles. That is a **reaction**, not a reflex, because the brain has to decide.\n\nIn big races, a runner who moves less than 0.1 seconds after the gun is called for a false start, because officials judge that no one can hear the gun and react that fast. How does your ruler time compare?"
+      },
+      {
         "type": "callout",
         "variant": "deeper",
         "layer": "explorer",
@@ -243,6 +273,21 @@
       {
         "type": "paragraph",
         "text": "If you touch a hot pan, your hand jumps back on its own. The message from your skin races to your **spinal cord**, and your spinal cord sends a message straight back to your arm muscles. Your hand often moves before your brain even notices the pain. This fast, automatic response is called a **reflex**, and it protects you."
+      },
+      {
+        "type": "reflexarc",
+        "title": "How a reflex works",
+        "alt": "Animated diagram: a brown-skinned hand touches a hot pan. A message travels along a nerve to the spinal cord and straight back to the arm muscle, the hand pulls away, and only after that does a message reach the brain.",
+        "steps": [
+          "Your skin senses the heat.",
+          "A message races along a nerve to your spinal cord.",
+          "Your spinal cord sends a message straight back to your arm muscle.",
+          "The muscle pulls your hand away.",
+          "A moment later, a message reaches your brain, and you feel “Ouch!”"
+        ],
+        "credit": {
+          "text": "Diagram by SoveU."
+        }
       },
       {
         "type": "vocab",
@@ -668,6 +713,14 @@
           {
             "label": "Saxon Academy of Sciences in Leipzig, Papyrus Edwin Smith (acquisition history)",
             "url": "https://sae.saw-leipzig.de/en/documents/papyrus-edwin-smith"
+          },
+          {
+            "label": "Cosmos Magazine, Jumping the gun: when is fast off the blocks too fast?",
+            "url": "https://cosmosmagazine.com/weekly-edition/jumping-the-gun-when-is-fast-off-the-blocks-too-fast"
+          },
+          {
+            "label": "Wikipedia, False start (World Athletics 0.1-second rule)",
+            "url": "https://en.wikipedia.org/wiki/False_start"
           }
         ]
       }
