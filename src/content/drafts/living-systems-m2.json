@@ -145,6 +145,33 @@
         "text": "In Yorùbá communities of southwest Nigeria, drummers play the **dùndún**, a talking drum shaped like an hourglass. Yorùbá is a tonal language: the rise and fall of the voice changes what a word means. By squeezing the drum’s cords, a drummer changes its pitch to match those tones, so the drum can carry words.\n\nYour body sends messages too, in its own code. Nerve cells pass tiny electrical signals from one cell to the next, all the way from your brain to your toes. The fastest nerve signals travel over 250 miles per hour."
       },
       {
+        "type": "image",
+        "src": "/media/human-body/yoruba-talking-drums.webp",
+        "alt": "Two talking drums, one large and one small, wrapped in pale cords that run from one drumhead to the other. They hang by padded orange straps, with curved drumsticks resting above them.",
+        "caption": "Two talking drums from western Nigeria, resting with their sticks and straps. The cords that run from end to end connect the two drumheads. Squeezing them tightens the heads and raises the pitch.",
+        "credit": {
+          "text": "Photo by Bamidele S. Ajayi, via",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Talking_drum_from_western_part_of_Nigeria,_West_Africa.jpg",
+          "sourceLabel": "Wikimedia Commons",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "licenseLabel": "CC BY-SA 4.0"
+        }
+      },
+      {
+        "type": "image",
+        "panel": true,
+        "src": "/media/human-body/dundun-speech-and-drum.webp",
+        "alt": "Two speech bubbles. Top: a Yorùbá sentence with a red line moving between high, middle, and low tone levels. Bottom: a photo of a dùndún drum beside a sound wave of the same sentence played on the drum, with a red pitch line.",
+        "caption": "Top: a Yorùbá sentence. The red line shows its tones moving between high (H), middle (M), and low (L). Bottom: the same sentence played on a dùndún. The drum’s pitch, the red line, follows the same general pattern.",
+        "credit": {
+          "text": "Figure from Fink, Durojaye, Roeske, Wald-Fuhrmann, and Larrouy-Maestri (2022), photo by Cecilia Durojaye,",
+          "sourceUrl": "https://kids.frontiersin.org/articles/10.3389/frym.2022.755390",
+          "sourceLabel": "Frontiers for Young Minds",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "licenseLabel": "CC BY 4.0"
+        }
+      },
+      {
         "type": "hotspots",
         "prompt": "This view shows the inside of the brain, as if it were sliced down the middle. Tap each gold dot, and look for a clue to the doctor’s mystery.",
         "image": {
@@ -621,6 +648,10 @@
           {
             "label": "University of Manchester (Gough), Peripheral Nerve: Structure",
             "url": "https://personalpages.manchester.ac.uk/staff/j.gough/lectures/te/nerve/page4.html"
+          },
+          {
+            "label": "Fink et al., The Dùndún Drum Helps Us Understand How We Process Speech and Music, Frontiers for Young Minds (2022)",
+            "url": "https://kids.frontiersin.org/articles/10.3389/frym.2022.755390"
           }
         ]
       }
