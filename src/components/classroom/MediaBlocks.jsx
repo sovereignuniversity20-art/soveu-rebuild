@@ -13,7 +13,7 @@ import { useEffect, useRef, useState } from 'react'
  * - `Credit`: the credit line under an image, with the source and license
  *   linked (Servier Medical Art requires CC BY 4.0 attribution).
  */
-function usePrefersReducedMotion() {
+export function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(false)
   useEffect(() => {
     const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)')
@@ -53,18 +53,44 @@ export function Credit({ credit }) {
 }
 
 /**
+ * Small pause/play button for anything that moves on its own (2026-12-02).
+ * WCAG 2.2.2: looping motion that starts automatically needs a way to stop
+ * it. Sits in the corner of the media it controls.
+ */
+export function MotionToggle({ paused, onToggle, className = '' }) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={paused ? 'Play animation' : 'Pause animation'}
+      title={paused ? 'Play' : 'Pause'}
+      className={`absolute bottom-2 right-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white/90 backdrop-blur-sm transition-colors hover:bg-black/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-gold)] ${className}`}
+    >
+      {paused ? (
+        <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="currentColor" /></svg>
+      ) : (
+        <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" aria-hidden="true"><path d="M5 4h3.5v12H5zM11.5 4H15v12h-3.5z" fill="currentColor" /></svg>
+      )}
+    </button>
+  )
+}
+
+/**
  * Plays only while on screen: lessons hide the steps a scholar isn't on,
  * and phones skip autoplay for videos they can't see, so play/pause is
- * driven by visibility instead of the autoplay attribute alone.
+ * driven by visibility instead of the autoplay attribute alone. A scholar
+ * who pauses it keeps it paused.
  */
 function LoopVideo({ src, poster }) {
   const ref = useRef(null)
+  const userPaused = useRef(false)
+  const [paused, setPaused] = useState(false)
   useEffect(() => {
     const v = ref.current
     if (!v || !('IntersectionObserver' in window)) return
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) v.play().catch(() => {})
+        if (entry.isIntersecting && !userPaused.current) v.play().catch(() => {})
         else v.pause()
       },
       { threshold: 0.25 }
@@ -72,18 +98,57 @@ function LoopVideo({ src, poster }) {
     io.observe(v)
     return () => io.disconnect()
   }, [])
+  function toggle() {
+    const v = ref.current
+    if (!v) return
+    userPaused.current = !userPaused.current
+    setPaused(userPaused.current)
+    if (userPaused.current) v.pause()
+    else v.play().catch(() => {})
+  }
   return (
-    <video
-      ref={ref}
-      src={src}
-      poster={poster}
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      aria-hidden="true"
-      className="h-full w-full object-cover"
-    />
+    <div className="relative h-full w-full">
+      <video
+        ref={ref}
+        src={src}
+        poster={poster}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+        className="h-full w-full object-cover"
+      />
+      <MotionToggle paused={paused} onToggle={toggle} />
+    </div>
+  )
+}
+
+/**
+ * A line-art figure with an animated glow layer (2026-12-02): the glow is
+ * revealed by a band that sweeps from the brain down the nerves. Hidden for
+ * reduced motion; pausable.
+ */
+export function GlowFigure({ block }) {
+  const reduced = usePrefersReducedMotion()
+  const [paused, setPaused] = useState(false)
+  return (
+    <div className="relative">
+      <img src={block.src} alt={block.alt || ''} className="w-full" loading="lazy" />
+      {!reduced && (
+        <>
+          <img
+            src={block.glow}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="nerve-signal pointer-events-none absolute inset-0 h-full w-full"
+            style={paused ? { animationPlayState: 'paused' } : undefined}
+          />
+          <MotionToggle paused={paused} onToggle={() => setPaused((p) => !p)} />
+        </>
+      )}
+    </div>
   )
 }
 

@@ -37,7 +37,7 @@
       },
       {
         "type": "paragraph",
-        "text": "About 3,600 years ago in Ancient Kemet (modern-day Egypt), a scribe copied a doctor’s guide to treating injuries, which came from even older texts. This **Surgical Papyrus** describes 48 injury cases, in order from the head down. It also holds the oldest known written word for “brain.”\n\nIn one case, a man had hurt a bone in his neck. The doctor examined him and wrote that he could not feel his arms or his legs.\n\nHere is the mystery: the injury was in his *neck*. So why did his arms and legs stop feeling?"
+        "text": "About 3,600 years ago in Ancient Kemet (modern-day Egypt), a scribe copied a doctor’s guide to treating injuries, which came from even older texts. This **Surgical Papyrus** describes 48 injury cases, in order from the head down. It also holds the oldest known written word for “brain.”\n\nThis is the oldest known surgical text in the world, and it was written in Africa. Kemetic doctors worked like scientists. For each case, they examined the patient, named the injury, judged whether they could treat it, and chose a treatment. They were also the first people known to write about the brain’s protective coverings and the fluid around the brain.\n\nIn one case, a man had hurt a bone in his neck. The doctor examined him and wrote that he could not feel his arms or his legs.\n\nHere is the mystery: the injury was in his *neck*. So why did his arms and legs stop feeling?"
       },
       {
         "type": "image",
@@ -52,6 +52,13 @@
           "licenseLabel": "public domain",
           "adapted": "Scan cleaned up by Jeff Dahl."
         }
+      },
+      {
+        "type": "callout",
+        "variant": "think",
+        "layer": "explorer",
+        "title": "Think about it: who gets the credit?",
+        "text": "Museums list this scroll as the “Edwin Smith Papyrus,” after an American antiquities dealer who bought it in Luxor in 1862. He could not read it. The knowledge in it belongs to the Kemetic doctors who wrote it. Who should be remembered when we name a discovery?"
       },
       {
         "type": "reflection",
@@ -653,6 +660,14 @@
           {
             "label": "Fink et al., The Dùndún Drum Helps Us Understand How We Process Speech and Music, Frontiers for Young Minds (2022)",
             "url": "https://kids.frontiersin.org/articles/10.3389/frym.2022.755390"
+          },
+          {
+            "label": "University at Buffalo, History of Communication Disorders: Edwin Smith Papyrus, 1700 BC (how each case is organized)",
+            "url": "https://ubwp.buffalo.edu/history-of-cds/?p=370"
+          },
+          {
+            "label": "Saxon Academy of Sciences in Leipzig, Papyrus Edwin Smith (acquisition history)",
+            "url": "https://sae.saw-leipzig.de/en/documents/papyrus-edwin-smith"
           }
         ]
       }
