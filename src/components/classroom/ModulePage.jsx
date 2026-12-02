@@ -5,6 +5,7 @@ import { fetchClassBySlug, fetchModuleContent, fetchModules } from '../../lib/cl
 import { useAuth } from '../../lib/AuthContext'
 import { CLASSROOM_MODULES } from '../../lib/classroomModules'
 import EmbeddedActivity from './EmbeddedActivity'
+import ModuleNav from './ModuleNav'
 import ModuleReader from './ModuleReader'
 
 /**
@@ -43,6 +44,7 @@ export default function ModulePage() {
 
   useEffect(() => {
     let active = true
+    window.scrollTo(0, 0)
     setStatus('loading')
     setContent(null)
 
@@ -127,6 +129,9 @@ export default function ModulePage() {
             Back to class
           </Link>
         </div>
+        <div className="text-left">
+          <ModuleNav slug={slug} modules={modules} currentModule={currentModule} />
+        </div>
       </div>
     )
   }
@@ -150,6 +155,7 @@ export default function ModulePage() {
       <h1 className="mt-4 text-2xl text-[var(--color-paper)] md:text-3xl" style={{ fontFamily: 'var(--font-impact)' }}>
         {currentModule?.title || 'Module'}
       </h1>
+      <ModuleNav slug={slug} modules={modules} currentModule={currentModule} compact />
 
       {embed ? (
         // Sits full-width in the page like a lesson, with an Arcade-style
@@ -167,6 +173,8 @@ export default function ModulePage() {
       ) : (
         <ModuleReader body={content?.body} videoUrl={content?.video_url} where={where} empty={status === 'empty'} />
       )}
+
+      <ModuleNav slug={slug} modules={modules} currentModule={currentModule} />
     </div>
   )
 }
