@@ -271,7 +271,19 @@
       {
         "type": "career",
         "role": "Physiologist",
-        "text": "A **physiologist** is a scientist who studies how living bodies work, from single cells to whole systems. Physiologists work in labs, hospitals, universities, and sports science.\n\n**Dr. Ernest Everett Just** (1883 to 1941) was a Black biologist who taught physiology at Howard University and did his research at the Marine Biological Laboratory in Woods Hole, Massachusetts. He believed in studying whole, living cells in natural conditions, not only pieces taken apart. After studying the details, he wrote, we return to “the whole pattern woven out of these.” In 1915 he became the first person to receive the NAACP's Spingarn Medal."
+        "text": "A **physiologist** is a scientist who studies how living bodies work, from single cells to whole systems. Physiologists work in labs, hospitals, universities, and sports science.\n\n**Dr. Ernest Everett Just** (1883 to 1941) was a Black biologist who taught physiology at Howard University and did his research at the Marine Biological Laboratory in Woods Hole, Massachusetts. He believed in studying whole, living cells in natural conditions, not only pieces taken apart. After studying the details, he wrote, we return to “the whole pattern woven out of these.” In 1915 he became the first person to receive the NAACP's Spingarn Medal.",
+        "image": {
+          "src": "/media/human-body/just-1925-microscope.jpg",
+          "alt": "Black-and-white photo of Dr. Ernest Everett Just in a white shirt and tie, seated at a lab bench beside a microscope, with shelves of glass bottles behind him.",
+          "credit": {
+            "text": "Ernest Everett Just at his microscope, 1925.",
+            "sourceUrl": "https://hdl.handle.net/1912/16272",
+            "sourceLabel": "Marine Biological Laboratory Archives",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "licenseLabel": "licensed under CC BY 4.0",
+            "adapted": "Cropped from the original."
+          }
+        }
       },
       {
         "type": "phase",
