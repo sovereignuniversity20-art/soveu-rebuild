@@ -6,6 +6,11 @@
   "body": {
     "blocks": [
       {
+        "type": "image",
+        "src": "/media/human-body/body-systems-glow.jpg",
+        "alt": "A glowing outline of a young person in profile, with the brain, spinal cord, lungs, and digestive organs lit up inside."
+      },
+      {
         "type": "meta",
         "identity": "Today you think like a **physiologist**: a scientist who studies how a living body works as a whole.",
         "minutes": "About 45 minutes. Explorer adds 15 to 20.",
@@ -72,13 +77,47 @@
         "text": "Your body is made of many **body systems**, and each one has a job. Here is the big idea of this whole course: **no part of your body works alone.** Your brain, heart, lungs, stomach, and skin are always sending messages and sharing what they need."
       },
       {
-        "type": "list",
+        "type": "systems",
         "items": [
-          "**Nervous system** (brain, spinal cord, nerves): helps you think, feel, remember, and send messages.",
-          "**Circulatory system** (heart, blood, blood vessels): moves blood that carries oxygen and energy from food to every part of you.",
-          "**Respiratory system** (nose, airways, lungs): brings oxygen in and lets carbon dioxide out.",
-          "**Digestive system** (mouth, stomach, intestines): breaks food down so your body can use it.",
-          "**Integumentary system**, your skin system (skin, hair, nails): protects you and helps you sense the world."
+          {
+            "organ": "Brain",
+            "name": "Nervous system",
+            "parts": "Brain, spinal cord, nerves",
+            "job": "Helps you think, feel, remember, and send messages.",
+            "video": "/media/human-body/systems/brain.mp4",
+            "poster": "/media/human-body/systems/brain.jpg"
+          },
+          {
+            "organ": "Heart",
+            "name": "Circulatory system",
+            "parts": "Heart, blood, blood vessels",
+            "job": "Moves blood that carries oxygen and energy from food to every part of you.",
+            "video": "/media/human-body/systems/heart.mp4",
+            "poster": "/media/human-body/systems/heart.jpg"
+          },
+          {
+            "organ": "Lungs",
+            "name": "Respiratory system",
+            "parts": "Nose, airways, lungs",
+            "job": "Brings oxygen in and lets carbon dioxide out.",
+            "video": "/media/human-body/systems/lungs.mp4",
+            "poster": "/media/human-body/systems/lungs.jpg"
+          },
+          {
+            "organ": "Stomach",
+            "name": "Digestive system",
+            "parts": "Mouth, stomach, intestines",
+            "job": "Breaks food down so your body can use it.",
+            "video": "/media/human-body/systems/stomach.mp4",
+            "poster": "/media/human-body/systems/stomach.jpg"
+          },
+          {
+            "organ": "Skin",
+            "name": "Integumentary system",
+            "parts": "Skin, hair, nails",
+            "job": "Your skin system. It protects you and helps you sense the world.",
+            "color": "#5a4220"
+          }
         ]
       },
       {
@@ -90,26 +129,25 @@
         "text": "This is the first page of a web you will keep growing all course long."
       },
       {
-        "type": "list",
-        "ordered": true,
-        "items": [
-          "Draw five circles on paper. Label them Brain, Heart, Lungs, Stomach, and Skin.",
-          "Draw a line between two circles that help each other.",
-          "On each line, write how they help. For example: *The lungs bring in oxygen, and the heart pumps it to the brain.*",
-          "Try to give every circle at least two lines."
+        "type": "systemweb",
+        "promptId": "system-web",
+        "nodes": [
+          "brain",
+          "heart",
+          "lungs",
+          "stomach",
+          "skin"
         ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Prefer paper? Draw five circles labeled Brain, Heart, Lungs, Stomach, and Skin, and connect them the same way."
       },
       {
         "type": "callout",
         "variant": "remember",
         "title": "Sankofa",
         "text": "**Sankofa** is an Adinkra symbol of the Akan people of Ghana. It means “go back and get it”: learn from the past to build the future. In every module you will go back to your System Web and add what you learned. Keep it somewhere safe."
-      },
-      {
-        "type": "reflection",
-        "promptId": "hb-m1-system-web",
-        "prompt": "Write two connections from your System Web.",
-        "placeholder": "The ___ helps the ___ by ___."
       },
       {
         "type": "phase",
@@ -164,11 +202,10 @@
         ]
       },
       {
-        "type": "heading",
-        "text": "Solving the case"
-      },
-      {
-        "type": "paragraph",
+        "type": "reveal",
+        "title": "Solving the case",
+        "prompt": "Look back at your hypothesis first. Then see how the case was solved.",
+        "buttonLabel": "Show how the case was solved",
         "text": "Back to the mystery. When cold germs get into your nose, your **immune system**, your body's defense team, fights them. Immune cells send chemical messages through your body. When those messages reach your brain, your brain raises your temperature into a **fever** and makes you feel tired and less hungry.\n\nThat tiredness is not your body failing. It is your body working as a team. Resting saves energy for the fight, and a fever helps your body fight the infection. One problem in one place, and the whole system responds."
       },
       {
@@ -236,8 +273,9 @@
         "text": "A **physiologist** is a scientist who studies how living bodies work, from single cells to whole systems. Physiologists work in labs, hospitals, universities, and sports science.\n\n**Dr. Ernest Everett Just** (1883 to 1941) was a Black biologist who taught physiology at Howard University and did his research at the Marine Biological Laboratory in Woods Hole, Massachusetts. He believed in studying whole, living cells in natural conditions, not only pieces taken apart. After studying the details, he wrote, we return to “the whole pattern woven out of these.” In 1915 he became the first person to receive the NAACP's Spingarn Medal."
       },
       {
-        "type": "heading",
-        "text": "Check your thinking"
+        "type": "phase",
+        "phase": "check",
+        "title": "Check your thinking"
       },
       {
         "type": "quiz",

@@ -6,6 +6,8 @@ import { CLASSROOM_MODULES } from '../../lib/classroomModules'
 import { blockVisibleIn } from '../../lib/learningLayer'
 import { saveVaultEntry } from '../../lib/vault'
 import EmbeddedActivity from './EmbeddedActivity'
+import { Credit, HotspotsBlock, SystemsBlock } from './MediaBlocks'
+import SystemWeb from './SystemWeb'
 
 /**
  * Flexible content blocks (2026-11-30, Hero's decision for the Human Body
@@ -20,12 +22,13 @@ import EmbeddedActivity from './EmbeddedActivity'
  * vocab, activity, reflection, quiz, choices, career, sources.
  */
 
-const PHASES = {
+export const PHASES = {
   engage: 'Engage',
   explore: 'Explore',
   explain: 'Explain',
   express: 'Express',
   empower: 'Empower',
+  check: 'Check',
 }
 
 function Inline({ text }) {
@@ -212,19 +215,94 @@ function ArtifactBlock({ block }) {
   return null
 }
 
+/**
+ * Vocabulary as flip cards (2026-12-01). Front: the word. Back: what it
+ * means. Each card is one button, so it works by tap, click, or keyboard,
+ * and screen readers hear the word and then, once flipped, the meaning.
+ * Both faces share one grid cell so the card grows to fit the longer side.
+ * With reduced motion on, the card swaps faces without turning.
+ */
+function FlipCard({ term, meaning }) {
+  const [flipped, setFlipped] = useState(false)
+  const face =
+    'col-start-1 row-start-1 flex flex-col justify-center rounded-sm border p-4 [backface-visibility:hidden]'
+  return (
+    <button
+      type="button"
+      onClick={() => setFlipped((f) => !f)}
+      aria-pressed={flipped}
+      aria-label={flipped ? `${term}: ${meaning}` : `${term}. Tap to see what it means.`}
+      className="group text-left [perspective:900px]"
+    >
+      <span
+        className={`grid min-h-[7.5rem] transition-transform duration-500 [transform-style:preserve-3d] motion-reduce:transition-none ${
+          flipped ? '[transform:rotateY(180deg)]' : ''
+        }`}
+      >
+        <span className={`${face} border-[var(--color-gold)]/35 bg-[var(--color-onyx-2)]/60 group-hover:border-[var(--color-gold)]/70`}>
+          <span className="font-[var(--font-display)] text-xl font-semibold text-[var(--color-gold)]">{term}</span>
+          <span className="mt-2 text-xs text-[var(--color-titanium)]/80">Tap to flip</span>
+        </span>
+        <span className={`${face} border-[var(--color-gold)]/60 bg-[var(--color-onyx-2)] [transform:rotateY(180deg)]`}>
+          <span className="text-xs text-[var(--color-gold)]/90">{term}</span>
+          <span className="mt-1 text-sm leading-relaxed text-[var(--color-paper)]">
+            <Inline text={meaning} />
+          </span>
+        </span>
+      </span>
+    </button>
+  )
+}
+
 function VocabBlock({ block, layer }) {
   const terms = block.terms.filter((t) => blockVisibleIn(t, layer))
   return (
-    <dl className="grid gap-4 sm:grid-cols-2">
-      {terms.map((t) => (
-        <div key={t.term} className="rounded-sm border border-[var(--color-titanium)]/20 p-4">
-          <dt className="font-[var(--font-display)] text-lg font-semibold text-[var(--color-gold)]">{t.term}</dt>
-          <dd className={`mt-1 ${bodyText}`}>
-            <Inline text={t.meaning} />
-          </dd>
+    <div>
+      <p className="mb-3 text-xs text-[var(--color-titanium)]">Words to know. Tap a card to flip it.</p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {terms.map((t) => (
+          <FlipCard key={t.term} term={t.term} meaning={t.meaning} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/**
+ * Tap to reveal (2026-12-01): holds an answer back until the scholar has
+ * made their own guess, like "Solving the case".
+ */
+function RevealBlock({ block }) {
+  const [open, setOpen] = useState(false)
+  const id = `reveal-${block.id || block.title}`.replace(/[^a-z0-9-]/gi, '-')
+  return (
+    <div className="rounded-sm border border-[var(--color-gold)]/40 bg-[var(--color-onyx-2)]/60 p-5">
+      {block.title && (
+        <p className="font-[var(--font-display)] text-xl font-semibold text-[var(--color-paper)]">
+          <Inline text={block.title} />
+        </p>
+      )}
+      {block.prompt && (
+        <p className="mt-1 text-sm text-[var(--color-titanium)]">
+          <Inline text={block.prompt} />
+        </p>
+      )}
+      {!open ? (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-expanded={false}
+          aria-controls={id}
+          className="mt-4 rounded-sm bg-[var(--color-gold)] px-4 py-2 text-sm font-medium text-[var(--color-ink-on-gold)] hover:bg-[var(--color-gold-bright)]"
+        >
+          {block.buttonLabel || 'Reveal'}
+        </button>
+      ) : (
+        <div id={id} className={`mt-3 ${bodyText}`}>
+          <Paragraphs text={block.text} />
         </div>
-      ))}
-    </dl>
+      )}
+    </div>
   )
 }
 
@@ -512,6 +590,22 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <ArtifactBlock key={key} block={block} />
           case 'vocab':
             return <VocabBlock key={key} block={block} layer={layer} />
+          case 'reveal':
+            return <RevealBlock key={key} block={block} />
+          case 'systems':
+            return <SystemsBlock key={key} block={block} />
+          case 'hotspots':
+            return <HotspotsBlock key={key} block={block} />
+          case 'systemweb':
+            return <SystemWeb key={key} block={block} where={where} />
+          case 'image':
+            return (
+              <figure key={key}>
+                <img src={block.src} alt={block.alt || ''} className="w-full rounded-sm" loading="lazy" />
+                {block.caption && <figcaption className="mt-2 text-sm text-[var(--color-titanium)]">{block.caption}</figcaption>}
+                <Credit credit={block.credit} />
+              </figure>
+            )
           case 'activity':
             return <ActivityBlock key={key} block={block} where={where} />
           case 'reflection':

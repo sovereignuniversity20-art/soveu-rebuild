@@ -10,7 +10,10 @@
         "identity": "Today you think like a **neurosurgeon**: a doctor who treats the brain, the spinal cord, and the nerves.",
         "minutes": "About 50 minutes. Explorer adds 20.",
         "realWorld": "Why can an injury in the neck change how the arms and legs work?",
-        "softSkills": ["Collaboration", "Critical thinking"],
+        "softSkills": [
+          "Collaboration",
+          "Critical thinking"
+        ],
         "career": "Neurosurgeon, featuring Dr. Alexa Canady"
       },
       {
@@ -19,8 +22,12 @@
         "title": "Opening breath",
         "text": "Sit tall. Breathe in slowly for a count of four. Breathe out for a count of four. Do it three times.\n\nNow stop paying attention to your breath. It keeps going anyway. A part of your brain called the **brainstem** keeps you breathing, even while you sleep. Today you meet the system that runs it."
       },
-
-      { "type": "phase", "phase": "engage", "minutes": "5 to 10 min", "title": "The doctor’s notebook" },
+      {
+        "type": "phase",
+        "phase": "engage",
+        "minutes": "5 to 10 min",
+        "title": "The doctor’s notebook"
+      },
       {
         "type": "paragraph",
         "text": "About 3,600 years ago in Egypt, a scribe copied a doctor’s guide to treating injuries, which came from even older texts. Today we call it the **Edwin Smith Surgical Papyrus**. It describes 48 injury cases, in order from the head down. It also holds the oldest known written word for “brain.”\n\nIn one case, a man had hurt a bone in his neck. The doctor examined him and wrote that he could not feel his arms or his legs.\n\nHere is the mystery: the injury was in his *neck*. So why did his arms and legs stop feeling?"
@@ -32,8 +39,12 @@
         "hint": "Write your **hypothesis**. You will test it as you explore.",
         "placeholder": "I think..."
       },
-
-      { "type": "phase", "phase": "explore", "minutes": "20 min", "title": "Follow the message" },
+      {
+        "type": "phase",
+        "phase": "explore",
+        "minutes": "20 min",
+        "title": "Follow the message"
+      },
       {
         "type": "paragraph",
         "text": "Your **nervous system** is your body’s messaging network. It helps you move, feel touch and heat, think and make choices, breathe without thinking about it, and react fast when something is dangerous. It has three main parts:"
@@ -51,7 +62,10 @@
         "componentKey": "signal-explorer",
         "title": "Signal Explorer: send a message through the body"
       },
-      { "type": "heading", "text": "Hands on: the nerve relay" },
+      {
+        "type": "heading",
+        "text": "Hands on: the nerve relay"
+      },
       {
         "type": "list",
         "ordered": true,
@@ -62,7 +76,10 @@
           "Now one scholar in the middle steps out of line, like an injury in the spinal cord. Try again. What happens to the message?"
         ]
       },
-      { "type": "heading", "text": "Hands on: how fast are you?" },
+      {
+        "type": "heading",
+        "text": "Hands on: how fast are you?"
+      },
       {
         "type": "list",
         "ordered": true,
@@ -80,15 +97,21 @@
         "title": "Go deeper: turn your catch into time",
         "text": "A falling ruler speeds up at a steady rate, so the distance tells you your reaction time. Divide your distance in centimeters by 490, then take the square root. That answer is your reaction time in seconds.\n\nExample: if the ruler fell 15 cm, then 15 ÷ 490 ≈ 0.031, and the square root of 0.031 is about 0.18 seconds. Find the time for each of your three catches. Did you get faster with practice?"
       },
-
-      { "type": "phase", "phase": "explain", "minutes": "15 min", "title": "Messages that travel like a talking drum" },
+      {
+        "type": "phase",
+        "phase": "explain",
+        "minutes": "15 min",
+        "title": "Messages that travel like a talking drum"
+      },
       {
         "type": "paragraph",
         "text": "In Yorùbá communities of southwest Nigeria, drummers play the **dùndún**, a talking drum shaped like an hourglass. Yorùbá is a tonal language: the rise and fall of the voice changes what a word means. By squeezing the drum’s cords, a drummer changes its pitch to match those tones, so the drum can carry words.\n\nYour body sends messages too, in its own code. Nerve cells pass tiny electrical signals from one cell to the next, all the way from your brain to your toes. The fastest nerve signals travel over 250 miles per hour."
       },
-      { "type": "heading", "text": "Solving the case" },
       {
-        "type": "paragraph",
+        "type": "reveal",
+        "title": "Solving the case",
+        "prompt": "Look back at your hypothesis first. Then see what the doctor’s notebook was showing.",
+        "buttonLabel": "Show how the case was solved",
         "text": "Back to the doctor’s notebook. The spinal cord runs through the bones of the neck. When those bones were hurt, the main message pathway was hurt too. Messages from the arms and legs could not get through to the brain, so the man could not feel them.\n\nThat doctor lived thousands of years before the word “neuroscience” existed. Still, by observing carefully, he connected an injury in one place to changes far away. That is systems thinking."
       },
       {
@@ -98,7 +121,10 @@
         "title": "Think about it",
         "text": "The papyrus called this case “an ailment not to be treated.” The doctor was honest that he could not fix it. Why might it matter for a doctor to say clearly what they can and cannot do?"
       },
-      { "type": "heading", "text": "Faster than thinking: reflexes" },
+      {
+        "type": "heading",
+        "text": "Faster than thinking: reflexes"
+      },
       {
         "type": "paragraph",
         "text": "If you touch a hot pan, your hand jumps back on its own. The message from your skin races to your **spinal cord**, and your spinal cord sends a message straight back to your arm muscles. Your hand often moves before your brain even notices the pain. This fast, automatic response is called a **reflex**, and it protects you."
@@ -106,14 +132,41 @@
       {
         "type": "vocab",
         "terms": [
-          { "term": "Nervous system", "meaning": "The body’s messaging network: the brain, the spinal cord, and the nerves." },
-          { "term": "Brain", "meaning": "The control center that sends messages and makes sense of the ones coming in." },
-          { "term": "Spinal cord", "meaning": "The main message pathway between the brain and the body, protected by the spine." },
-          { "term": "Nerve", "meaning": "A bundle of fibers that carries messages between the spinal cord or brain and the rest of the body." },
-          { "term": "Reflex", "meaning": "A fast, automatic response, like pulling your hand away from something hot." },
-          { "term": "Neuron", "meaning": "A nerve cell. Neurons are the messengers of the nervous system.", "layer": "explorer" },
-          { "term": "Synapse", "meaning": "The tiny gap where one neuron passes its message to the next.", "layer": "explorer" },
-          { "term": "Myelin", "meaning": "A fatty coating on many nerve fibers that makes signals travel faster.", "layer": "explorer" }
+          {
+            "term": "Nervous system",
+            "meaning": "The body’s messaging network: the brain, the spinal cord, and the nerves."
+          },
+          {
+            "term": "Brain",
+            "meaning": "The control center that sends messages and makes sense of the ones coming in."
+          },
+          {
+            "term": "Spinal cord",
+            "meaning": "The main message pathway between the brain and the body, protected by the spine."
+          },
+          {
+            "term": "Nerve",
+            "meaning": "A bundle of fibers that carries messages between the spinal cord or brain and the rest of the body."
+          },
+          {
+            "term": "Reflex",
+            "meaning": "A fast, automatic response, like pulling your hand away from something hot."
+          },
+          {
+            "term": "Neuron",
+            "meaning": "A nerve cell. Neurons are the messengers of the nervous system.",
+            "layer": "explorer"
+          },
+          {
+            "term": "Synapse",
+            "meaning": "The tiny gap where one neuron passes its message to the next.",
+            "layer": "explorer"
+          },
+          {
+            "term": "Myelin",
+            "meaning": "A fatty coating on many nerve fibers that makes signals travel faster.",
+            "layer": "explorer"
+          }
         ]
       },
       {
@@ -123,7 +176,10 @@
         "title": "Go deeper: inside a message",
         "text": "Your brain has about **86 billion neurons**. A message travels along a neuron as an electrical signal. At the synapse, the neuron releases chemical messengers that cross the gap to the next neuron.\n\nEach electrical signal is the same size every time. It either fires all the way or not at all. So how does your body tell a light touch from a hard squeeze? A stronger feeling makes neurons fire **more often**, and makes more of them fire at once.\n\nSpeed depends on the fiber. Thick nerve fibers wrapped in myelin carry signals up to about 120 meters per second. Thin fibers without myelin, which carry dull, aching pain, can move under 2 meters per second. That is why a stubbed toe stings sharply first, then aches a moment later."
       },
-      { "type": "heading", "text": "Tour the brain" },
+      {
+        "type": "heading",
+        "text": "Tour the brain"
+      },
       {
         "type": "paragraph",
         "text": "Your brain has regions with different jobs, and they always work together. Explore all six. Rotate the brain, tap each region, and read what it does."
@@ -134,17 +190,62 @@
         "title": "Brain Explorer: tour the six regions"
       },
       {
-        "type": "list",
-        "items": [
-          "**Frontal lobe:** thinking, planning, making choices, and self-control.",
-          "**Parietal lobe:** touch, temperature, and knowing where your body is.",
-          "**Temporal lobe:** memory, hearing, and understanding language.",
-          "**Occipital lobe:** seeing.",
-          "**Cerebellum:** balance and smooth movement.",
-          "**Brainstem:** automatic actions like breathing and heartbeat."
+        "type": "hotspots",
+        "prompt": "Before or after the 3D tour, tap each gold dot to meet the six regions.",
+        "image": {
+          "src": "/media/human-body/servier-brain-lobes.png",
+          "alt": "Side view of the brain, facing right, with the frontal, parietal, temporal, and occipital lobes, the cerebellum, and the brainstem each in a different color.",
+          "credit": {
+            "text": "Image provided by",
+            "sourceUrl": "https://smart.servier.com",
+            "sourceLabel": "Servier Medical Art",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "licenseLabel": "licensed under CC BY 4.0"
+          }
+        },
+        "spots": [
+          {
+            "label": "Frontal lobe",
+            "x": 72,
+            "y": 36,
+            "text": "Thinking, planning, making choices, and self-control."
+          },
+          {
+            "label": "Parietal lobe",
+            "x": 41,
+            "y": 17,
+            "text": "Touch, temperature, and knowing where your body is."
+          },
+          {
+            "label": "Temporal lobe",
+            "x": 50,
+            "y": 60,
+            "text": "Memory, hearing, and understanding language."
+          },
+          {
+            "label": "Occipital lobe",
+            "x": 13,
+            "y": 45,
+            "text": "Seeing."
+          },
+          {
+            "label": "Cerebellum",
+            "x": 27,
+            "y": 79,
+            "text": "Balance and smooth movement."
+          },
+          {
+            "label": "Brainstem",
+            "x": 37,
+            "y": 93,
+            "text": "Automatic actions like breathing and heartbeat."
+          }
         ]
       },
-      { "type": "heading", "text": "The nervous system does not work alone" },
+      {
+        "type": "heading",
+        "text": "The nervous system does not work alone"
+      },
       {
         "type": "list",
         "items": [
@@ -157,29 +258,58 @@
         "type": "callout",
         "variant": "remember",
         "title": "Sankofa: add to your System Web",
-        "text": "Go back to your System Web from Module 1. Add a new circle for the **Spinal Cord** next to the Brain. Then, in a new color, draw message lines from the Brain, through the Spinal Cord, out to the Heart, Lungs, Stomach, and Skin. On one line, write what message travels along it."
+        "text": "Your System Web from Module 1 is below. Today it gets a new circle, the **Spinal Cord**. Connect the Brain and the Spinal Cord, then connect the Spinal Cord to at least one more organ, and write what message travels along each line."
       },
       {
-        "type": "reflection",
-        "promptId": "hb-m2-system-web",
-        "prompt": "Which message line did you add to your System Web? What message travels along it?",
-        "placeholder": "The brain sends a message to the ___ that says ___."
+        "type": "systemweb",
+        "promptId": "system-web",
+        "nodes": [
+          "brain",
+          "spinal-cord",
+          "heart",
+          "lungs",
+          "stomach",
+          "skin"
+        ]
       },
-
-      { "type": "phase", "phase": "express", "minutes": "15 min", "title": "Show what you know" },
+      {
+        "type": "phase",
+        "phase": "express",
+        "minutes": "15 min",
+        "title": "Show what you know"
+      },
       {
         "type": "choices",
         "title": "Choose one way to show how messages travel through your body.",
         "options": [
-          { "title": "Label and color the brain", "text": "Draw a brain and label all six regions. Color each one differently and write its job in a few words." },
-          { "title": "Message comic", "text": "Draw a comic of one message traveling from your fingertip to your brain and back. Give every stop a speech bubble." },
-          { "title": "Drum code", "text": "Invent a rhythm code for one short message, like “come eat.” Teach it to someone and see if they can decode it." },
-          { "title": "Reflex explainer", "text": "Record a 30-second video explaining why your hand pulls away from something hot before you feel the pain." },
-          { "title": "Griot teach-back", "text": "Tell the story of the doctor’s notebook to someone at home. End by explaining what the doctor figured out." }
+          {
+            "title": "Label and color the brain",
+            "text": "Draw a brain and label all six regions. Color each one differently and write its job in a few words."
+          },
+          {
+            "title": "Message comic",
+            "text": "Draw a comic of one message traveling from your fingertip to your brain and back. Give every stop a speech bubble."
+          },
+          {
+            "title": "Drum code",
+            "text": "Invent a rhythm code for one short message, like “come eat.” Teach it to someone and see if they can decode it."
+          },
+          {
+            "title": "Reflex explainer",
+            "text": "Record a 30-second video explaining why your hand pulls away from something hot before you feel the pain."
+          },
+          {
+            "title": "Griot teach-back",
+            "text": "Tell the story of the doctor’s notebook to someone at home. End by explaining what the doctor figured out."
+          }
         ]
       },
-
-      { "type": "phase", "phase": "empower", "minutes": "10 min, plus time at home", "title": "Protect your control center" },
+      {
+        "type": "phase",
+        "phase": "empower",
+        "minutes": "10 min, plus time at home",
+        "title": "Protect your control center"
+      },
       {
         "type": "paragraph",
         "text": "Your brain and spinal cord are protected by bone, but they still need your help. Helmets protect your brain when you ride or skate. Seat belts protect your neck and spine in a car.\n\nTest the reaction time of two people at home with the ruler, three tries each. Then share one way your family can protect their control centers, like checking that helmets fit or that everyone buckles up."
@@ -196,8 +326,11 @@
         "title": "Go deeper: seeing inside the brain without surgery",
         "text": "Before an operation, neurosurgeons often look at an **MRI**. An MRI machine uses a very strong magnet and radio waves. Your body is full of water, and the tiny protons inside that water respond to the magnet. The machine reads their signals and turns them into detailed pictures of the brain and spinal cord. Quantum physics, the science of the very small, is what makes this picture possible."
       },
-
-      { "type": "heading", "text": "Check your thinking" },
+      {
+        "type": "phase",
+        "phase": "check",
+        "title": "Check your thinking"
+      },
       {
         "type": "quiz",
         "promptId": "hb-m2-quick-check",
@@ -227,7 +360,12 @@
           },
           {
             "q": "Which brain region helps you keep your balance?",
-            "options": ["Occipital lobe", "Temporal lobe", "Cerebellum", "Frontal lobe"],
+            "options": [
+              "Occipital lobe",
+              "Temporal lobe",
+              "Cerebellum",
+              "Frontal lobe"
+            ],
             "answer": 2,
             "explain": "The cerebellum helps you balance and move smoothly."
           },
@@ -261,23 +399,74 @@
       {
         "type": "sources",
         "items": [
-          { "label": "University of Washington (Chudler), The Edwin Smith Surgical Papyrus", "url": "https://faculty.washington.edu/chudler/papy.html" },
-          { "label": "van Middendorp et al., The Edwin Smith papyrus: a clinical reappraisal of the oldest known document on spinal injuries, European Spine Journal (2010)", "url": "https://link.springer.com/article/10.1007/s00586-010-1523-6" },
-          { "label": "History of Information, The Edwin Smith Papyrus, the Oldest Surgical Treatise", "url": "https://historyofinformation.com/detail.php?id=1352" },
-          { "label": "Durojaye et al., When Music Speaks: the Nigerian Dùndún Talking Drum, Frontiers in Communication (2021)", "url": "https://www.frontiersin.org/articles/10.3389/fcomm.2021.652690" },
-          { "label": "Smithsonian Magazine, How Does the West African Talking Drum Mimic Human Speech?", "url": "https://www.smithsonianmag.com/smart-news/how-west-african-drums-really-talk-180978296/" },
-          { "label": "Purves et al., Neuroscience: conduction velocity and myelin (NCBI Bookshelf)", "url": "https://ncbi.nlm.nih.gov/books/NBK10921" },
-          { "label": "University of Minnesota, Sensation and Perception: Conduction Velocity and Myelin", "url": "https://open.lib.umn.edu/sensationandperception/chapter/conduction-velocity-and-myelin/" },
-          { "label": "UTHealth Neuroscience Online, Resting Potentials and Action Potentials (all-or-none, frequency coding)", "url": "https://med.uth.edu/nba/nso/s1_cellular-molecular/ch-1-resting-potentials-and-action-potentials/" },
-          { "label": "Kenhub, Reflex arc", "url": "https://www.kenhub.com/en/library/physiology/reflex-arc" },
-          { "label": "Indiana University, Human Physiology: Reflexes", "url": "https://iu.pressbooks.pub/humanphys/chapter/reflexes/" },
-          { "label": "Azevedo et al. (2009), 86 billion neurons in the human brain (PubMed)", "url": "https://pubmed.ncbi.nlm.nih.gov/19226510/" },
-          { "label": "BrainFacts/SfN, How Many Neurons Are in the Brain?", "url": "https://www.brainfacts.org/in-the-lab/meet-the-researcher/2018/how-many-neurons-are-in-the-brain-120418" },
-          { "label": "Brainstem control of breathing (PMC review)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4080795" },
-          { "label": "National Library of Medicine, Changing the Face of Medicine: Dr. Alexa Canady", "url": "https://nlm.nih.gov/exhibition/changing-the-face-of-medicine/physicians/biography_alexa_canady.html" },
-          { "label": "National Library of Medicine, Opening Doors: Alexa Canady", "url": "https://www.nlm.nih.gov/exhibition/opening-doors/bio_Alexa_Canady.html" },
-          { "label": "BrainFacts/SfN, Black History Is: Alexa Irene Canady", "url": "https://www.brainfacts.org/in-the-lab/meet-the-researcher/2024/black-history-is-alexa-irene-canady-022724" },
-          { "label": "NIBIB, Magnetic Resonance Imaging (MRI)", "url": "https://nibib.nih.gov/science-education/science-topics/magnetic-resonance-imaging-mri" }
+          {
+            "label": "University of Washington (Chudler), The Edwin Smith Surgical Papyrus",
+            "url": "https://faculty.washington.edu/chudler/papy.html"
+          },
+          {
+            "label": "van Middendorp et al., The Edwin Smith papyrus: a clinical reappraisal of the oldest known document on spinal injuries, European Spine Journal (2010)",
+            "url": "https://link.springer.com/article/10.1007/s00586-010-1523-6"
+          },
+          {
+            "label": "History of Information, The Edwin Smith Papyrus, the Oldest Surgical Treatise",
+            "url": "https://historyofinformation.com/detail.php?id=1352"
+          },
+          {
+            "label": "Durojaye et al., When Music Speaks: the Nigerian Dùndún Talking Drum, Frontiers in Communication (2021)",
+            "url": "https://www.frontiersin.org/articles/10.3389/fcomm.2021.652690"
+          },
+          {
+            "label": "Smithsonian Magazine, How Does the West African Talking Drum Mimic Human Speech?",
+            "url": "https://www.smithsonianmag.com/smart-news/how-west-african-drums-really-talk-180978296/"
+          },
+          {
+            "label": "Purves et al., Neuroscience: conduction velocity and myelin (NCBI Bookshelf)",
+            "url": "https://ncbi.nlm.nih.gov/books/NBK10921"
+          },
+          {
+            "label": "University of Minnesota, Sensation and Perception: Conduction Velocity and Myelin",
+            "url": "https://open.lib.umn.edu/sensationandperception/chapter/conduction-velocity-and-myelin/"
+          },
+          {
+            "label": "UTHealth Neuroscience Online, Resting Potentials and Action Potentials (all-or-none, frequency coding)",
+            "url": "https://med.uth.edu/nba/nso/s1_cellular-molecular/ch-1-resting-potentials-and-action-potentials/"
+          },
+          {
+            "label": "Kenhub, Reflex arc",
+            "url": "https://www.kenhub.com/en/library/physiology/reflex-arc"
+          },
+          {
+            "label": "Indiana University, Human Physiology: Reflexes",
+            "url": "https://iu.pressbooks.pub/humanphys/chapter/reflexes/"
+          },
+          {
+            "label": "Azevedo et al. (2009), 86 billion neurons in the human brain (PubMed)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19226510/"
+          },
+          {
+            "label": "BrainFacts/SfN, How Many Neurons Are in the Brain?",
+            "url": "https://www.brainfacts.org/in-the-lab/meet-the-researcher/2018/how-many-neurons-are-in-the-brain-120418"
+          },
+          {
+            "label": "Brainstem control of breathing (PMC review)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4080795"
+          },
+          {
+            "label": "National Library of Medicine, Changing the Face of Medicine: Dr. Alexa Canady",
+            "url": "https://nlm.nih.gov/exhibition/changing-the-face-of-medicine/physicians/biography_alexa_canady.html"
+          },
+          {
+            "label": "National Library of Medicine, Opening Doors: Alexa Canady",
+            "url": "https://www.nlm.nih.gov/exhibition/opening-doors/bio_Alexa_Canady.html"
+          },
+          {
+            "label": "BrainFacts/SfN, Black History Is: Alexa Irene Canady",
+            "url": "https://www.brainfacts.org/in-the-lab/meet-the-researcher/2024/black-history-is-alexa-irene-canady-022724"
+          },
+          {
+            "label": "NIBIB, Magnetic Resonance Imaging (MRI)",
+            "url": "https://nibib.nih.gov/science-education/science-topics/magnetic-resonance-imaging-mri"
+          }
         ]
       }
     ]

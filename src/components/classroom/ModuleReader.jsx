@@ -3,6 +3,7 @@ import { useReadingTheme } from '../../lib/readingTheme'
 import ReadingThemeToggle from '../ReadingThemeToggle'
 import ContentBlocks from './ContentBlocks'
 import LayerToggle from './LayerToggle'
+import LessonSteps from './LessonSteps'
 
 /**
  * The reading surface for a `standard` module (2026-11-30): scoped light
@@ -40,7 +41,11 @@ export default function ModuleReader({ body, videoUrl, where, empty = false }) {
 
       {!empty && blocks && (
         <div className="mt-6">
-          <ContentBlocks blocks={blocks} layer={layer} where={where} />
+          {blocks.some((b) => b.type === 'phase') ? (
+            <LessonSteps blocks={blocks} layer={layer} where={where} />
+          ) : (
+            <ContentBlocks blocks={blocks} layer={layer} where={where} />
+          )}
         </div>
       )}
 

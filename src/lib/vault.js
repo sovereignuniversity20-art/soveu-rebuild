@@ -118,3 +118,19 @@ export async function deleteVaultEntry(id) {
   const { error } = await supabase.from('vault_entries').delete().eq('id', id)
   if (error) throw error
 }
+
+/**
+ * The signed-in scholar's most recent entry for one prompt, or null.
+ * Used by the System Web (2026-12-01) to bring a scholar's web forward
+ * from module to module. Row-level security limits this to their own rows.
+ */
+export async function fetchLatestVaultEntry(promptId) {
+  const { data, error } = await supabase
+    .from('vault_entries')
+    .select('content, created_at')
+    .eq('prompt_id', promptId)
+    .order('created_at', { ascending: false })
+    .limit(1)
+  if (error) throw error
+  return data?.[0] ?? null
+}
