@@ -1,0 +1,526 @@
+{
+  "_status": "DRAFT for Hero’s approval (2026-12-02). Not in Supabase yet. Once approved, this becomes module_content.body for The Living Systems of the Human Body, Module 3.",
+  "classSlug": "living-systems-of-the-human-body",
+  "moduleOrder": 3,
+  "title": "The Circulatory System: The Body’s Delivery Network",
+  "body": {
+    "blocks": [
+      {
+        "type": "meta",
+        "identity": "Today you think like a **cardiothoracic surgeon**: a doctor who operates on the heart, the lungs, and the large blood vessels in the chest.",
+        "minutes": "About 50 minutes. Explorer adds 20.",
+        "realWorld": "How does your body deliver oxygen to every cell, every minute, even while you sleep?",
+        "softSkills": [
+          "Critical thinking",
+          "Communication"
+        ],
+        "career": "Cardiothoracic surgeon, featuring Dr. Daniel Hale Williams"
+      },
+      {
+        "type": "callout",
+        "variant": "ritual",
+        "title": "Opening breath",
+        "text": "Sit tall. Rest two fingers on the inside of your wrist, just below your thumb. Breathe in slowly for a count of four. Breathe out for a count of four. Do it three times.\n\nFeel that small, steady tap? That is your heart. It started beating before you were born, and it has not taken a day off since. In the Akan tradition of Ghana, the heart symbol **Akoma** stands for patience and endurance. Your heart shows both, beat after beat."
+      },
+      {
+        "type": "video",
+        "src": "/media/human-body/systems/heart.mp4",
+        "poster": "/media/human-body/systems/heart.jpg",
+        "alt": "A glowing golden outline of a human heart, with its large blood vessels branching from the top.",
+        "caption": "Your heart is a muscle about the size of your fist. It beats all day and all night."
+      },
+      {
+        "type": "phase",
+        "phase": "engage",
+        "minutes": "5 to 10 min",
+        "title": "The heart that speaks"
+      },
+      {
+        "type": "paragraph",
+        "text": "About 3,500 years ago in Ancient Kemet (modern-day Egypt), doctors wrote what they knew about the heart in their medical scrolls. The scrolls teach that there are vessels from the heart to every part of the body. They also say that a doctor who places their fingers on a patient’s head, hands, or feet is **measuring the heart**.\n\nKemetic doctors were taking a **pulse**, more than 3,000 years before the first stethoscope. You can do it too.\n\nHere is the mystery: your heart is in your chest. So how can you feel it in your wrist?"
+      },
+      {
+        "type": "reflection",
+        "promptId": "hb-m3-hypothesis",
+        "prompt": "Make your best guess. How can you feel your heart in your wrist, so far from your chest?",
+        "hint": "Write your **hypothesis**. You will test it today.",
+        "placeholder": "I think..."
+      },
+      {
+        "type": "phase",
+        "phase": "explore",
+        "minutes": "20 min",
+        "title": "Follow the blood"
+      },
+      {
+        "type": "paragraph",
+        "text": "Your **circulatory system** is your body’s delivery network. It carries oxygen, food, and water to every cell, and carries waste away. It has three main parts:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Heart:** the pump. It squeezes to push blood through your body.",
+          "**Blood:** the delivery crew. It carries oxygen, nutrients, and messages, and it helps fight germs.",
+          "**Blood vessels:** the roads. **Arteries** carry blood away from the heart. **Veins** carry blood back to the heart. Tiny **capillaries**, thinner than a hair, connect them and reach your cells."
+        ]
+      },
+      {
+        "type": "video",
+        "src": "/media/human-body/systems/circulatory-oxygen.mp4",
+        "poster": "/media/human-body/systems/circulatory-oxygen.jpg",
+        "alt": "A glowing see-through body with the heart in the chest, red and blue blood vessels branching out, and the lungs on either side.",
+        "caption": "Blood vessels branch out from your heart and reach every part of your body."
+      },
+      {
+        "type": "activity",
+        "componentKey": "heart-explorer",
+        "title": "Heart Explorer: look inside the heart"
+      },
+      {
+        "type": "heading",
+        "text": "Hands on: pulse tracker"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "Place your first two fingers, not your thumb, on the inside of your wrist just below your thumb. Press gently until you feel the beat.",
+          "Count the beats for 15 seconds. Multiply by 4. That is your heart rate in beats per minute.",
+          "Now jump in place or do jumping jacks for 30 seconds. Count again right away.",
+          "Rest for 2 minutes and count one more time. Write down all three numbers."
+        ]
+      },
+      {
+        "type": "callout",
+        "variant": "remember",
+        "title": "Move safely",
+        "text": "If a doctor has told you to avoid hard exercise, march in place slowly instead of jumping. Stop if you feel dizzy or out of breath."
+      },
+      {
+        "type": "callout",
+        "variant": "deeper",
+        "layer": "explorer",
+        "title": "Go deeper: do the heart math",
+        "text": "Use your resting number. If your heart beats 80 times in a minute, how many times does it beat in an hour? (80 × 60 = 4,800.) In a whole day? (4,800 × 24 = 115,200.) Now do the math with your own number.\n\nMake a bar graph of your three counts: resting, after jumping, and after 2 minutes of rest. What does the shape of your graph tell you about how your heart responds to your body’s needs?"
+      },
+      {
+        "type": "phase",
+        "phase": "explain",
+        "minutes": "15 min",
+        "title": "Two loops, one heart"
+      },
+      {
+        "type": "paragraph",
+        "text": "Your heart is a muscle about the size of your fist, a little to the left of the middle of your chest. It works like two pumps side by side. The **right side** sends blood to your lungs to pick up oxygen. The **left side** sends that oxygen-rich blood out to your whole body. Then the blood comes back to the heart, and the trip starts again. Your heart can pump blood to every cell in your body in less than a minute."
+      },
+      {
+        "type": "hotspots",
+        "prompt": "Follow the blood through the heart. Tap the gold dots in order, starting at the vena cava. Blue shows oxygen-poor blood and red shows oxygen-rich blood. Real blood is always red.",
+        "image": {
+          "src": "/media/human-body/servier-heart-cutaway.webp",
+          "panel": true,
+          "alt": "A heart cut open from the front, showing the large blue veins on the left, the red aorta arching over the top, and two pumping chambers inside separated by a thick wall.",
+          "credit": {
+            "text": "Adapted from",
+            "sourceUrl": "https://smart.servier.com",
+            "sourceLabel": "Servier Medical Art",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "licenseLabel": "licensed under CC BY 4.0",
+            "adapted": "Labels removed by SoveU."
+          }
+        },
+        "spots": [
+          {
+            "label": "1. Vena cava",
+            "x": 22,
+            "y": 22,
+            "text": "The body’s largest vein. It brings oxygen-poor blood back from your body to your heart."
+          },
+          {
+            "label": "2. Right atrium",
+            "x": 13,
+            "y": 58,
+            "text": "The first room. It collects the blood coming back from your body."
+          },
+          {
+            "label": "3. Right ventricle",
+            "x": 30,
+            "y": 60,
+            "text": "This room squeezes the blood out toward your lungs to pick up oxygen."
+          },
+          {
+            "label": "4. Pulmonary artery",
+            "x": 70,
+            "y": 23,
+            "text": "Carries blood from the right ventricle to your lungs."
+          },
+          {
+            "label": "5. Left ventricle",
+            "x": 70,
+            "y": 55,
+            "text": "The strongest room, with the thickest wall. Oxygen-rich blood from your lungs enters the left atrium, a room hidden behind this view, then flows down into this ventricle, which pumps it out to your whole body."
+          },
+          {
+            "label": "6. Aorta",
+            "x": 42,
+            "y": 12,
+            "text": "The body’s largest artery. It carries oxygen-rich blood from the left ventricle out to every part of you."
+          }
+        ]
+      },
+      {
+        "type": "image",
+        "panel": true,
+        "narrow": true,
+        "src": "/media/human-body/servier-heart-lungs-circulation.webp",
+        "alt": "The heart sitting between the two lungs, with blue vessels carrying blood from the heart into the lungs and red vessels carrying blood back to the heart.",
+        "caption": "The first loop: your heart sends oxygen-poor blood (blue) into your lungs and gets oxygen-rich blood (red) back. The second loop carries that blood out to the rest of your body.",
+        "credit": {
+          "text": "Adapted from",
+          "sourceUrl": "https://smart.servier.com",
+          "sourceLabel": "Servier Medical Art",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "licenseLabel": "licensed under CC BY 4.0",
+          "adapted": "Title removed by SoveU."
+        }
+      },
+      {
+        "type": "activity",
+        "componentKey": "blood-flow-explorer",
+        "title": "Blood Flow Map: put the journey in order"
+      },
+      {
+        "type": "reveal",
+        "title": "Solving the mystery",
+        "prompt": "Look back at your hypothesis first. Then see how your wrist can feel your heart.",
+        "buttonLabel": "Show how the mystery was solved",
+        "text": "Each time your heart squeezes, it pushes a surge of blood into your arteries. The artery walls stretch with every surge. Where an artery runs close to your skin, like in your wrist or your neck, you can feel that stretch with your fingers. That is your **pulse**.\n\nThe Kemetic doctors were right. The heart can be measured from far away, because its vessels reach every part of the body."
+      },
+      {
+        "type": "heading",
+        "text": "What is in your blood?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Blood looks like a simple red liquid, but it is a team. Each part has its own job."
+      },
+      {
+        "type": "vocab",
+        "terms": [
+          {
+            "term": "Plasma",
+            "meaning": "The yellowish liquid part of blood. It carries nutrients, proteins, and waste."
+          },
+          {
+            "term": "Red blood cells",
+            "meaning": "Cells that carry oxygen. Each one lives about four months, and your bones keep making new ones."
+          },
+          {
+            "term": "White blood cells",
+            "meaning": "Cells that fight germs and help you heal."
+          },
+          {
+            "term": "Platelets",
+            "meaning": "Tiny cell pieces that gather at a cut and help stop the bleeding."
+          },
+          {
+            "term": "Artery",
+            "meaning": "A blood vessel that carries blood away from the heart."
+          },
+          {
+            "term": "Vein",
+            "meaning": "A blood vessel that carries blood back to the heart."
+          },
+          {
+            "term": "Atrium",
+            "meaning": "A top room of the heart that collects blood coming in.",
+            "layer": "explorer"
+          },
+          {
+            "term": "Ventricle",
+            "meaning": "A bottom room of the heart that pumps blood out.",
+            "layer": "explorer"
+          },
+          {
+            "term": "Hemoglobin",
+            "meaning": "The protein in red blood cells that holds on to oxygen. It is what makes blood red.",
+            "layer": "explorer"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "The scientist who saved the blood supply"
+      },
+      {
+        "type": "paragraph",
+        "text": "When someone loses a lot of blood, blood given by another person can save their life. **Dr. Charles Drew**, a Black surgeon and scientist, found better ways to store and ship blood so it could travel to the people who needed it. In 1941 he became the director of the American Red Cross’s first blood bank.\n\nThen the Red Cross made a rule to separate donated blood by the donor’s race, even though there was no scientific reason for it. What matters for a safe transfusion is a person’s **blood type**, not their race. Dr. Drew spoke out against the rule and resigned in 1942. He went on to train a generation of Black doctors at Howard University."
+      },
+      {
+        "type": "callout",
+        "variant": "think",
+        "title": "Think about it: a rule that was not science",
+        "text": "Who made the rule to separate blood by race? Who did it harm? How did a scientist push back? Can you think of another rule that a person changed by speaking up?"
+      },
+      {
+        "type": "callout",
+        "variant": "deeper",
+        "layer": "explorer",
+        "title": "Go deeper: sickle cell, malaria, and a new cure",
+        "text": "Healthy red blood cells are round and flexible. In **sickle cell disease**, a change in one gene makes red blood cells stiff and curved like a crescent. They can get stuck in small vessels and cause pain. About 100,000 people in the United States have sickle cell disease, and most have African ancestry.\n\nWhy is this gene common in families with roots in Africa? People who carry **one** copy of it, called sickle cell trait, have protection against malaria, a deadly disease spread by mosquitoes. Over many generations, that protection helped families survive in places where malaria was common.\n\nIn 2019, **Victoria Gray**, a mother from Mississippi, became the first person in the United States treated for sickle cell disease with CRISPR, a tool that edits genes. On December 8, 2023, the FDA approved that treatment, called Casgevy, the first gene-editing medicine approved for any illness. Its price is $2.2 million. Who should be able to get a cure that costs that much, and who should pay for it?"
+      },
+      {
+        "type": "heading",
+        "text": "The circulatory system does not work alone"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Respiratory system:** your lungs load oxygen into your blood and unload carbon dioxide.",
+          "**Digestive system:** nutrients from your food pass into your blood to be delivered.",
+          "**Nervous system:** your brain tells your heart to speed up when you run and slow down when you rest.",
+          "**Immune system:** white blood cells ride in your blood to wherever germs show up."
+        ]
+      },
+      {
+        "type": "callout",
+        "variant": "remember",
+        "title": "Sankofa: add to your System Web",
+        "text": "Your System Web is below. Today, connect the **Heart** to the Lungs, the Stomach, the Brain, and the Skin. On each line, write what blood carries between them."
+      },
+      {
+        "type": "systemweb",
+        "promptId": "system-web",
+        "nodes": [
+          "brain",
+          "spinal-cord",
+          "heart",
+          "lungs",
+          "stomach",
+          "skin"
+        ]
+      },
+      {
+        "type": "phase",
+        "phase": "express",
+        "minutes": "15 min",
+        "title": "Show what you know"
+      },
+      {
+        "type": "choices",
+        "title": "Choose one way to show how blood travels through your body.",
+        "options": [
+          {
+            "title": "Blood journey comic",
+            "text": "Draw a comic of one red blood cell’s trip: heart, lungs, heart, body, and back to the heart. Give every stop a speech bubble."
+          },
+          {
+            "title": "Pulse graph",
+            "text": "Graph your three pulse counts and explain what happened to your heart rate and why."
+          },
+          {
+            "title": "Design a symbol",
+            "text": "Adinkra symbols like Akoma carry big ideas in simple shapes. Design your own symbol for the circulatory system and write the idea it stands for. This is your own design, inspired by the Akan tradition."
+          },
+          {
+            "title": "Two-pump model",
+            "text": "Use two cups, two squeeze bottles, or your two hands to act out the right side and the left side of the heart. Explain where each side sends blood."
+          },
+          {
+            "title": "Griot teach-back",
+            "text": "Tell someone at home the story of Dr. Charles Drew, or of the Kemetic doctors who measured the heart. End by explaining why it still matters."
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "phase": "empower",
+        "minutes": "10 min, plus time at home",
+        "title": "Strong hearts at home"
+      },
+      {
+        "type": "paragraph",
+        "text": "Your heart is a muscle, and moving makes it stronger. Kids and teens ages 6 to 17 need at least 60 minutes of activity every day, and anything that makes your heart beat faster counts: dancing, running, jumping rope, or playing tag.\n\nTeach two people at home how to find their pulse. Count their resting heart rates, then plan one way your family can move together this week."
+      },
+      {
+        "type": "reflection",
+        "promptId": "hb-m3-what-counts-as-first",
+        "prompt": "**What counts as first?** Many books say Dr. Daniel Hale Williams did the first heart surgery. Here are two facts. On July 10, 1893, in Chicago, Dr. Williams repaired the torn sac around James Cornish’s heart, and Cornish survived. On September 6, 1891, here in St. Louis, Dr. Henry Dalton did a similar repair at City Hospital. Write one sentence about Dr. Williams that is completely accurate.",
+        "hint": "Is there something Dr. Williams truly did first? Read the career card below for clues.",
+        "placeholder": "Dr. Williams..."
+      },
+      {
+        "type": "career",
+        "role": "Cardiothoracic surgeon",
+        "text": "A **cardiothoracic surgeon** is a doctor who operates on the heart, the lungs, and the large blood vessels in the chest.\n\n**Dr. Daniel Hale Williams** founded Provident Hospital in Chicago in 1891, a hospital with a staff of Black and white doctors and nurses that trained Black doctors and nurses when most hospitals would not. In 1893 he repaired James Cornish’s heart sac there, one of the first operations of its kind. In 1895 he helped start the National Medical Association for Black doctors, who were shut out of the American Medical Association. In 1913 he was the only Black charter member of the American College of Surgeons."
+      },
+      {
+        "type": "callout",
+        "variant": "deeper",
+        "layer": "explorer",
+        "title": "Go deeper: why blood type matters",
+        "text": "Every person has a **blood type**: A, B, AB, or O, and each is either positive or negative. Before a transfusion, blood banks test both the giver’s and the receiver’s blood to make sure they match, because the wrong type can make the receiver very sick. Type O negative red blood cells can be given to almost anyone in an emergency.\n\nThink back to Dr. Drew. Blood type crosses every race. Two siblings can have different types, and two strangers from opposite sides of the world can have the same one."
+      },
+      {
+        "type": "phase",
+        "phase": "check",
+        "title": "Check your thinking"
+      },
+      {
+        "type": "quiz",
+        "promptId": "hb-m3-quick-check",
+        "title": "Quick check",
+        "questions": [
+          {
+            "q": "Which blood vessels carry blood away from the heart?",
+            "options": [
+              "Veins",
+              "Arteries",
+              "Capillaries",
+              "Nerves"
+            ],
+            "answer": 1,
+            "explain": "Arteries carry blood away from the heart. Veins carry it back."
+          },
+          {
+            "q": "Where does the right side of the heart send blood?",
+            "options": [
+              "To the brain",
+              "To the stomach",
+              "To the lungs",
+              "To the feet"
+            ],
+            "answer": 2,
+            "explain": "The right side sends blood to the lungs to pick up oxygen. The left side sends it out to the body."
+          },
+          {
+            "q": "Which part of the blood helps stop bleeding?",
+            "options": [
+              "Plasma",
+              "Red blood cells",
+              "White blood cells",
+              "Platelets"
+            ],
+            "answer": 3,
+            "explain": "Platelets gather at a cut and help seal the leak."
+          },
+          {
+            "q": "True or false: veins carry blood away from the heart.",
+            "options": [
+              "True",
+              "False"
+            ],
+            "answer": 1,
+            "explain": "False. Veins carry blood back to the heart. Arteries carry it away."
+          },
+          {
+            "layer": "explorer",
+            "q": "Why is sickle cell trait common in families with roots in places where malaria is common?",
+            "options": [
+              "It makes people run faster.",
+              "Carrying one copy of the gene gives protection against malaria.",
+              "It keeps mosquitoes away.",
+              "It makes blood a different color."
+            ],
+            "answer": 1,
+            "explain": "Carriers have strong protection against malaria, so the gene helped families survive over many generations."
+          }
+        ]
+      },
+      {
+        "type": "reflection",
+        "promptId": "hb-m3-exit-ticket",
+        "variant": "exit_ticket",
+        "prompt": "A friend says your heart only works when you exercise. Is that true? How do you know? Use the word **pulse** in your answer.",
+        "hint": "Think about your resting pulse count, and about your heart beating while you sleep."
+      },
+      {
+        "type": "callout",
+        "variant": "remember",
+        "title": "Remember this",
+        "text": "Your heart never takes a break. It pumps blood through two loops, one to your lungs and one to your body, through vessels that reach every part of you. Like the Akoma, it is patient, and it endures."
+      },
+      {
+        "type": "sources",
+        "items": [
+          {
+            "label": "KidsHealth (Nemours), Your Heart & Circulatory System",
+            "url": "https://kidshealth.org/en/kids/heart.html"
+          },
+          {
+            "label": "KidsHealth (Nemours), What’s Blood?",
+            "url": "https://kidshealth.org/en/kids/blood.html"
+          },
+          {
+            "label": "Children’s Health, What is a normal heart rate for kids?",
+            "url": "https://www.childrens.com/health-wellness/is-your-childs-heart-rate-healthy"
+          },
+          {
+            "label": "Cleveland Clinic, children’s heart rate ranges by age",
+            "url": "https://health.clevelandclinic.org/pushing-childs-heart-rate-high"
+          },
+          {
+            "label": "CDC Public Health Reports, The Papyrus Ebers (treatise on the heart and vessels)",
+            "url": "https://stacks.cdc.gov/view/cdc/72351/cdc_72351_DS1.pdf"
+          },
+          {
+            "label": "Medical News Today, Ancient Egyptian medicine: the heart and its vessels",
+            "url": "https://www.medicalnewstoday.com/articles/323633"
+          },
+          {
+            "label": "National Park Service, African Burial Ground: Akoma",
+            "url": "https://www.nps.gov/afbg/learn/historyculture/akoma.htm"
+          },
+          {
+            "label": "Smithsonian NMAAHC, The Color of Blood (Charles Drew)",
+            "url": "https://nmaahc.si.edu/explore/stories/color-blood"
+          },
+          {
+            "label": "National Library of Medicine, Profiles in Science: Charles R. Drew",
+            "url": "https://profiles.nlm.nih.gov/spotlight/bg/feature/biographical"
+          },
+          {
+            "label": "National Archives, Dr. Charles Drew: A Pioneer in Blood Transfusions",
+            "url": "https://prologue.blogs.archives.gov/2023/02/08/dr-charles-drew-a-pioneer-in-blood-transfusions"
+          },
+          {
+            "label": "HISTORY.com, Daniel Hale Williams and the 1893 heart surgery (Dalton, 1891, St. Louis)",
+            "url": "https://www.history.com/this-day-in-history/july-10/daniel-hale-williams-pioneering-black-doctor-open-heart-surgery"
+          },
+          {
+            "label": "Britannica, Daniel Hale Williams",
+            "url": "https://www.britannica.com/biography/Daniel-Hale-Williams"
+          },
+          {
+            "label": "American Academy of Arts and Sciences, Daniel Hale Williams",
+            "url": "https://www.amacad.org/person/daniel-hale-williams"
+          },
+          {
+            "label": "American College of Surgeons, Daniel Hale Williams, MD: “A Moses in the profession”",
+            "url": "https://ww2.facs.org/media/x4hfgshx/04_daniel_hale_williams.pdf"
+          },
+          {
+            "label": "CDC, Protective Effect of Sickle Cell Trait Against Malaria",
+            "url": "https://www.cdc.gov/malaria/about/biology/sickle_cell.html"
+          },
+          {
+            "label": "NPR, FDA approves first gene-editing treatment for human illness (Victoria Gray)",
+            "url": "https://www.npr.org/sections/health-shots/2023/12/08/1217123089/fda-approves-first-gene-editing-treatments-for-human-illness"
+          },
+          {
+            "label": "American Academy of Family Physicians, the $2.2 million price of Casgevy",
+            "url": "https://www.aafp.org/pubs/afp/afp-community-blog/entry/will-the-high-price-of-gene-therapy-for-sickle-cell-disease-put-this-cure-out-of-reach.html"
+          },
+          {
+            "label": "CDC, Physical activity for children and adolescents (60 minutes a day)",
+            "url": "https://www.cdc.gov/physical-activity-basics/guidelines/children.html"
+          },
+          {
+            "label": "Servier Medical Art (figures, CC BY 4.0)",
+            "url": "https://smart.servier.com"
+          }
+        ]
+      }
+    ]
+  }
+}

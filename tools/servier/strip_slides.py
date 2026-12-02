@@ -5,6 +5,10 @@ ns={'a':'http://schemas.openxmlformats.org/drawingml/2006/main','p':'http://sche
 import os
 D=os.environ.get('DECK','/tmp/m2art/deck')+'/ppt'
 KEEP={6:['Group 676'],27:['Group 3'],28:['Group 3'],29:['Group 3','Group 365']}
+# Override per run: KEEP_JSON='{"3": ["Group 125"]}' (slide number -> art group names to keep)
+if os.environ.get('KEEP_JSON'):
+    import json
+    KEEP={int(k):v for k,v in json.loads(os.environ['KEEP_JSON']).items()}
 # args: "N:OLD=NEW,..." recolors the whole slide; "N/G:OLD=NEW,..." only the kept group with index G
 RECOLOR={}
 for a in sys.argv[1:]:

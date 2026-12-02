@@ -45,4 +45,6 @@ export const CLASSROOM_MODULES = {
   // skin by default, and a sendToVault() call when a scholar finishes.
   'signal-explorer': { embedPath: '/classroom-modules/signal-explorer/' }, // repo: nervous-system-network
   'brain-explorer': { embedPath: '/classroom-modules/brain-explorer/' }, // repo: mindscapes-interactive
+  'heart-explorer': { embedPath: '/classroom-modules/heart-explorer/' }, // repo: heart-explorers-journey
+  'blood-flow-explorer': { embedPath: '/classroom-modules/blood-flow-explorer/' }, // repo: heart-lung-body-journey
 }
