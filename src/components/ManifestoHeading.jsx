@@ -6,7 +6,7 @@
  */
 export default function ManifestoHeading() {
   return (
-    <div className="select-none font-[var(--font-body)] font-medium uppercase leading-[0.82] tracking-tight text-[var(--color-paper)]">
+    <div className="select-none font-body font-medium uppercase leading-[0.82] tracking-tight text-[var(--color-paper)]">
       <div className="text-[13vw] sm:text-[9vw] md:text-[6.5vw]">Where</div>
       <div className="-mt-[0.05em] inline-block -rotate-1 bg-[var(--color-paper)] px-3 text-[13vw] text-[var(--color-onyx)] sm:text-[9vw] md:text-[6.5vw]">
         culture and

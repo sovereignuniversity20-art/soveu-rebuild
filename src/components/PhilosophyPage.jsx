@@ -65,7 +65,7 @@ export default function PhilosophyPage() {
             looking up at the exposed word. Raised 2026-11-25 per Hero's
             request (was covering most of "Philosophy," not just its
             bottom). */}
-        <div className="pointer-events-none relative z-0 -mb-[2vh] flex flex-col items-center text-center font-[var(--font-impact)] uppercase leading-[0.86] tracking-tight drop-shadow-[0_6px_20px_rgba(0,0,0,0.65)]">
+        <div className="pointer-events-none relative z-0 -mb-[2vh] flex flex-col items-center text-center font-impact uppercase leading-[0.86] tracking-tight drop-shadow-[0_6px_20px_rgba(0,0,0,0.65)]">
           <span className="text-[16vw] text-[var(--color-paper)] md:text-[9vw]">Sovereign</span>
           <span className="text-[16vw] text-[var(--color-gold)] md:text-[9vw]">Philosophy</span>
         </div>
@@ -171,7 +171,7 @@ export default function PhilosophyPage() {
       <section className="relative border-y border-[var(--color-gold)]/25 bg-[var(--color-onyx-2)] px-6 py-16">
         <div className="mx-auto max-w-xl text-center">
           <p className="text-xs uppercase tracking-[0.2em] text-[var(--color-gold)]">Our Vision</p>
-          <p className="mt-4 font-[var(--font-display)] text-2xl leading-snug text-[var(--color-paper)] md:text-3xl">
+          <p className="mt-4 font-display text-2xl leading-snug text-[var(--color-paper)] md:text-3xl">
             To provide the most innovative, culturally competent, relevant, and rewarding educational
             experiences.
           </p>
@@ -197,7 +197,7 @@ export default function PhilosophyPage() {
           pull-quote — the copy's own emotional high point. */}
       <section className="relative overflow-hidden bg-[var(--color-onyx)] px-6 pb-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="font-[var(--font-display)] text-3xl italic leading-snug text-[var(--color-gold)] md:text-5xl">
+          <p className="font-display text-3xl italic leading-snug text-[var(--color-gold)] md:text-5xl">
             Encouraging freedom of thought, through studying the past, and staying in the present to secure
             the future.
           </p>
@@ -262,7 +262,7 @@ export default function PhilosophyPage() {
                   centered on top of the card instead of sitting in normal
                   flow, so it doesn't add its own height to the frame. */}
               <div className="relative mx-auto max-w-2xl rounded-sm bg-[var(--color-onyx)]/40 px-6 py-8 text-center backdrop-blur-[2px] md:absolute md:left-1/2 md:top-1/2 md:z-10 md:w-[85%] md:max-w-sm md:-translate-x-1/2 md:-translate-y-1/2 md:px-6 md:py-6">
-                <h3 className="font-[var(--font-display)] text-2xl font-semibold text-[var(--color-paper)] md:text-2xl">
+                <h3 className="font-display text-2xl font-semibold text-[var(--color-paper)] md:text-2xl">
                   {value.title}
                 </h3>
                 <p className="mt-4 text-base leading-relaxed text-[var(--color-titanium)] md:mt-3 md:text-sm">

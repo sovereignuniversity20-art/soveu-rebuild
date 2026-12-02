@@ -100,7 +100,7 @@ export function SystemsBlock({ block }) {
               <img src={item.poster} alt="" className="h-full w-full object-cover" loading="lazy" />
             ) : (
               <div className="flex h-full w-full items-center justify-center" style={{ background: item.color || '#3a2f1f' }}>
-                <span className="font-[var(--font-display)] text-2xl text-[var(--color-paper)]">{item.organ}</span>
+                <span className="font-display text-2xl text-[var(--color-paper)]">{item.organ}</span>
               </div>
             )}
           </div>
@@ -154,7 +154,7 @@ export function HotspotsBlock({ block }) {
       <div aria-live="polite" className="mt-3 min-h-[5.5rem] rounded-sm border border-[var(--color-gold)]/30 bg-[var(--color-onyx-2)]/60 p-4">
         {spot ? (
           <>
-            <p className="font-[var(--font-display)] text-lg font-semibold text-[var(--color-gold)]">{spot.label}</p>
+            <p className="font-display text-lg font-semibold text-[var(--color-gold)]">{spot.label}</p>
             <p className="mt-1 text-sm leading-relaxed text-[var(--color-paper)]">{spot.text}</p>
           </>
         ) : (

@@ -142,7 +142,7 @@ function HeroBleedSlide({ approach, image, alt, bgVideo, arrows }) {
           flagged it directly ("still getting cut off") on an actual phone
           screenshot. Now starts safely inside the frame, in full, with a
           smaller size so two lines still fit comfortably above the photo. */}
-      <div className="pointer-events-none absolute inset-x-0 top-[6%] z-20 flex flex-col items-center text-center font-[var(--font-impact)] uppercase leading-[0.86] tracking-tight text-[var(--color-paper)] drop-shadow-[0_6px_20px_rgba(0,0,0,0.65)] md:top-[5%]">
+      <div className="pointer-events-none absolute inset-x-0 top-[6%] z-20 flex flex-col items-center text-center font-impact uppercase leading-[0.86] tracking-tight text-[var(--color-paper)] drop-shadow-[0_6px_20px_rgba(0,0,0,0.65)] md:top-[5%]">
         {lines.map((line) => (
           <span key={line} className="text-[9.5vw] md:text-[5.5vw]">
             {line}
@@ -597,7 +597,7 @@ export default function ApproachesToLearning() {
                   Title is now absolutely positioned over the top of the
                   whole slide, in front of the tree-climb photo (z-40 vs.
                   the photo's z-30). */}
-              <div className="pointer-events-none absolute inset-x-0 top-[4%] z-40 flex flex-col items-center text-center font-[var(--font-impact)] uppercase leading-[0.86] tracking-tight text-[var(--color-paper)] drop-shadow-[0_6px_20px_rgba(0,0,0,0.65)] md:top-[3%]">
+              <div className="pointer-events-none absolute inset-x-0 top-[4%] z-40 flex flex-col items-center text-center font-impact uppercase leading-[0.86] tracking-tight text-[var(--color-paper)] drop-shadow-[0_6px_20px_rgba(0,0,0,0.65)] md:top-[3%]">
                 {/* md:text-[5.5vw] swapped for fixed sizes twice today, each
                     time because the frame's own width kept changing
                     independent of the viewport and a vw-relative-to-viewport

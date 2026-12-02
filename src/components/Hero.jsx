@@ -37,7 +37,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="font-[var(--font-display)] text-5xl font-semibold leading-[1.05] text-[var(--color-paper)] sm:text-6xl md:text-8xl"
+          className="font-display text-5xl font-semibold leading-[1.05] text-[var(--color-paper)] sm:text-6xl md:text-8xl"
         >
           Sovereignty begins with freedom of thought.
         </motion.h1>

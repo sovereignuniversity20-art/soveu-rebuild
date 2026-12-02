@@ -116,7 +116,7 @@ const TIERS = [
 export default function TierPreview() {
   return (
     <section id="tiers" className="relative border-y border-[var(--color-gold)]/25 bg-[var(--color-onyx)] px-6 py-20">
-      <h2 className="relative mx-auto mb-4 max-w-5xl font-[var(--font-display)] text-4xl font-semibold text-[var(--color-paper)] md:text-6xl">
+      <h2 className="relative mx-auto mb-4 max-w-5xl font-display text-4xl font-semibold text-[var(--color-paper)] md:text-6xl">
         Multiple paths to the same destination: <span className="text-[var(--color-gold)]">Sovereignty.</span>
       </h2>
 
@@ -229,7 +229,7 @@ export default function TierPreview() {
                 style={{ background: 'radial-gradient(ellipse 85% 85% at 50% 50%, rgba(11,11,13,0.6), transparent 72%)' }}
               />
               <motion.div variants={revealItem} className="flex items-center gap-3">
-                <h3 className="font-[var(--font-display)] text-2xl font-semibold text-[var(--color-paper)] md:text-xl">
+                <h3 className="font-display text-2xl font-semibold text-[var(--color-paper)] md:text-xl">
                   {tier.name}
                 </h3>
               </motion.div>

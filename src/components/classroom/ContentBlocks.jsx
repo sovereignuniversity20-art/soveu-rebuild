@@ -57,7 +57,7 @@ function MetaBlock({ block }) {
   return (
     <div className="rounded-sm border border-[var(--color-gold)]/30 bg-[var(--color-onyx-2)]/60 p-5">
       {block.identity && (
-        <p className="font-[var(--font-display)] text-xl text-[var(--color-paper)] md:text-2xl">
+        <p className="font-display text-xl text-[var(--color-paper)] md:text-2xl">
           <Inline text={block.identity} />
         </p>
       )}
@@ -103,7 +103,7 @@ function PhaseBlock({ block }) {
         {block.minutes ? <span className="text-[var(--color-titanium)]/70"> ({block.minutes})</span> : null}
       </p>
       {block.title && (
-        <h2 className="mt-2 font-[var(--font-display)] text-2xl font-semibold text-[var(--color-paper)] md:text-3xl">
+        <h2 className="mt-2 font-display text-2xl font-semibold text-[var(--color-paper)] md:text-3xl">
           <Inline text={block.title} />
         </h2>
       )}
@@ -123,7 +123,7 @@ function CalloutBlock({ block }) {
   return (
     <aside className={`rounded-sm border p-5 ${CALLOUT_STYLES[block.variant] || CALLOUT_STYLES.remember}`}>
       {block.title && (
-        <p className="font-[var(--font-display)] text-lg font-semibold text-[var(--color-paper)]">
+        <p className="font-display text-lg font-semibold text-[var(--color-paper)]">
           <Inline text={block.title} />
         </p>
       )}
@@ -191,11 +191,11 @@ function ArtifactBlock({ block }) {
     return (
       <figure className="border-l-2 border-[var(--color-gold)] py-2 pl-5">
         {a.original && (
-          <p lang={a.lang} className="font-[var(--font-display)] text-2xl italic text-[var(--color-gold)] md:text-3xl">
+          <p lang={a.lang} className="font-display text-2xl italic text-[var(--color-gold)] md:text-3xl">
             {a.original}
           </p>
         )}
-        <blockquote className="mt-2 font-[var(--font-display)] text-xl text-[var(--color-paper)] md:text-2xl">
+        <blockquote className="mt-2 font-display text-xl text-[var(--color-paper)] md:text-2xl">
           <Inline text={a.text} />
         </blockquote>
         {credit}
@@ -240,7 +240,7 @@ function FlipCard({ term, meaning }) {
         }`}
       >
         <span className={`${face} border-[var(--color-gold)]/35 bg-[var(--color-onyx-2)]/60 group-hover:border-[var(--color-gold)]/70`}>
-          <span className="font-[var(--font-display)] text-xl font-semibold text-[var(--color-gold)]">{term}</span>
+          <span className="font-display text-xl font-semibold text-[var(--color-gold)]">{term}</span>
           <span className="mt-2 text-xs text-[var(--color-titanium)]/80">Tap to flip</span>
         </span>
         <span className={`${face} border-[var(--color-gold)]/60 bg-[var(--color-onyx-2)] [transform:rotateY(180deg)]`}>
@@ -278,7 +278,7 @@ function RevealBlock({ block }) {
   return (
     <div className="rounded-sm border border-[var(--color-gold)]/40 bg-[var(--color-onyx-2)]/60 p-5">
       {block.title && (
-        <p className="font-[var(--font-display)] text-xl font-semibold text-[var(--color-paper)]">
+        <p className="font-display text-xl font-semibold text-[var(--color-paper)]">
           <Inline text={block.title} />
         </p>
       )}
@@ -352,7 +352,7 @@ function ReflectionBlock({ block, where }) {
       {block.variant === 'exit_ticket' && (
         <p className="text-xs uppercase tracking-wide text-[var(--color-gold)]/90">Exit ticket</p>
       )}
-      <label htmlFor={id} className="mt-1 block font-[var(--font-display)] text-lg text-[var(--color-paper)]">
+      <label htmlFor={id} className="mt-1 block font-display text-lg text-[var(--color-paper)]">
         <Inline text={block.prompt} />
       </label>
       {block.hint && (
@@ -439,7 +439,7 @@ function QuizBlock({ block, where, layer }) {
 
   return (
     <div className="rounded-sm border border-[var(--color-gold)]/30 p-5">
-      {block.title && <p className="font-[var(--font-display)] text-xl text-[var(--color-paper)]">{block.title}</p>}
+      {block.title && <p className="font-display text-xl text-[var(--color-paper)]">{block.title}</p>}
       <ol className="mt-4 space-y-6">
         {questions.map((q, qi) => (
           <li key={qi}>
@@ -497,7 +497,7 @@ function QuizBlock({ block, where, layer }) {
 function ChoicesBlock({ block }) {
   return (
     <div>
-      {block.title && <p className="font-[var(--font-display)] text-lg text-[var(--color-paper)]">{block.title}</p>}
+      {block.title && <p className="font-display text-lg text-[var(--color-paper)]">{block.title}</p>}
       <ul className="mt-3 grid gap-3 sm:grid-cols-2">
         {block.options.map((o) => (
           <li key={o.title} className="rounded-sm border border-[var(--color-titanium)]/25 p-4">
@@ -516,7 +516,7 @@ function CareerBlock({ block }) {
   return (
     <aside className="rounded-sm border border-[var(--color-gold)]/30 bg-[var(--color-onyx-2)]/60 p-5">
       <p className="text-xs uppercase tracking-wide text-[var(--color-gold)]/90">Career spotlight</p>
-      <p className="mt-1 font-[var(--font-display)] text-xl text-[var(--color-paper)]">{block.role}</p>
+      <p className="mt-1 font-display text-xl text-[var(--color-paper)]">{block.role}</p>
       <div className={`mt-2 ${bodyText}`}>
         <Paragraphs text={block.text} />
       </div>
@@ -546,7 +546,7 @@ function ActivityBlock({ block, where }) {
   if (!entry) return null
   return (
     <div>
-      {block.title && <p className="mb-3 font-[var(--font-display)] text-lg text-[var(--color-paper)]">{block.title}</p>}
+      {block.title && <p className="mb-3 font-display text-lg text-[var(--color-paper)]">{block.title}</p>}
       <EmbeddedActivity
         src={entry.embedPath}
         title={block.title || block.componentKey}
@@ -572,7 +572,7 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <PhaseBlock key={key} block={block} />
           case 'heading':
             return (
-              <h3 key={key} className="font-[var(--font-display)] text-xl font-semibold text-[var(--color-paper)] md:text-2xl">
+              <h3 key={key} className="font-display text-xl font-semibold text-[var(--color-paper)] md:text-2xl">
                 <Inline text={block.text} />
               </h3>
             )

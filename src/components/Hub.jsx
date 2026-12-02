@@ -118,7 +118,7 @@ function TileMedia({ tile }) {
 function TileLabel({ tile }) {
   return (
     <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center pb-4 text-center md:pb-5">
-      <span className="font-[var(--font-impact)] text-lg uppercase tracking-wide text-[var(--color-paper)] md:text-xl">
+      <span className="font-impact text-lg uppercase tracking-wide text-[var(--color-paper)] md:text-xl">
         {tile.label}
       </span>
       {tile.comingSoon && (
@@ -134,7 +134,7 @@ export default function Hub() {
   return (
     <div className="mx-auto max-w-5xl px-6 pb-20 pt-10">
       <div className="mb-8 text-center md:mb-0">
-        <h1 className="font-[var(--font-impact)] text-2xl uppercase tracking-wide text-[var(--color-paper)] md:text-3xl">
+        <h1 className="font-impact text-2xl uppercase tracking-wide text-[var(--color-paper)] md:text-3xl">
           Your Hub
         </h1>
         <p className="mt-2 text-sm text-[var(--color-titanium)]">Select a Destination</p>

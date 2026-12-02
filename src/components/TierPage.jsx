@@ -306,7 +306,7 @@ export default function TierPage({ tier: tierKey }) {
             alt=""
             className="h-16 w-16 object-contain [filter:hue-rotate(196deg)_saturate(1.1)_brightness(1.05)] md:h-20 md:w-20"
           />
-          <h1 className="mt-6 max-w-3xl font-[var(--font-display)] text-4xl font-semibold text-[var(--color-paper)] md:text-6xl">
+          <h1 className="mt-6 max-w-3xl font-display text-4xl font-semibold text-[var(--color-paper)] md:text-6xl">
             {tier.name}
           </h1>
           <p className="mt-4 max-w-xl text-base font-medium uppercase tracking-wide text-[var(--color-gold)] md:text-lg">
@@ -346,7 +346,7 @@ export default function TierPage({ tier: tierKey }) {
       <div className="relative mx-auto max-w-3xl space-y-16 px-6 py-16 md:px-0">
         {tier.sections.map((section) => (
           <section key={section.title}>
-            <h2 className="font-[var(--font-display)] text-2xl font-semibold text-[var(--color-paper)] md:text-3xl">
+            <h2 className="font-display text-2xl font-semibold text-[var(--color-paper)] md:text-3xl">
               {section.title}
             </h2>
 
@@ -376,7 +376,7 @@ export default function TierPage({ tier: tierKey }) {
                   <div
                     className="rounded-sm border border-[var(--color-onyx-2)] bg-[var(--color-onyx)]/50 px-5 py-5 md:px-6 md:py-6"
                   >
-                    <h3 className="font-[var(--font-display)] text-xl font-semibold text-[var(--color-gold)] md:text-2xl">
+                    <h3 className="font-display text-xl font-semibold text-[var(--color-gold)] md:text-2xl">
                       {sub.title}
                     </h3>
                     {sub.body && (
@@ -411,7 +411,7 @@ export default function TierPage({ tier: tierKey }) {
 
         {tier.plans && (
           <section>
-            <h2 className="font-[var(--font-display)] text-2xl font-semibold text-[var(--color-paper)] md:text-3xl">
+            <h2 className="font-display text-2xl font-semibold text-[var(--color-paper)] md:text-3xl">
               Investment
             </h2>
             <div className="mt-6 grid gap-6 md:grid-cols-2">
@@ -420,7 +420,7 @@ export default function TierPage({ tier: tierKey }) {
                   key={plan.key}
                   className="flex flex-col rounded-sm border border-[var(--color-gold)]/25 bg-[var(--color-onyx)]/55 px-6 py-6"
                 >
-                  <h3 className="font-[var(--font-display)] text-xl font-semibold text-[var(--color-paper)]">{plan.name}</h3>
+                  <h3 className="font-display text-xl font-semibold text-[var(--color-paper)]">{plan.name}</h3>
                   <p className="mt-2 text-2xl font-semibold text-[var(--color-gold)]">{plan.price}</p>
                   <p className="text-sm text-[var(--color-titanium)]">{plan.priceAlt}</p>
                   <p className="mt-4 flex-1 text-base leading-relaxed text-[var(--color-titanium)]">{plan.description}</p>
@@ -439,7 +439,7 @@ export default function TierPage({ tier: tierKey }) {
         )}
 
         <section className="rounded-sm border border-[var(--color-gold)]/25 bg-[var(--color-onyx)]/55 px-6 py-10 text-center md:px-10">
-          <h2 className="font-[var(--font-display)] text-2xl font-semibold text-[var(--color-paper)] md:text-3xl">
+          <h2 className="font-display text-2xl font-semibold text-[var(--color-paper)] md:text-3xl">
             {tier.closing.title}
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[var(--color-titanium)] md:text-lg">

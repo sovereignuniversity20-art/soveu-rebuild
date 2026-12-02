@@ -17,7 +17,7 @@ export default function CTABanner() {
         <Swirl size={400} dim />
       </div>
       <div className="relative mx-auto max-w-2xl text-center">
-        <p className="font-[var(--font-display)] text-2xl italic text-[var(--color-titanium)] md:text-3xl">
+        <p className="font-display text-2xl italic text-[var(--color-titanium)] md:text-3xl">
           CTA banner copy pending Hero's approval.
         </p>
       </div>
