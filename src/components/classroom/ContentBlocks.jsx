@@ -615,7 +615,21 @@ export default function ContentBlocks({ blocks, layer, where }) {
                 {block.panel ? (
                   // Line-art figures (Servier) have dark outlines, so they sit on a white panel.
                   <div className="rounded-sm bg-white p-3">
-                    <img src={block.src} alt={block.alt || ''} className="w-full" loading="lazy" />
+                    <div className="relative">
+                      <img src={block.src} alt={block.alt || ''} className="w-full" loading="lazy" />
+                      {block.glow && (
+                        // Animated signal (2026-12-02): a glow layer of the same
+                        // figure, revealed by a band that sweeps from the brain
+                        // down the body. Decorative; hidden under reduced motion.
+                        <img
+                          src={block.glow}
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                          className="nerve-signal pointer-events-none absolute inset-0 h-full w-full"
+                        />
+                      )}
+                    </div>
                   </div>
                 ) : (
                   <img src={block.src} alt={block.alt || ''} className="w-full rounded-sm" loading="lazy" />

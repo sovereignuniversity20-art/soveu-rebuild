@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
 import { fetchClassBySlug, fetchModuleContent, fetchModules } from '../../lib/classroom'
 import { useAuth } from '../../lib/AuthContext'
+import { useReadingTheme } from '../../lib/readingTheme'
 import { CLASSROOM_MODULES } from '../../lib/classroomModules'
 import EmbeddedActivity from './EmbeddedActivity'
 import ModuleNav from './ModuleNav'
@@ -41,10 +42,14 @@ export default function ModulePage() {
   const [modules, setModules] = useState(null)
   const [content, setContent] = useState(null)
   const [status, setStatus] = useState('loading') // loading | ok | denied | error | empty
+  const [fullscreen, setFullscreen] = useState(readFullscreen)
+  const overlayRef = useRef(null)
+  const { isLight } = useReadingTheme()
 
   useEffect(() => {
     let active = true
     window.scrollTo(0, 0)
+    overlayRef.current?.scrollTo(0, 0)
     setStatus('loading')
     setContent(null)
 
@@ -85,6 +90,49 @@ export default function ModulePage() {
   const backLink = `/classroom/${slug}`
   const embed = currentModule?.content_type === 'custom' ? CLASSROOM_MODULES[currentModule.component_key] : null
   const where = { classSlug: slug, moduleOrder: currentModule?.order_index ?? null }
+  // Full screen applies to lesson (standard) modules; app modules have
+  // their own enlarge button in EmbeddedActivity.
+  const isFull = fullscreen && !embed && status === 'ok'
+
+  // Full-screen lesson (2026-12-02, Hero's request: lessons were a narrow
+  // phone-width column on desktop). Same pattern as the Arcade cabinet: a
+  // CSS overlay, not the browser Fullscreen API. While it's open the page
+  // behind stops scrolling, Esc exits (unless an enlarged activity inside
+  // the lesson should take that Esc), and on large screens the root font
+  // size steps up so the whole rem-based lesson scales for projecting to a
+  // room. The choice persists for the session, so Previous/Next stay full
+  // screen.
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(FULLSCREEN_KEY, fullscreen ? '1' : '0')
+    } catch {
+      // storage unavailable: the toggle still works for this page
+    }
+  }, [fullscreen])
+
+  useEffect(() => {
+    if (!isFull) return
+    const root = document.documentElement
+    const prevOverflow = document.body.style.overflow
+    const prevFont = root.style.fontSize
+    document.body.style.overflow = 'hidden'
+    const scale = () => {
+      root.style.fontSize = window.innerWidth >= 1600 ? '125%' : window.innerWidth >= 1024 ? '112.5%' : ''
+    }
+    scale()
+    function onKeyDown(e) {
+      if (e.key !== 'Escape' || document.querySelector('[data-activity-maximized]')) return
+      setFullscreen(false)
+    }
+    window.addEventListener('resize', scale)
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      root.style.fontSize = prevFont
+      window.removeEventListener('resize', scale)
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [isFull])
 
   if (status === 'loading' || !klass) {
     return (
@@ -147,11 +195,33 @@ export default function ModulePage() {
     )
   }
 
-  return (
-    <div className={`mx-auto px-6 py-20 ${embed ? 'max-w-5xl' : 'max-w-2xl'}`}>
-      <Link to={backLink} className="text-xs uppercase tracking-wide text-[var(--color-titanium)]/60 hover:text-[var(--color-gold)]">
-        ← {klass.title}
-      </Link>
+  const page = (
+    <div className={`mx-auto px-6 ${isFull ? 'max-w-3xl pb-20 pt-6' : `py-20 ${embed ? 'max-w-5xl' : 'max-w-2xl'}`}`}>
+      <div className="flex items-start justify-between gap-4">
+        <Link to={backLink} className="text-xs uppercase tracking-wide text-[var(--color-titanium)]/60 hover:text-[var(--color-gold)]">
+          ← {klass.title}
+        </Link>
+        {!embed && status === 'ok' && (
+          <button
+            type="button"
+            onClick={() => setFullscreen((f) => !f)}
+            aria-pressed={isFull}
+            title={isFull ? 'Exit full screen (Esc)' : 'Full screen'}
+            className="hidden shrink-0 items-center gap-2 rounded-full border border-[var(--color-gold)]/30 px-3 py-1.5 text-xs text-[var(--color-paper)]/80 transition-colors hover:border-[var(--color-gold)]/70 hover:text-[var(--color-gold-bright)] md:inline-flex"
+          >
+            {isFull ? (
+              <svg viewBox="0 0 20 20" fill="none" className="h-3.5 w-3.5" aria-hidden="true">
+                <path d="M8 3H3v5M12 17h5v-5M3 3l6 6M17 17l-6-6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 20 20" fill="none" className="h-3.5 w-3.5" aria-hidden="true">
+                <path d="M3 7V3h4M17 13v4h-4M3 3l6 6M17 17l-6-6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            )}
+            {isFull ? 'Exit full screen' : 'Full screen'}
+          </button>
+        )}
+      </div>
       <h1 className="mt-4 text-2xl text-[var(--color-paper)] md:text-3xl" style={{ fontFamily: 'var(--font-impact)' }}>
         {currentModule?.title || 'Module'}
       </h1>
@@ -177,4 +247,27 @@ export default function ModulePage() {
       <ModuleNav slug={slug} modules={modules} currentModule={currentModule} />
     </div>
   )
+
+  if (!isFull) return page
+  return (
+    <div
+      ref={overlayRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${currentModule?.title || 'Module'}, full screen`}
+      className={`fixed inset-0 z-[90] overflow-y-auto bg-[var(--color-onyx)] ${isLight ? 'reading-light' : ''}`}
+    >
+      {page}
+    </div>
+  )
+}
+
+const FULLSCREEN_KEY = 'soveu_lesson_fullscreen'
+
+function readFullscreen() {
+  try {
+    return sessionStorage.getItem(FULLSCREEN_KEY) === '1'
+  } catch {
+    return false
+  }
 }

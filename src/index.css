@@ -78,3 +78,23 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Nerve-signal pulse over a figure (Module 2, 2026-12-02): the glow layer
+   is revealed by a soft band that sweeps from the brain down the body,
+   then rests briefly before the next message. */
+.nerve-signal {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 38%, #000 46%, #000 50%, transparent 58%);
+  mask-image: linear-gradient(to bottom, transparent 38%, #000 46%, #000 50%, transparent 58%);
+  -webkit-mask-size: 100% 250%;
+  mask-size: 100% 250%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: nerve-signal 3.6s linear infinite;
+}
+@keyframes nerve-signal {
+  0% { -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+  75%, 100% { -webkit-mask-position: 0 0%; mask-position: 0 0%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nerve-signal { display: none; }
+}

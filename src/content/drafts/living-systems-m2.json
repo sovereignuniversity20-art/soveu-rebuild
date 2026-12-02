@@ -37,15 +37,15 @@
       },
       {
         "type": "paragraph",
-        "text": "About 3,600 years ago in Egypt, a scribe copied a doctor’s guide to treating injuries, which came from even older texts. Today we call it the **Edwin Smith Surgical Papyrus**. It describes 48 injury cases, in order from the head down. It also holds the oldest known written word for “brain.”\n\nIn one case, a man had hurt a bone in his neck. The doctor examined him and wrote that he could not feel his arms or his legs.\n\nHere is the mystery: the injury was in his *neck*. So why did his arms and legs stop feeling?"
+        "text": "About 3,600 years ago in Ancient Kemet (modern-day Egypt), a scribe copied a doctor’s guide to treating injuries, which came from even older texts. This **Surgical Papyrus** describes 48 injury cases, in order from the head down. It also holds the oldest known written word for “brain.”\n\nIn one case, a man had hurt a bone in his neck. The doctor examined him and wrote that he could not feel his arms or his legs.\n\nHere is the mystery: the injury was in his *neck*. So why did his arms and legs stop feeling?"
       },
       {
         "type": "image",
         "src": "/media/human-body/edwin-smith-papyrus-vi-vii.webp",
         "alt": "Two columns of tan papyrus filled with lines of handwritten Egyptian script in black ink, with some lines in red.",
-        "caption": "This is part of the real Edwin Smith Papyrus. It is written in hieratic, a flowing, handwritten form of hieroglyphs, and it reads from right to left. These two columns describe injuries to the face. The neck case comes three columns later.",
+        "caption": "This is part of the real Surgical Papyrus. It is written in hieratic, a flowing, handwritten form of hieroglyphs, and it reads from right to left. These two columns describe injuries to the face. The neck case comes three columns later.",
         "credit": {
-          "text": "Edwin Smith Papyrus, columns VI and VII, photo via",
+          "text": "Surgical Papyrus (cataloged as the Edwin Smith Papyrus), columns VI and VII, photo via",
           "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edwin_Smith_Papyrus_v2.jpg",
           "sourceLabel": "Wikimedia Commons",
           "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
@@ -91,8 +91,9 @@
           "sourceLabel": "Servier Medical Art",
           "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
           "licenseLabel": "licensed under CC BY 4.0",
-          "adapted": "Skin color changed by SoveU."
-        }
+          "adapted": "Skin color changed and animation added by SoveU."
+        },
+        "glow": "/media/human-body/servier-nervous-system-body-glow.webp"
       },
       {
         "type": "activity",
@@ -107,7 +108,7 @@
         "type": "list",
         "ordered": true,
         "items": [
-          "Stand in a line. The first scholar is the **brain**. The last scholar is the **hand**. Everyone in between is the **spinal cord and nerves**.",
+          "For this group activity, have 4 or more scholars stand in a line. The first scholar is the **brain**. The last scholar is the **hand**. Everyone in between is the **spinal cord and nerves**.",
           "The brain gives a quiet signal, like a tap on the shoulder. Pass it down the line as fast as you can.",
           "When the signal reaches the hand, the hand claps. Time it.",
           "Now one scholar in the middle steps out of line, like an injury in the spinal cord. Try again. What happens to the message?"
@@ -121,7 +122,7 @@
         "type": "list",
         "ordered": true,
         "items": [
-          "Have a partner hold a ruler straight up by its top end.",
+          "Working in pairs, have a partner hold a ruler straight up by its top end.",
           "Hold your thumb and finger open near the bottom of the ruler, without touching it.",
           "When your partner lets go, catch it as fast as you can.",
           "Read how many centimeters fell through your fingers. Try three times and write down each one."
@@ -160,7 +161,7 @@
       {
         "type": "image",
         "panel": true,
-        "src": "/media/human-body/dundun-speech-and-drum.webp",
+        "src": "/media/human-body/dundun-tones-figure.png",
         "alt": "Two speech bubbles. Top: a Yorùbá sentence with a red line moving between high, middle, and low tone levels. Bottom: a photo of a dùndún drum beside a sound wave of the same sentence played on the drum, with a red pitch line.",
         "caption": "Top: a Yorùbá sentence. The red line shows its tones moving between high (H), middle (M), and low (L). Bottom: the same sentence played on a dùndún. The drum’s pitch, the red line, follows the same general pattern.",
         "credit": {

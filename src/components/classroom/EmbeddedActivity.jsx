@@ -69,6 +69,7 @@ export default function EmbeddedActivity({ src, title, componentKey, classSlug, 
   return (
     <div>
       <div
+        data-activity-maximized={maximized ? '' : undefined}
         className={
           maximized
             ? 'fixed inset-0 z-[100] flex flex-col bg-[var(--color-onyx)]'

@@ -20,6 +20,8 @@ function readStored() {
   }
 }
 
+const SYNC_EVENT = 'soveu:reading-theme'
+
 export function useReadingTheme() {
   const [theme, setTheme] = useState(readStored)
 
@@ -30,7 +32,16 @@ export function useReadingTheme() {
       // Private browsing / storage disabled -- the toggle still works for
       // the rest of this visit, it just won't persist. Not worth surfacing.
     }
+    // Other mounted instances (e.g. the full-screen lesson overlay in
+    // ModulePage, 2026-12-02) follow the same choice.
+    window.dispatchEvent(new CustomEvent(SYNC_EVENT, { detail: theme }))
   }, [theme])
+
+  useEffect(() => {
+    const onSync = (e) => setTheme((t) => (e.detail && e.detail !== t ? e.detail : t))
+    window.addEventListener(SYNC_EVENT, onSync)
+    return () => window.removeEventListener(SYNC_EVENT, onSync)
+  }, [])
 
   return {
     isLight: theme === 'light',
