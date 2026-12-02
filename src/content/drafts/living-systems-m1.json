@@ -116,7 +116,8 @@
             "name": "Integumentary system",
             "parts": "Skin, hair, nails",
             "job": "Your skin system. It protects you and helps you sense the world.",
-            "color": "#5a4220"
+            "video": "/media/human-body/systems/skin.mp4",
+            "poster": "/media/human-body/systems/skin.jpg"
           }
         ]
       },

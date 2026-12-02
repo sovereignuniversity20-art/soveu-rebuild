@@ -27,7 +27,7 @@ export const ORGANS = {
   heart: { label: 'Heart', system: 'Circulatory', color: '#e5554f', image: `${MEDIA}/heart.jpg` },
   lungs: { label: 'Lungs', system: 'Respiratory', color: '#6cc3e6', image: `${MEDIA}/lungs.jpg` },
   stomach: { label: 'Stomach', system: 'Digestive', color: '#4fb47c', image: `${MEDIA}/stomach.jpg` },
-  skin: { label: 'Skin', system: 'Integumentary', color: '#d6a44f' },
+  skin: { label: 'Skin', system: 'Integumentary', color: '#d6a44f', image: `${MEDIA}/skin.jpg` },
 }
 const ORDER = Object.keys(ORGANS)
 const pairKey = (a, b) => [a, b].sort().join('+')
