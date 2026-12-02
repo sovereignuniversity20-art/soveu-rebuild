@@ -65,6 +65,22 @@
         ]
       },
       {
+        "type": "image",
+        "panel": true,
+        "narrow": true,
+        "src": "/media/human-body/servier-nervous-system-body.webp",
+        "alt": "Two front-view figures. On the left, a brown-skinned body with yellow nerves branching from the brain and spinal cord out to the hands and feet. On the right, the same yellow network of nerves without the body.",
+        "caption": "Your nerves branch out from your brain and spinal cord to every part of your body, even your fingertips and toes. On the right is the same network with the body taken away.",
+        "credit": {
+          "text": "Adapted from",
+          "sourceUrl": "https://smart.servier.com",
+          "sourceLabel": "Servier Medical Art",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "licenseLabel": "licensed under CC BY 4.0",
+          "adapted": "Skin color changed by SoveU."
+        }
+      },
+      {
         "type": "activity",
         "componentKey": "signal-explorer",
         "title": "Signal Explorer: send a message through the body"
@@ -113,6 +129,49 @@
       {
         "type": "paragraph",
         "text": "In Yorùbá communities of southwest Nigeria, drummers play the **dùndún**, a talking drum shaped like an hourglass. Yorùbá is a tonal language: the rise and fall of the voice changes what a word means. By squeezing the drum’s cords, a drummer changes its pitch to match those tones, so the drum can carry words.\n\nYour body sends messages too, in its own code. Nerve cells pass tiny electrical signals from one cell to the next, all the way from your brain to your toes. The fastest nerve signals travel over 250 miles per hour."
+      },
+      {
+        "type": "hotspots",
+        "prompt": "This view shows the inside of the brain, as if it were sliced down the middle. Tap each gold dot, and look for a clue to the doctor’s mystery.",
+        "image": {
+          "src": "/media/human-body/servier-brain-midline.webp",
+          "panel": true,
+          "alt": "The inside of a brain, sliced down the middle and seen from the side: the folded cerebrum on top, the striped cerebellum at the back, and the brainstem leading down into the spinal cord.",
+          "credit": {
+            "text": "Adapted from",
+            "sourceUrl": "https://smart.servier.com",
+            "sourceLabel": "Servier Medical Art",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "licenseLabel": "licensed under CC BY 4.0",
+            "adapted": "Labels removed by SoveU."
+          }
+        },
+        "spots": [
+          {
+            "label": "Cerebrum",
+            "x": 52,
+            "y": 16,
+            "text": "The biggest part of your brain. Its wrinkled outer layer, called the cortex, helps you think, remember, feel, and move."
+          },
+          {
+            "label": "Cerebellum",
+            "x": 23.6,
+            "y": 65.8,
+            "text": "Helps you balance and move smoothly, like when you ride a bike or play an instrument."
+          },
+          {
+            "label": "Brainstem",
+            "x": 44.6,
+            "y": 74.3,
+            "text": "Connects your brain to your spinal cord. It runs automatic jobs, like breathing and your heartbeat."
+          },
+          {
+            "label": "Spinal cord",
+            "x": 44.3,
+            "y": 90.4,
+            "text": "The main message pathway. It runs from the brainstem down through the bones of your neck and back. Messages between your brain and your arms and legs travel through here."
+          }
+        ]
       },
       {
         "type": "reveal",
@@ -182,6 +241,22 @@
         "layer": "explorer",
         "title": "Go deeper: inside a message",
         "text": "Your brain has about **86 billion neurons**. A message travels along a neuron as an electrical signal. At the synapse, the neuron releases chemical messengers that cross the gap to the next neuron.\n\nEach electrical signal is the same size every time. It either fires all the way or not at all. So how does your body tell a light touch from a hard squeeze? A stronger feeling makes neurons fire **more often**, and makes more of them fire at once.\n\nSpeed depends on the fiber. Thick nerve fibers wrapped in myelin carry signals up to about 120 meters per second. Thin fibers without myelin, which carry dull, aching pain, can move under 2 meters per second. That is why a stubbed toe stings sharply first, then aches a moment later."
+      },
+      {
+        "type": "image",
+        "layer": "explorer",
+        "panel": true,
+        "src": "/media/human-body/servier-nerve.webp",
+        "alt": "A yellow nerve cut open like a cable. Inside are round bundles packed with tiny circles, plus one red and one blue blood vessel. A single thin fiber is pulled out on the right.",
+        "caption": "A nerve is built like a cable. Inside, nerve fibers are grouped into bundles and wrapped in connective tissue, with tiny blood vessels to feed them. One single fiber is pulled out on the right.",
+        "credit": {
+          "text": "Adapted from",
+          "sourceUrl": "https://smart.servier.com",
+          "sourceLabel": "Servier Medical Art",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "licenseLabel": "licensed under CC BY 4.0",
+          "adapted": "Labels removed by SoveU."
+        }
       },
       {
         "type": "heading",
@@ -320,6 +395,49 @@
       {
         "type": "paragraph",
         "text": "Your brain and spinal cord are protected by bone, but they still need your help. Helmets protect your brain when you ride or skate. Seat belts protect your neck and spine in a car.\n\nTest the reaction time of two people at home with the ruler, three tries each. Then share one way your family can protect their control centers, like checking that helmets fit or that everyone buckles up."
+      },
+      {
+        "type": "hotspots",
+        "prompt": "Your brain has built-in protection. Tap each gold dot, from the outside in.",
+        "image": {
+          "src": "/media/human-body/servier-meninges.webp",
+          "panel": true,
+          "alt": "A cut-away block of the head, from the outside in: a brown layer of skin, a cream-colored layer of spongy bone, thin blue protective layers, then the folded brain.",
+          "credit": {
+            "text": "Adapted from",
+            "sourceUrl": "https://smart.servier.com",
+            "sourceLabel": "Servier Medical Art",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "licenseLabel": "licensed under CC BY 4.0",
+            "adapted": "Labels removed and skin color changed by SoveU."
+          }
+        },
+        "spots": [
+          {
+            "label": "Skin",
+            "x": 50,
+            "y": 15,
+            "text": "The skin on your head, called the scalp, is the outer layer."
+          },
+          {
+            "label": "Skull",
+            "x": 67,
+            "y": 28,
+            "text": "Hard bone surrounds your brain like a helmet you were born with."
+          },
+          {
+            "label": "Meninges",
+            "x": 10,
+            "y": 47,
+            "text": "Three thin layers called the meninges wrap your brain and spinal cord: the dura mater, the arachnoid, and the pia mater. A clear fluid flows between the inner two and cushions your brain."
+          },
+          {
+            "label": "Brain",
+            "x": 35,
+            "y": 72,
+            "text": "Your brain sits safe under all these layers. A bike helmet adds one more layer on the outside."
+          }
+        ]
       },
       {
         "type": "career",
@@ -473,6 +591,22 @@
           {
             "label": "NIBIB, Magnetic Resonance Imaging (MRI)",
             "url": "https://nibib.nih.gov/science-education/science-topics/magnetic-resonance-imaging-mri"
+          },
+          {
+            "label": "NINDS, Brain Basics: Know Your Brain",
+            "url": "https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-know-your-brain"
+          },
+          {
+            "label": "AboutKidsHealth (SickKids), An overview of the brain",
+            "url": "https://www.aboutkidshealth.ca/an-overview-of-the-brain"
+          },
+          {
+            "label": "Cleveland Clinic, Meninges",
+            "url": "https://my.clevelandclinic.org/health/body/22266-meninges"
+          },
+          {
+            "label": "University of Manchester (Gough), Peripheral Nerve: Structure",
+            "url": "https://personalpages.manchester.ac.uk/staff/j.gough/lectures/te/nerve/page4.html"
           }
         ]
       }

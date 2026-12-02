@@ -128,6 +128,7 @@ export function HotspotsBlock({ block }) {
   return (
     <figure>
       {block.prompt && <p className="mb-3 text-sm text-[var(--color-titanium)]">{block.prompt}</p>}
+      <div className={block.image.panel ? 'rounded-sm bg-white p-3' : undefined}>
       <div className="relative">
         <img src={block.image.src} alt={block.image.alt} className="w-full select-none" draggable="false" />
         {block.spots.map((s, i) => {
@@ -150,6 +151,7 @@ export function HotspotsBlock({ block }) {
             </button>
           )
         })}
+      </div>
       </div>
       <div aria-live="polite" className="mt-3 min-h-[5.5rem] rounded-sm border border-[var(--color-gold)]/30 bg-[var(--color-onyx-2)]/60 p-4">
         {spot ? (

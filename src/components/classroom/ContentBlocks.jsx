@@ -611,8 +611,15 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <SystemWeb key={key} block={block} where={where} />
           case 'image':
             return (
-              <figure key={key}>
-                <img src={block.src} alt={block.alt || ''} className="w-full rounded-sm" loading="lazy" />
+              <figure key={key} className={block.narrow ? 'mx-auto max-w-sm' : undefined}>
+                {block.panel ? (
+                  // Line-art figures (Servier) have dark outlines, so they sit on a white panel.
+                  <div className="rounded-sm bg-white p-3">
+                    <img src={block.src} alt={block.alt || ''} className="w-full" loading="lazy" />
+                  </div>
+                ) : (
+                  <img src={block.src} alt={block.alt || ''} className="w-full rounded-sm" loading="lazy" />
+                )}
                 {block.caption && <figcaption className="mt-2 text-sm text-[var(--color-titanium)]">{block.caption}</figcaption>}
                 <Credit credit={block.credit} />
               </figure>
