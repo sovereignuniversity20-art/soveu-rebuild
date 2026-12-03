@@ -8,6 +8,7 @@ import { CLASSROOM_MODULES } from '../../lib/classroomModules'
 import EmbeddedActivity from './EmbeddedActivity'
 import ModuleNav from './ModuleNav'
 import ModuleReader from './ModuleReader'
+import ContentBlocks from './ContentBlocks'
 import Whiteboard from './Whiteboard'
 
 /**
@@ -235,6 +236,14 @@ export default function ModulePage() {
         // enlarge button (added 2026-11-30 at Hero's request; it replaces
         // the earlier no-maximize planning call).
         <div className="mt-8">
+          {/* A custom module can carry a few content blocks of its own (an
+              image, a caption) shown above the app, e.g. the Charles Alston
+              drawing of Benjamin Banneker on Almanac Module 2 (2026-12-03). */}
+          {Array.isArray(content?.body?.blocks) && content.body.blocks.length > 0 && (
+            <div className="mb-8">
+              <ContentBlocks blocks={content.body.blocks} layer="foundations" where={where} />
+            </div>
+          )}
           <EmbeddedActivity
             src={embed.embedPath}
             title={currentModule.title}
