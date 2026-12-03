@@ -11,6 +11,48 @@ const TIER_LABEL = {
 }
 
 /**
+ * Small preview art on each module bar (added 2026-12-03 at Hero's request).
+ * Reads `modules.cover_art`: a site path to a square image, either one of
+ * Hero's own clip posters (Human Body) or a gold line-art SVG (Almanac),
+ * both under /media/module-icons/. Purely decorative (the title sits right
+ * beside it), so alt="" keeps screen readers from announcing it twice.
+ * A module without art yet gets its order number in the same frame, so the
+ * shelf never shows a gap. Locked modules dim rather than hide their art.
+ */
+function ModuleIcon({ src, order, dim }) {
+  const [failed, setFailed] = useState(false)
+  const showImage = src && !failed
+  return (
+    <span
+      className={`relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-[var(--color-gold)]/25 bg-[radial-gradient(circle_at_30%_25%,#24244a,#121226_70%)] transition-[border-color,opacity,filter] group-hover:border-[var(--color-gold)]/60 ${
+        dim ? 'opacity-60' : ''
+      }`}
+    >
+      {showImage ? (
+        <img
+          src={src}
+          alt=""
+          width="56"
+          height="56"
+          loading="lazy"
+          decoding="async"
+          onError={() => setFailed(true)}
+          className="h-full w-full object-cover"
+        />
+      ) : (
+        <span
+          aria-hidden="true"
+          className="text-xl text-[var(--color-gold)]"
+          style={{ fontFamily: 'var(--font-display)' }}
+        >
+          {order}
+        </span>
+      )}
+    </span>
+  )
+}
+
+/**
  * A class's module list -- "the bookshelf" per the "depends on the book"
  * navigation model scoped 2026-11-23 (one self-contained scene per module,
  * no single shared whiteboard). This is the shelf itself; each module's own
@@ -103,15 +145,16 @@ export default function ClassDetail() {
             <li key={mod.id}>
               <Link
                 to={`/classroom/${slug}/module/${mod.order_index}`}
-                className="flex items-center justify-between rounded-sm border border-[var(--color-titanium)]/20 bg-[var(--color-onyx-2)]/50 px-5 py-4 transition-colors hover:border-[var(--color-gold)]/40"
+                className="group flex items-center gap-4 rounded-sm border border-[var(--color-titanium)]/20 bg-[var(--color-onyx-2)]/50 py-3 pl-3 pr-5 transition-colors hover:border-[var(--color-gold)]/40"
               >
-                <span className="text-sm text-[var(--color-paper)]">{mod.title}</span>
+                <ModuleIcon src={mod.cover_art} order={mod.order_index} dim={locked} />
+                <span className="min-w-0 flex-1 text-sm text-[var(--color-paper)]">{mod.title}</span>
                 {locked ? (
-                  <span className="text-xs uppercase tracking-wide text-[var(--color-titanium)]/50">
+                  <span className="shrink-0 text-xs uppercase tracking-wide text-[var(--color-titanium)]/50">
                     🔒 {user ? 'Upgrade' : 'Sign up'}
                   </span>
                 ) : isFirst ? (
-                  <span className="text-xs uppercase tracking-wide text-[var(--color-gold)]">
+                  <span className="shrink-0 text-xs uppercase tracking-wide text-[var(--color-gold)]">
                     Free preview
                   </span>
                 ) : null}
