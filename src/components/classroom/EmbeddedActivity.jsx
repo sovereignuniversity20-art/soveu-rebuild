@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
 
 import { useAuth } from '../../lib/AuthContext'
 import { normalizeEntry, saveVaultEntry, VAULT_MESSAGE_TYPE } from '../../lib/vault'
+import VaultNote from '../vault/VaultNote'
 
 /**
  * One self-hosted activity app (a Lovable build under
@@ -20,9 +20,9 @@ import { normalizeEntry, saveVaultEntry, VAULT_MESSAGE_TYPE } from '../../lib/va
  * shipped: no user ID goes into a URL anymore.
  */
 export default function EmbeddedActivity({ src, title, componentKey, classSlug, moduleOrder, heightClass = 'h-[80vh]' }) {
-  const { user } = useAuth()
+  const { user, canSaveToVault } = useAuth()
   const iframeRef = useRef(null)
-  const [status, setStatus] = useState(null) // null | saved | guest | error
+  const [status, setStatus] = useState(null) // null | saved | guest | free | error
   const [maximized, setMaximized] = useState(false)
 
   useEffect(() => {
@@ -35,6 +35,10 @@ export default function EmbeddedActivity({ src, title, componentKey, classSlug, 
         setStatus('guest')
         return
       }
+      if (!canSaveToVault) {
+        setStatus('free')
+        return
+      }
       const entry = normalizeEntry(event.data.entry)
       if (!entry) return
       saveVaultEntry(entry, { classSlug, moduleOrder, componentKey }).then(({ ok }) =>
@@ -43,7 +47,7 @@ export default function EmbeddedActivity({ src, title, componentKey, classSlug, 
     }
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)
-  }, [user, classSlug, moduleOrder, componentKey])
+  }, [user, canSaveToVault, classSlug, moduleOrder, componentKey])
 
   // Enlarge (2026-11-30, Hero's request): same pattern as the Arcade
   // cabinet. A CSS state promotes this same element to a fixed
@@ -109,15 +113,7 @@ export default function EmbeddedActivity({ src, title, componentKey, classSlug, 
       </div>
       <p aria-live="polite" className="mt-2 min-h-[1.25rem] text-xs text-[var(--color-titanium)]">
         {statusText}
-        {status === 'guest' && (
-          <>
-            You are previewing as a guest, so this work is not kept.{' '}
-            <Link to="/signup" className="text-[var(--color-gold)] hover:underline">
-              Create an account
-            </Link>{' '}
-            to save it to your vault.
-          </>
-        )}
+        {(status === 'guest' || status === 'free') && <VaultNote kind={status} what="this work" className="" />}
       </p>
     </div>
   )

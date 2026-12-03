@@ -63,7 +63,7 @@ function downloadJson(entries) {
 }
 
 export default function MyVaultPage() {
-  const { user, loading: authLoading } = useAuth()
+  const { user, profile, canSaveToVault, loading: authLoading } = useAuth()
   const [entries, setEntries] = useState(null)
   const [classTitles, setClassTitles] = useState({})
   const [error, setError] = useState(null)
@@ -122,10 +122,11 @@ export default function MyVaultPage() {
             Log in
           </Link>
           <Link
-            to="/signup"
+            to="/"
+            state={{ scrollToTiers: true }}
             className="rounded-sm border border-[var(--color-titanium)]/30 px-5 py-3 text-sm text-[var(--color-titanium)] hover:border-[var(--color-gold)]/50"
           >
-            Create an account
+            Compare paths
           </Link>
         </div>
       </div>
@@ -142,6 +143,18 @@ export default function MyVaultPage() {
         anytime.
       </p>
 
+      {/* Origins (free) accounts can't add entries (2026-12-02). Shown only
+          once the profile has loaded, so a paid scholar never sees it flash. */}
+      {profile && !canSaveToVault && (
+        <p className="mt-4 rounded-sm border border-[var(--color-gold)]/30 p-4 text-sm leading-relaxed text-[var(--color-titanium)]">
+          Your Origins path does not include a vault, so new work is not saved here. Anything you saved before stays
+          until you delete it. Saving to a vault comes with The Rooted Collective and The Vanguard.{' '}
+          <Link to="/tiers/rooted" className="text-[var(--color-gold)] hover:underline">
+            Compare paths
+          </Link>
+        </p>
+      )}
+
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-titanium)]/20 pb-4">
         <p className="text-xs uppercase tracking-wide text-[var(--color-titanium)]/70">{summary ?? 'Loading your entries...'}</p>
         {count > 0 && (
@@ -157,7 +170,7 @@ export default function MyVaultPage() {
 
       {error && <p className="mt-6 text-sm text-red-400">{error}</p>}
 
-      {entries && count === 0 && (
+      {entries && count === 0 && canSaveToVault && (
         <div className="mt-10 rounded-sm border border-[var(--color-titanium)]/20 p-6 text-center">
           <p className="text-sm text-[var(--color-titanium)]">
             Nothing here yet. Reflections and activities you complete in the Classroom will be kept here.

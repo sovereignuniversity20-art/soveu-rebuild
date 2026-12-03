@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 
+import { useAuth } from '../../lib/AuthContext'
 import { GAMES } from '../../lib/arcadeGames'
 
 /**
@@ -32,11 +34,41 @@ import { GAMES } from '../../lib/arcadeGames'
  *      scrollable row of game tiles. Click one, the active game swaps,
  *      everything else holds still.
  *
- * No tier gating (Hero's call during planning: fully open to any
- * visitor), so this never touches AuthContext or tier_rank() the way
- * TierPage/ClassDetail do.
+ * Access (updated 2026-12-02, Hero: visitors "can access the arcade ...
+ * without an account (so they can preview) but they cant participate ...
+ * without at least a free subscription"). A visitor can open the page and
+ * browse every game in the switcher, but the cabinet screen shows a
+ * sign-up card instead of loading the game. Any signed-in account,
+ * Origins (free) included, can play. No tier_rank() check, since free is
+ * enough. This is a page-level gate: the self-hosted games under
+ * public/arcade/ and the base44 games are still reachable by direct URL.
  */
+function LockedScreen({ game }) {
+  return (
+    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[var(--color-onyx)] px-6 text-center">
+      <p className="max-w-md font-serif text-base leading-relaxed text-[var(--color-paper)]/80 md:text-lg">{game.blurb}</p>
+      <p className="mt-2 text-sm text-[var(--color-gold)]">Make a free account to play.</p>
+      <div className="mt-1 flex gap-3">
+        <Link
+          to="/signup"
+          className="rounded-sm bg-[var(--color-gold)] px-4 py-2 text-sm font-medium text-[var(--color-ink-on-gold)] hover:bg-[var(--color-gold-bright)]"
+        >
+          Sign up free
+        </Link>
+        <Link
+          to="/login"
+          className="rounded-sm border border-[var(--color-titanium)]/30 px-4 py-2 text-sm text-[var(--color-titanium)] hover:border-[var(--color-gold)]/50"
+        >
+          Log in
+        </Link>
+      </div>
+    </div>
+  )
+}
+
 export default function ArcadePage() {
+  const { user, loading: authLoading } = useAuth()
+  const canPlay = !authLoading && !!user
   const [activeSlug, setActiveSlug] = useState(GAMES[0].slug)
   const [maximized, setMaximized] = useState(false)
   const [loading, setLoading] = useState(true)
@@ -95,40 +127,52 @@ export default function ArcadePage() {
           <span className="truncate font-serif text-sm text-[var(--color-paper)]/85 md:text-base">
             {activeGame.title}
           </span>
-          <button
-            type="button"
-            onClick={() => setMaximized((m) => !m)}
-            aria-label={maximized ? 'Exit fullscreen' : 'Enlarge game'}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--color-paper)]/60 transition-colors hover:bg-[var(--color-gold)]/10 hover:text-[var(--color-gold-bright)]"
-          >
-            {maximized ? (
-              <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4">
-                <path d="M8 3H3v5M12 17h5v-5M3 3l6 6M17 17l-6-6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            ) : (
-              <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4">
-                <path d="M3 7V3h4M17 13v4h-4M3 3l6 6M17 17l-6-6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            )}
-          </button>
+          {canPlay && (
+            <button
+              type="button"
+              onClick={() => setMaximized((m) => !m)}
+              aria-label={maximized ? 'Exit fullscreen' : 'Enlarge game'}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--color-paper)]/60 transition-colors hover:bg-[var(--color-gold)]/10 hover:text-[var(--color-gold-bright)]"
+            >
+              {maximized ? (
+                <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4">
+                  <path d="M8 3H3v5M12 17h5v-5M3 3l6 6M17 17l-6-6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4">
+                  <path d="M3 7V3h4M17 13v4h-4M3 3l6 6M17 17l-6-6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              )}
+            </button>
+          )}
         </div>
 
         <div className={maximized ? 'relative flex-1' : 'relative w-full pb-[62.5%] md:pb-[56.25%]'}>
-          {loading && (
-            <div className="absolute inset-0 z-10 flex items-center justify-center bg-[var(--color-onyx)]">
-              <span className="font-serif text-xs uppercase tracking-widest text-[var(--color-paper)]/40">
-                Loading&hellip;
-              </span>
+          {canPlay ? (
+            <>
+              {loading && (
+                <div className="absolute inset-0 z-10 flex items-center justify-center bg-[var(--color-onyx)]">
+                  <span className="font-serif text-xs uppercase tracking-widest text-[var(--color-paper)]/40">
+                    Loading&hellip;
+                  </span>
+                </div>
+              )}
+              <iframe
+                key={activeGame.slug}
+                src={activeGame.url}
+                title={activeGame.title}
+                onLoad={() => setLoading(false)}
+                className={maximized ? 'absolute inset-0 h-full w-full border-0' : 'absolute inset-0 h-full w-full border-0'}
+                allow="fullscreen"
+              />
+            </>
+          ) : authLoading ? (
+            <div className="absolute inset-0 flex items-center justify-center bg-[var(--color-onyx)]">
+              <span className="font-serif text-xs uppercase tracking-widest text-[var(--color-paper)]/40">Loading&hellip;</span>
             </div>
+          ) : (
+            <LockedScreen game={activeGame} />
           )}
-          <iframe
-            key={activeGame.slug}
-            src={activeGame.url}
-            title={activeGame.title}
-            onLoad={() => setLoading(false)}
-            className={maximized ? 'absolute inset-0 h-full w-full border-0' : 'absolute inset-0 h-full w-full border-0'}
-            allow="fullscreen"
-          />
         </div>
       </div>
 

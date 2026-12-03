@@ -1,10 +1,10 @@
 import { Fragment, useState } from 'react'
-import { Link } from 'react-router-dom'
 
 import { useAuth } from '../../lib/AuthContext'
 import { CLASSROOM_MODULES } from '../../lib/classroomModules'
 import { blockVisibleIn } from '../../lib/learningLayer'
 import { saveVaultEntry } from '../../lib/vault'
+import VaultNote from '../vault/VaultNote'
 import EmbeddedActivity from './EmbeddedActivity'
 import { Credit, GlowFigure, HotspotsBlock, SystemsBlock, VideoBlock } from './MediaBlocks'
 import ReflexArc from './ReflexArc'
@@ -307,27 +307,27 @@ function RevealBlock({ block }) {
   )
 }
 
-function GuestNote() {
+function GuestNote({ kind = 'guest' }) {
   return (
-    <p className="mt-2 text-xs text-[var(--color-titanium)]">
-      You are previewing as a guest, so this is not kept.{' '}
-      <Link to="/signup" className="text-[var(--color-gold)] hover:underline">
-        Create an account
-      </Link>{' '}
-      to save your work to your vault.
+    <p className="mt-2">
+      <VaultNote kind={kind} />
     </p>
   )
 }
 
 function ReflectionBlock({ block, where }) {
-  const { user } = useAuth()
+  const { user, canSaveToVault } = useAuth()
   const [text, setText] = useState('')
-  const [status, setStatus] = useState(null) // saving | saved | error | guest
+  const [status, setStatus] = useState(null) // saving | saved | error | guest | free
 
   async function handleSave() {
     if (!text.trim()) return
     if (!user) {
       setStatus('guest')
+      return
+    }
+    if (!canSaveToVault) {
+      setStatus('free')
       return
     }
     setStatus('saving')
@@ -387,13 +387,13 @@ function ReflectionBlock({ block, where }) {
           {status === 'saving' ? 'Saving...' : 'Save to my vault'}
         </button>
       </div>
-      {status === 'guest' && <GuestNote />}
+      {(status === 'guest' || status === 'free') && <GuestNote kind={status} />}
     </div>
   )
 }
 
 function QuizBlock({ block, where, layer }) {
-  const { user } = useAuth()
+  const { user, canSaveToVault } = useAuth()
   const [chosen, setChosen] = useState({})
   const [saveStatus, setSaveStatus] = useState(null)
   const questions = block.questions.filter((q) => blockVisibleIn(q, layer))
@@ -407,6 +407,10 @@ function QuizBlock({ block, where, layer }) {
       const score = questions.reduce((n, q, i) => n + (next[i] === q.answer ? 1 : 0), 0)
       if (!user) {
         setSaveStatus('guest')
+        return
+      }
+      if (!canSaveToVault) {
+        setSaveStatus('free')
         return
       }
       const { ok } = await saveVaultEntry(
@@ -490,7 +494,7 @@ function QuizBlock({ block, where, layer }) {
           {saveStatus === 'error' && <span className="text-[var(--color-titanium)]">Your score could not be saved.</span>}
         </p>
       )}
-      {saveStatus === 'guest' && <GuestNote />}
+      {(saveStatus === 'guest' || saveStatus === 'free') && <GuestNote kind={saveStatus} />}
     </div>
   )
 }

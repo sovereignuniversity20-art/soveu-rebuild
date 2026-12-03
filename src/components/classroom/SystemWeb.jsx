@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
 
 import { useAuth } from '../../lib/AuthContext'
 import { fetchLatestVaultEntry, saveVaultEntry } from '../../lib/vault'
+import VaultNote from '../vault/VaultNote'
 
 /**
  * The System Web (2026-12-01). The course-long progress marker from the
@@ -45,14 +45,14 @@ function layout(ids) {
 }
 
 export default function SystemWeb({ block, where }) {
-  const { user } = useAuth()
+  const { user, canSaveToVault } = useAuth()
   const promptId = block.promptId || 'system-web'
   const [extraNodes, setExtraNodes] = useState([])
   const [links, setLinks] = useState([]) // [{ a, b, how }]
   const [a, setA] = useState('')
   const [b, setB] = useState('')
   const [how, setHow] = useState('')
-  const [status, setStatus] = useState(null) // loaded | saving | saved | error | guest
+  const [status, setStatus] = useState(null) // loaded | saving | saved | error | guest | free
   const [dirty, setDirty] = useState(false)
 
   const nodes = useMemo(() => {
@@ -111,6 +111,10 @@ export default function SystemWeb({ block, where }) {
   async function save() {
     if (!user) {
       setStatus('guest')
+      return
+    }
+    if (!canSaveToVault) {
+      setStatus('free')
       return
     }
     setStatus('saving')
@@ -308,15 +312,7 @@ export default function SystemWeb({ block, where }) {
         <p aria-live="polite" className="text-xs text-[var(--color-titanium)]">
           {status === 'saved' && 'Saved to your vault. Your web will be waiting in the next module.'}
           {status === 'error' && 'Your web could not be saved. Please try again.'}
-          {status === 'guest' && (
-            <>
-              You are previewing as a guest, so your web is not kept.{' '}
-              <Link to="/signup" className="text-[var(--color-gold)] hover:underline">
-                Create an account
-              </Link>{' '}
-              to save it.
-            </>
-          )}
+          {(status === 'guest' || status === 'free') && <VaultNote kind={status} what="your web" className="" />}
           {!status && links.length > 0 && dirty && 'You have changes that are not saved yet.'}
         </p>
         <button

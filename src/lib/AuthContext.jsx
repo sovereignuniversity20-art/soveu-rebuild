@@ -170,6 +170,12 @@ function AuthProvider({ children }) {
     loading,
     isAdmin: profile?.is_admin ?? false,
     tier: profile?.tier ?? null,
+    // Vault saving is for The Rooted Collective and The Vanguard (Hero,
+    // 2026-12-02: no vault data for the free tier). The database enforces
+    // the same rule (private.can_save_to_vault); this just lets the page
+    // say so instead of failing.
+    canSaveToVault:
+      !!session?.user && (profile?.is_admin === true || ['rooted_collective', 'vanguard'].includes(profile?.tier)),
     signUp: (email, password, displayName) =>
       supabase.auth.signUp({
         email,

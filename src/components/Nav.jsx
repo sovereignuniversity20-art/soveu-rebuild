@@ -12,6 +12,15 @@ import { useAuth } from '../lib/AuthContext'
  * in. A full-screen transparent backdrop closes the menu on an outside
  * click, same pattern as a standard dropdown.
  */
+function ComingSoonItem({ label }) {
+  return (
+    <span aria-disabled="true" className="flex items-baseline justify-between rounded-sm px-2 py-2 text-[var(--color-titanium)]/50">
+      {label}
+      <span className="text-[10px] uppercase tracking-[0.2em] text-[var(--color-gold)]/60">Coming soon</span>
+    </span>
+  )
+}
+
 export default function Nav() {
   const { user, profile, loading, signOut } = useAuth()
   const navigate = useNavigate()
@@ -143,6 +152,27 @@ export default function Nav() {
         >
           Classroom
         </Link>
+
+        {/* Library, Bookstore, Arcade for visitors (2026-12-02, Hero: "add
+            the arcade, bookstore and library to the logged out hamburger
+            menu"). Same order as the Hub constellation. Visitors can open
+            the Arcade to preview it; playing needs a free account (see
+            ArcadePage). Library and Bookstore have no pages yet, so they
+            show as "Coming soon", same as their Hub tiles. Signed in, the
+            Hub covers all four. */}
+        {!loading && !user && (
+          <>
+            <ComingSoonItem label="Library" />
+            <ComingSoonItem label="Bookstore" />
+            <Link
+              to="/arcade"
+              onClick={() => setOpen(false)}
+              className="rounded-sm px-2 py-2 text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]"
+            >
+              Arcade
+            </Link>
+          </>
+        )}
 
         {/* My Vault (2026-11-30, vault Phase 1): the signed-in scholar's own
             archive of reflections and activity entries. Signed-in only,
