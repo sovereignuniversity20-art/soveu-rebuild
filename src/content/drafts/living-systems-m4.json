@@ -1,0 +1,629 @@
+{
+  "_status": "DRAFT for Hero's approval (2026-12-03). Not published.",
+  "classSlug": "living-systems-of-the-human-body",
+  "moduleOrder": 4,
+  "title": "The Respiratory System: The Breath of Life",
+  "body": {
+    "blocks": [
+      {
+        "type": "meta",
+        "identity": "Today you think like a **respiratory therapist**: a health professional who examines and treats people who have trouble breathing, from newborn babies to elders.",
+        "minutes": "About 50 minutes. Explorer adds 20.",
+        "realWorld": "How does the air around you get into your blood, and why doesn’t every neighborhood get the same clean air?",
+        "softSkills": [
+          "Critical thinking",
+          "Collaboration"
+        ],
+        "career": "Respiratory therapist, featuring inventor Garrett Morgan and Dr. Robert Bullard"
+      },
+      {
+        "type": "callout",
+        "variant": "ritual",
+        "title": "Opening breath",
+        "text": "Sit tall and rest one hand on your belly. Breathe in slowly through your nose for a count of four, and feel your belly rise. Breathe out through your mouth for a count of four, and feel it fall. Do it three times.\n\nThat rise and fall is your diaphragm at work. In Ancient Kemet (modern-day Egypt), the **ankh** was the sign for life. Artists often showed it held close to a person’s nose, as if giving them the breath of life. Every breath you take carries life into your body."
+      },
+      {
+        "type": "video",
+        "src": "/media/human-body/systems/lungs.mp4",
+        "poster": "/media/human-body/systems/lungs.jpg",
+        "alt": "Glowing golden airways branching through a pair of lungs against a dark blue background.",
+        "caption": "Every breath travels down a branching tree of airways inside your lungs."
+      },
+      {
+        "type": "phase",
+        "phase": "engage",
+        "title": "The breath of life",
+        "minutes": "5 to 10 min"
+      },
+      {
+        "type": "paragraph",
+        "text": "About 3,500 years ago, doctors in Ancient Kemet wrote down a treatment for people who were struggling to breathe. The medical scroll tells the healer to heat plants on hot bricks. The patient then breathes in the rising vapor through a hollow reed, like a straw. Historians still debate exactly which plants the scroll meant, but it is one of the oldest known written records of a medicine people breathe in.\n\nToday, many people with asthma use an **inhaler**, a small device that also sends medicine in with a breath.\n\nHere is the mystery: medicine you swallow goes to your stomach. So how can medicine you breathe in help you breathe?"
+      },
+      {
+        "type": "reflection",
+        "promptId": "hb-m4-hypothesis",
+        "prompt": "Make your best guess. How could breathing in a medicine help someone who is struggling to breathe?",
+        "hint": "Write your **hypothesis**. You will test it today.",
+        "placeholder": "I think..."
+      },
+      {
+        "type": "phase",
+        "phase": "explore",
+        "title": "Follow the air",
+        "minutes": "20 min"
+      },
+      {
+        "type": "paragraph",
+        "text": "Your **respiratory system** brings oxygen into your body and carries carbon dioxide, a waste gas, back out. Your brain needs oxygen to think, your muscles need it to move, and your heart needs it to keep pumping. Every breath follows the same path:"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "**Nose and mouth:** air comes in. Your nose warms the air, adds moisture, and its tiny hairs trap dust.",
+          "**Pharynx (throat):** the passage that air and food share.",
+          "**Larynx (voice box):** air passes your vocal cords. A flap called the epiglottis covers it when you swallow, so food goes down the right pipe.",
+          "**Trachea (windpipe):** a tube held open by stiff rings, so air can always get through.",
+          "**Bronchi and bronchioles:** the trachea splits into two bronchi, one for each lung, which branch into smaller and smaller tubes like an upside-down tree.",
+          "**Alveoli:** tiny air sacs at the ends of the smallest tubes. Your lungs hold about 480 million of them."
+        ]
+      },
+      {
+        "type": "activity",
+        "componentKey": "breathe-easy",
+        "title": "Breathe Easy: see how breathing works"
+      },
+      {
+        "type": "heading",
+        "text": "Hands on: build a lung model"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "Ask an adult to help cut the bottom off a small plastic bottle.",
+          "Push a balloon into the bottle and stretch its opening over the bottle’s mouth. This balloon is a lung.",
+          "Tie a knot in a second balloon, cut off its wide end, and stretch it over the open bottom of the bottle. This is the diaphragm.",
+          "Pull the knot down. What happens to the lung? Push it up. What happens now?"
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Hands on: count your breaths"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "Sit still for one minute and count every time your chest rises. That is your breathing rate at rest.",
+          "Jump in place or do jumping jacks for 30 seconds. Then count your breaths for one minute right away.",
+          "Rest for 2 minutes and count one more time. Write all three numbers next to your pulse counts from Module 3."
+        ]
+      },
+      {
+        "type": "callout",
+        "variant": "remember",
+        "title": "Move safely",
+        "text": "If you have asthma, keep your quick-relief inhaler nearby and follow your asthma action plan. If a doctor has told you to avoid hard exercise, march in place slowly instead of jumping. Stop if you feel dizzy, wheezy, or out of breath."
+      },
+      {
+        "type": "callout",
+        "variant": "deeper",
+        "layer": "explorer",
+        "title": "Go deeper: breathing math",
+        "text": "If you take 16 breaths in a minute, how many do you take in an hour? (16 × 60 = 960.) In a whole day? (960 × 24 = 23,040.) Now do the math with your own resting number.\n\nCompare your breathing counts with your pulse counts from Module 3. Did both go up after jumping? Why would your heart and lungs speed up together?"
+      },
+      {
+        "type": "phase",
+        "phase": "explain",
+        "title": "Air in, air out",
+        "minutes": "15 min"
+      },
+      {
+        "type": "paragraph",
+        "text": "Breathing starts with a muscle. Your **diaphragm** is a dome-shaped muscle under your lungs. When you breathe in, it tightens and pulls down, and the muscles between your ribs lift your chest up and out. Your chest gets bigger, and air rushes in. When you breathe out, the diaphragm relaxes and rises, your chest gets smaller, and air flows back out."
+      },
+      {
+        "type": "image",
+        "src": "/media/human-body/servier-breathing-diaphragm.webp",
+        "panel": true,
+        "alt": "Two rib cages with pink lungs inside. On the left, a blue arrow points down as the curved line of the diaphragm under the lungs pulls lower. On the right, a blue arrow points up as the diaphragm rises.",
+        "caption": "Breathing in (left): your diaphragm pulls down and your rib cage lifts. Breathing out (right): your diaphragm relaxes and rises.",
+        "credit": {
+          "text": "Adapted from",
+          "sourceUrl": "https://smart.servier.com",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "sourceLabel": "Servier Medical Art",
+          "licenseLabel": "licensed under CC BY 4.0",
+          "adapted": "Labels removed by SoveU."
+        }
+      },
+      {
+        "type": "hotspots",
+        "prompt": "Follow a breath from your nose to your lungs. Tap the gold dots in order, starting at the nose.",
+        "image": {
+          "src": "/media/human-body/servier-respiratory-airway.webp",
+          "panel": true,
+          "alt": "A brown-skinned person drawn from the chest up, with the inside of the nose and throat, the windpipe, and two pink branching lungs shown.",
+          "credit": {
+            "text": "Adapted from",
+            "sourceUrl": "https://smart.servier.com",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "sourceLabel": "Servier Medical Art",
+            "licenseLabel": "licensed under CC BY 4.0",
+            "adapted": "Labels removed and skin color changed by SoveU."
+          }
+        },
+        "spots": [
+          {
+            "x": 36.6,
+            "y": 17.4,
+            "label": "1. Nose",
+            "text": "Air comes in through your nostrils. Your nose warms the air, makes it moist, and traps dust."
+          },
+          {
+            "x": 47.3,
+            "y": 23.7,
+            "label": "2. Pharynx",
+            "text": "Your throat. Air and food share this passage."
+          },
+          {
+            "x": 46.8,
+            "y": 33.9,
+            "label": "3. Larynx",
+            "text": "Your voice box. Air passing over your vocal cords lets you talk, sing, and hum."
+          },
+          {
+            "x": 49.3,
+            "y": 47.7,
+            "label": "4. Trachea",
+            "text": "Your windpipe. Stiff rings keep it open, so air can always get through."
+          },
+          {
+            "x": 44.9,
+            "y": 63.1,
+            "label": "5. Bronchus",
+            "text": "The trachea splits into two bronchi, one for each lung."
+          },
+          {
+            "x": 32.2,
+            "y": 64.8,
+            "label": "6. Bronchioles",
+            "text": "Smaller and smaller tubes branch through each lung like the limbs of a tree."
+          },
+          {
+            "x": 69.4,
+            "y": 55.6,
+            "label": "7. Lungs",
+            "text": "At the very ends of the bronchioles are about 480 million alveoli, the tiny air sacs where oxygen moves into your blood."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Each alveolus is wrapped in a net of tiny blood vessels called **capillaries**. The wall between the air and the blood is far thinner than a sheet of paper, so gases pass right through. Oxygen moves from the air into your blood. Carbon dioxide moves from your blood into the air, and you breathe it out. Then your heart pumps the oxygen-rich blood to every cell, just like you learned in Module 3."
+      },
+      {
+        "type": "image",
+        "src": "/media/human-body/servier-alveoli.webp",
+        "panel": true,
+        "narrow": true,
+        "alt": "A small airway ending in bunches of round air sacs. One bunch is wrapped in a net of red and blue blood vessels.",
+        "caption": "Alveoli are tiny air sacs at the ends of your airways. The red and blue net shows the capillaries where oxygen and carbon dioxide trade places.",
+        "credit": {
+          "text": "Adapted from",
+          "sourceUrl": "https://smart.servier.com",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "sourceLabel": "Servier Medical Art",
+          "licenseLabel": "licensed under CC BY 4.0",
+          "adapted": "Title removed by SoveU."
+        }
+      },
+      {
+        "type": "reveal",
+        "buttonLabel": "Show how the mystery was solved",
+        "prompt": "Look back at your hypothesis first. Then see how medicine you breathe in can help you breathe.",
+        "title": "Solving the mystery",
+        "text": "Medicine you swallow has to pass through your stomach and travel in your blood before it reaches your lungs. Medicine you breathe in goes straight down your airways to the place that needs it. During an asthma flare, a quick-relief inhaler relaxes the tight muscles around the airways so air can flow again.\n\nThe Kemetic healers were working on the same problem 3,500 years ago: getting help to the airways by breathing it in. Doctors and respiratory therapists use that idea every day."
+      },
+      {
+        "type": "heading",
+        "text": "When airways get tight: asthma"
+      },
+      {
+        "type": "paragraph",
+        "text": "**Asthma** is a long-term condition of the airways. When a person with asthma breathes in a **trigger**, such as smoke, air pollution, mold, dust mites, or pet dander, their airways swell, the muscles around them tighten, and extra mucus builds up. The airways get narrower, and breathing gets harder. Exercise, cold air, and colds can be triggers too. Asthma can’t be cured yet, but medicine and an asthma action plan help people control it so they can play, learn, and stay active."
+      },
+      {
+        "type": "image",
+        "src": "/media/human-body/servier-bronchus-healthy-asthma.webp",
+        "panel": true,
+        "alt": "Two circles showing cross sections of an airway. On the left, a healthy airway has a wide open center. On the right, an inflamed airway has a thick swollen wall, pale mucus, and only a tiny opening for air.",
+        "caption": "Left: a healthy airway. Right: an airway during an asthma flare, swollen and clogged with mucus, with much less room for air.",
+        "credit": {
+          "text": "Adapted from",
+          "sourceUrl": "https://smart.servier.com",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "sourceLabel": "Servier Medical Art",
+          "licenseLabel": "licensed under CC BY 4.0",
+          "adapted": "Labels removed by SoveU."
+        }
+      },
+      {
+        "type": "vocab",
+        "terms": [
+          {
+            "term": "Diaphragm",
+            "meaning": "The dome-shaped muscle under your lungs that does most of the work of breathing."
+          },
+          {
+            "term": "Trachea",
+            "meaning": "Your windpipe, the tube that carries air from your throat toward your lungs."
+          },
+          {
+            "term": "Bronchi",
+            "meaning": "The two large tubes that branch off the trachea, one into each lung."
+          },
+          {
+            "term": "Alveoli",
+            "meaning": "Tiny air sacs at the ends of the smallest airways, where oxygen enters your blood."
+          },
+          {
+            "term": "Oxygen",
+            "meaning": "The gas in air that your cells need to turn food into energy."
+          },
+          {
+            "term": "Carbon dioxide",
+            "meaning": "The waste gas your cells make, which you breathe out."
+          },
+          {
+            "term": "Epiglottis",
+            "layer": "explorer",
+            "meaning": "A flap that covers your voice box when you swallow, so food and drink go down to your stomach."
+          },
+          {
+            "term": "Inflammation",
+            "layer": "explorer",
+            "meaning": "Swelling, redness, and heat that happen when the body reacts to something."
+          },
+          {
+            "term": "Spirometer",
+            "layer": "explorer",
+            "meaning": "A machine that measures how much air a person can blow out of their lungs, and how fast."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "The inventor who helped rescuers breathe"
+      },
+      {
+        "type": "paragraph",
+        "text": "In fires and mines, smoke and poison gas can kill faster than flames. **Garrett Morgan**, a Black inventor in Cleveland, Ohio, designed a **safety hood** to protect firefighters and rescuers. Because smoke rises, the hood had a long tube that hung down near the floor, where the air is cleaner. He received patents for his breathing device in 1914.\n\nIn July 1916, an explosion trapped workers in a tunnel being dug under Lake Erie for Cleveland’s water supply. Earlier rescue teams had been overcome by gas. Morgan and his brother Frank brought his hoods, led a rescue party into the tunnel, and brought survivors out.\n\nMorgan was a hero, but he was not treated like one. Four white rescuers received Carnegie Hero Fund medals, while the city refused to support Morgan’s nomination. Some Southern cities canceled orders for his hood after learning that its inventor was Black. Today he is honored in the National Inventors Hall of Fame."
+      },
+      {
+        "type": "callout",
+        "variant": "think",
+        "title": "Think about it: the science of staying low",
+        "text": "Morgan’s hood worked because smoke and hot gases rise, so the cleanest air in a smoky room is near the floor. Firefighters teach the same science today: if there is smoke, get low and go under the smoke to your way out. Where is the closest way out of the room you are in right now? Where is your second way out?"
+      },
+      {
+        "type": "callout",
+        "variant": "deeper",
+        "layer": "explorer",
+        "title": "Go deeper: can a machine be biased?",
+        "text": "Doctors use a **pulse oximeter**, a small clip on the finger, to estimate how much oxygen is in the blood. It shines light through the skin. In 2020, researchers reported that among patients whose oximeters showed safe-looking oxygen levels, dangerously low oxygen was missed nearly three times as often in Black patients as in white patients. The U.S. Food and Drug Administration warned in 2021 that skin pigmentation can affect readings, and in January 2025 it proposed new testing recommendations so the devices work across skin tones.\n\nLung tests have a history too. In the 1800s, a doctor who defended slavery used a new machine, the **spirometer**, to claim that Black people had weaker lungs. For more than a century afterward, lung tests were set to expect less lung power from Black patients. In 2023, the American Thoracic Society recommended that doctors stop using race to read lung tests.\n\nWho designed these machines and rules? Who was harmed? What should engineers and doctors do differently?"
+      },
+      {
+        "type": "heading",
+        "text": "The respiratory system does not work alone"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Circulatory system:** your heart pumps blood through your lungs to pick up oxygen, then carries it to every cell.",
+          "**Nervous system:** your brainstem sets the rhythm of your breathing, even while you sleep. Nerves that start in your neck tell your diaphragm when to move.",
+          "**Muscular system:** your diaphragm and rib muscles power every breath, and all your muscles need oxygen to work.",
+          "**Immune system:** mucus and tiny hairs in your airways trap germs and dust and sweep them back out."
+        ]
+      },
+      {
+        "type": "callout",
+        "variant": "remember",
+        "title": "Sankofa: add to your System Web",
+        "text": "Your System Web is below. Today, connect the **Lungs** to the Heart, the Brain, and the Spinal cord. On each line, write what passes between them: oxygen, carbon dioxide, or a message."
+      },
+      {
+        "type": "systemweb",
+        "promptId": "system-web",
+        "nodes": [
+          "brain",
+          "spinal-cord",
+          "heart",
+          "lungs",
+          "stomach",
+          "skin"
+        ]
+      },
+      {
+        "type": "phase",
+        "phase": "express",
+        "title": "Show what you know",
+        "minutes": "15 min"
+      },
+      {
+        "type": "choices",
+        "title": "Choose one way to show how a breath of air reaches your blood.",
+        "options": [
+          {
+            "title": "Lung model demo",
+            "text": "Use your bottle-and-balloon model to show someone how the diaphragm moves air. Explain what each part stands for."
+          },
+          {
+            "title": "Journey of a breath",
+            "text": "Draw a comic of one bit of oxygen traveling from your nose to your alveoli, into your blood, and out to a muscle. Give every stop a speech bubble."
+          },
+          {
+            "title": "Breathing data",
+            "text": "Graph your three breathing counts next to your three pulse counts and explain what you notice."
+          },
+          {
+            "title": "Inventor’s notebook",
+            "text": "Garrett Morgan designed a hood for a real danger. Sketch your own invention that helps people breathe safely, label its parts, and explain the science behind it."
+          },
+          {
+            "title": "Griot teach-back",
+            "text": "Tell someone at home the story of Garrett Morgan, or of the Kemetic healers and their breathing treatment. End by explaining why it still matters."
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "phase": "empower",
+        "title": "Clean air for every breath",
+        "minutes": "10 min, plus time at home"
+      },
+      {
+        "type": "paragraph",
+        "text": "Not every neighborhood gets the same air. In 2024, about 1 in 10 Black children in the United States had asthma, compared with about 1 in 15 children overall. Here at home, the Asthma and Allergy Foundation of America’s 2026 report ranked St. Louis second among the 100 largest U.S. cities for asthma-related deaths.\n\nResearchers point to many causes, including air pollution from traffic and industry, smoke, mold and dust mites at home, poverty, and whether families can see a specialist doctor. **Dr. Robert Bullard**, a Black sociologist often called the father of environmental justice, began studying in 1979 where Houston placed its garbage dumps, and found them in Black neighborhoods. His 1990 book *Dumping in Dixie* showed the same pattern across the South and helped build a movement around a simple idea: every community deserves equal protection from pollution."
+      },
+      {
+        "type": "paragraph",
+        "text": "Become a breathing detective. With an adult, walk or ride around your neighborhood and make a map. Mark places that might make breathing harder, such as busy roads, idling buses, or smoke, and places that help, such as trees, parks, and gardens. Then choose one change your family or community could make."
+      },
+      {
+        "type": "reflection",
+        "promptId": "hb-m4-breathing-map",
+        "prompt": "**My breathing map.** What is one place in your neighborhood that might make breathing harder, and one place that helps? What change would you suggest, and who could help make it happen?",
+        "hint": "Think like Dr. Bullard: collect your evidence first, then make your case.",
+        "placeholder": "On my map, I noticed..."
+      },
+      {
+        "type": "career",
+        "role": "Respiratory therapist",
+        "text": "A **respiratory therapist** examines and treats people of every age who have trouble breathing. They run breathing tests, give treatments, work with doctors on care plans, and teach patients how to take their medicines and use their equipment. About 8 in 10 work in hospitals, including emergency rooms and units for newborn babies.\n\nMost respiratory therapists start with a two-year associate’s degree, and every state except Alaska requires a license. In May 2024, half of them earned more than $80,450 a year, and jobs are expected to grow 12 percent from 2024 to 2034, much faster than average."
+      },
+      {
+        "type": "callout",
+        "variant": "deeper",
+        "layer": "explorer",
+        "title": "Go deeper: read the air",
+        "text": "Scientists report outdoor air quality with the **Air Quality Index**, or AQI. It runs from 0 to 500, and each range has a color: green is good, then yellow, orange, red, purple, and maroon as the air gets less healthy. On orange days, air can be unhealthy for sensitive groups, including children and people with asthma.\n\nWith an adult, look up the AQI for St. Louis on AirNow.gov each day for one week. Make a chart of the colors. Which day had the cleanest air? What do you think made the difference?"
+      },
+      {
+        "type": "phase",
+        "phase": "check",
+        "title": "Check your thinking"
+      },
+      {
+        "type": "quiz",
+        "title": "Quick check",
+        "promptId": "hb-m4-quick-check",
+        "questions": [
+          {
+            "q": "Which muscle does most of the work when you breathe?",
+            "options": [
+              "Heart",
+              "Diaphragm",
+              "Biceps",
+              "Stomach"
+            ],
+            "answer": 1,
+            "explain": "Your diaphragm tightens and pulls down to bring air in, then relaxes to let air out."
+          },
+          {
+            "q": "Where does oxygen move into your blood?",
+            "options": [
+              "Trachea",
+              "Bronchi",
+              "Alveoli",
+              "Nose"
+            ],
+            "answer": 2,
+            "explain": "Oxygen passes through the thin walls of the alveoli into the capillaries wrapped around them."
+          },
+          {
+            "q": "What waste gas do your cells make that you breathe out?",
+            "options": [
+              "Oxygen",
+              "Carbon dioxide",
+              "Helium",
+              "Hydrogen"
+            ],
+            "answer": 1,
+            "explain": "Your cells make carbon dioxide as they work. Your blood carries it to your lungs, and you breathe it out."
+          },
+          {
+            "q": "Why did Garrett Morgan’s safety hood have a tube that hung down near the floor?",
+            "options": [
+              "To look like an elephant’s trunk",
+              "Because smoke rises, so cleaner air is near the floor",
+              "To hold the hood on",
+              "To carry water"
+            ],
+            "answer": 1,
+            "explain": "Smoke and hot gases rise, so the cleanest air in a smoky place is down low."
+          },
+          {
+            "q": "Researchers found that pulse oximeters missed dangerously low oxygen more often in Black patients. What does that teach us?",
+            "layer": "explorer",
+            "options": [
+              "Machines are always right.",
+              "A tool can be biased if it is not designed and tested for everyone.",
+              "Black patients need less oxygen.",
+              "Pulse oximeters only measure heartbeats."
+            ],
+            "answer": 1,
+            "explain": "Tools reflect the choices of the people who design and test them. Testing on many skin tones helps a device work for everyone."
+          }
+        ]
+      },
+      {
+        "type": "reflection",
+        "variant": "exit_ticket",
+        "promptId": "hb-m4-exit-ticket",
+        "prompt": "A friend says your lungs only matter when you’re running. Is that true? How do you know? Use the words **oxygen** and **carbon dioxide** in your answer.",
+        "hint": "Think about your resting breath count, and about breathing while you sleep."
+      },
+      {
+        "type": "callout",
+        "variant": "remember",
+        "title": "Remember this",
+        "text": "Every breath is a delivery. Your diaphragm pulls air down a branching tree of airways to millions of tiny air sacs, where oxygen enters your blood and carbon dioxide leaves. Clean air is the breath of life, and every community deserves it."
+      },
+      {
+        "type": "sources",
+        "items": [
+          {
+            "label": "KidsHealth (Nemours), Your Lungs & Respiratory System",
+            "url": "https://kidshealth.org/en/kids/lungs.html"
+          },
+          {
+            "label": "Ochs et al., The Number of Alveoli in the Human Lung (2004)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14512270/"
+          },
+          {
+            "label": "Britannica, Human respiratory system: the lungs",
+            "url": "https://www.britannica.com/science/human-respiratory-system/The-lungs"
+          },
+          {
+            "label": "Frontiers in Physiology (2023), the blood-gas barrier is less than 1 micrometer thick",
+            "url": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2023.1142221/full"
+          },
+          {
+            "label": "Stein and Thiel, The History of Therapeutic Aerosols: A Chronological Review (2017)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5278812/"
+          },
+          {
+            "label": "Expert Opinion on Drug Delivery (2022), early inhalation history and why the scroll’s plant names are debated",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35982634/"
+          },
+          {
+            "label": "Global Egyptian Museum, Ankh amulet (gods holding the ankh near the nose)",
+            "url": "https://globalegyptianmuseum.org/detail.aspx?id=15027"
+          },
+          {
+            "label": "World History Encyclopedia, Ankh",
+            "url": "https://www.worldhistory.org/ankh/"
+          },
+          {
+            "label": "National Park Service, African Burial Ground: Ankh",
+            "url": "https://www.nps.gov/afbg/learn/historyculture/ankh.htm"
+          },
+          {
+            "label": "NIH News in Health, Managing Asthma (triggers)",
+            "url": "https://newsinhealth.nih.gov/node/1046"
+          },
+          {
+            "label": "NHLBI, What Is Asthma? (how asthma affects the airways)",
+            "url": "https://internet-prod.nhlbi.nih.gov/sites/default/files/publications/20-HL-8121WhatisAsthma.pdf"
+          },
+          {
+            "label": "USPTO, Courage and Caution: Garrett Morgan",
+            "url": "https://www.uspto.gov/learning-and-resources/journeys-innovation/historical-stories/courage-and-caution"
+          },
+          {
+            "label": "Encyclopedia of Cleveland History, Morgan, Garrett A.",
+            "url": "https://case.edu/ech/articles/m/morgan-garrett-a/"
+          },
+          {
+            "label": "Encyclopedia of Cleveland History, Waterworks Tunnel Disasters",
+            "url": "https://case.edu/ech/articles/w/waterworks-tunnel-disasters"
+          },
+          {
+            "label": "Scientific American, Garrett Morgan and the 1916 tunnel rescue",
+            "url": "https://www.scientificamerican.com/article/black-inventor-garrett-morgan-saved-countless-lives-with-gas-mask-and-improved-traffic-lights/"
+          },
+          {
+            "label": "U.S. Fire Administration, The Dangers of Smoke (get low and go)",
+            "url": "https://usfa.fema.gov/stories/the-dangers-of-smoke"
+          },
+          {
+            "label": "Sjoding et al., Racial Bias in Pulse Oximetry Measurement, New England Journal of Medicine (2020)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7808260"
+          },
+          {
+            "label": "U.S. Food and Drug Administration, Pulse Oximeters (2021 safety communication, 2025 draft guidance)",
+            "url": "https://www.fda.gov/medical-devices/products-and-medical-procedures/pulse-oximeters"
+          },
+          {
+            "label": "Braun, Race, Ethnicity and Lung Function: A Brief History (2015)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4631137"
+          },
+          {
+            "label": "Braun, Breathing Race into the Machine (University of Minnesota Press, 2014)",
+            "url": "https://muse.jhu.edu/book/28859"
+          },
+          {
+            "label": "JAMA Network Open (2023), Samuel Cartwright and the history of race correction in lung tests",
+            "url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2805473"
+          },
+          {
+            "label": "American Thoracic Society, Race and Ethnicity in Pulmonary Function Test Interpretation (2023)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10112445"
+          },
+          {
+            "label": "Cleveland Clinic, Phrenic Nerve (nerves from the neck move the diaphragm)",
+            "url": "https://my.clevelandclinic.org/health/body/22270-phrenic-nerve"
+          },
+          {
+            "label": "Brainstem control of breathing (PMC review)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4080795"
+          },
+          {
+            "label": "HHS Office of Minority Health, Asthma and Black/African Americans (2024 data)",
+            "url": "https://www.minorityhealth.hhs.gov/asthma-and-african-americans"
+          },
+          {
+            "label": "Asthma and Allergy Foundation of America, 2026 Asthma Capitals: Asthma Health Outcomes",
+            "url": "https://aafa.org/asthma-allergy-research/our-research/asthma-capitals/asthma-health-outcomes/"
+          },
+          {
+            "label": "Britannica, Robert D. Bullard",
+            "url": "https://www.britannica.com/place/Robert-D-Bullard"
+          },
+          {
+            "label": "Science Friday, 10 Questions With the Father of Environmental Justice",
+            "url": "https://www.sciencefriday.com/articles/robert-bullard-environmental-justice/"
+          },
+          {
+            "label": "BlackPast, Robert Doyle Bullard",
+            "url": "https://blackpast.org/african-american-history/bullard-dr-robert-doyle-1946"
+          },
+          {
+            "label": "U.S. Bureau of Labor Statistics, Respiratory Therapists",
+            "url": "https://www.bls.gov/ooh/healthcare/respiratory-therapists.htm"
+          },
+          {
+            "label": "AirNow, Air Quality Index (AQI) Basics",
+            "url": "https://www.airnow.gov/aqi/aqi-basics/"
+          },
+          {
+            "label": "Servier Medical Art (figures, CC BY 4.0)",
+            "url": "https://smart.servier.com"
+          }
+        ]
+      }
+    ]
+  }
+}

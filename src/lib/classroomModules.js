@@ -47,4 +47,5 @@ export const CLASSROOM_MODULES = {
   'brain-explorer': { embedPath: '/classroom-modules/brain-explorer/' }, // repo: mindscapes-interactive
   'heart-explorer': { embedPath: '/classroom-modules/heart-explorer/' }, // repo: heart-explorers-journey
   'blood-flow-explorer': { embedPath: '/classroom-modules/blood-flow-explorer/' }, // repo: heart-lung-body-journey
+  'breathe-easy': { embedPath: '/classroom-modules/breathe-easy/' }, // repo: breathe-easy-model
 }
