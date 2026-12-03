@@ -3,67 +3,26 @@ import { Link } from 'react-router-dom'
 
 import { useAuth } from '../../lib/AuthContext'
 import { fetchClasses } from '../../lib/classroom'
+import { useReadingTheme } from '../../lib/readingTheme'
 import { deleteVaultEntry, fetchMyVaultEntries } from '../../lib/vault'
-import { SketchOnPaper } from '../classroom/Notepad'
-import { cleanSketch } from '../../lib/sketch'
+import ReadingThemeToggle from '../ReadingThemeToggle'
+import VaultNoteCard from './VaultNoteCard'
 
 /**
- * My Vault (2026-11-30, vault Phase 1): a scholar's own archive of every
- * reflection, quiz and activity entry, newest first, with export and
- * delete. Row-level security means this page can only ever see the
- * signed-in account's own rows.
+ * My Vault (2026-11-30, vault Phase 1; redesigned 2026-12-03 at Hero's
+ * request): a scholar's own archive of every reflection, quiz and activity
+ * entry, with export, delete and, for notes, editing.
  *
- * COPY STATUS: the privacy line below is Claude's draft and needs Hero's
- * approval (standing copy rule). Parent-held accounts and the parent
- * dashboard from the consent plan don't exist yet; until they do, this
- * page is what a signed-in account sees of its own data.
+ * The 2026-12-03 look: the page is the inside of a vault. Each course is a
+ * drawer with a brass label plate, and every saved note is a page from the
+ * same notebook the scholar wrote in during the lesson. Light and dark
+ * follow the site's reading-mode toggle. Hero is making Midjourney art for
+ * the vault itself; VAULT_ART below takes it when it arrives.
+ *
+ * Row-level security limits scholars to their own rows; reads also filter
+ * by the signed-in account, because admins can read everyone's.
  */
-
-const TYPE_LABELS = {
-  reflection: 'Reflection',
-  journal: 'Journal',
-  almanac: 'Almanac',
-  observation: 'Observation',
-  capstone: 'Capstone',
-  quiz: 'Quick check',
-  activity: 'Activity',
-}
-
-const TEXT_KEYS = ['response', 'reflection', 'reflection_text', 'text', 'body', 'answer', 'entry', 'notes']
-
-function entryExcerpt(entry) {
-  const c = entry.content || {}
-  if (entry.entry_type === 'quiz' && Number.isFinite(c.score) && Number.isFinite(c.total)) {
-    return `Score: ${c.score} of ${c.total}`
-  }
-  for (const key of TEXT_KEYS) {
-    if (typeof c[key] === 'string' && c[key].trim()) return c[key].trim()
-  }
-  const firstString = Object.values(c).find((v) => typeof v === 'string' && v.trim().length > 12)
-  return firstString ? firstString.trim() : 'Saved activity'
-}
-
-/** A notepad sketch saved with a reflection (2026-12-03), cleaned for display. */
-function entrySketch(entry) {
-  const raw = entry.content?.sketch
-  if (!raw) return null
-  const sketch = cleanSketch(raw)
-  return sketch.strokes.length ? sketch : null
-}
-
-function sketchOnly(entry) {
-  const c = entry.content || {}
-  return Boolean(entrySketch(entry)) && !(typeof c.response === 'string' && c.response.trim())
-}
-
-function entryPrompt(entry) {
-  const c = entry.content || {}
-  return typeof c.prompt === 'string' ? c.prompt : null
-}
-
-function formatDate(iso) {
-  return new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })
-}
+const VAULT_ART = null
 
 function downloadJson(entries) {
   const blob = new Blob([JSON.stringify(entries, null, 2)], { type: 'application/json' })
@@ -77,12 +36,47 @@ function downloadJson(entries) {
   URL.revokeObjectURL(url)
 }
 
+/** The combination dial on the vault door, drawn in brass. Decorative. */
+function VaultDial({ className = 'h-14 w-14' }) {
+  const spokes = Array.from({ length: 12 }, (_, i) => i * 30)
+  return (
+    <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+      <defs>
+        <radialGradient id="vault-brass" cx="35%" cy="30%" r="75%">
+          <stop offset="0%" stopColor="#f3d48a" />
+          <stop offset="55%" stopColor="#b8862f" />
+          <stop offset="100%" stopColor="#6e4f16" />
+        </radialGradient>
+      </defs>
+      <circle cx="32" cy="32" r="30" fill="url(#vault-brass)" />
+      <circle cx="32" cy="32" r="24" fill="none" stroke="#5a3f10" strokeOpacity="0.55" strokeWidth="1.2" />
+      {spokes.map((a) => (
+        <line
+          key={a}
+          x1="32"
+          y1="10"
+          x2="32"
+          y2={a % 90 === 0 ? 15 : 13}
+          stroke="#4a330c"
+          strokeWidth={a % 90 === 0 ? 2 : 1.2}
+          transform={`rotate(${a} 32 32)`}
+        />
+      ))}
+      <circle cx="32" cy="32" r="9" fill="#2a1d08" fillOpacity="0.25" stroke="#4a330c" strokeWidth="1.2" />
+      <path d="M32 23v18M23 32h18" stroke="#4a330c" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="32" cy="32" r="3" fill="#f3d48a" />
+    </svg>
+  )
+}
+
+const RIVETS = ['left-3 top-3', 'right-3 top-3', 'left-3 bottom-3', 'right-3 bottom-3']
+
 export default function MyVaultPage() {
   const { user, profile, canSaveToVault, loading: authLoading } = useAuth()
+  const { isLight, toggle } = useReadingTheme()
   const [entries, setEntries] = useState(null)
   const [classTitles, setClassTitles] = useState({})
   const [error, setError] = useState(null)
-  const [confirmingId, setConfirmingId] = useState(null)
 
   useEffect(() => {
     if (!user) return
@@ -100,30 +94,59 @@ export default function MyVaultPage() {
   }, [user])
 
   const count = entries?.length ?? 0
+
+  // One drawer per course, the most recently used course first.
+  const drawers = useMemo(() => {
+    if (!entries) return []
+    const map = new Map()
+    for (const e of entries) {
+      const key = e.class_slug || ''
+      if (!map.has(key)) map.set(key, [])
+      map.get(key).push(e)
+    }
+    return [...map.entries()].map(([slug, items]) => ({ slug, title: classTitles[slug] || slug || 'Saved work', items }))
+  }, [entries, classTitles])
+
   const summary = useMemo(() => {
     if (!entries) return null
-    const courses = new Set(entries.map((e) => e.class_slug).filter(Boolean))
-    return `${count} ${count === 1 ? 'entry' : 'entries'} across ${courses.size} ${courses.size === 1 ? 'course' : 'courses'}`
-  }, [entries, count])
+    const courses = drawers.filter((d) => d.slug).length
+    return `${count} ${count === 1 ? 'entry' : 'entries'} across ${courses} ${courses === 1 ? 'course' : 'courses'}`
+  }, [entries, drawers, count])
 
   async function handleDelete(id) {
     try {
       await deleteVaultEntry(id)
       setEntries((prev) => prev.filter((e) => e.id !== id))
-      setConfirmingId(null)
     } catch {
       setError('That entry could not be deleted. Please try again.')
     }
   }
 
-  if (authLoading) {
-    return <div className="mx-auto max-w-2xl px-6 py-24 text-center text-sm text-[var(--color-titanium)]">Loading...</div>
+  function handleSaved(row) {
+    setEntries((prev) => prev.map((e) => (e.id === row.id ? row : e)))
   }
 
-  if (!user) {
-    return (
-      <div className="mx-auto max-w-lg px-6 py-24 text-center">
-        <h1 className="text-3xl text-[var(--color-paper)]" style={{ fontFamily: 'var(--font-impact)' }}>
+  // Brushed steel, in either light.
+  const steel = isLight
+    ? {
+        background:
+          'repeating-linear-gradient(90deg, rgba(60,50,30,0.035) 0 1px, transparent 1px 3px), linear-gradient(180deg, #e9e3d6, #d9d0bd)',
+        borderColor: 'rgba(138,100,32,0.45)',
+      }
+    : {
+        background:
+          'repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 3px), linear-gradient(180deg, #1c1d28, #111119)',
+        borderColor: 'rgba(201,162,75,0.35)',
+      }
+
+  let inner
+  if (authLoading) {
+    inner = <p className="py-24 text-center text-sm text-[var(--color-titanium)]">Loading...</p>
+  } else if (!user) {
+    inner = (
+      <div className="mx-auto max-w-lg py-16 text-center">
+        <VaultDial className="mx-auto h-20 w-20" />
+        <h1 className="mt-6 text-3xl text-[var(--color-paper)]" style={{ fontFamily: 'var(--font-impact)' }}>
           My Vault
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-[var(--color-titanium)]">
@@ -145,114 +168,109 @@ export default function MyVaultPage() {
         </div>
       </div>
     )
+  } else {
+    inner = (
+      <>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <VaultDial />
+            <h1 className="text-3xl text-[var(--color-paper)] md:text-4xl" style={{ fontFamily: 'var(--font-impact)' }}>
+              My Vault
+            </h1>
+          </div>
+          <ReadingThemeToggle isLight={isLight} onToggle={toggle} />
+        </div>
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--color-titanium)]">
+          Your account owns this archive. SoveU does not track you or sell your work. Export or delete any entry,
+          anytime.
+        </p>
+
+        {/* Origins (free) accounts can't add entries (2026-12-02). Shown only
+            once the profile has loaded, so a paid scholar never sees it flash. */}
+        {profile && !canSaveToVault && (
+          <p className="mt-4 max-w-2xl rounded-sm border border-[var(--color-gold)]/30 p-4 text-sm leading-relaxed text-[var(--color-titanium)]">
+            Your Origins path does not include a vault, so new work is not saved here. Anything you saved before stays
+            until you delete it. Saving to a vault comes with The Rooted Collective and The Vanguard paths.{' '}
+            <Link to="/paths" className="text-[var(--color-gold)] hover:underline">
+              Compare paths
+            </Link>
+          </p>
+        )}
+
+        {VAULT_ART && (
+          <img src={VAULT_ART} alt="" className="mt-8 aspect-[21/9] w-full rounded-[10px] object-cover" />
+        )}
+
+        {/* The vault itself */}
+        <section className="relative mt-8 rounded-[10px] border-2 px-4 pb-8 pt-5 shadow-[inset_0_2px_24px_rgba(0,0,0,0.35)] md:px-8" style={steel}>
+          {RIVETS.map((pos) => (
+            <span
+              key={pos}
+              aria-hidden="true"
+              className={`absolute ${pos} h-2.5 w-2.5 rounded-full`}
+              style={{ background: 'radial-gradient(circle at 35% 30%, #f3d48a, #8a6420 70%)' }}
+            />
+          ))}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-gold)]/25 px-3 pb-4">
+            <p className="text-xs uppercase tracking-wide text-[var(--color-titanium)]">{summary ?? 'Loading your entries...'}</p>
+            {count > 0 && (
+              <button
+                type="button"
+                onClick={() => downloadJson(entries)}
+                className="rounded-sm border border-[var(--color-gold)]/50 px-4 py-2 text-xs text-[var(--color-gold)] hover:border-[var(--color-gold)]"
+              >
+                Export my vault
+              </button>
+            )}
+          </div>
+
+          {error && <p className="mt-6 text-sm text-red-400">{error}</p>}
+
+          {entries && count === 0 && canSaveToVault && (
+            <div className="mt-10 text-center">
+              <p className="text-sm text-[var(--color-titanium)]">
+                Nothing here yet. Reflections and activities you complete in the Classroom will be kept here.
+              </p>
+              <Link to="/classroom" className="mt-4 inline-block text-sm text-[var(--color-gold)] hover:underline">
+                Go to the Classroom
+              </Link>
+            </div>
+          )}
+
+          {drawers.map((drawer) => (
+            <div key={drawer.slug} className="mt-8">
+              {/* Brass label plate on the drawer front */}
+              <h2
+                className="inline-block rounded-[3px] px-4 py-1.5 font-display text-sm text-[#2a1d08] shadow-[0_2px_0_rgba(0,0,0,0.35)] md:text-base"
+                style={{ background: 'linear-gradient(180deg, #f0cf83, #c39340 60%, #a77a2c)' }}
+              >
+                {drawer.title}
+              </h2>
+              <div className="mt-5 grid gap-8 md:grid-cols-2">
+                {drawer.items.map((entry, i) => (
+                  <VaultNoteCard
+                    key={entry.id}
+                    entry={entry}
+                    where={Number.isInteger(entry.module_order) ? `Module ${entry.module_order}` : null}
+                    canEdit={canSaveToVault}
+                    onSaved={handleSaved}
+                    onDelete={handleDelete}
+                    tilt={i % 3 === 0 ? -0.6 : i % 3 === 1 ? 0.5 : 0}
+                  />
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+      </>
+    )
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-6 py-20">
-      <h1 className="text-3xl text-[var(--color-paper)] md:text-4xl" style={{ fontFamily: 'var(--font-impact)' }}>
-        My Vault
-      </h1>
-      <p className="mt-3 text-sm leading-relaxed text-[var(--color-titanium)]">
-        Your account owns this archive. SoveU does not track you or sell your work. Export or delete any entry,
-        anytime.
-      </p>
-
-      {/* Origins (free) accounts can't add entries (2026-12-02). Shown only
-          once the profile has loaded, so a paid scholar never sees it flash. */}
-      {profile && !canSaveToVault && (
-        <p className="mt-4 rounded-sm border border-[var(--color-gold)]/30 p-4 text-sm leading-relaxed text-[var(--color-titanium)]">
-          Your Origins path does not include a vault, so new work is not saved here. Anything you saved before stays
-          until you delete it. Saving to a vault comes with The Rooted Collective and The Vanguard paths.{' '}
-          <Link to="/paths" className="text-[var(--color-gold)] hover:underline">
-            Compare paths
-          </Link>
-        </p>
-      )}
-
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-titanium)]/20 pb-4">
-        <p className="text-xs uppercase tracking-wide text-[var(--color-titanium)]/70">{summary ?? 'Loading your entries...'}</p>
-        {count > 0 && (
-          <button
-            type="button"
-            onClick={() => downloadJson(entries)}
-            className="rounded-sm border border-[var(--color-gold)]/40 px-4 py-2 text-xs text-[var(--color-gold)] hover:border-[var(--color-gold)]"
-          >
-            Export my vault
-          </button>
-        )}
+    <div className={isLight ? 'reading-light' : ''}>
+      <div className="min-h-screen bg-[var(--color-onyx)]">
+        <div className="mx-auto max-w-5xl px-5 pb-24 pt-24 md:pt-28">{inner}</div>
       </div>
-
-      {error && <p className="mt-6 text-sm text-red-400">{error}</p>}
-
-      {entries && count === 0 && canSaveToVault && (
-        <div className="mt-10 rounded-sm border border-[var(--color-titanium)]/20 p-6 text-center">
-          <p className="text-sm text-[var(--color-titanium)]">
-            Nothing here yet. Reflections and activities you complete in the Classroom will be kept here.
-          </p>
-          <Link to="/classroom" className="mt-4 inline-block text-sm text-[var(--color-gold)] hover:underline">
-            Go to the Classroom
-          </Link>
-        </div>
-      )}
-
-      <ol className="mt-8 space-y-4">
-        {entries?.map((entry) => {
-          const prompt = entryPrompt(entry)
-          const where = [
-            classTitles[entry.class_slug] || entry.class_slug,
-            Number.isInteger(entry.module_order) ? `Module ${entry.module_order}` : null,
-          ]
-            .filter(Boolean)
-            .join(', ')
-          return (
-            <li key={entry.id} className="rounded-sm border border-[var(--color-titanium)]/20 bg-[var(--color-onyx-2)]/50 p-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="text-xs uppercase tracking-wide text-[var(--color-gold)]/90">
-                  {TYPE_LABELS[entry.entry_type] || 'Entry'}
-                </p>
-                <p className="text-xs text-[var(--color-titanium)]/70">{formatDate(entry.created_at)}</p>
-              </div>
-              {where && <p className="mt-1 text-xs text-[var(--color-titanium)]/70">{where}</p>}
-              {prompt && <p className="mt-3 text-sm italic text-[var(--color-titanium)]">{prompt}</p>}
-              {!(sketchOnly(entry)) && (
-                <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-[var(--color-paper)]">
-                  {entryExcerpt(entry)}
-                </p>
-              )}
-              {entrySketch(entry) && (
-                <div className="mt-3 max-w-sm">
-                  <SketchOnPaper strokes={entrySketch(entry).strokes} label="Your sketch" />
-                </div>
-              )}
-              <div className="mt-4 flex justify-end gap-3 text-xs">
-                {confirmingId === entry.id ? (
-                  <>
-                    <span className="text-[var(--color-titanium)]">Delete this entry for good?</span>
-                    <button type="button" onClick={() => handleDelete(entry.id)} className="text-red-400 hover:underline">
-                      Delete
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setConfirmingId(null)}
-                      className="text-[var(--color-titanium)] hover:underline"
-                    >
-                      Keep it
-                    </button>
-                  </>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setConfirmingId(entry.id)}
-                    className="text-[var(--color-titanium)]/70 hover:text-red-400"
-                  >
-                    Delete
-                  </button>
-                )}
-              </div>
-            </li>
-          )
-        })}
-      </ol>
     </div>
   )
 }
