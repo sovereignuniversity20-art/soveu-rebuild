@@ -16,13 +16,14 @@ import VaultNoteCard from './VaultNoteCard'
  * The 2026-12-03 look: the page is the inside of a vault. Each course is a
  * drawer with a brass label plate, and every saved note is a page from the
  * same notebook the scholar wrote in during the lesson. Light and dark
- * follow the site's reading-mode toggle. Hero is making Midjourney art for
- * the vault itself; VAULT_ART below takes it when it arrives.
+ * follow the site's reading-mode toggle. The vault's back wall is Hero's
+ * own Midjourney image (bronze vault wall, 2026-12-03), behind a tint that
+ * keeps the notes and labels readable in either light.
  *
  * Row-level security limits scholars to their own rows; reads also filter
  * by the signed-in account, because admins can read everyone's.
  */
-const VAULT_ART = null
+const VAULT_WALL = '/media/vault/vault-wall.webp'
 
 function downloadJson(entries) {
   const blob = new Blob([JSON.stringify(entries, null, 2)], { type: 'application/json' })
@@ -126,18 +127,15 @@ export default function MyVaultPage() {
     setEntries((prev) => prev.map((e) => (e.id === row.id ? row : e)))
   }
 
-  // Brushed steel, in either light.
-  const steel = isLight
-    ? {
-        background:
-          'repeating-linear-gradient(90deg, rgba(60,50,30,0.035) 0 1px, transparent 1px 3px), linear-gradient(180deg, #e9e3d6, #d9d0bd)',
-        borderColor: 'rgba(138,100,32,0.45)',
-      }
-    : {
-        background:
-          'repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 3px), linear-gradient(180deg, #1c1d28, #111119)',
-        borderColor: 'rgba(201,162,75,0.35)',
-      }
+  // Hero's bronze vault wall, tinted per light so the notes stay readable.
+  const wall = {
+    backgroundImage: isLight
+      ? `linear-gradient(rgba(247,243,234,0.72), rgba(239,232,216,0.82)), url(${VAULT_WALL})`
+      : `linear-gradient(rgba(9,9,13,0.66), rgba(9,9,13,0.8)), url(${VAULT_WALL})`,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    borderColor: isLight ? 'rgba(138,100,32,0.5)' : 'rgba(201,162,75,0.4)',
+  }
 
   let inner
   if (authLoading) {
@@ -197,12 +195,8 @@ export default function MyVaultPage() {
           </p>
         )}
 
-        {VAULT_ART && (
-          <img src={VAULT_ART} alt="" className="mt-8 aspect-[21/9] w-full rounded-[10px] object-cover" />
-        )}
-
         {/* The vault itself */}
-        <section className="relative mt-8 rounded-[10px] border-2 px-4 pb-8 pt-5 shadow-[inset_0_2px_24px_rgba(0,0,0,0.35)] md:px-8" style={steel}>
+        <section className="relative mt-8 rounded-[10px] border-2 px-4 pb-8 pt-5 shadow-[inset_0_2px_24px_rgba(0,0,0,0.35)] md:px-8" style={wall}>
           {RIVETS.map((pos) => (
             <span
               key={pos}
@@ -241,7 +235,7 @@ export default function MyVaultPage() {
             <div key={drawer.slug} className="mt-8">
               {/* Brass label plate on the drawer front */}
               <h2
-                className="inline-block rounded-[3px] px-4 py-1.5 font-display text-sm text-[#2a1d08] shadow-[0_2px_0_rgba(0,0,0,0.35)] md:text-base"
+                className="inline-block rounded-[3px] border border-[#5a3f10]/70 px-4 py-1.5 font-display text-sm text-[#2a1d08] shadow-[0_3px_8px_rgba(0,0,0,0.45)] md:text-base"
                 style={{ background: 'linear-gradient(180deg, #f0cf83, #c39340 60%, #a77a2c)' }}
               >
                 {drawer.title}
