@@ -11,7 +11,9 @@ import SketchSurface, { SketchTools, useSketchState } from '../sketch/SketchSurf
  * Classroom plan.
  *
  * Stored in module_content.whiteboard_activity (jsonb, one board per module):
- *   { v: 1, title, lines: [string], sketch: { strokes }, sketchAlt }
+ *   { v: 1, title, lines: [string], textWidth, sketch: { strokes }, sketchAlt }
+ * `textWidth` (percent, default 100) keeps the lines on the left so a
+ * drawing can sit on the right; the title always spans the board.
  * Lines starting with "- " get a bullet. Words wrapped in **stars** are
  * written in red marker, the way a teacher circles the big idea.
  *
@@ -36,8 +38,10 @@ export function cleanBoard(raw) {
   const lines = Array.isArray(raw.lines) ? raw.lines.filter((l) => typeof l === 'string').slice(0, 14).map((l) => l.slice(0, 200)) : []
   const sketch = cleanSketch(raw.sketch)
   const sketchAlt = typeof raw.sketchAlt === 'string' ? raw.sketchAlt.slice(0, 400) : ''
+  const tw = Math.round(Number(raw.textWidth))
+  const textWidth = Number.isFinite(tw) ? Math.max(40, Math.min(100, tw)) : 100
   if (!title && !lines.some((l) => l.trim()) && !sketch.strokes.length) return null
-  return { v: 1, title, lines, sketch, sketchAlt }
+  return { v: 1, title, lines, textWidth, sketch, sketchAlt }
 }
 
 function MarkerWords({ text }) {
@@ -84,12 +88,19 @@ function Board({ board, drawing, onOverflow }) {
           style={{ fontFamily: 'var(--font-hand)', color: '#1d2433', padding: '5cqw 6.5cqw' }}
         >
           {board?.title && (
-            <h2 style={{ fontSize: '7cqw', lineHeight: 1.12, fontWeight: 700, color: '#1f4fa8' }}>
+            <h2 style={{ fontSize: '6cqw', lineHeight: 1.12, fontWeight: 700, color: '#1f4fa8' }}>
               <MarkerWords text={board.title} />
             </h2>
           )}
           {lines.length > 0 && (
-            <div style={{ fontSize: '4.6cqw', lineHeight: 1.38, marginTop: board?.title ? '2.4cqw' : 0 }}>
+            <div
+              style={{
+                fontSize: '4.6cqw',
+                lineHeight: 1.38,
+                marginTop: board?.title ? '2.4cqw' : 0,
+                width: `${board?.textWidth || 100}%`,
+              }}
+            >
               {lines.map((line, i) => {
                 const bullet = line.startsWith('- ')
                 const words = bullet ? line.slice(2) : line
@@ -183,6 +194,7 @@ function BoardEditor({ initial, contentId, onCancel, onSaved }) {
   const [title, setTitle] = useState(initial?.title || '')
   const [linesText, setLinesText] = useState((initial?.lines || []).join('\n'))
   const [sketchAlt, setSketchAlt] = useState(initial?.sketchAlt || '')
+  const [roomForDrawing, setRoomForDrawing] = useState((initial?.textWidth || 100) < 100)
   const ink = useSketchState(initial?.sketch?.strokes || [])
   const [mode, setMode] = useState('write')
   const [color, setColor] = useState(MARKERS[0].color)
@@ -194,6 +206,7 @@ function BoardEditor({ initial, contentId, onCancel, onSaved }) {
     v: 1,
     title: title.trim(),
     lines: linesText.split('\n').map((l) => l.replace(/\s+$/, '')),
+    textWidth: roomForDrawing ? 64 : 100,
     sketch: { strokes: ink.strokes },
     sketchAlt: sketchAlt.trim(),
   }
@@ -256,6 +269,10 @@ function BoardEditor({ initial, contentId, onCancel, onSaved }) {
             <span className="mt-1 block text-xs text-[var(--color-titanium)]/70">
               Start a row with - and a space for a bullet. Put **two stars** around words to write them in red.
             </span>
+          </label>
+          <label className="flex items-center gap-2">
+            <input type="checkbox" checked={roomForDrawing} onChange={(e) => setRoomForDrawing(e.target.checked)} />
+            Leave room on the right for a drawing
           </label>
           <label className="block">
             Describe your drawing for scholars who use screen readers
