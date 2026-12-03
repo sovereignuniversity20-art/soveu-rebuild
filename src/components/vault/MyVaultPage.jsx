@@ -137,8 +137,7 @@ export default function MyVaultPage() {
             Log in
           </Link>
           <Link
-            to="/"
-            state={{ scrollToTiers: true }}
+            to="/paths"
             className="rounded-sm border border-[var(--color-titanium)]/30 px-5 py-3 text-sm text-[var(--color-titanium)] hover:border-[var(--color-gold)]/50"
           >
             Compare paths
@@ -163,8 +162,8 @@ export default function MyVaultPage() {
       {profile && !canSaveToVault && (
         <p className="mt-4 rounded-sm border border-[var(--color-gold)]/30 p-4 text-sm leading-relaxed text-[var(--color-titanium)]">
           Your Origins path does not include a vault, so new work is not saved here. Anything you saved before stays
-          until you delete it. Saving to a vault comes with The Rooted Collective and The Vanguard.{' '}
-          <Link to="/tiers/rooted" className="text-[var(--color-gold)] hover:underline">
+          until you delete it. Saving to a vault comes with The Rooted Collective and The Vanguard paths.{' '}
+          <Link to="/paths" className="text-[var(--color-gold)] hover:underline">
             Compare paths
           </Link>
         </p>

@@ -37,18 +37,27 @@ import { GAMES } from '../../lib/arcadeGames'
  * Access (updated 2026-12-02, Hero: visitors "can access the arcade ...
  * without an account (so they can preview) but they cant participate ...
  * without at least a free subscription"). A visitor can open the page and
- * browse every game in the switcher, but the cabinet screen shows a
- * sign-up card instead of loading the game. Any signed-in account,
+ * browse every game in the grid and the cabinet shows each game's first
+ * screen as an untouchable preview, with the sign-up offer under it
+ * (2026-12-03, Hero's buy-in direction). Any signed-in account,
  * Origins (free) included, can play. No tier_rank() check, since free is
  * enough. This is a page-level gate: the self-hosted games under
  * public/arcade/ and the base44 games are still reachable by direct URL.
  */
-function LockedScreen({ game }) {
+/**
+ * Visitors see the game itself (2026-12-03, Hero: "let non-subscribers see
+ * the first screen ... we're trying to get buy in"). The cabinet loads the
+ * game as a still, untouchable preview, and this strip under it carries the
+ * sign-up offer, so nothing covers the picture.
+ */
+function LockedStrip({ game }) {
   return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[var(--color-onyx)] px-6 text-center">
-      <p className="max-w-md font-serif text-base leading-relaxed text-[var(--color-paper)]/80 md:text-lg">{game.blurb}</p>
-      <p className="mt-2 text-sm text-[var(--color-gold)]">Make a free account to play.</p>
-      <div className="mt-1 flex gap-3">
+    <div className="flex flex-col items-center gap-3 border-t border-[var(--color-gold)]/25 bg-[var(--color-onyx-2)] px-5 py-5 text-center md:flex-row md:justify-between md:text-left">
+      <div>
+        <p className="max-w-md font-serif text-sm leading-relaxed text-[var(--color-paper)]/80 md:text-base">{game.blurb}</p>
+        <p className="mt-1 text-sm text-[var(--color-gold)]">Make a free account to play.</p>
+      </div>
+      <div className="flex shrink-0 gap-3">
         <Link
           to="/signup"
           className="rounded-sm bg-[var(--color-gold)] px-4 py-2 text-sm font-medium text-[var(--color-ink-on-gold)] hover:bg-[var(--color-gold-bright)]"
@@ -99,6 +108,9 @@ export default function ArcadePage() {
     if (slug === activeSlug) return
     setActiveSlug(slug)
     setMaximized(false)
+    // On a phone the grid sits below the cabinet: bring the game into view.
+    const top = screenRef.current?.getBoundingClientRect().top ?? 0
+    if (top < 0) screenRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   return (
@@ -148,7 +160,11 @@ export default function ArcadePage() {
         </div>
 
         <div className={maximized ? 'relative flex-1' : 'relative w-full pb-[62.5%] md:pb-[56.25%]'}>
-          {canPlay ? (
+          {authLoading ? (
+            <div className="absolute inset-0 flex items-center justify-center bg-[var(--color-onyx)]">
+              <span className="font-serif text-xs uppercase tracking-widest text-[var(--color-paper)]/40">Loading&hellip;</span>
+            </div>
+          ) : (
             <>
               {loading && (
                 <div className="absolute inset-0 z-10 flex items-center justify-center bg-[var(--color-onyx)]">
@@ -157,23 +173,37 @@ export default function ArcadePage() {
                   </span>
                 </div>
               )}
-              <iframe
-                key={activeGame.slug}
-                src={activeGame.url}
-                title={activeGame.title}
-                onLoad={() => setLoading(false)}
-                className={maximized ? 'absolute inset-0 h-full w-full border-0' : 'absolute inset-0 h-full w-full border-0'}
-                allow="fullscreen"
-              />
+              {canPlay ? (
+                <iframe
+                  key={activeGame.slug}
+                  src={activeGame.url}
+                  title={activeGame.title}
+                  onLoad={() => setLoading(false)}
+                  className="absolute inset-0 h-full w-full border-0"
+                  allow="fullscreen"
+                />
+              ) : (
+                <>
+                  {/* Preview only: no clicks, no keyboard focus, no sound
+                      permission. The clear layer on top keeps every tap on
+                      the SoveU page. */}
+                  <iframe
+                    key={`preview-${activeGame.slug}`}
+                    src={activeGame.url}
+                    title={`${activeGame.title} (preview)`}
+                    onLoad={() => setLoading(false)}
+                    className="pointer-events-none absolute inset-0 h-full w-full border-0"
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    inert
+                  />
+                  <div aria-hidden="true" className="absolute inset-0" />
+                </>
+              )}
             </>
-          ) : authLoading ? (
-            <div className="absolute inset-0 flex items-center justify-center bg-[var(--color-onyx)]">
-              <span className="font-serif text-xs uppercase tracking-widest text-[var(--color-paper)]/40">Loading&hellip;</span>
-            </div>
-          ) : (
-            <LockedScreen game={activeGame} />
           )}
         </div>
+        {!authLoading && !canPlay && <LockedStrip game={activeGame} />}
       </div>
 
       {/* Tab-strip switcher. Hidden while maximized so the enlarged game
@@ -181,7 +211,9 @@ export default function ArcadePage() {
          Esc or the shrink icon above is the way back to it. */}
       {!maximized && (
         <div className="mx-auto mt-6 w-full max-w-4xl">
-          <div className="flex gap-3 overflow-x-auto pb-2 [scrollbar-width:thin]">
+          {/* All ten games at once (2026-12-03, Hero: no more scrolling a
+              small strip): a grid, two across on a phone, five on a laptop. */}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
             {GAMES.map((game) => {
               const active = game.slug === activeSlug
               return (
@@ -190,7 +222,7 @@ export default function ArcadePage() {
                   type="button"
                   onClick={() => selectGame(game.slug)}
                   aria-current={active}
-                  className={`flex w-44 shrink-0 flex-col items-start rounded-sm border px-3 py-2.5 text-left transition-colors md:w-52 ${
+                  className={`flex min-w-0 flex-col items-start rounded-sm border px-3 py-2.5 text-left transition-colors ${
                     active
                       ? 'border-[var(--color-gold)] bg-[var(--color-gold)]/10'
                       : 'border-[var(--color-gold)]/20 bg-[var(--color-onyx-2)] hover:border-[var(--color-gold)]/45'

@@ -9,9 +9,9 @@ import SketchSurface, { SketchTools } from '../sketch/SketchSurface'
  *
  * Writing is the keyboard-friendly way in, so it is always the first tab.
  */
-const PAPER = '#fbf8f0'
-const INK = '#1f2240'
-const LINE = 32 // px between ruled lines
+export const PAPER = '#fbf8f0'
+export const INK = '#1f2240'
+export const LINE = 32 // px between ruled lines
 const PENS = [
   { color: '#1f2240', name: 'Black' },
   { color: '#2b4fb3', name: 'Blue' },
@@ -20,32 +20,22 @@ const PENS = [
   { color: '#9a6a1f', name: 'Bronze' },
 ]
 
-const rules = (offset) => ({
+export const rules = (offset) => ({
   backgroundImage: `linear-gradient(to bottom, transparent ${LINE - 1}px, rgba(43, 79, 179, 0.2) ${LINE - 1}px)`,
   backgroundSize: `100% ${LINE}px`,
   backgroundPositionY: `${offset}px`,
 })
 
-export default function Notepad({ id, text, onText, sketch, placeholder, labelledBy }) {
-  const [mode, setMode] = useState('write')
+export default function Notepad({ id, text, onText, sketch, placeholder, labelledBy, mode: modeProp, onMode }) {
+  // Mode can be owned by the parent (so it survives view switches) or kept here.
+  const [ownMode, setOwnMode] = useState('write')
+  const mode = modeProp ?? ownMode
+  const setMode = onMode ?? setOwnMode
   const [color, setColor] = useState(PENS[0].color)
   const [eraser, setEraser] = useState(false)
 
   return (
-    <div className="mt-3 overflow-hidden rounded-[3px] shadow-[0_14px_30px_-14px_rgba(0,0,0,0.8)] focus-within:ring-2 focus-within:ring-[var(--color-gold)]/70">
-      {/* The pad's top: a cover band with the spiral holes punched through. */}
-      <div
-        aria-hidden="true"
-        className="h-5 border-b-2 border-dashed border-[#1f2240]/25 bg-[#26285a]"
-        style={{
-          backgroundImage: 'radial-gradient(circle at 50% 55%, #0b0b0d 0 3.5px, transparent 4px)',
-          backgroundSize: '22px 100%',
-          backgroundPosition: 'center',
-        }}
-      />
-      <div className="relative" style={{ background: PAPER, color: INK }}>
-        <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-11 top-0 w-px bg-[#c0504a]/45" />
-
+    <PaperSheet className="mt-3">
         <div className="relative flex justify-end gap-1 px-3 pt-2">
           {['write', 'sketch'].map((m) => (
             <button
@@ -110,6 +100,33 @@ export default function Notepad({ id, text, onText, sketch, placeholder, labelle
             </div>
           </div>
         )}
+    </PaperSheet>
+  )
+}
+
+/**
+ * One page of the scholar's notebook: the pad's top band with spiral holes,
+ * then cream paper with a red margin line. Shared by the notepad in lessons
+ * and the saved notes in My Vault, so both read as the same notebook.
+ */
+export function PaperSheet({ children, className = '', tilt = 0 }) {
+  return (
+    <div
+      className={`overflow-hidden rounded-[3px] shadow-[0_14px_30px_-14px_rgba(0,0,0,0.8)] focus-within:ring-2 focus-within:ring-[var(--color-gold)]/70 ${className}`}
+      style={tilt ? { transform: `rotate(${tilt}deg)` } : undefined}
+    >
+      <div
+        aria-hidden="true"
+        className="h-5 border-b-2 border-dashed border-[#1f2240]/25 bg-[#26285a]"
+        style={{
+          backgroundImage: 'radial-gradient(circle at 50% 55%, #0b0b0d 0 3.5px, transparent 4px)',
+          backgroundSize: '22px 100%',
+          backgroundPosition: 'center',
+        }}
+      />
+      <div className="relative" style={{ background: PAPER, color: INK }}>
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-11 top-0 w-px bg-[#c0504a]/45" />
+        {children}
       </div>
     </div>
   )

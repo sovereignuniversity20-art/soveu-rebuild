@@ -103,13 +103,43 @@ export async function saveVaultEntry(entry, where = {}) {
   return error ? { ok: false, error: error.message } : { ok: true }
 }
 
+// Admins can read every scholar's entries (RLS), so "my" reads must also
+// filter to the signed-in account (2026-12-03, once Hero became an admin).
+async function myUserId() {
+  const { data } = await supabase.auth.getSession()
+  return data.session?.user?.id ?? null
+}
+
 /** The signed-in scholar's own entries, newest first. */
 export async function fetchMyVaultEntries({ limit = 200 } = {}) {
+  const uid = await myUserId()
+  if (!uid) return []
   const { data, error } = await supabase
     .from('vault_entries')
-    .select('id, class_slug, module_order, component_key, source_app, module_id, entry_type, prompt_id, tags, content, created_at')
+    .select(
+      'id, class_slug, module_order, component_key, source_app, module_id, entry_type, prompt_id, tags, content, created_at, updated_at'
+    )
+    .eq('user_id', uid)
     .order('created_at', { ascending: false })
     .limit(limit)
+  if (error) throw error
+  return data
+}
+
+/**
+ * Saves an edited note (2026-12-03). Only `content` can change, and only on
+ * note-like entries of a paid-path scholar's own (RLS policy "paid-path
+ * scholars edit their own notes"). Returns the updated row.
+ */
+export async function updateVaultEntry(id, content) {
+  const { data, error } = await supabase
+    .from('vault_entries')
+    .update({ content })
+    .eq('id', id)
+    .select(
+      'id, class_slug, module_order, component_key, source_app, module_id, entry_type, prompt_id, tags, content, created_at, updated_at'
+    )
+    .single()
   if (error) throw error
   return data
 }
@@ -125,9 +155,12 @@ export async function deleteVaultEntry(id) {
  * from module to module. Row-level security limits this to their own rows.
  */
 export async function fetchLatestVaultEntry(promptId) {
+  const uid = await myUserId()
+  if (!uid) return null
   const { data, error } = await supabase
     .from('vault_entries')
     .select('content, created_at')
+    .eq('user_id', uid)
     .eq('prompt_id', promptId)
     .order('created_at', { ascending: false })
     .limit(1)

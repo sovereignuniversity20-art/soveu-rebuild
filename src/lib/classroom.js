@@ -71,6 +71,17 @@ export async function fetchModuleContent(moduleId) {
 }
 
 /**
+ * A locked module's whiteboard, readable by anyone (2026-12-03, Hero's
+ * buy-in direction: show visitors a visual of what they'd get). The
+ * module_board_preview() function returns the board only, never the lesson.
+ */
+export async function fetchBoardPreview(moduleId) {
+  const { data, error } = await supabase.rpc('module_board_preview', { p_module_id: moduleId })
+  if (error) return null
+  return data
+}
+
+/**
  * UI-only guess at whether a module is locked, so the module list can show
  * a lock icon before anyone clicks in (the real decision is RLS, this just
  * predicts it). `profile` is the signed-in user's profile row (or null for

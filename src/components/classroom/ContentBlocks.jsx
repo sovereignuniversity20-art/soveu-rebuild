@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 
 import { useAuth } from '../../lib/AuthContext'
 import { CLASSROOM_MODULES } from '../../lib/classroomModules'
@@ -12,6 +12,7 @@ import SystemWeb from './SystemWeb'
 import Notepad from './Notepad'
 import { useSketchState } from '../sketch/SketchSurface'
 import { cleanSketch, sketchSize, MAX_SKETCH_CHARS } from '../../lib/sketch'
+import { readDraft, writeDraft } from '../../lib/drafts'
 
 /**
  * Flexible content blocks (2026-11-30, Hero's decision for the Human Body
@@ -320,9 +321,17 @@ function GuestNote({ kind = 'guest' }) {
 
 function ReflectionBlock({ block, where }) {
   const { user, canSaveToVault } = useAuth()
-  const [text, setText] = useState('')
-  const sketch = useSketchState()
+  const draftKey = `${where?.classSlug}|${where?.moduleOrder}|${block.promptId}`
+  const [draft] = useState(() => readDraft(draftKey))
+  const [text, setText] = useState(() => (typeof draft?.text === 'string' ? draft.text : ''))
+  const sketch = useSketchState(Array.isArray(draft?.strokes) ? cleanSketch({ strokes: draft.strokes }).strokes : [])
+  const [mode, setMode] = useState(draft?.mode === 'sketch' ? 'sketch' : 'write')
   const [status, setStatus] = useState(null) // saving | saved | error | toobig | guest | free
+
+  // Keep unsaved work through full screen and view switches.
+  useEffect(() => {
+    writeDraft(draftKey, { text, strokes: sketch.strokes, mode })
+  }, [draftKey, text, sketch.strokes, mode])
 
   const hasWords = text.trim().length > 0
   const hasDrawing = sketch.strokes.length > 0
@@ -395,6 +404,8 @@ function ReflectionBlock({ block, where }) {
           },
         }}
         placeholder={block.placeholder || 'Write your thinking here...'}
+        mode={mode}
+        onMode={setMode}
       />
       <div className="mt-3 flex items-center justify-between gap-3">
         <p aria-live="polite" className="text-xs text-[var(--color-titanium)]">

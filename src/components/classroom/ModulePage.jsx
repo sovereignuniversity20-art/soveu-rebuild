@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
-import { fetchClassBySlug, fetchModuleContent, fetchModules } from '../../lib/classroom'
+import { fetchBoardPreview, fetchClassBySlug, fetchModuleContent, fetchModules, isModuleLocked } from '../../lib/classroom'
 import { useAuth } from '../../lib/AuthContext'
 import { useReadingTheme } from '../../lib/readingTheme'
 import { CLASSROOM_MODULES } from '../../lib/classroomModules'
@@ -39,21 +39,26 @@ import Whiteboard from './Whiteboard'
  */
 export default function ModulePage() {
   const { slug, orderIndex } = useParams()
-  const { user } = useAuth()
+  const { user, profile, loading: authLoading } = useAuth()
   const [klass, setKlass] = useState(null)
   const [modules, setModules] = useState(null)
   const [content, setContent] = useState(null)
+  const [previewBoard, setPreviewBoard] = useState(null)
   const [status, setStatus] = useState('loading') // loading | ok | denied | error | empty
   const [fullscreen, setFullscreen] = useState(readFullscreen)
   const overlayRef = useRef(null)
   const { isLight } = useReadingTheme()
 
   useEffect(() => {
+    // Wait for sign-in to settle: reading content as a guest by mistake
+    // would show a signed-in scholar the locked screen.
+    if (authLoading) return
     let active = true
     window.scrollTo(0, 0)
     overlayRef.current?.scrollTo(0, 0)
     setStatus('loading')
     setContent(null)
+    setPreviewBoard(null)
 
     async function run() {
       const c = await fetchClassBySlug(slug)
@@ -71,6 +76,20 @@ export default function ModulePage() {
         const data = await fetchModuleContent(mod.id)
         if (!active) return
         if (!data) {
+          // Row-level security hides a locked module's content without an
+          // error, so "no row" has to be told apart from "no content yet"
+          // (2026-12-03: guests were seeing "doesn't have content yet").
+          const firstOrder = Math.min(...mods.map((m) => m.order_index))
+          const locked =
+            mod.order_index !== firstOrder &&
+            (!user ||
+              (profile ? isModuleLocked({ classTierRequired: c.tier_required, isFirstModule: false, profile }) : false))
+          if (locked) {
+            setStatus('denied')
+            const board = await fetchBoardPreview(mod.id)
+            if (active) setPreviewBoard(board)
+            return
+          }
           setStatus('empty')
           return
         }
@@ -86,7 +105,7 @@ export default function ModulePage() {
     return () => {
       active = false
     }
-  }, [slug, orderIndex])
+  }, [slug, orderIndex, authLoading, user?.id])
 
   const currentModule = modules?.find((m) => String(m.order_index) === String(orderIndex))
   const backLink = `/classroom/${slug}`
@@ -145,39 +164,55 @@ export default function ModulePage() {
   }
 
   if (status === 'denied') {
+    // The sign-up offer (2026-12-03). Hero's buy-in rule: a visitor stopped
+    // here should still *see* the module, so it opens like the real page
+    // (title, its whiteboard or its art) before asking them to join.
+    const art = currentModule?.cover_art
     return (
-      <div className="mx-auto max-w-lg px-6 py-24 text-center">
-        <p className="text-xs uppercase tracking-wide text-[var(--color-gold)]/80">Locked</p>
-        <h1 className="mt-3 text-2xl text-[var(--color-paper)]">
-          {user ? 'This module needs a higher tier' : 'Sign up to keep going'}
+      <div className="mx-auto max-w-2xl px-6 py-20">
+        <Link to={backLink} className="text-xs uppercase tracking-wide text-[var(--color-titanium)]/60 hover:text-[var(--color-gold)]">
+          ← {klass.title}
+        </Link>
+        <h1 className="mt-4 text-2xl text-[var(--color-paper)] md:text-3xl" style={{ fontFamily: 'var(--font-impact)' }}>
+          {currentModule?.title || 'Module'}
         </h1>
-        <p className="mt-4 text-sm text-[var(--color-titanium)]">
-          {user
-            ? `"${klass.title}" opens further modules on a higher membership tier.`
-            : `You've seen the free preview of "${klass.title}". Create a free account to unlock the rest of this class and more.`}
-        </p>
-        <div className="mt-8 flex justify-center gap-3">
-          {user ? (
+
+        {previewBoard ? (
+          <Whiteboard board={previewBoard} />
+        ) : art ? (
+          <div className="mt-8 flex justify-center">
+            <span className="flex h-40 w-40 items-center justify-center overflow-hidden rounded-sm border border-[var(--color-gold)]/30 bg-[radial-gradient(circle_at_30%_25%,#24244a,#121226_70%)] shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)]">
+              <img src={art} alt="" className="h-full w-full object-cover" />
+            </span>
+          </div>
+        ) : null}
+
+        <div className="mt-8 rounded-sm border border-[var(--color-gold)]/35 bg-[var(--color-onyx-2)]/70 p-6 text-center">
+          <p className="text-xs uppercase tracking-wide text-[var(--color-gold)]/80">Locked</p>
+          <h2 className="mt-3 text-2xl text-[var(--color-paper)]">
+            {user ? 'This module needs a higher tier' : 'Sign up to keep going'}
+          </h2>
+          <p className="mt-4 text-sm text-[var(--color-titanium)]">
+            {user
+              ? `"${klass.title}" opens further modules on a higher membership tier.`
+              : `You've seen the free preview of "${klass.title}". Create a free account to unlock the rest of this class and more.`}
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
-              to="/tiers/rooted"
+              to="/paths"
               className="rounded-sm bg-[var(--color-gold)] px-5 py-3 text-sm font-medium text-[var(--color-ink-on-gold)] hover:bg-[var(--color-gold-bright)]"
             >
-              See membership tiers
+              Compare paths
             </Link>
-          ) : (
-            <Link
-              to="/signup"
-              className="rounded-sm bg-[var(--color-gold)] px-5 py-3 text-sm font-medium text-[var(--color-ink-on-gold)] hover:bg-[var(--color-gold-bright)]"
-            >
-              Create free account
-            </Link>
-          )}
-          <Link
-            to={backLink}
-            className="rounded-sm border border-[var(--color-titanium)]/30 px-5 py-3 text-sm text-[var(--color-titanium)] hover:border-[var(--color-gold)]/50"
-          >
-            Back to class
-          </Link>
+            {!user && (
+              <Link
+                to="/login"
+                className="rounded-sm border border-[var(--color-titanium)]/30 px-5 py-3 text-sm text-[var(--color-titanium)] hover:border-[var(--color-gold)]/50"
+              >
+                Log in
+              </Link>
+            )}
+          </div>
         </div>
         <div className="text-left">
           <ModuleNav slug={slug} modules={modules} currentModule={currentModule} />

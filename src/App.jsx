@@ -6,6 +6,7 @@ import StarField from './components/StarField'
 import Grain from './components/Grain'
 import Home from './Home'
 import PhilosophyPage from './components/PhilosophyPage'
+import PathsPage from './components/PathsPage'
 import TierPage from './components/TierPage'
 import ScrollToTop from './components/ScrollToTop'
 import SignUp from './components/auth/SignUp'
@@ -92,6 +93,7 @@ function App() {
               <Routes>
                 <Route path="/" element={<HomeOrHub />} />
                 <Route path="/philosophy" element={<PhilosophyPage />} />
+                <Route path="/paths" element={<PathsPage />} />
                 {/* Tier landing pages (2026-11-25): separate routes per tier,
                  * chosen over a single shared slideshow-with-state route so
                  * each is its own shareable/deep-linkable URL. One TierPage

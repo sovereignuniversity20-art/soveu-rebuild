@@ -92,7 +92,7 @@ export const GAMES = [
   {
     slug: 'trivia',
     title: 'Chronos Trivia',
-    blurb: 'Melanated history trivia -- updated monthly.',
+    blurb: 'Melanated history trivia, updated monthly.',
     embed: 'iframe',
     url: 'https://chronos-trivia-18f29dbf.base44.app',
   },
