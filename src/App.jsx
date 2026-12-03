@@ -27,6 +27,11 @@ import MyVaultPage from './components/vault/MyVaultPage'
 const DraftModulePreview = import.meta.env.DEV
   ? lazy(() => import('./components/classroom/DraftModulePreview'))
   : null
+// Dev-only parental consent draft (2026-12-03), same pattern: for Hero and
+// her attorney to click through; not wired to Supabase, not in production.
+const ConsentPrototype = import.meta.env.DEV
+  ? lazy(() => import('./components/consent/ConsentPrototype'))
+  : null
 import { AuthProvider, useAuth } from './lib/AuthContext'
 import { BlackFadeProvider } from './lib/BlackFadeContext'
 
@@ -111,6 +116,16 @@ function App() {
                  * no tier gate, per Hero's call during planning. */}
                 <Route path="/arcade" element={<ArcadePage />} />
                 <Route path="/vault" element={<MyVaultPage />} />
+                {ConsentPrototype && (
+                  <Route
+                    path="/preview-consent"
+                    element={
+                      <Suspense fallback={null}>
+                        <ConsentPrototype />
+                      </Suspense>
+                    }
+                  />
+                )}
                 {DraftModulePreview && (
                   <Route
                     path="/preview/:draftKey"
