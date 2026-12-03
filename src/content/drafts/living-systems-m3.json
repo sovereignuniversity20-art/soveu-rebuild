@@ -1,5 +1,5 @@
 {
-  "_status": "LIVE. Approved by Hero 2026-12-02 and published to module_content.body and modules.title for The Living Systems of the Human Body, Module 3. Dr. Daniel Hale Williams portraits added to the career card the same day (44 blocks, md5 4224913df898cbbe4fd2a6a988544fa2).",
+  "_status": "LIVE 2026-12-03, md5 0a277f4fe398b8304403df17fd1cfebd (adds Charles Alston drawing of Dr. Drew at block 26, approved by Hero)",
   "classSlug": "living-systems-of-the-human-body",
   "moduleOrder": 3,
   "title": "The Circulatory System: The Body’s Delivery Network",
@@ -255,6 +255,27 @@
       {
         "type": "paragraph",
         "text": "When someone loses a lot of blood, blood given by another person can save their life. **Dr. Charles Drew**, a Black surgeon and scientist, found better ways to store and ship blood so it could travel to the people who needed it. In 1941 he became the director of the American Red Cross’s first blood bank.\n\nThen the Red Cross made a rule to separate donated blood by the donor’s race, even though there was no scientific reason for it. What matters for a safe transfusion is a person’s **blood type**, not their race. Dr. Drew spoke out against the rule and resigned in 1942. He went on to train a generation of Black doctors at Howard University."
+      },
+      {
+        "type": "image",
+        "src": "/media/human-body/drew-by-charles-alston.webp",
+        "alt": "Charles Alston’s drawing of Dr. Charles Drew: a large portrait of his face in the center, with small scenes around it of soldiers’ graves, a medic helping a wounded soldier, Drew leaping a hurdle, and Drew coaching football, plus hand-lettered notes about his life.",
+        "caption": "Artist Charles Alston drew Dr. Drew in 1943, one of a series of drawings for Black newspapers during World War II.",
+        "credit": {
+          "text": "Drawn by Charles Alston for the Office of War Information, 1943.",
+          "sourceUrl": "https://catalog.archives.gov/id/535693",
+          "sourceLabel": "From the U.S. National Archives",
+          "licenseLabel": "public domain"
+        },
+        "transcriptLabel": "Read the words in this drawing",
+        "transcript": [
+          "Charlie Drew was only a youngster in grammar school when thousands of American doughboys died in the last war because of lack of adequate blood transfusion techniques.",
+          "Thirty-nine year old Dr. Drew’s work in standardizing the preparation of blood plasma, will save the lives of countless United Nations fighting men on battle fronts all over the world.",
+          "**Dr. Charles Richard Drew, M.D., C.M., Med.D.Sc.** Professor of Surgery, Howard University. Chief Surgeon, Freedmen’s Hospital, Washington, D.C.",
+          "Recognized authority on the preparation and preservation of blood plasma. Medical director of the Plasma for Britain project, and director of the first Red Cross blood bank set up for the collection of blood and plasma for the American armed forces.",
+          "Ranked among the first five hurdlers in the country. Missed the Olympics by the flip of a coin!! All Eastern halfback. All America mention.",
+          "**Outstanding doctor, famous athlete.** Along with Paul Robeson, Ned Gourdin, Ralph Metcalfe, Jesse Owens, Charlie Drew was a great college athlete, four letter man and track captain at both Amherst and McGill. Despite his achievements in medicine, he recalls his post as coach at Morgan College as “the best job I ever did!”"
+        ]
       },
       {
         "type": "callout",
