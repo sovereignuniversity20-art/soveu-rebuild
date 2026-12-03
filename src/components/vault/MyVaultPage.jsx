@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../../lib/AuthContext'
 import { fetchClasses } from '../../lib/classroom'
 import { deleteVaultEntry, fetchMyVaultEntries } from '../../lib/vault'
+import { SketchOnPaper } from '../classroom/Notepad'
+import { cleanSketch } from '../../lib/sketch'
 
 /**
  * My Vault (2026-11-30, vault Phase 1): a scholar's own archive of every
@@ -39,6 +41,19 @@ function entryExcerpt(entry) {
   }
   const firstString = Object.values(c).find((v) => typeof v === 'string' && v.trim().length > 12)
   return firstString ? firstString.trim() : 'Saved activity'
+}
+
+/** A notepad sketch saved with a reflection (2026-12-03), cleaned for display. */
+function entrySketch(entry) {
+  const raw = entry.content?.sketch
+  if (!raw) return null
+  const sketch = cleanSketch(raw)
+  return sketch.strokes.length ? sketch : null
+}
+
+function sketchOnly(entry) {
+  const c = entry.content || {}
+  return Boolean(entrySketch(entry)) && !(typeof c.response === 'string' && c.response.trim())
 }
 
 function entryPrompt(entry) {
@@ -200,9 +215,16 @@ export default function MyVaultPage() {
               </div>
               {where && <p className="mt-1 text-xs text-[var(--color-titanium)]/70">{where}</p>}
               {prompt && <p className="mt-3 text-sm italic text-[var(--color-titanium)]">{prompt}</p>}
-              <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-[var(--color-paper)]">
-                {entryExcerpt(entry)}
-              </p>
+              {!(sketchOnly(entry)) && (
+                <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-[var(--color-paper)]">
+                  {entryExcerpt(entry)}
+                </p>
+              )}
+              {entrySketch(entry) && (
+                <div className="mt-3 max-w-sm">
+                  <SketchOnPaper strokes={entrySketch(entry).strokes} label="Your sketch" />
+                </div>
+              )}
               <div className="mt-4 flex justify-end gap-3 text-xs">
                 {confirmingId === entry.id ? (
                   <>

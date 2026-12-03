@@ -8,6 +8,7 @@ import { CLASSROOM_MODULES } from '../../lib/classroomModules'
 import EmbeddedActivity from './EmbeddedActivity'
 import ModuleNav from './ModuleNav'
 import ModuleReader from './ModuleReader'
+import Whiteboard from './Whiteboard'
 
 /**
  * A single module's "paired scene" -- deliberately minimal for `standard`
@@ -226,6 +227,8 @@ export default function ModulePage() {
         {currentModule?.title || 'Module'}
       </h1>
       <ModuleNav slug={slug} modules={modules} currentModule={currentModule} compact />
+
+      {status === 'ok' && <Whiteboard board={content?.whiteboard_activity} contentId={content?.id} />}
 
       {embed ? (
         // Sits full-width in the page like a lesson, with an Arcade-style

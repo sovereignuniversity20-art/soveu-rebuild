@@ -9,6 +9,9 @@ import EmbeddedActivity from './EmbeddedActivity'
 import { Credit, GlowFigure, HotspotsBlock, SystemsBlock, VideoBlock } from './MediaBlocks'
 import ReflexArc from './ReflexArc'
 import SystemWeb from './SystemWeb'
+import Notepad from './Notepad'
+import { useSketchState } from '../sketch/SketchSurface'
+import { cleanSketch, sketchSize, MAX_SKETCH_CHARS } from '../../lib/sketch'
 
 /**
  * Flexible content blocks (2026-11-30, Hero's decision for the Human Body
@@ -318,16 +321,31 @@ function GuestNote({ kind = 'guest' }) {
 function ReflectionBlock({ block, where }) {
   const { user, canSaveToVault } = useAuth()
   const [text, setText] = useState('')
-  const [status, setStatus] = useState(null) // saving | saved | error | guest | free
+  const sketch = useSketchState()
+  const [status, setStatus] = useState(null) // saving | saved | error | toobig | guest | free
+
+  const hasWords = text.trim().length > 0
+  const hasDrawing = sketch.strokes.length > 0
+  const canSave = hasWords || hasDrawing
+
+  // A fresh change after saving means there is something new to save.
+  function touched() {
+    if (status === 'saved' || status === 'toobig') setStatus(null)
+  }
 
   async function handleSave() {
-    if (!text.trim()) return
+    if (!canSave) return
     if (!user) {
       setStatus('guest')
       return
     }
     if (!canSaveToVault) {
       setStatus('free')
+      return
+    }
+    const drawing = hasDrawing ? cleanSketch({ strokes: sketch.strokes }) : null
+    if (drawing && sketchSize(drawing) > MAX_SKETCH_CHARS) {
+      setStatus('toobig')
       return
     }
     setStatus('saving')
@@ -338,7 +356,7 @@ function ReflectionBlock({ block, where }) {
         entry_type: 'reflection',
         prompt_id: block.promptId,
         tags: block.variant ? [block.variant] : [],
-        content: { prompt: block.prompt, response: text.trim() },
+        content: { prompt: block.prompt, response: text.trim(), ...(drawing ? { sketch: drawing } : {}) },
         vault_version: '1.0',
         client_timestamp: new Date().toISOString(),
       },
@@ -353,7 +371,7 @@ function ReflectionBlock({ block, where }) {
       {block.variant === 'exit_ticket' && (
         <p className="text-xs uppercase tracking-wide text-[var(--color-gold)]/90">Exit ticket</p>
       )}
-      <label htmlFor={id} className="mt-1 block font-display text-lg text-[var(--color-paper)]">
+      <label id={`${id}-label`} htmlFor={id} className="mt-1 block font-display text-lg text-[var(--color-paper)]">
         <Inline text={block.prompt} />
       </label>
       {block.hint && (
@@ -361,28 +379,34 @@ function ReflectionBlock({ block, where }) {
           <Inline text={block.hint} />
         </p>
       )}
-      <textarea
+      <Notepad
         id={id}
-        value={text}
-        onChange={(e) => {
-          setText(e.target.value)
-          if (status === 'saved') setStatus(null)
+        labelledBy={`${id}-label`}
+        text={text}
+        onText={(v) => {
+          setText(v)
+          touched()
         }}
-        rows={4}
-        maxLength={4000}
+        sketch={{
+          ...sketch,
+          change: (next) => {
+            sketch.change(next)
+            touched()
+          },
+        }}
         placeholder={block.placeholder || 'Write your thinking here...'}
-        className="mt-3 w-full rounded-sm border border-[var(--color-titanium)]/30 bg-[var(--color-onyx)] p-3 text-sm text-[var(--color-paper)] placeholder:text-[var(--color-titanium)]/50 focus:border-[var(--color-gold)] focus:outline-none"
       />
-      <div className="mt-2 flex items-center justify-between gap-3">
+      <div className="mt-3 flex items-center justify-between gap-3">
         <p aria-live="polite" className="text-xs text-[var(--color-titanium)]">
           {status === 'saved' && 'Saved to your vault.'}
           {status === 'error' && 'That could not be saved. Please try again.'}
+          {status === 'toobig' && 'This sketch is too big to save. Erase a few lines and try again.'}
         </p>
         <button
           type="button"
           onClick={handleSave}
-          disabled={!text.trim() || status === 'saving'}
-          className="rounded-sm bg-[var(--color-gold)] px-4 py-2 text-sm font-medium text-[var(--color-ink-on-gold)] hover:bg-[var(--color-gold-bright)] disabled:opacity-40"
+          disabled={!canSave || status === 'saving'}
+          className="shrink-0 rounded-sm bg-[var(--color-gold)] px-4 py-2 text-sm font-medium text-[var(--color-ink-on-gold)] hover:bg-[var(--color-gold-bright)] disabled:opacity-40"
         >
           {status === 'saving' ? 'Saving...' : 'Save to my vault'}
         </button>
@@ -649,6 +673,23 @@ export default function ContentBlocks({ blocks, layer, where }) {
                 )}
                 {block.caption && <figcaption className="mt-2 text-sm text-[var(--color-titanium)]">{block.caption}</figcaption>}
                 <Credit credit={block.credit} />
+                {/* Images full of lettering (posters, primary sources) carry their
+                    words here too: unreadable at phone width otherwise, and too
+                    long for alt text. */}
+                {Array.isArray(block.transcript) && block.transcript.length > 0 && (
+                  <details className="mt-3 rounded-sm border border-[var(--color-titanium)]/20 px-4 py-3 text-sm">
+                    <summary className="cursor-pointer text-[var(--color-gold)]">
+                      {block.transcriptLabel || 'Read the words in this image'}
+                    </summary>
+                    <div className="mt-3 space-y-3 text-[var(--color-paper)]/90">
+                      {block.transcript.map((line, i) => (
+                        <p key={i}>
+                          <Inline text={line} />
+                        </p>
+                      ))}
+                    </div>
+                  </details>
+                )}
               </figure>
             )
           case 'activity':

@@ -11,6 +11,10 @@
    — Hero's pick from a shortlist for the bold, cropped, in-front-of-the-photo
    treatment. Fraunces stays the site's main display face everywhere else. */
 @import "@fontsource/anton";
+/* Kalam (2026-12-03): handwriting for the Classroom whiteboard and the
+   scholar notepads only. Latin subset, two weights. */
+@import "@fontsource/kalam/latin-400.css";
+@import "@fontsource/kalam/latin-700.css";
 
 /* SoveU brand theme — onyx / gold / bronze / indigo / titanium.
    Source: branding checklist + mood board, see project plan. */
@@ -37,6 +41,7 @@
   --font-display: 'Fraunces', Georgia, serif;
   --font-body: 'Space Grotesk', Helvetica, Arial, sans-serif;
   --font-impact: 'Anton', 'Arial Narrow', sans-serif;
+  --font-hand: 'Kalam', 'Comic Neue', 'Segoe Print', cursive;
 }
 
 /* Light reading mode (2026-11-29) -- a SCOPED, not site-wide, light theme

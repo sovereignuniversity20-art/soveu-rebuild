@@ -1,6 +1,7 @@
 import { useParams } from 'react-router-dom'
 
 import ModuleReader from './ModuleReader'
+import Whiteboard from './Whiteboard'
 
 /**
  * DEV ONLY (2026-11-30). Previews module drafts that live in the repo under
@@ -30,6 +31,7 @@ export default function DraftModulePreview() {
       <h1 className="mt-6 text-2xl text-[var(--color-paper)] md:text-3xl" style={{ fontFamily: 'var(--font-impact)' }}>
         Module {draft.moduleOrder}: {draft.title}
       </h1>
+      {draft.whiteboard && <Whiteboard board={draft.whiteboard} />}
       <ModuleReader body={draft.body} where={{ classSlug: draft.classSlug, moduleOrder: draft.moduleOrder }} />
     </div>
   )
