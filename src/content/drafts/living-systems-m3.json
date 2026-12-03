@@ -352,7 +352,29 @@
       {
         "type": "career",
         "role": "Cardiothoracic surgeon",
-        "text": "A **cardiothoracic surgeon** is a doctor who operates on the heart, the lungs, and the large blood vessels in the chest.\n\n**Dr. Daniel Hale Williams** founded Provident Hospital in Chicago in 1891, a hospital with a staff of Black and white doctors and nurses that trained Black doctors and nurses when most hospitals would not. In 1893 he repaired James Cornish’s heart sac there, one of the first operations of its kind. In 1895 he helped start the National Medical Association for Black doctors, who were shut out of the American Medical Association. In 1913 he was the only Black charter member of the American College of Surgeons."
+        "text": "A **cardiothoracic surgeon** is a doctor who operates on the heart, the lungs, and the large blood vessels in the chest.\n\n**Dr. Daniel Hale Williams** founded Provident Hospital in Chicago in 1891, a hospital with a staff of Black and white doctors and nurses that trained Black doctors and nurses when most hospitals would not. In 1893 he repaired James Cornish’s heart sac there, one of the first operations of its kind. In 1895 he helped start the National Medical Association for Black doctors, who were shut out of the American Medical Association. In 1913 he was the only Black charter member of the American College of Surgeons.",
+        "portraits": [
+          {
+            "src": "/media/human-body/daniel-hale-williams-1912.webp",
+            "alt": "Dr. Daniel Hale Williams in profile, with a mustache, a high white collar, and a dark suit.",
+            "credit": {
+              "text": "Printed in 1912 by the Tuskegee Institute Press. Held by the Schomburg Center for Research in Black Culture.",
+              "sourceUrl": "https://digitalcollections.nypl.org/items/510d47df-1e3c-a3d9-e040-e00a18064a99",
+              "sourceLabel": "From The New York Public Library",
+              "licenseLabel": "public domain in the US"
+            }
+          },
+          {
+            "src": "/media/human-body/daniel-hale-williams-portrait.webp",
+            "alt": "Dr. Daniel Hale Williams facing the camera, with a mustache, a white collar, a dark jacket, and a patterned tie.",
+            "credit": {
+              "text": "From a print loaned by Dr. W. Montague Cobb of Howard University.",
+              "sourceUrl": "https://resource.nlm.nih.gov/101448033",
+              "sourceLabel": "Courtesy of the National Library of Medicine",
+              "licenseLabel": "public domain"
+            }
+          }
+        ]
       },
       {
         "type": "callout",

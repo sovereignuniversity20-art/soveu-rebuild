@@ -524,6 +524,22 @@ function CareerBlock({ block }) {
           </div>
         </figure>
       )}
+      {/* Portraits (2026-12-02): one or two archival photos of the featured person, side by side. */}
+      {block.portraits?.length > 0 && (
+        <div className={`mx-auto grid max-w-md gap-4 px-5 pt-5 ${block.portraits.length > 1 ? 'grid-cols-2' : 'max-w-[14rem] grid-cols-1'}`}>
+          {block.portraits.map((p) => (
+            <figure key={p.src}>
+              <img
+                src={p.src}
+                alt={p.alt || ''}
+                className="aspect-[4/5] w-full rounded-sm object-cover"
+                loading="lazy"
+              />
+              <Credit credit={p.credit} />
+            </figure>
+          ))}
+        </div>
+      )}
       <div className="p-5">
         <p className="text-xs uppercase tracking-wide text-[var(--color-gold)]/90">Career spotlight</p>
         <p className="mt-1 font-display text-xl text-[var(--color-paper)]">{block.role}</p>

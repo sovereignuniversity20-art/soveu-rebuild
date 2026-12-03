@@ -39,13 +39,15 @@ export function Credit({ credit }) {
           </a>
         </>
       )}
-      {credit.licenseUrl && (
+      {credit.licenseUrl ? (
         <>
           {', '}
           <a href={credit.licenseUrl} target="_blank" rel="noreferrer" className="text-[var(--color-gold)] hover:underline">
             {credit.licenseLabel || 'license'}
           </a>
         </>
+      ) : (
+        credit.licenseLabel && `, ${credit.licenseLabel}`
       )}
       {credit.adapted ? `. ${credit.adapted}` : ''}
     </p>
