@@ -42,7 +42,7 @@ export async function fetchClassBySlug(slug) {
 export async function fetchModules(classId) {
   const { data, error } = await supabase
     .from('modules')
-    .select('id, class_id, order_index, title, cover_art, content_type, component_key')
+    .select('id, class_id, order_index, title, cover_art, content_type, component_key, published')
     .eq('class_id', classId)
     .order('order_index', { ascending: true })
   if (error) throw error

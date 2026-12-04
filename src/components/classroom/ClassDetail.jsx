@@ -148,7 +148,16 @@ export default function ClassDetail() {
                 className="group flex items-center gap-4 rounded-sm border border-[var(--color-titanium)]/20 bg-[var(--color-onyx-2)]/50 py-3 pl-3 pr-5 transition-colors hover:border-[var(--color-gold)]/40"
               >
                 <ModuleIcon src={mod.cover_art} order={mod.order_index} dim={locked} />
-                <span className="min-w-0 flex-1 text-sm text-[var(--color-paper)]">{mod.title}</span>
+                <span className="min-w-0 flex-1 text-sm text-[var(--color-paper)]">
+                  {mod.title}
+                  {/* Unpublished modules reach admins only (RLS); the tag
+                      is a reminder that scholars can't see this one yet. */}
+                  {mod.published === false && (
+                    <span className="ml-2 rounded-sm border border-amber-300/50 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-amber-300">
+                      Draft, only admins see this
+                    </span>
+                  )}
+                </span>
                 {locked ? (
                   <span className="shrink-0 text-xs uppercase tracking-wide text-[var(--color-titanium)]/50">
                     🔒 {user ? 'Upgrade' : 'Sign up'}
