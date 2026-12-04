@@ -1,5 +1,5 @@
 {
-  "_status": "ON THE LIVE SITE AS AN UNPUBLISHED DRAFT 2026-12-03 (modules.published = false, admins only), module id 81644591-2e47-4187-9dc5-a08df64a82a4, body md5 31b81658661d12e4f8c9d517c4457f28. Awaiting Hero's test and approval; then set published = true.",
+  "_status": "ON THE LIVE SITE AS AN UNPUBLISHED DRAFT (module 81644591-2e47-4187-9dc5-a08df64a82a4, published=false). Body md5 b39fc6e08f704f7f5a79b053f6f74fcd (2026-12-03: Follow the air diagram added, Explain hotspots replaced by it). Copy still needs Hero's approval before publishing.",
   "classSlug": "living-systems-of-the-human-body",
   "moduleOrder": 4,
   "title": "The Respiratory System: The Breath of Life",
@@ -360,6 +360,144 @@
         ]
       },
       {
+        "type": "airpath",
+        "prompt": "Press Breathe in to follow one breath from your nose to your lungs. Then press Breathe out. You can also tap the numbers one at a time.",
+        "startText": "Press Breathe in, or tap number 1 to start at the nose.",
+        "exchangeText": "Inside each alveolus, oxygen moves into your blood, and carbon dioxide moves out so you can breathe it away.",
+        "image": {
+          "src": "/media/human-body/servier-respiratory-airway.webp",
+          "panel": true,
+          "alt": "A brown-skinned person drawn from the chest up, with the inside of the nose and throat, the windpipe, and two pink branching lungs shown.",
+          "credit": {
+            "text": "Adapted from",
+            "sourceUrl": "https://smart.servier.com",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "sourceLabel": "Servier Medical Art",
+            "licenseLabel": "licensed under CC BY 4.0",
+            "adapted": "Labels removed and skin color changed by SoveU."
+          }
+        },
+        "trunk": [
+          [
+            28.5,
+            19.5
+          ],
+          [
+            36.6,
+            17.4
+          ],
+          [
+            45.0,
+            18.6
+          ],
+          [
+            47.3,
+            23.7
+          ],
+          [
+            47.6,
+            28.8
+          ],
+          [
+            46.8,
+            33.9
+          ],
+          [
+            48.2,
+            39.0
+          ],
+          [
+            49.3,
+            47.7
+          ],
+          [
+            49.6,
+            60.4
+          ]
+        ],
+        "left": [
+          [
+            49.6,
+            60.4
+          ],
+          [
+            44.9,
+            63.1
+          ],
+          [
+            40.0,
+            64.2
+          ],
+          [
+            32.2,
+            64.8
+          ],
+          [
+            28.0,
+            71.5
+          ]
+        ],
+        "right": [
+          [
+            49.6,
+            60.4
+          ],
+          [
+            55.0,
+            63.0
+          ],
+          [
+            60.0,
+            64.5
+          ],
+          [
+            66.0,
+            66.0
+          ],
+          [
+            71.0,
+            73.0
+          ]
+        ],
+        "stops": [
+          {
+            "at": 1,
+            "label": "1. Nose",
+            "text": "Air comes in through your nostrils. Your nose warms the air, makes it moist, and traps dust."
+          },
+          {
+            "at": 3,
+            "label": "2. Pharynx",
+            "text": "Your throat. Air and food share this passage."
+          },
+          {
+            "at": 5,
+            "label": "3. Larynx",
+            "text": "Your voice box. Air passing over your vocal cords lets you talk, sing, and hum."
+          },
+          {
+            "at": 7,
+            "label": "4. Trachea",
+            "text": "Your windpipe. Stiff rings keep it open, so air can always get through."
+          },
+          {
+            "at": 9,
+            "label": "5. Bronchus",
+            "text": "The trachea splits into two bronchi, one for each lung."
+          },
+          {
+            "at": 11,
+            "label": "6. Bronchioles",
+            "text": "Smaller and smaller tubes branch through each lung like the limbs of a tree."
+          },
+          {
+            "at": 12,
+            "label": "7. Alveoli",
+            "text": "At the very ends of the bronchioles are about 480 million alveoli, the tiny air sacs where oxygen moves into your blood."
+          }
+        ]
+      },
+      {
         "type": "activity",
         "componentKey": "breathe-easy",
         "title": "Breathe Easy: see how breathing works"
@@ -428,67 +566,6 @@
           "licenseLabel": "licensed under CC BY 4.0",
           "adapted": "Labels removed by SoveU."
         }
-      },
-      {
-        "type": "hotspots",
-        "prompt": "Follow a breath from your nose to your lungs. Tap the gold dots in order, starting at the nose.",
-        "image": {
-          "src": "/media/human-body/servier-respiratory-airway.webp",
-          "panel": true,
-          "alt": "A brown-skinned person drawn from the chest up, with the inside of the nose and throat, the windpipe, and two pink branching lungs shown.",
-          "credit": {
-            "text": "Adapted from",
-            "sourceUrl": "https://smart.servier.com",
-            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-            "sourceLabel": "Servier Medical Art",
-            "licenseLabel": "licensed under CC BY 4.0",
-            "adapted": "Labels removed and skin color changed by SoveU."
-          }
-        },
-        "spots": [
-          {
-            "x": 36.6,
-            "y": 17.4,
-            "label": "1. Nose",
-            "text": "Air comes in through your nostrils. Your nose warms the air, makes it moist, and traps dust."
-          },
-          {
-            "x": 47.3,
-            "y": 23.7,
-            "label": "2. Pharynx",
-            "text": "Your throat. Air and food share this passage."
-          },
-          {
-            "x": 46.8,
-            "y": 33.9,
-            "label": "3. Larynx",
-            "text": "Your voice box. Air passing over your vocal cords lets you talk, sing, and hum."
-          },
-          {
-            "x": 49.3,
-            "y": 47.7,
-            "label": "4. Trachea",
-            "text": "Your windpipe. Stiff rings keep it open, so air can always get through."
-          },
-          {
-            "x": 44.9,
-            "y": 63.1,
-            "label": "5. Bronchus",
-            "text": "The trachea splits into two bronchi, one for each lung."
-          },
-          {
-            "x": 32.2,
-            "y": 64.8,
-            "label": "6. Bronchioles",
-            "text": "Smaller and smaller tubes branch through each lung like the limbs of a tree."
-          },
-          {
-            "x": 69.4,
-            "y": 55.6,
-            "label": "7. Lungs",
-            "text": "At the very ends of the bronchioles are about 480 million alveoli, the tiny air sacs where oxygen moves into your blood."
-          }
-        ]
       },
       {
         "type": "paragraph",

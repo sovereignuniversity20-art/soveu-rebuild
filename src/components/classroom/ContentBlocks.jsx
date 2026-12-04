@@ -8,6 +8,7 @@ import VaultNote from '../vault/VaultNote'
 import EmbeddedActivity from './EmbeddedActivity'
 import { Credit, GlowFigure, HotspotsBlock, SystemsBlock, VideoBlock } from './MediaBlocks'
 import ReflexArc from './ReflexArc'
+import AirPath from './AirPath'
 import SystemWeb from './SystemWeb'
 import Notepad from './Notepad'
 import { useSketchState } from '../sketch/SketchSurface'
@@ -665,6 +666,8 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <HotspotsBlock key={key} block={block} />
           case 'reflexarc':
             return <ReflexArc key={key} block={block} />
+          case 'airpath':
+            return <AirPath key={key} block={block} />
           case 'systemweb':
             return <SystemWeb key={key} block={block} where={where} />
           case 'image':
