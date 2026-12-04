@@ -553,6 +553,52 @@ function ChoicesBlock({ block }) {
   )
 }
 
+/** Two or more photos side by side (2026-12-03), each with its own caption and credit. */
+function GalleryBlock({ block }) {
+  return (
+    <div className="grid gap-5 sm:grid-cols-2">
+      {block.items.map((item) => (
+        <figure key={item.src}>
+          <img src={item.src} alt={item.alt || ''} className="aspect-[3/2] w-full rounded-sm object-cover" loading="lazy" />
+          {item.caption && <figcaption className="mt-2 text-sm text-[var(--color-titanium)]">{item.caption}</figcaption>}
+          <Credit credit={item.credit} />
+        </figure>
+      ))}
+    </div>
+  )
+}
+
+/**
+ * The U.S. Air Quality Index colors (2026-12-03), built in the page instead
+ * of an image so every word stays readable and translatable. Colors are
+ * AirNow's official hex values; each band also says its name, so color is
+ * never the only cue.
+ */
+function AqiScale({ block }) {
+  return (
+    <figure>
+      {block.title && <p className="mb-3 font-display text-lg text-[var(--color-paper)]">{block.title}</p>}
+      <ol className="overflow-hidden rounded-sm border border-[var(--color-titanium)]/20">
+        {block.levels.map((lv) => (
+          <li key={lv.name} className="flex items-stretch border-b border-[var(--color-titanium)]/15 last:border-b-0">
+            <span
+              className="flex w-24 shrink-0 items-center justify-center px-2 py-3 text-center text-sm font-semibold sm:w-28"
+              style={{ background: lv.color, color: lv.ink }}
+            >
+              {lv.range}
+            </span>
+            <span className="px-4 py-3 text-sm leading-relaxed">
+              <span className="block font-semibold text-[var(--color-paper)]">{lv.name}</span>
+              <span className="text-[var(--color-titanium)]">{lv.text}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <Credit credit={block.credit} />
+    </figure>
+  )
+}
+
 function CareerBlock({ block }) {
   return (
     <aside className="overflow-hidden rounded-sm border border-[var(--color-gold)]/30 bg-[var(--color-onyx-2)]/60">
@@ -672,7 +718,7 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <SystemWeb key={key} block={block} where={where} />
           case 'image':
             return (
-              <figure key={key} className={block.narrow ? 'mx-auto max-w-sm' : undefined}>
+              <figure key={key} className={block.small ? 'mx-auto max-w-[13rem]' : block.narrow ? 'mx-auto max-w-sm' : undefined}>
                 {block.panel ? (
                   // Line-art figures (Servier) have dark outlines, so they sit on a white panel.
                   <div className="rounded-sm bg-white p-3">
@@ -706,6 +752,10 @@ export default function ContentBlocks({ blocks, layer, where }) {
                 )}
               </figure>
             )
+          case 'gallery':
+            return <GalleryBlock key={key} block={block} />
+          case 'aqi':
+            return <AqiScale key={key} block={block} />
           case 'activity':
             return <ActivityBlock key={key} block={block} where={where} />
           case 'reflection':

@@ -1,5 +1,5 @@
 {
-  "_status": "ON THE LIVE SITE AS AN UNPUBLISHED DRAFT (module 81644591-2e47-4187-9dc5-a08df64a82a4, published=false). Body md5 b39fc6e08f704f7f5a79b053f6f74fcd (2026-12-03: Follow the air diagram added, Explain hotspots replaced by it). Copy still needs Hero's approval before publishing.",
+  "_status": "ON THE LIVE SITE AS AN UNPUBLISHED DRAFT (body md5 7ee10daac5705601d46ebb269f3a3947, module 81644591-2e47-4187-9dc5-a08df64a82a4, published=false). 2026-12-03 late: Hero's images placed, Sunnyside story and AQI scale added; new captions and Sunnyside copy awaiting Hero's OK, then publish.",
   "classSlug": "living-systems-of-the-human-body",
   "moduleOrder": 4,
   "title": "The Respiratory System: The Breath of Life",
@@ -308,6 +308,18 @@
         "career": "Respiratory therapist, featuring inventor Garrett Morgan and Dr. Robert Bullard"
       },
       {
+        "type": "image",
+        "src": "/media/human-body/m4/rt-newborn-care.webp",
+        "alt": "A respiratory therapist in a pink butterfly scrub cap leans over a baby-sized practice doll on a hospital warmer, surrounded by breathing equipment.",
+        "caption": "Respiratory therapists care for people of every age, even newborn babies. Here, Navy respiratory therapist Jazmine Strain trains to help a newborn breathe, using a practice doll.",
+        "credit": {
+          "text": "U.S. Navy photo by Lt. j.g. Gabriela Santesteban, 2025.",
+          "sourceUrl": "https://www.dvidshub.net/image/9447637/navy-medicine-warfighter-support-respiratory-therapists",
+          "sourceLabel": "From DVIDS",
+          "licenseLabel": "public domain"
+        }
+      },
+      {
         "type": "callout",
         "variant": "ritual",
         "title": "Opening breath",
@@ -325,6 +337,18 @@
         "phase": "engage",
         "title": "The breath of life",
         "minutes": "5 to 10 min"
+      },
+      {
+        "type": "image",
+        "src": "/media/human-body/m4/aten-ankh-relief.webp",
+        "alt": "A carved limestone block. Lines for the sun’s rays end in small hands, and two of the hands hold ankh signs up to the face of a queen wearing a royal headcloth.",
+        "caption": "A carving from Ancient Kemet (modern-day Egypt), made more than 3,300 years ago. Rays from the Aten, the sun disk, end in hands. The hands hold ankhs, the sign of life, to a queen’s nose and mouth, as if giving her the breath of life. The queen is probably Nefertiti.",
+        "credit": {
+          "text": "Limestone relief, about 1347 to 1330 BCE.",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/558139",
+          "sourceLabel": "The Metropolitan Museum of Art",
+          "licenseLabel": "public domain"
+        }
       },
       {
         "type": "paragraph",
@@ -666,8 +690,56 @@
         "text": "The inventor who helped rescuers breathe"
       },
       {
+        "type": "image",
+        "small": true,
+        "src": "/media/human-body/m4/morgan-portrait.webp",
+        "alt": "An oval portrait of Garrett Morgan, a Black man with short dark hair, wearing a dark suit, white collar, and tie.",
+        "caption": "Garrett Morgan (1877 to 1963)",
+        "credit": {
+          "text": "Photographer unknown.",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morgan5.jpg",
+          "sourceLabel": "Via Wikimedia Commons",
+          "licenseLabel": "public domain"
+        }
+      },
+      {
         "type": "paragraph",
-        "text": "In fires and mines, smoke and poison gas can kill faster than flames. **Garrett Morgan**, a Black inventor in Cleveland, Ohio, designed a **safety hood** to protect firefighters and rescuers. Because smoke rises, the hood had a long tube that hung down near the floor, where the air is cleaner. He received patents for his breathing device in 1914.\n\nIn July 1916, an explosion trapped workers in a tunnel being dug under Lake Erie for Cleveland’s water supply. Earlier rescue teams had been overcome by gas. Morgan and his brother Frank brought his hoods, led a rescue party into the tunnel, and brought survivors out.\n\nMorgan was a hero, but he was not treated like one. Four white rescuers received Carnegie Hero Fund medals, while the city refused to support Morgan’s nomination. Some Southern cities canceled orders for his hood after learning that its inventor was Black. Today he is honored in the National Inventors Hall of Fame."
+        "text": "In fires and mines, smoke and poison gas can kill faster than flames. **Garrett Morgan**, a Black inventor in Cleveland, Ohio, designed a **safety hood** to protect firefighters and rescuers. Because smoke rises, the hood had a long tube that hung down near the floor, where the air is cleaner. He received patents for his breathing device in 1914."
+      },
+      {
+        "type": "image",
+        "panel": true,
+        "narrow": true,
+        "src": "/media/human-body/m4/morgan-patent-1914.webp",
+        "alt": "A patent drawing from 1914 titled Breathing Device, by G. A. Morgan. Three views of a man wearing a hood over his head, from the side, front, and back. Two long tubes run from the hood down his body to the floor.",
+        "caption": "Morgan’s 1914 patent drawings for his breathing device. Two long tubes run from the hood down to the floor, where the air is cleaner.",
+        "credit": {
+          "text": "U.S. Patent 1,113,675, 1914.",
+          "sourceUrl": "https://patents.google.com/patent/US1113675A/en",
+          "sourceLabel": "Google Patents",
+          "licenseLabel": "public domain"
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "In July 1916, an explosion trapped workers in a tunnel being dug under Lake Erie for Cleveland’s water supply. Earlier rescue teams had been overcome by gas. Morgan and his brother Frank brought his hoods, led a rescue party into the tunnel, and brought survivors out."
+      },
+      {
+        "type": "image",
+        "narrow": true,
+        "src": "/media/human-body/m4/morgan-rescue-1916.webp",
+        "alt": "An old newspaper photo of a crowd of men in hats gathered close around rescuers lifting a man out of the tunnel.",
+        "caption": "A 1916 newspaper photo of the tunnel rescue. Its headline reads “Morgan bringing first man out of tunnel.”",
+        "credit": {
+          "text": "Newspaper photo, 1916.",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Garrett_Morgan",
+          "sourceLabel": "Via Wikimedia Commons",
+          "licenseLabel": "public domain in the US"
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "Morgan was a hero, but he was not treated like one. Four white rescuers received Carnegie Hero Fund medals, while the city refused to support Morgan’s nomination. Some Southern cities canceled orders for his hood after learning that its inventor was Black. Today he is honored in the National Inventors Hall of Fame."
       },
       {
         "type": "callout",
@@ -756,6 +828,37 @@
         "text": "Not every neighborhood gets the same air. In 2024, about 1 in 10 Black children in the United States had asthma, compared with about 1 in 15 children overall. Here at home, the Asthma and Allergy Foundation of America’s 2026 report ranked St. Louis second among the 100 largest U.S. cities for asthma-related deaths.\n\nResearchers point to many causes, including air pollution from traffic and industry, smoke, mold and dust mites at home, poverty, and whether families can see a specialist doctor. **Dr. Robert Bullard**, a Black sociologist often called the father of environmental justice, began studying in 1979 where Houston placed its garbage dumps, and found them in Black neighborhoods. His 1990 book *Dumping in Dixie* showed the same pattern across the South and helped build a movement around a simple idea: every community deserves equal protection from pollution."
       },
       {
+        "type": "image",
+        "small": true,
+        "src": "/media/human-body/m4/bullard-2012.webp",
+        "alt": "Dr. Robert Bullard, a Black man with a gray goatee and glasses, smiling, in a dark suit and gold patterned tie.",
+        "caption": "Dr. Robert Bullard at the University of Michigan in 2012.",
+        "credit": {
+          "text": "Photo by snre on",
+          "sourceUrl": "https://www.flickr.com/photos/26835854@N07/8057541429",
+          "sourceLabel": "Flickr",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "licenseLabel": "CC BY 2.0"
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "Sunnyside, the oldest Black community in southern Houston, is one of the places Dr. Bullard pointed to. In 1937, the city opened a garbage dump in the middle of the neighborhood. In 1967, it added its largest garbage incinerator, which burned old car batteries and plastics across from Sunnyside Elementary School. Hundreds of residents organized to fight back, and neighbors and teachers complained about the polluted air. An EPA report warned that the plant was sending dangerous levels of lead into the air, and in January 1974, Houston’s mayor ordered it closed. Today, the city has approved a plan to turn the old landfill into a solar farm, to be built by a team that includes community members."
+      },
+      {
+        "type": "image",
+        "narrow": true,
+        "src": "/media/human-body/m4/holmes-road-incinerator.webp",
+        "alt": "Two tall smokestacks with ladders rise above a long brick building, with green trees in front.",
+        "caption": "The Holmes Road Incinerator’s smokestacks in July 1975, after the city shut it down.",
+        "credit": {
+          "text": "Photo by Marc St. Gil for the EPA’s Documerica project, 1975.",
+          "sourceUrl": "https://catalog.archives.gov/id/557411",
+          "sourceLabel": "From the U.S. National Archives",
+          "licenseLabel": "public domain"
+        }
+      },
+      {
         "type": "paragraph",
         "text": "Become a breathing detective. With an adult, walk or ride around your neighborhood and make a map. Mark places that might make breathing harder, such as busy roads, idling buses, or smoke, and places that help, such as trees, parks, and gardens. Then choose one change your family or community could make."
       },
@@ -769,7 +872,44 @@
       {
         "type": "career",
         "role": "Respiratory therapist",
-        "text": "A **respiratory therapist** examines and treats people of every age who have trouble breathing. They run breathing tests, give treatments, work with doctors on care plans, and teach patients how to take their medicines and use their equipment. About 8 in 10 work in hospitals, including emergency rooms and units for newborn babies.\n\nMost respiratory therapists start with a two-year associate’s degree, and every state except Alaska requires a license. In May 2024, half of them earned more than $80,450 a year, and jobs are expected to grow 12 percent from 2024 to 2034, much faster than average."
+        "text": "A **respiratory therapist** examines and treats people of every age who have trouble breathing. They run breathing tests, give treatments, work with doctors on care plans, and teach patients how to take their medicines and use their equipment. About 8 in 10 work in hospitals, including emergency rooms and units for newborn babies.\n\nMost respiratory therapists start with a two-year associate’s degree, and every state except Alaska requires a license. In May 2024, half of them earned more than $80,450 a year, and jobs are expected to grow 12 percent from 2024 to 2034, much faster than average.",
+        "image": {
+          "src": "/media/human-body/m4/rt-breathing-test.webp",
+          "alt": "Two respiratory therapists in green scrubs and face masks. One sits typing at a computer while the other stands and points at the screen.",
+          "credit": {
+            "text": "Respiratory therapists update a patient’s chart. U.S. Army photo by Jason W. Edwards, 2022.",
+            "sourceUrl": "https://dvidshub.net/image/7412737/respiratory-care",
+            "sourceLabel": "From DVIDS",
+            "licenseLabel": "public domain"
+          }
+        }
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/media/human-body/m4/rt-pediatric.webp",
+            "alt": "A respiratory therapist in a yellow gown, purple mask, and stethoscope adjusts breathing tubes beside a child’s hospital bed.",
+            "caption": "Respiratory therapist Lisa Questell gives a breathing treatment to a child in the hospital.",
+            "credit": {
+              "text": "U.S. Army photo by Jason W. Edwards, 2022.",
+              "sourceUrl": "https://dvidshub.net/image/7412740/respiratory-care",
+              "sourceLabel": "From DVIDS",
+              "licenseLabel": "public domain"
+            }
+          },
+          {
+            "src": "/media/human-body/m4/rt-gowning.webp",
+            "alt": "A respiratory therapist in pink glasses, a black mask, and a yellow gown pulls on gray gloves.",
+            "caption": "Before entering a patient’s room, respiratory therapist Maxine Sandoval puts on a gown, mask, and gloves to keep germs from spreading.",
+            "credit": {
+              "text": "U.S. Army photo by Jason W. Edwards, 2022.",
+              "sourceUrl": "https://dvidshub.net/image/7412742/respiratory-care",
+              "sourceLabel": "From DVIDS",
+              "licenseLabel": "public domain"
+            }
+          }
+        ]
       },
       {
         "type": "callout",
@@ -777,6 +917,60 @@
         "layer": "explorer",
         "title": "Go deeper: read the air",
         "text": "Scientists report outdoor air quality with the **Air Quality Index**, or AQI. It runs from 0 to 500, and each range has a color: green is good, then yellow, orange, red, purple, and maroon as the air gets less healthy. On orange days, air can be unhealthy for sensitive groups, including children and people with asthma.\n\nWith an adult, look up the AQI for St. Louis on AirNow.gov each day for one week. Make a chart of the colors. Which day had the cleanest air? What do you think made the difference?"
+      },
+      {
+        "type": "aqi",
+        "layer": "explorer",
+        "title": "The Air Quality Index colors",
+        "levels": [
+          {
+            "range": "0 to 50",
+            "name": "Good",
+            "color": "#00e400",
+            "ink": "#0b1a0b",
+            "text": "Little or no risk from air pollution."
+          },
+          {
+            "range": "51 to 100",
+            "name": "Moderate",
+            "color": "#ffff00",
+            "ink": "#1d1d00",
+            "text": "OK for most people. People who are very sensitive to pollution may notice it."
+          },
+          {
+            "range": "101 to 150",
+            "name": "Unhealthy for sensitive groups",
+            "color": "#ff7e00",
+            "ink": "#1f0f00",
+            "text": "Children, older adults, and people with asthma may feel effects."
+          },
+          {
+            "range": "151 to 200",
+            "name": "Unhealthy",
+            "color": "#ff0000",
+            "ink": "#1a0000",
+            "text": "Some people may feel effects. Sensitive groups may feel worse."
+          },
+          {
+            "range": "201 to 300",
+            "name": "Very unhealthy",
+            "color": "#8f3f97",
+            "ink": "#ffffff",
+            "text": "Health alert: everyone is at higher risk."
+          },
+          {
+            "range": "301 to 500",
+            "name": "Hazardous",
+            "color": "#7e0023",
+            "ink": "#ffffff",
+            "text": "Emergency: everyone is likely to be affected."
+          }
+        ],
+        "credit": {
+          "text": "Colors and ranges from",
+          "sourceUrl": "https://www.airnow.gov/aqi/aqi-basics/",
+          "sourceLabel": "AirNow"
+        }
       },
       {
         "type": "phase",
@@ -887,6 +1081,10 @@
             "url": "https://pubmed.ncbi.nlm.nih.gov/35982634/"
           },
           {
+            "label": "The Metropolitan Museum of Art, Relief showing the Aten interacting with the queen",
+            "url": "https://www.metmuseum.org/art/collection/search/558139"
+          },
+          {
             "label": "Global Egyptian Museum, Ankh amulet (gods holding the ankh near the nose)",
             "url": "https://globalegyptianmuseum.org/detail.aspx?id=15027"
           },
@@ -977,6 +1175,30 @@
           {
             "label": "BlackPast, Robert Doyle Bullard",
             "url": "https://blackpast.org/african-american-history/bullard-dr-robert-doyle-1946"
+          },
+          {
+            "label": "NRDC, Through a Solar Transformation, a Former Landfill Is Poised to Become a Community Lifeline",
+            "url": "https://www.nrdc.org/stories/through-solar-transformation-former-landfill-poised-become-community-lifeline"
+          },
+          {
+            "label": "Houston Chronicle (2018), Sunnyside residents and the Holmes Road incinerator",
+            "url": "https://www.pressreader.com/usa/houston-chronicle/20180212/281535111452117"
+          },
+          {
+            "label": "U.S. National Archives, Documerica: Smokestacks of the Holmes Road Incinerator (1975)",
+            "url": "https://catalog.archives.gov/id/557411"
+          },
+          {
+            "label": "Texas A&M University, Sunnyside living laboratory",
+            "url": "https://ifsc.tamu.edu/engagement/living-laboratories/sunnyside"
+          },
+          {
+            "label": "America Is All In, Robert Bullard’s Long Journey to Environmental Justice (Sunnyside)",
+            "url": "https://americaisallin.com/the-bullard-center-justice40"
+          },
+          {
+            "label": "City of Houston, Sunnyside Solar Project",
+            "url": "https://greenhoustontx.gov/sunnyside-solar-project.html"
           },
           {
             "label": "U.S. Bureau of Labor Statistics, Respiratory Therapists",
