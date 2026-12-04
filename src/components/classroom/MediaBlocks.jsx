@@ -192,10 +192,15 @@ export function HotspotsBlock({ block }) {
     setSeen((prev) => new Set(prev).add(i))
   }
 
+  // Tall figures (2026-12-03, Module 5's whole digestive tract): the picture
+  // stays narrow, and the info box sits beside it on wide screens or pins to
+  // the bottom of the screen on phones, so a tapped organ's text is always
+  // in view without scrolling back down.
+  const tall = !!block.tall
   return (
-    <figure>
-      {block.prompt && <p className="mb-3 text-sm text-[var(--color-titanium)]">{block.prompt}</p>}
-      <div className={block.image.panel ? 'rounded-sm bg-white p-3' : undefined}>
+    <figure className={tall ? 'md:grid md:grid-cols-[16rem_minmax(0,1fr)] md:items-start md:gap-6' : undefined}>
+      {block.prompt && <p className={`mb-3 text-sm text-[var(--color-titanium)] ${tall ? 'md:col-span-2' : ''}`}>{block.prompt}</p>}
+      <div className={`${block.image.panel ? 'rounded-sm bg-white p-3' : ''} ${tall ? 'mx-auto max-w-[16rem]' : ''}`}>
       <div className="relative">
         <img src={block.image.src} alt={block.image.alt} className="w-full select-none" draggable="false" />
         {block.spots.map((s, i) => {
@@ -220,7 +225,13 @@ export function HotspotsBlock({ block }) {
         })}
       </div>
       </div>
-      <div aria-live="polite" className="mt-3 min-h-[5.5rem] rounded-sm border border-[var(--color-gold)]/30 bg-[var(--color-onyx-2)]/60 p-4">
+      <div className={tall ? 'md:self-stretch' : undefined}>
+      <div
+        aria-live="polite"
+        className={`mt-3 min-h-[5.5rem] rounded-sm border border-[var(--color-gold)]/30 p-4 ${
+          tall ? 'sticky bottom-2 z-10 bg-[var(--color-onyx-2)] shadow-lg md:bottom-auto md:top-24 md:mt-0' : 'bg-[var(--color-onyx-2)]/60'
+        }`}
+      >
         {spot ? (
           <>
             <p className="font-display text-lg font-semibold text-[var(--color-gold)]">{spot.label}</p>
@@ -234,6 +245,7 @@ export function HotspotsBlock({ block }) {
         </p>
       </div>
       <Credit credit={block.image.credit} />
+      </div>
     </figure>
   )
 }

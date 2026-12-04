@@ -1,0 +1,877 @@
+{
+  "_status": "ON THE LIVE SITE AS AN UNPUBLISHED DRAFT (module 60a5f718-788a-4a92-be00-3ab567bd991b, published=false). Body md5 891213ee9297db32b1c2bdc380fc34c4, board md5 0daeda2288db71f84adb00c1f9a2a88d. Copy awaiting Hero's approval; images requested (adinkra, Carver, icon).",
+  "classSlug": "living-systems-of-the-human-body",
+  "moduleOrder": 5,
+  "title": "The Digestive System: From Soil to Cell",
+  "whiteboard": {
+    "v": 1,
+    "title": "From soil to cell",
+    "lines": [
+      "- **Saliva**: starts breaking down starch",
+      "- **Villi**: pass nutrients into your blood",
+      "- **Large intestine**: soaks up water",
+      "",
+      "Think like a **farmer-scientist**"
+    ],
+    "textWidth": 64,
+    "sketch": {
+      "v": 1,
+      "w": 1000,
+      "h": 750,
+      "strokes": [
+        {
+          "c": "#1d2433",
+          "w": 9,
+          "p": [
+            690,
+            560,
+            960,
+            560
+          ]
+        },
+        {
+          "c": "#2e6b45",
+          "w": 9,
+          "p": [
+            825,
+            560,
+            825,
+            520,
+            823,
+            480,
+            822,
+            440
+          ]
+        },
+        {
+          "c": "#2e6b45",
+          "w": 9,
+          "p": [
+            825,
+            470,
+            824,
+            474,
+            823,
+            478,
+            820,
+            481,
+            816,
+            484,
+            811,
+            487,
+            805,
+            489,
+            799,
+            491,
+            792,
+            492,
+            785,
+            492,
+            778,
+            492,
+            771,
+            491,
+            765,
+            489,
+            759,
+            487,
+            754,
+            484,
+            750,
+            481,
+            747,
+            478,
+            746,
+            474,
+            745,
+            470,
+            746,
+            466,
+            747,
+            462,
+            750,
+            459,
+            754,
+            456,
+            759,
+            453,
+            765,
+            451,
+            771,
+            449,
+            778,
+            448,
+            785,
+            448,
+            792,
+            448,
+            799,
+            449,
+            805,
+            451,
+            811,
+            453,
+            816,
+            456,
+            820,
+            459,
+            823,
+            462,
+            824,
+            466,
+            825,
+            470
+          ]
+        },
+        {
+          "c": "#2e6b45",
+          "w": 9,
+          "p": [
+            822,
+            446,
+            823,
+            442,
+            824,
+            438,
+            827,
+            435,
+            831,
+            432,
+            836,
+            429,
+            842,
+            427,
+            848,
+            425,
+            855,
+            424,
+            862,
+            424,
+            869,
+            424,
+            876,
+            425,
+            882,
+            427,
+            888,
+            429,
+            893,
+            432,
+            897,
+            435,
+            900,
+            438,
+            901,
+            442,
+            902,
+            446,
+            901,
+            450,
+            900,
+            454,
+            897,
+            457,
+            893,
+            460,
+            888,
+            463,
+            882,
+            465,
+            876,
+            467,
+            869,
+            468,
+            862,
+            468,
+            855,
+            468,
+            848,
+            467,
+            842,
+            465,
+            836,
+            463,
+            831,
+            460,
+            827,
+            457,
+            824,
+            454,
+            823,
+            450,
+            822,
+            446
+          ]
+        },
+        {
+          "c": "#b3342b",
+          "w": 9,
+          "p": [
+            847,
+            600,
+            846,
+            604,
+            843,
+            608,
+            838,
+            611,
+            832,
+            612,
+            825,
+            613,
+            818,
+            612,
+            812,
+            611,
+            807,
+            608,
+            804,
+            604,
+            803,
+            600,
+            804,
+            596,
+            807,
+            592,
+            812,
+            589,
+            818,
+            588,
+            825,
+            587,
+            832,
+            588,
+            838,
+            589,
+            843,
+            592,
+            846,
+            596,
+            847,
+            600
+          ]
+        },
+        {
+          "c": "#1d2433",
+          "w": 7,
+          "p": [
+            740,
+            620,
+            700,
+            650
+          ]
+        },
+        {
+          "c": "#1d2433",
+          "w": 7,
+          "p": [
+            910,
+            620,
+            950,
+            650
+          ]
+        }
+      ]
+    }
+  },
+  "coverArt": null,
+  "body": {
+    "blocks": [
+      {
+        "type": "meta",
+        "identity": "Today you think like a **farmer-scientist**: someone who studies how soil, plants, and food keep people and communities healthy.",
+        "minutes": "About 50 minutes. Explorer adds 20.",
+        "realWorld": "What happens to food inside your body, and why doesn’t every neighborhood have the same fresh food?",
+        "softSkills": [
+          "Critical thinking",
+          "Communication"
+        ],
+        "career": "Dietitian, featuring scientist George Washington Carver, farmer Leah Penniman, and Dr. Flemmie Kittrell"
+      },
+      {
+        "type": "callout",
+        "variant": "ritual",
+        "title": "Opening breath",
+        "text": "Sit tall. Breathe in slowly through your nose for a count of four, then out for a count of four. On each breath out, let your shoulders and your belly soften. Do it three times.\n\nWhen you feel calm, your nervous system switches into what scientists call **rest and digest**. It tells your mouth to make saliva and speeds up digestion. A calm body is ready to digest."
+      },
+      {
+        "type": "video",
+        "src": "/media/human-body/systems/stomach.mp4",
+        "poster": "/media/human-body/systems/stomach.jpg",
+        "alt": "A glowing golden outline of the stomach and intestines, coiled together, against a dark blue background.",
+        "caption": "Your digestive tract is one long, winding tube, from your mouth to the end of your large intestine."
+      },
+      {
+        "type": "phase",
+        "phase": "engage",
+        "title": "Two crocodiles, one stomach",
+        "minutes": "5 to 10 min"
+      },
+      {
+        "type": "paragraph",
+        "text": "Adinkra are symbols from Ghana, and each one carries a proverb. One of them is called **Funtunfunefu Denkyemfunefu**: two crocodiles that share one stomach. The proverb says the crocodiles share a stomach, yet they still fight over food, because each one wants to taste its sweetness as it goes down its own throat. The symbol stands for unity and cooperation: two creatures that must work together to survive.\n\nHere is the mystery: when you eat a bite of food, which parts of your body end up using it? And how does food you swallow reach your brain, your muscles, and even your toes?"
+      },
+      {
+        "type": "reflection",
+        "promptId": "hb-m5-hypothesis",
+        "prompt": "Make your best guess. When you eat a bite of food, which parts of your body use it, and how does it get there?",
+        "hint": "Write your **hypothesis**. You will test it today.",
+        "placeholder": "I think..."
+      },
+      {
+        "type": "phase",
+        "phase": "explore",
+        "title": "Follow the food",
+        "minutes": "20 min"
+      },
+      {
+        "type": "paragraph",
+        "text": "Your **digestive system** breaks food into pieces small enough for your body to absorb and use for energy, growth, and repair. It is one long tube, from your mouth to your anus, with three helper organs along the way: the liver, the gallbladder, and the pancreas.\n\nIn the lab below, pick a food and drop it into the mouth. The tray holds foods from many tables, including black-eyed peas, plantain, sweet potato, collard greens, millet, and injera, a spongy flatbread from Ethiopia and Eritrea. Try a food you eat at home."
+      },
+      {
+        "type": "activity",
+        "componentKey": "digestive-journey-lab",
+        "title": "Digestive Journey Lab: follow a food through your body"
+      },
+      {
+        "type": "heading",
+        "text": "Hands on: the cracker test"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "With an adult, take one plain cracker. Unsalted works best.",
+          "Chew it slowly for about a minute before you swallow. Pay close attention to the taste.",
+          "Did the taste change? Write down what you noticed. You’ll find out why later in this lesson."
+        ]
+      },
+      {
+        "type": "callout",
+        "variant": "remember",
+        "title": "Eat safely",
+        "text": "Only do the cracker test with an adult nearby. If you have a food allergy or can’t eat wheat, use a cracker that is safe for you, like a rice cracker, or skip the tasting and watch someone else."
+      },
+      {
+        "type": "heading",
+        "text": "Hands on: how long is the tube?"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "With an adult, cut a piece of string or yarn about 16 feet (5 meters) long. Scientists found that a grown-up’s digestive tract, from mouth to end, is about this long in a living body. About two-thirds of it is the small intestine.",
+          "Stretch it across the floor. How many of you, lying head to toe, would fit along it?",
+          "Now fold it up until it fits inside a lunch bag. Your body packs its tube the same way, in loops and folds inside your belly."
+        ]
+      },
+      {
+        "type": "callout",
+        "variant": "deeper",
+        "layer": "explorer",
+        "title": "Go deeper: when the textbook was wrong",
+        "text": "For years, textbooks said the inside surface of your gut was about as big as a tennis court. In 2014, two scientists in Sweden measured again, using microscopes on real tissue samples. They found about 32 square meters, closer to half a badminton court. Most of that is the small intestine, thanks to its folds and villi.\n\nAnother famous fact said your body holds ten bacteria for every one of your own cells. In 2016, scientists recounted and found the numbers are about even: roughly 38 trillion bacteria and 30 trillion human cells.\n\nWhy might the old numbers have been wrong? How do scientists check each other’s work? What should you do when two sources disagree?"
+      },
+      {
+        "type": "phase",
+        "phase": "explain",
+        "title": "Breaking it down",
+        "minutes": "15 min"
+      },
+      {
+        "type": "paragraph",
+        "text": "Digestion breaks food apart in two ways. **Motion**: chewing, squeezing, and churning break food into smaller pieces. **Digestive juices**: saliva, stomach acid, bile, and other juices break it into tiny parts your body can absorb. Starches become simple sugars, proteins become amino acids, and fats become fatty acids."
+      },
+      {
+        "type": "hotspots",
+        "tall": true,
+        "prompt": "Tap each gold dot to meet the digestive team, from your mouth to the end of the line.",
+        "image": {
+          "src": "/media/human-body/m5/servier-digestive-tract.webp",
+          "panel": true,
+          "alt": "A drawing of the whole digestive system inside the outline of a person’s head and body: the mouth, a long tube down to the stomach, the liver and gallbladder, the pancreas, the coiled small intestine, and the large intestine framing it.",
+          "credit": {
+            "text": "Adapted from",
+            "sourceUrl": "https://smart.servier.com",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "sourceLabel": "Servier Medical Art",
+            "licenseLabel": "licensed under CC BY 4.0",
+            "adapted": "Labels removed by SoveU."
+          }
+        },
+        "spots": [
+          {
+            "label": "Mouth",
+            "x": 34.5,
+            "y": 21.5,
+            "text": "Your teeth chew food into small pieces, and saliva starts breaking down starch. Digestion starts here."
+          },
+          {
+            "label": "Esophagus",
+            "x": 53.5,
+            "y": 33,
+            "text": "A muscular tube. Waves of muscle push each swallow down to your stomach. A flap called the epiglottis keeps food out of your windpipe."
+          },
+          {
+            "label": "Liver",
+            "x": 30,
+            "y": 50.5,
+            "text": "A helper organ. It makes bile, a juice that helps break down fats."
+          },
+          {
+            "label": "Gallbladder",
+            "x": 20.5,
+            "y": 57,
+            "text": "A small pouch that stores bile between meals, then squeezes it into the small intestine when you eat."
+          },
+          {
+            "label": "Stomach",
+            "x": 66,
+            "y": 61,
+            "text": "Its muscles churn food and mix it with acid and digestive juices. It slowly empties a soupy mix, called chyme, into the small intestine."
+          },
+          {
+            "label": "Pancreas",
+            "x": 40,
+            "y": 67,
+            "text": "A helper organ. It makes pancreatic juice, full of enzymes that break down carbohydrates, fats, and proteins."
+          },
+          {
+            "label": "Small intestine",
+            "x": 50,
+            "y": 79,
+            "text": "The long, folded tube where most digestion finishes and most nutrients pass into your blood."
+          },
+          {
+            "label": "Large intestine",
+            "x": 12,
+            "y": 77,
+            "text": "It soaks up water. Trillions of helpful bacteria live here and break down some of what is left. The rest becomes stool (poop)."
+          },
+          {
+            "label": "Rectum",
+            "x": 52,
+            "y": 94,
+            "text": "The last stop. Stool waits here until you go to the bathroom."
+          }
+        ]
+      },
+      {
+        "type": "image",
+        "src": "/media/human-body/m5/servier-peristalsis.webp",
+        "panel": true,
+        "alt": "Three views of the tube between the throat and the stomach. In each one, a lump of chewed food sits a little lower, with the tube squeezed tight just above it.",
+        "caption": "Peristalsis: muscles squeeze just behind the food and push it along, a little like squeezing toothpaste up from the bottom of the tube.",
+        "credit": {
+          "text": "Adapted from",
+          "sourceUrl": "https://smart.servier.com",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "sourceLabel": "Servier Medical Art",
+          "licenseLabel": "licensed under CC BY 4.0",
+          "adapted": "Labels removed by SoveU."
+        },
+        "narrow": true
+      },
+      {
+        "type": "paragraph",
+        "text": "Most digestion finishes in the **small intestine**. Its lining is covered with folds and tiny fingerlike bumps called **villi**. Inside each villus are tiny blood vessels, so the small parts of your food pass right into your blood. Then your circulatory system carries them to every cell in your body."
+      },
+      {
+        "type": "image",
+        "src": "/media/human-body/m5/servier-villi.webp",
+        "panel": true,
+        "narrow": true,
+        "alt": "Two villi, magnified: fingerlike bumps lined with cells. Inside one is a net of blue and red blood vessels.",
+        "caption": "Two villi, magnified. The blue and red vessels inside pick up nutrients and carry them away in your blood.",
+        "credit": {
+          "text": "Adapted from",
+          "sourceUrl": "https://smart.servier.com",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "sourceLabel": "Servier Medical Art",
+          "licenseLabel": "licensed under CC BY 4.0",
+          "adapted": "Labels removed by SoveU."
+        }
+      },
+      {
+        "type": "reveal",
+        "buttonLabel": "Show how the mystery was solved",
+        "prompt": "Look back at your hypothesis first. Then see how food reaches every part of you.",
+        "title": "Solving the mystery",
+        "text": "Food doesn’t stay in your stomach. Your digestive system breaks it into tiny parts, and your small intestine passes them into your blood. Your blood carries them to every cell: your brain, muscles, bones, and skin. So your whole body eats every meal.\n\nThat is the wisdom of the two crocodiles. Fighting over who swallows makes no sense when the food goes to the same stomach. In your body, every system shares what you eat."
+      },
+      {
+        "type": "paragraph",
+        "text": "**Remember the cracker test?** Saliva holds an enzyme called **amylase**. An enzyme is a helper molecule that speeds up a chemical change. Amylase breaks starch, a long chain of sugars, into smaller sugars, so a cracker can start to taste a little sweet while you chew.\n\nHow long does the whole trip take? It is different for everyone and depends on what you ate. On average, food spends about six hours in the stomach and small intestine, then a day or two in the large intestine."
+      },
+      {
+        "type": "vocab",
+        "terms": [
+          {
+            "term": "Digestion",
+            "meaning": "Breaking food into parts small enough for your body to absorb and use."
+          },
+          {
+            "term": "Saliva",
+            "meaning": "The liquid in your mouth. It softens food and starts breaking down starch."
+          },
+          {
+            "term": "Enzyme",
+            "meaning": "A helper molecule that speeds up a chemical change, like breaking starch into sugar."
+          },
+          {
+            "term": "Esophagus",
+            "meaning": "The muscular tube that carries food from your throat to your stomach."
+          },
+          {
+            "term": "Small intestine",
+            "meaning": "The long, folded tube where most nutrients pass into your blood."
+          },
+          {
+            "term": "Villi",
+            "meaning": "Tiny fingerlike bumps lining the small intestine that absorb nutrients."
+          },
+          {
+            "term": "Large intestine",
+            "meaning": "The wide tube that soaks up water and turns leftovers into stool."
+          },
+          {
+            "term": "Nutrients",
+            "meaning": "The parts of food your body uses for energy, growth, and repair."
+          },
+          {
+            "term": "Peristalsis",
+            "layer": "explorer",
+            "meaning": "Waves of muscle squeezes that move food through your digestive tract."
+          },
+          {
+            "term": "Chyme",
+            "layer": "explorer",
+            "meaning": "The soupy mix of food and digestive juices that leaves the stomach."
+          },
+          {
+            "term": "Bile",
+            "layer": "explorer",
+            "meaning": "A juice made by the liver and stored in the gallbladder that helps digest fats."
+          },
+          {
+            "term": "Microbiome",
+            "layer": "explorer",
+            "meaning": "The trillions of bacteria and other microbes that live in your gut."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "From soil to cell"
+      },
+      {
+        "type": "paragraph",
+        "text": "Digestion starts before your first bite. It starts in the soil where your food grows.\n\n**George Washington Carver** was born enslaved in Diamond, Missouri, around 1864. As a scientist at Tuskegee Institute in Alabama, he saw that years of growing only cotton had worn out Southern soil. He taught Black farmers to rotate their crops: plant soil-building crops like cowpeas (black-eyed peas), peanuts, and sweet potatoes, then return to cotton. Their land grew healthier, and their families had more of their own food to eat. Today a national monument in Diamond honors him, the first ever created for an African American."
+      },
+      {
+        "type": "callout",
+        "variant": "think",
+        "title": "Myth check: did Carver invent peanut butter?",
+        "text": "No. Peanut butter was already being sold in the 1890s, before Carver became famous for his work with peanuts. Some sources say he invented more than 300 peanut products. A historian at the Linda Hall Library points out that he held only three patents and often passed along ideas from government farm bulletins. What the sources agree on: he taught farmers how to heal worn-out soil and grow food for their own families.\n\nWhy do you think the peanut butter story spread? Why does it matter to get the story right?"
+      },
+      {
+        "type": "heading",
+        "text": "The digestive system does not work alone"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Circulatory system:** blood picks up nutrients in the villi and carries them to every cell.",
+          "**Respiratory system:** your cells use the oxygen you breathe to turn food into energy.",
+          "**Nervous system:** when you are calm, your nerves tell your mouth to make saliva and speed up digestion.",
+          "**Muscular system:** your jaw muscles chew, and muscles in the walls of your digestive tract squeeze food along."
+        ]
+      },
+      {
+        "type": "callout",
+        "variant": "remember",
+        "title": "Sankofa: add to your System Web",
+        "text": "Your System Web is below. Today, connect the **Stomach** to the Heart, the Lungs, and the Brain. On each line, write what passes between them: nutrients, oxygen, or a message."
+      },
+      {
+        "type": "systemweb",
+        "promptId": "system-web",
+        "nodes": [
+          "brain",
+          "spinal-cord",
+          "heart",
+          "lungs",
+          "stomach",
+          "skin"
+        ]
+      },
+      {
+        "type": "phase",
+        "phase": "express",
+        "title": "Show what you know",
+        "minutes": "15 min"
+      },
+      {
+        "type": "choices",
+        "title": "Choose one way to show how a meal reaches every part of you.",
+        "options": [
+          {
+            "title": "Journey of a meal",
+            "text": "Draw a comic of your favorite meal traveling from your plate to your blood. Give every stop and every helper organ a speech bubble."
+          },
+          {
+            "title": "An Adinkra of my own",
+            "text": "Design a symbol, like the two crocodiles, that shows two body systems sharing one job. Write a short proverb to go with it."
+          },
+          {
+            "title": "Build the tube",
+            "text": "Use your yarn model and paper cutouts to build the whole digestive tract on a poster or the floor. Label each stop and each helper organ."
+          },
+          {
+            "title": "Soil to cell",
+            "text": "Make a poster that follows one food, like a black-eyed pea, from seed to soil to plant to plate to your cells."
+          },
+          {
+            "title": "Griot teach-back",
+            "text": "Tell someone at home the story of George Washington Carver, or the riddle of the two crocodiles. End by explaining why it still matters."
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "phase": "empower",
+        "title": "Food from our tables",
+        "minutes": "10 min, plus time at home"
+      },
+      {
+        "type": "paragraph",
+        "text": "Not every neighborhood has the same fresh food. In a city, a neighborhood more than a mile from a full grocery store counts as a **food desert** under the U.S. Department of Agriculture’s definition. When the City of St. Louis studied this, it found that Black residents were nearly twice as likely as white residents to live in areas with low access to healthy food. Many of those gaps came from grocery stores that closed or moved away, starting in the late 1990s.\n\n**Leah Penniman** knows that problem firsthand. When she lived in Albany, New York, she struggled to find fresh food for her family. So she and her husband co-founded Soul Fire Farm in Grafton, New York. The farm uses Indigenous African growing techniques, including raised beds, worm composting, and cover crops, and it trains new farmers of color. Penniman, a former science teacher, wrote the 2018 book *Farming While Black*."
+      },
+      {
+        "type": "paragraph",
+        "text": "Become a food historian. With an adult, ask an elder in your family about a dish they grew up eating. Where did its ingredients grow? Who taught them to make it? Then follow one ingredient from the soil to your cells: the farm, the store, your plate, your small intestine, your blood. If you can, plant a seed from that dish, like a dried black-eyed pea or a raw peanut, and watch it grow."
+      },
+      {
+        "type": "reflection",
+        "promptId": "hb-m5-soil-to-cell",
+        "prompt": "**From soil to cell.** What dish did your elder tell you about? Trace one of its ingredients from the soil all the way to your cells.",
+        "hint": "Elders are primary sources. Write down what they remember in their own words.",
+        "placeholder": "The dish I learned about is..."
+      },
+      {
+        "type": "career",
+        "role": "Dietitian",
+        "text": "A **dietitian** is a food and nutrition expert. Dietitians make meal and nutrition plans that fit each person’s health needs. Many work in hospitals, and some run their own businesses.\n\n**Dr. Flemmie Kittrell**, born in 1904 to a family of sharecroppers in North Carolina, became the first Black woman in the United States to earn a Ph.D. in nutrition, at Cornell University in 1936. She led the home economics department at Howard University, helped shape the Head Start program for young children, and worked in more than 15 countries.\n\nMost dietitians start with a bachelor’s degree plus supervised training, and many states require a license. In May 2024, half of them earned more than $73,850 a year, and jobs are expected to grow 6 percent from 2024 to 2034, faster than average."
+      },
+      {
+        "type": "callout",
+        "variant": "deeper",
+        "layer": "explorer",
+        "title": "Go deeper: your gut garden",
+        "text": "Your large intestine is home to trillions of bacteria, your **microbiome**. They feed on parts of food your body can’t digest on its own, like fiber and resistant starch, the kind of starch in green plantains. As they feed, they **ferment** it and make substances that help keep your large intestine healthy.\n\nSome foods are fermented before you eat them. Injera batter, made from teff flour, ferments for two to three days as bacteria and yeast change it and give it a sour taste.\n\nLook back at the Digestive Journey Lab’s food tray. Which foods do you think feed your gut bacteria the most? Why?"
+      },
+      {
+        "type": "phase",
+        "phase": "check",
+        "title": "Check your thinking"
+      },
+      {
+        "type": "quiz",
+        "title": "Quick check",
+        "promptId": "hb-m5-quick-check",
+        "questions": [
+          {
+            "q": "Where do most nutrients pass into your blood?",
+            "options": [
+              "Stomach",
+              "Small intestine",
+              "Large intestine",
+              "Esophagus"
+            ],
+            "answer": 1,
+            "explain": "The villi of the small intestine hold tiny blood vessels that pick up nutrients."
+          },
+          {
+            "q": "Why can a cracker start to taste sweet while you chew it?",
+            "options": [
+              "Your teeth add sugar",
+              "Amylase in saliva breaks starch into sugars",
+              "The cracker gets warm",
+              "Your stomach sends sugar up"
+            ],
+            "answer": 1,
+            "explain": "Amylase, an enzyme in saliva, breaks long chains of starch into smaller sugars."
+          },
+          {
+            "q": "Which helper organ makes bile, the juice that helps digest fat?",
+            "options": [
+              "Pancreas",
+              "Liver",
+              "Gallbladder",
+              "Stomach"
+            ],
+            "answer": 1,
+            "explain": "The liver makes bile. The gallbladder stores it between meals."
+          },
+          {
+            "q": "What did George Washington Carver teach farmers?",
+            "options": [
+              "How to make peanut butter",
+              "How to rotate crops to heal worn-out soil",
+              "How to grow only cotton",
+              "How to build tractors"
+            ],
+            "answer": 1,
+            "explain": "He taught farmers to rotate cotton with soil-building crops like cowpeas, peanuts, and sweet potatoes."
+          },
+          {
+            "q": "Textbooks once said the gut’s inner surface was as big as a tennis court. Newer measurements found about half a badminton court. What does that show?",
+            "layer": "explorer",
+            "options": [
+              "Science never changes",
+              "Better measurements can correct old facts",
+              "Textbooks are always wrong",
+              "The gut shrank"
+            ],
+            "answer": 1,
+            "explain": "Scientists check and recheck. When better tools give better numbers, the facts get updated."
+          }
+        ]
+      },
+      {
+        "type": "reflection",
+        "variant": "exit_ticket",
+        "promptId": "hb-m5-exit-ticket",
+        "prompt": "A friend says digestion is only your stomach’s job. Is that true? How do you know? Use the words **nutrients** and **blood** in your answer.",
+        "hint": "Think about the villi, and about the two crocodiles."
+      },
+      {
+        "type": "callout",
+        "variant": "remember",
+        "title": "Remember this",
+        "text": "Every meal is a journey from soil to cell. Farmers grow it, your digestive system breaks it down, and your blood carries it to every part of you. Like the two crocodiles, your whole body shares one stomach."
+      },
+      {
+        "type": "sources",
+        "items": [
+          {
+            "label": "National Park Service, African Burial Ground: Funtunfunefu Denkyemfunefu (unity in diversity)",
+            "url": "https://www.nps.gov/afbg/learn/historyculture/funtunfunefu-denkyemfunefu.htm"
+          },
+          {
+            "label": "Adinkra Symbols & Meanings, Funtunfunefu Denkyemfunefu (proverb, from W. Bruce Willis, The Adinkra Dictionary)",
+            "url": "https://www.adinkrasymbols.org/symbols/funtumfunefu-denkyemfunefu/"
+          },
+          {
+            "label": "Cleveland Clinic, Parasympathetic Nervous System (rest and digest)",
+            "url": "https://my.clevelandclinic.org/health/body/23266-parasympathetic-nervous-system-psns"
+          },
+          {
+            "label": "NIDDK, Your Digestive System & How It Works",
+            "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works"
+          },
+          {
+            "label": "Mayo Clinic, Digestion: How long does it take?",
+            "url": "https://www.mayoclinic.org/digestive-system/expert-answers/faq-20058340"
+          },
+          {
+            "label": "Helander and Fändriks, Surface area of the digestive tract, revisited (2014)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24694282/"
+          },
+          {
+            "label": "University of Gothenburg via ScienceDaily, the gut’s surface is about the size of a studio apartment (2014)",
+            "url": "https://www.sciencedaily.com/releases/2014/04/140423111505.htm"
+          },
+          {
+            "label": "Sender, Fuchs, and Milo, Revised Estimates for the Number of Human and Bacteria Cells in the Body, PLOS Biology (2016)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/4991899"
+          },
+          {
+            "label": "Lawrence Hall of Science, What Does Spit Do? (saliva and starch)",
+            "url": "https://lawrencehallofscience.org/wp-content/uploads/2021/03/diy_hb_what_does_spit_do.pdf"
+          },
+          {
+            "label": "NSTA, Why Does the Cracker Taste Sweet?",
+            "url": "https://www.nsta.org/lesson-plan/why-does-cracker-taste-sweet"
+          },
+          {
+            "label": "Science History Institute, George Washington Carver",
+            "url": "https://www.sciencehistory.org/education/scientific-biographies/george-washington-carver/"
+          },
+          {
+            "label": "Biography.com, George Washington Carver",
+            "url": "https://www.biography.com/scientist/george-washington-carver"
+          },
+          {
+            "label": "Biography.com, George Washington Carver and peanut butter",
+            "url": "https://www.biography.com/scientists/george-washington-carver-peanut-butter"
+          },
+          {
+            "label": "HISTORY, George Washington Carver",
+            "url": "https://www.history.com/topics/inventions/george-washington-carver"
+          },
+          {
+            "label": "Linda Hall Library, Scientist of the Day: George Washington Carver",
+            "url": "https://www.lindahall.org/about/news/scientist-of-the-day/george-washington-carver"
+          },
+          {
+            "label": "City of St. Louis Department of Health, Food Deserts in St. Louis",
+            "url": "https://www.stlouis-mo.gov/archives/newsgram/Food-Deserts-in-St-Louis.cfm"
+          },
+          {
+            "label": "City of St. Louis, Equity Indicators: Access to Healthy Food",
+            "url": "https://stlouis-mo.gov/archives/resilience/equity/opportunity/neighborhoods/access-to-healthy-food.cfm"
+          },
+          {
+            "label": "Union of Concerned Scientists, Farming While Black (Leah Penniman)",
+            "url": "https://ucsusa.org/resources/farming-while-black"
+          },
+          {
+            "label": "WPR, How Black farmers lost 14 million acres of farmland (Leah Penniman interview)",
+            "url": "https://www.wpr.org/agriculture/how-black-farmers-lost-14m-acres-farmland-and-how-theyre-taking-it-back"
+          },
+          {
+            "label": "BlackPast, Leah Penniman",
+            "url": "https://blackpast.org/african-american-history/leah-penniman-1980"
+          },
+          {
+            "label": "Harvard Gazette, Leah Penniman on food justice",
+            "url": "https://news.harvard.edu/gazette/?p=286745"
+          },
+          {
+            "label": "Cornell University College of Human Ecology, Flemmie Kittrell",
+            "url": "https://www.human.cornell.edu/node/17760"
+          },
+          {
+            "label": "Scientific American, How the Daughter of Sharecroppers Revolutionized Preschoolers’ Health",
+            "url": "https://www.scientificamerican.com/article/how-the-daughter-of-sharecroppers-revolutionized-preschoolers-health/"
+          },
+          {
+            "label": "U.S. Bureau of Labor Statistics, Dietitians and Nutritionists",
+            "url": "https://www.bls.gov/ooh/healthcare/dietitians-and-nutritionists.htm"
+          },
+          {
+            "label": "National Geographic, Why resistant starch is good for your gut",
+            "url": "https://www.nationalgeographic.com/science/article/resistant-starch-carbs-health-benefits"
+          },
+          {
+            "label": "Topping and others, Resistant starch and large bowel fermentation (2010)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21831780/"
+          },
+          {
+            "label": "Mengesha and others, Fermentation of teff and Ethiopian injera (review)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8970856"
+          },
+          {
+            "label": "Journal of Ethnic Foods, traditional teff injera fermentation (2 to 3 days)",
+            "url": "https://journalofethnicfoods.biomedcentral.com/articles/10.1186/s42779-020-00069-x/figures/3"
+          },
+          {
+            "label": "Servier Medical Art (figures, CC BY 4.0)",
+            "url": "https://smart.servier.com"
+          }
+        ]
+      }
+    ]
+  }
+}
