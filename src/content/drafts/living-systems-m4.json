@@ -1,5 +1,5 @@
 {
-  "_status": "LIVE (published 2026-12-03 23:50 CT). module 81644591-2e47-4187-9dc5-a08df64a82a4, body md5 7ee10daac5705601d46ebb269f3a3947.",
+  "_status": "LIVE (published 2026-12-03). Live body md5 7ee10daac5705601d46ebb269f3a3947. PENDING HERO'S OK (2026-12-05): lung model visuals replace the 4-step list; new body md5 7a5c71e7fd90406b7edc60b58b767247.",
   "classSlug": "living-systems-of-the-human-body",
   "moduleOrder": 4,
   "title": "The Respiratory System: The Breath of Life",
@@ -531,14 +531,34 @@
         "text": "Hands on: build a lung model"
       },
       {
-        "type": "list",
-        "ordered": true,
-        "items": [
+        "type": "lungmodel",
+        "steps": [
           "Ask an adult to help cut the bottom off a small plastic bottle.",
           "Push a balloon into the bottle and stretch its opening over the bottle’s mouth. This balloon is a lung.",
           "Tie a knot in a second balloon, cut off its wide end, and stretch it over the open bottom of the bottle. This is the diaphragm.",
           "Pull the knot down. What happens to the lung? Push it up. What happens now?"
-        ]
+        ],
+        "labels": {
+          "lung": "Lung",
+          "diaphragm": "Diaphragm",
+          "chest": "Chest",
+          "windpipe": "Windpipe",
+          "airIn": "Air in",
+          "airOut": "Air out",
+          "pull": "Pull the knot down",
+          "push": "Push it up",
+          "slider": "Move the diaphragm"
+        },
+        "alts": [
+          "A plastic bottle with a dashed line drawn around it near the bottom, and scissors ready to cut along the line.",
+          "The bottle with its bottom cut off. A pink balloon hangs inside it, with the balloon’s opening stretched over the bottle’s mouth.",
+          "A teal balloon, knotted, with a dashed line across its wide end. An arrow shows the cut balloon stretched over the bottle’s open bottom, with the knot hanging down.",
+          "A working model. The bottle is the chest, its neck is the windpipe, the pink balloon is a lung, and the teal balloon stretched across the bottom is the diaphragm, with a knot to pull."
+        ],
+        "status": {
+          "full": "The knot is pulled down. Air flows in, and the lung balloon fills.",
+          "empty": "The knot is pushed up. Air flows out, and the lung balloon empties."
+        }
       },
       {
         "type": "heading",
