@@ -274,7 +274,7 @@ export default function CampusMap({ tiles }) {
               </span>
             </>
           )
-          const base = 'flex items-center gap-4 rounded-sm border bg-[var(--color-onyx)]/60 p-3'
+          const base = 'flex items-center gap-4 rounded-sm border bg-[var(--color-onyx)]/90 p-3'
           return (
             <li key={tile.key} onMouseEnter={() => setHot(tile.key)} onMouseLeave={() => setHot(null)}>
               {tile.comingSoon || !tile.to ? (

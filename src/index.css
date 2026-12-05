@@ -118,3 +118,40 @@ body {
     animation: none;
   }
 }
+
+/* SoveU Campus sky (2026-12-05): stars twinkle, planets glow and drift. */
+@keyframes campus-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+@keyframes campus-drift {
+  from {
+    transform: translate(-50%, -50%) translate(-4px, -5px);
+  }
+  to {
+    transform: translate(-50%, -50%) translate(6px, 5px);
+  }
+}
+@keyframes campus-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [style*='campus-twinkle'],
+  [style*='campus-drift'],
+  [style*='campus-glow'] {
+    animation: none !important;
+  }
+}

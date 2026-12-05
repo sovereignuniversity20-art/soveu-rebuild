@@ -3,6 +3,7 @@ import libraryVideo from '../assets/hub/library-hub.mp4'
 import bookstoreVideo from '../assets/hub/bookstore-hub.mp4'
 import arcadeVideo from '../assets/hub/arcade-hub.mp4'
 import CampusMap from './campus/CampusMap'
+import CampusSky from './campus/CampusSky'
 
 /**
  * SoveU Campus (renamed from the Hub 2026-12-05). Draft 2026-12-05: the
@@ -78,13 +79,14 @@ const TILES = [
 export default function Hub() {
   return (
     <div className="mx-auto max-w-6xl px-4 pb-20 pt-10 md:px-6">
-      <div className="text-center">
+      <CampusSky />
+      <div className="relative text-center">
         <h1 className="font-impact text-2xl uppercase tracking-wide text-[var(--color-paper)] md:text-3xl">
           SoveU Campus
         </h1>
         <p className="mt-2 text-sm text-[var(--color-titanium)]">Select a Destination</p>
       </div>
-      <div className="mt-4 md:mt-2">
+      <div className="relative mt-4 md:mt-2">
         <CampusMap tiles={TILES} />
       </div>
     </div>
