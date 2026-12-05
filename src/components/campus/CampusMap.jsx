@@ -48,14 +48,14 @@ const LAMPS = [
   [15.2, 19.1],
 ]
 const SCHOLARS = [
-  [11.1, 9.2, '#b84a2a'],
-  [15.4, 10.9, '#2f4f8a'],
-  [10.0, 15.6, '#c9a24b'],
-  [14.9, 18.2, '#6b8a3a'],
-  [17.1, 20.6, '#8a3a6b'],
-  [6.0, 11.1, '#2f4f8a'],
-  [18.6, 13.2, '#b84a2a'],
-  [12.9, 14.6, '#d8cfbf'],
+  [11.1, 9.2, '#8c5a3c'],
+  [15.4, 10.9, '#4b5670'],
+  [10.0, 15.6, '#a08a5c'],
+  [14.9, 18.2, '#5d6a4a'],
+  [17.1, 20.6, '#6e4a5a'],
+  [6.0, 11.1, '#4b5670'],
+  [18.6, 13.2, '#8c5a3c'],
+  [12.9, 14.6, '#b8ad98'],
 ]
 
 function Ground() {
@@ -64,13 +64,13 @@ function Ground() {
   const layers = []
   for (let d = depth; d >= 0; d -= 0.1) {
     const f = d / depth
-    const fill = f < 0.12 ? '#3d2b1c' : f < 0.45 ? '#6b3b20' : f < 0.8 ? '#4c4239' : '#251d18'
+    const fill = f < 0.12 ? '#33271c' : f < 0.45 ? '#5a3826' : f < 0.8 ? '#433b33' : '#211b17'
     layers.push(<polygon key={d.toFixed(2)} points={pts(outline.map(([x, y]) => [x, y, -d]))} fill={fill} />)
   }
   return (
     <g>
       {layers}
-      <polygon points={pts(outline)} fill="#2b2219" stroke={PAL.gold} strokeOpacity="0.35" strokeWidth="1.5" />
+      <polygon points={pts(outline)} fill="#26221b" filter="url(#grain)" stroke={PAL.gold} strokeOpacity="0.28" strokeWidth="1.2" />
     </g>
   )
 }
@@ -112,28 +112,53 @@ function Grounds() {
         [8.4, 15.6],
         [15.6, 15.6],
       ].map(([x, y]) => (
-        <polygon key={`${x}${y}`} points={pts(circle(x, y, 2.3, 0, 24))} fill="#29321f" opacity="0.9" />
+        <polygon key={`${x}${y}`} points={pts(circle(x, y, 2.3, 0, 24))} fill="#232a1d" opacity="0.95" filter="url(#grain)" />
       ))}
       {/* a teaching garden: soil and crop rows */}
-      <polygon points={pts([[20.2, 11], [22.7, 11], [22.7, 14.6], [20.2, 14.6]])} fill="#3a2614" />
+      <polygon points={pts([[20.2, 11], [22.7, 11], [22.7, 14.6], [20.2, 14.6]])} fill="#2e2116" filter="url(#grain)" />
       {[11.4, 12.0, 12.6, 13.2, 13.8, 14.3].map((y) => (
-        <polyline key={y} points={pts([[20.45, y], [22.45, y]])} stroke="#5d7a37" strokeWidth="3" strokeLinecap="round" />
+        <polyline key={y} points={pts([[20.45, y], [22.45, y]])} stroke="#4a6230" strokeWidth="3" strokeLinecap="round" />
       ))}
       {/* ring walk and paths */}
-      <ellipse cx={cx} cy={cy} rx={ringRx} ry={ringRy} fill="none" stroke="#6d5435" strokeWidth="14" />
+      <ellipse cx={cx} cy={cy} rx={ringRx} ry={ringRy} fill="none" stroke="#5a4f40" strokeWidth="14" />
       <ellipse cx={cx} cy={cy} rx={ringRx} ry={ringRy} fill="none" stroke={PAL.gold} strokeOpacity="0.22" strokeWidth="1" strokeDasharray="2 9" />
       {Object.entries(PATHS).map(([key, line]) => (
         <g key={key}>
-          <polyline points={pts(line)} fill="none" stroke="#6d5435" strokeWidth="15" strokeLinecap="round" strokeLinejoin="round" />
+          <polyline points={pts(line)} fill="none" stroke="#5a4f40" strokeWidth="15" strokeLinecap="round" strokeLinejoin="round" />
           <polyline points={pts(line)} fill="none" stroke={PAL.gold} strokeOpacity="0.25" strokeWidth="1" strokeDasharray="2 9" />
         </g>
       ))}
       {/* the plaza, with Sankofa in the floor */}
-      <ellipse cx={cx} cy={cy} rx={plazaRx} ry={plazaRy} fill="#7a603e" />
+      <ellipse cx={cx} cy={cy} rx={plazaRx} ry={plazaRy} fill="#6e604c" filter="url(#grain)" />
       <ellipse cx={cx} cy={cy} rx={plazaRx * 0.9} ry={plazaRy * 0.9} fill="none" stroke={PAL.gold} strokeOpacity="0.6" strokeWidth="1.5" />
       <g transform={`translate(${cx - (SANKOFA_W / 2) * sx} ${cy - (SANKOFA_H / 2) * sy}) scale(${sx} ${sy})`}>
-        <path d={SANKOFA_D} fill={PAL.gold} opacity="0.75" />
+        <path d={SANKOFA_D} fill={PAL.gold} opacity="0.6" />
       </g>
+    </g>
+  )
+}
+
+/** Soft shadows cast by the moon (upper left) onto the ground. */
+function Shadows() {
+  const foot = [
+    [[2.4, 3.5], [9, 3.5], [9, 9.2], [2.4, 9.2]],
+    [[15.5, 4], [20.5, 4], [20.5, 9.45], [16, 9.45]],
+    [[2.2, 15.5], [8.5, 15.5], [8.5, 21.2], [2.2, 21.2]],
+  ]
+  const shift = ([x, y]) => [x + 1.1, y + 0.35]
+  return (
+    <g filter="url(#soft-shadow)" opacity="0.6">
+      {foot.map((f, i) => (
+        <g key={i} fill="#000">
+          {/* the footprint and the same footprint pushed away from the
+              moon; the blur joins them into one soft shadow */}
+          <polygon points={pts(f)} />
+          <polygon points={pts(f.map(shift))} />
+          <polygon points={pts([f[0], shift(f[0]), shift(f[2]), f[2]])} />
+        </g>
+      ))}
+      <polygon points={pts(circle(19.0, 18.4, 2.3, 0, 32))} fill="#000" />
+      <polygon points={pts(circle(15.3, 10.0, 1.2, 0, 24))} fill="#000" />
     </g>
   )
 }
@@ -165,9 +190,25 @@ export default function CampusMap({ tiles }) {
         <svg viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} className="block h-auto w-full" aria-hidden="true">
           <defs>
             <radialGradient id="lamp-glow">
-              <stop offset="0" stopColor={PAL.glow} stopOpacity="0.55" />
+              <stop offset="0" stopColor={PAL.glow} stopOpacity="0.4" />
               <stop offset="1" stopColor={PAL.glow} stopOpacity="0" />
             </radialGradient>
+            {/* Paper-like grain over every surface, so materials read as
+                mud brick, stone and earth rather than flat color. */}
+            <filter id="grain" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7" result="noise" />
+              <feColorMatrix in="noise" type="saturate" values="0" result="mono" />
+              <feComponentTransfer in="mono" result="soft">
+                <feFuncR type="linear" slope="0.45" intercept="0.66" />
+                <feFuncG type="linear" slope="0.45" intercept="0.66" />
+                <feFuncB type="linear" slope="0.45" intercept="0.66" />
+              </feComponentTransfer>
+              <feBlend in="SourceGraphic" in2="soft" mode="multiply" result="textured" />
+              <feComposite in="textured" in2="SourceGraphic" operator="in" />
+            </filter>
+            <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="7" />
+            </filter>
             <radialGradient id="island-glow">
               <stop offset="0" stopColor={PAL.gold} stopOpacity="0.16" />
               <stop offset="1" stopColor={PAL.gold} stopOpacity="0" />
@@ -177,6 +218,7 @@ export default function CampusMap({ tiles }) {
           <Orbit half="back" />
           <Ground />
           <Grounds />
+          <Shadows />
           {standing.map((item) => {
             if (item.building) {
               const tile = byKey[item.key]
@@ -197,11 +239,18 @@ export default function CampusMap({ tiles }) {
                       .join(' ') || undefined,
                   }}
                 >
-                  <Draw lit={open} />
+                  <g filter="url(#grain)">
+                    <Draw lit={open} />
+                  </g>
                 </g>
               )
             }
-            if (item.tree) return item.tree.kind === 'baobab' ? <Baobab key={item.key} {...item.tree} /> : <Acacia key={item.key} {...item.tree} />
+            if (item.tree)
+              return (
+                <g key={item.key} filter="url(#grain)">
+                  {item.tree.kind === 'baobab' ? <Baobab {...item.tree} /> : <Acacia {...item.tree} />}
+                </g>
+              )
             if (item.lamp) return <Lamp key={item.key} x={item.lamp[0]} y={item.lamp[1]} />
             return <Scholar key={item.key} x={item.scholar[0]} y={item.scholar[1]} tone={item.scholar[2]} />
           })}

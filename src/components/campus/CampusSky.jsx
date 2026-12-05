@@ -5,7 +5,9 @@ import { usePrefersReducedMotion } from '../classroom/MediaBlocks'
  * twinkling planets and stars on the starfield background"). It sits on top
  * of the site's quiet starfield, on the campus page only: brighter stars
  * that twinkle on their own rhythms, a few with a four-point glint, and four
- * small planets that glow and drift very slowly. Decorative; nothing here
+ * small planets that glow and drift very slowly. Each planet can be a NASA
+ * photo (public domain): set `photo` to its file once it's added, and it
+ * replaces the drawn one. Decorative; nothing here
  * can be clicked. With reduced motion everything holds still.
  */
 function seeded(seed) {
@@ -42,7 +44,32 @@ const PLANETS = [
   { id: 'moon', left: '12%', top: '74%', size: 18, light: '#f3ead8', mid: '#a59c8c', dark: '#2a2620', drift: 23, hideOnPhone: true },
 ]
 
+/**
+ * A NASA photo of the real planet, when one has been added (`photo`). Its
+ * black space background is dropped with a screen blend, so only the lit
+ * planet shows against the sky.
+ */
+function PhotoPlanet({ p, still }) {
+  return (
+    <img
+      src={p.photo}
+      alt=""
+      className={`absolute ${p.hideOnPhone ? 'hidden sm:block' : ''}`}
+      style={{
+        left: p.left,
+        top: p.top,
+        width: p.photoWidth || p.size,
+        height: 'auto',
+        mixBlendMode: 'screen',
+        transform: 'translate(-50%, -50%)',
+        animation: still ? undefined : `campus-drift ${p.drift}s ease-in-out infinite alternate`,
+      }}
+    />
+  )
+}
+
 function Planet({ p, still }) {
+  if (p.photo) return <PhotoPlanet p={p} still={still} />
   const id = `planet-${p.id}`
   return (
     <div

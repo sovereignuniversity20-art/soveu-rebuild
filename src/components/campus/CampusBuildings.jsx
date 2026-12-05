@@ -20,13 +20,15 @@ import { U, circle, ellipseRadii, iso, pts, spts } from './campusGeometry'
  * ones. A building that is "coming soon" keeps its doors dark.
  */
 export const PAL = {
-  adobe: { top: '#c98c57', lit: '#b5743f', shade: '#84502b', line: '#5f381d' },
-  stone: { top: '#dcc69c', lit: '#c9b086', shade: '#937c59', line: '#6c5a3e' },
-  granite: { top: '#b3a184', lit: '#9a876b', shade: '#6a5b47', line: '#4a3f31' },
-  clay: { lit: '#8a6248', shade: '#4a3229' },
-  wood: '#3b2414',
-  gold: '#c9a24b',
-  glow: '#f6c86a',
+  // Moonlit, model-like materials (2026-12-05, Hero: "more serious ...
+  // more realistic"): quieter colors, so the texture and shadows do the work.
+  adobe: { top: '#b38b66', lit: '#9b7150', shade: '#5c412d', line: '#3f2c1d' },
+  stone: { top: '#cbbf9f', lit: '#b2a481', shade: '#786c56', line: '#5a4f3d' },
+  granite: { top: '#a39a88', lit: '#878070', shade: '#565041', line: '#3e3a2f' },
+  clay: { lit: '#82695a', shade: '#3b2d27' },
+  wood: '#2f1f14',
+  gold: '#b8974f',
+  glow: '#e9bd6a',
 }
 
 function Box({ x, y, z = 0, w, d, h, c }) {
@@ -255,7 +257,7 @@ function Dome({ x, y, r, H, chevrons = true, door, lit }) {
       const n = Math.max(2, Math.round((half * 2) / 16))
       for (let i = 0; i < n; i += 1) {
         const px = cx - half + ((i + 0.5) * (half * 2)) / n
-        rows.push(<path key={`${k}-${i}`} d={`M${px - 4},${yy - 4} L${px},${yy + 2} L${px + 4},${yy - 4}`} fill="none" stroke="#b08a6c" strokeOpacity="0.55" strokeWidth="1.3" />)
+        rows.push(<path key={`${k}-${i}`} d={`M${px - 4},${yy - 4} L${px},${yy + 2} L${px + 4},${yy - 4}`} fill="none" stroke="#a08672" strokeOpacity="0.45" strokeWidth="1.3" />)
       }
     }
   }
@@ -285,11 +287,11 @@ function Arcade({ lit }) {
     <g>
       <defs>
         <linearGradient id="arcade-door" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#c45bff" />
-          <stop offset="1" stopColor="#3f8cff" />
+          <stop offset="0" stopColor="#9c6bd6" />
+          <stop offset="1" stopColor="#4a7fd0" />
         </linearGradient>
         <radialGradient id="arcade-glow">
-          <stop offset="0" stopColor="#7a5cff" stopOpacity="0.55" />
+          <stop offset="0" stopColor="#6d63c9" stopOpacity="0.35" />
           <stop offset="1" stopColor="#7a5cff" stopOpacity="0" />
         </radialGradient>
       </defs>
@@ -300,33 +302,59 @@ function Arcade({ lit }) {
   )
 }
 
+function seeded(seed) {
+  let v = seed
+  return () => {
+    v = (v * 9301 + 49297) % 233280
+    return v / 233280
+  }
+}
+
+/** A crown of many small leaf clumps, darker below and lighter on top-left. */
+function Foliage({ cx, cy, rx, ry, n, seed, tones }) {
+  const rand = seeded(seed)
+  const clumps = []
+  for (let i = 0; i < n; i += 1) {
+    const a = rand() * Math.PI * 2
+    const r = Math.sqrt(rand())
+    const x = cx + Math.cos(a) * rx * r
+    const y = cy + Math.sin(a) * ry * r
+    const size = 2.6 + rand() * 3.6
+    // lighter clumps up and to the left, where the moonlight falls
+    const lightness = (cx - x) / rx * 0.5 + (cy - y) / ry * 0.5
+    const tone = tones[Math.max(0, Math.min(tones.length - 1, Math.round(1 + lightness * 1.5)))]
+    clumps.push({ x, y, size, tone, key: i })
+  }
+  clumps.sort((p, q) => p.y - q.y)
+  return clumps.map((c) => <ellipse key={c.key} cx={c.x} cy={c.y} rx={c.size * 1.3} ry={c.size} fill={c.tone} />)
+}
+
+const LEAVES = ['#1d2617', '#26321d', '#334227', '#43552f']
+
 export function Baobab({ x, y, s = 1 }) {
   const [bx, by] = iso(x, y, 0)
-  const w = 13 * s
-  const h = 46 * s
+  const w = 12 * s
+  const h = 44 * s
   return (
     <g>
-      <ellipse cx={bx} cy={by} rx={w * 1.6} ry={w * 0.6} fill="#000" opacity="0.25" />
       <path
         d={`M${bx - w},${by} C${bx - w * 1.25},${by - h * 0.55} ${bx - w * 0.55},${by - h * 0.85} ${bx - w * 0.6},${by - h} L${bx + w * 0.6},${by - h} C${bx + w * 0.55},${by - h * 0.85} ${bx + w * 1.25},${by - h * 0.55} ${bx + w},${by} Z`}
-        fill="#7a6250"
+        fill="#7d6a5a"
       />
-      <path d={`M${bx + w * 0.1},${by} C${bx + w * 0.5},${by - h * 0.6} ${bx + w * 0.3},${by - h * 0.9} ${bx + w * 0.6},${by - h} C${bx + w * 0.55},${by - h * 0.85} ${bx + w * 1.25},${by - h * 0.55} ${bx + w},${by} Z`} fill="#5a4637" />
-      <g stroke="#5a4637" strokeWidth={3 * s} strokeLinecap="round" fill="none">
-        <path d={`M${bx - w * 0.4},${by - h} q${-w * 0.8},${-h * 0.25} ${-w * 1.9},${-h * 0.3}`} />
-        <path d={`M${bx},${by - h} q${-w * 0.2},${-h * 0.35} ${-w * 0.5},${-h * 0.5}`} />
-        <path d={`M${bx + w * 0.3},${by - h} q${w * 0.5},${-h * 0.3} ${w * 1.4},${-h * 0.42}`} />
-        <path d={`M${bx + w * 0.5},${by - h} q${w * 1.1},${-h * 0.05} ${w * 2.0},${-h * 0.14}`} />
-      </g>
-      {[
-        [-w * 2.0, -h * 1.33, 9],
-        [-w * 0.5, -h * 1.52, 8],
-        [w * 1.4, -h * 1.44, 9],
-        [w * 2.05, -h * 1.15, 7],
-        [-w * 1.1, -h * 1.22, 6],
-      ].map(([dx, dy, rr], i) => (
-        <ellipse key={i} cx={bx + dx} cy={by + dy} rx={rr * s * 1.5} ry={rr * s * 0.8} fill="#3f4a2e" />
+      <path d={`M${bx + w * 0.05},${by} C${bx + w * 0.45},${by - h * 0.6} ${bx + w * 0.3},${by - h * 0.9} ${bx + w * 0.6},${by - h} C${bx + w * 0.55},${by - h * 0.85} ${bx + w * 1.25},${by - h * 0.55} ${bx + w},${by} Z`} fill="#4f4238" />
+      {[0.25, 0.5, 0.72].map((f) => (
+        <path key={f} d={`M${bx - w * 0.9},${by - h * f} q${w * 0.9},${3 * s} ${w * 1.8},0`} fill="none" stroke="#3e342c" strokeOpacity="0.55" strokeWidth={0.9 * s} />
       ))}
+      <g stroke="#4f4238" strokeWidth={2.6 * s} strokeLinecap="round" fill="none">
+        <path d={`M${bx - w * 0.4},${by - h} q${-w * 0.8},${-h * 0.22} ${-w * 1.9},${-h * 0.3}`} />
+        <path d={`M${bx - w * 0.1},${by - h} q${-w * 0.2},${-h * 0.35} ${-w * 0.45},${-h * 0.52}`} />
+        <path d={`M${bx + w * 0.25},${by - h} q${w * 0.5},${-h * 0.3} ${w * 1.3},${-h * 0.44}`} />
+        <path d={`M${bx + w * 0.5},${by - h} q${w * 1.1},${-h * 0.04} ${w * 2.0},${-h * 0.15}`} />
+      </g>
+      <Foliage cx={bx - w * 1.9} cy={by - h * 1.32} rx={w * 1.0} ry={w * 0.5} n={16} seed={Math.round(x * 13 + y)} tones={LEAVES} />
+      <Foliage cx={bx - w * 0.45} cy={by - h * 1.53} rx={w * 0.9} ry={w * 0.45} n={14} seed={Math.round(x * 7 + y * 3)} tones={LEAVES} />
+      <Foliage cx={bx + w * 1.3} cy={by - h * 1.45} rx={w * 1.0} ry={w * 0.5} n={16} seed={Math.round(x * 5 + y * 11)} tones={LEAVES} />
+      <Foliage cx={bx + w * 2.0} cy={by - h * 1.15} rx={w * 0.8} ry={w * 0.4} n={12} seed={Math.round(x * 17 + y * 2)} tones={LEAVES} />
     </g>
   )
 }
@@ -335,10 +363,14 @@ export function Acacia({ x, y, s = 1 }) {
   const [bx, by] = iso(x, y, 0)
   return (
     <g>
-      <ellipse cx={bx} cy={by} rx={12 * s} ry={4.5 * s} fill="#000" opacity="0.25" />
-      <path d={`M${bx},${by} L${bx - 1.5 * s},${by - 18 * s} M${bx},${by - 10 * s} L${bx + 6 * s},${by - 20 * s}`} stroke="#4b3a2c" strokeWidth={2.4 * s} strokeLinecap="round" />
-      <ellipse cx={bx + 1 * s} cy={by - 22 * s} rx={18 * s} ry={5 * s} fill="#3c4a2b" />
-      <ellipse cx={bx - 3 * s} cy={by - 24 * s} rx={11 * s} ry={3.5 * s} fill="#4a5a34" />
+      <path
+        d={`M${bx},${by} L${bx - 1 * s},${by - 12 * s} L${bx - 6 * s},${by - 21 * s} M${bx - 1 * s},${by - 12 * s} L${bx + 7 * s},${by - 21 * s} M${bx + 2 * s},${by - 16 * s} L${bx + 1 * s},${by - 22 * s}`}
+        stroke="#3f3127"
+        strokeWidth={1.8 * s}
+        strokeLinecap="round"
+        fill="none"
+      />
+      <Foliage cx={bx} cy={by - 23 * s} rx={19 * s} ry={4.5 * s} n={Math.round(26 * s)} seed={Math.round(x * 31 + y * 7)} tones={LEAVES} />
     </g>
   )
 }
@@ -348,7 +380,7 @@ export function Lamp({ x, y }) {
   return (
     <g>
       <line x1={bx} y1={by} x2={bx} y2={by - 16} stroke="#2f261e" strokeWidth="1.6" />
-      <circle cx={bx} cy={by - 17} r="9" fill="url(#lamp-glow)" />
+      <circle cx={bx} cy={by - 17} r="8" fill="url(#lamp-glow)" />
       <circle cx={bx} cy={by - 17} r="2.2" fill={PAL.glow} />
     </g>
   )
@@ -358,8 +390,8 @@ export function Scholar({ x, y, tone }) {
   const [bx, by] = iso(x, y, 0)
   return (
     <g>
-      <rect x={bx - 1.8} y={by - 8} width="3.6" height="7" rx="1.6" fill={tone} />
-      <circle cx={bx} cy={by - 10} r="2" fill="#5b3a26" />
+      <rect x={bx - 1.6} y={by - 7.5} width="3.2" height="6.5" rx="1.4" fill={tone} />
+      <circle cx={bx} cy={by - 9.4} r="1.8" fill="#4a3426" />
     </g>
   )
 }
