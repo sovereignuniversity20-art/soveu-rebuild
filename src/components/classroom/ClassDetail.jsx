@@ -97,7 +97,7 @@ export default function ClassDetail() {
       <div className="mx-auto max-w-2xl px-6 py-24 text-center">
         <p className="text-sm text-red-400">Couldn't load this class: {error}</p>
         <Link to="/classroom" className="mt-4 inline-block text-sm text-[var(--color-gold)] hover:underline">
-          Back to Classroom
+          Back to Classrooms
         </Link>
       </div>
     )
@@ -116,7 +116,7 @@ export default function ClassDetail() {
   return (
     <div className="mx-auto max-w-2xl px-6 py-20">
       <Link to="/classroom" className="text-xs uppercase tracking-wide text-[var(--color-titanium)]/60 hover:text-[var(--color-gold)]">
-        ← Back to Classroom
+        ← Back to Classrooms
       </Link>
       <h1
         className="mt-4 text-3xl text-[var(--color-paper)] md:text-4xl"

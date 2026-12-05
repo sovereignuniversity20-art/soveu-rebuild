@@ -150,7 +150,7 @@ export default function Nav() {
           onClick={() => setOpen(false)}
           className="rounded-sm px-2 py-2 text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]"
         >
-          Classroom
+          Classrooms
         </Link>
 
         {/* Library, Bookstore, Arcade for visitors (2026-12-02, Hero: "add

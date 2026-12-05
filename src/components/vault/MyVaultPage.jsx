@@ -5,6 +5,7 @@ import { useAuth } from '../../lib/AuthContext'
 import { fetchClasses } from '../../lib/classroom'
 import { useReadingTheme } from '../../lib/readingTheme'
 import { deleteVaultEntry, fetchMyVaultEntries } from '../../lib/vault'
+import { fetchEntryContexts } from '../../lib/vaultContext'
 import ReadingThemeToggle from '../ReadingThemeToggle'
 import VaultNoteCard from './VaultNoteCard'
 
@@ -77,6 +78,7 @@ export default function MyVaultPage() {
   const { isLight, toggle } = useReadingTheme()
   const [entries, setEntries] = useState(null)
   const [classTitles, setClassTitles] = useState({})
+  const [contexts, setContexts] = useState({})
   const [error, setError] = useState(null)
 
   useEffect(() => {
@@ -87,6 +89,11 @@ export default function MyVaultPage() {
         if (!active) return
         setEntries(rows)
         setClassTitles(Object.fromEntries((classes || []).map((c) => [c.slug, c.title])))
+        // Where each entry came from (module title, lesson section). Extra
+        // context only: the vault still shows everything if this fails.
+        fetchEntryContexts(rows)
+          .then((found) => active && setContexts(found))
+          .catch(() => {})
       })
       .catch(() => active && setError('Your vault could not be loaded. Please try again in a moment.'))
     return () => {
@@ -223,10 +230,10 @@ export default function MyVaultPage() {
           {entries && count === 0 && canSaveToVault && (
             <div className="mt-10 text-center">
               <p className="text-sm text-[var(--color-titanium)]">
-                Nothing here yet. Reflections and activities you complete in the Classroom will be kept here.
+                Nothing here yet. Reflections and activities you complete in Classrooms will be kept here.
               </p>
               <Link to="/classroom" className="mt-4 inline-block text-sm text-[var(--color-gold)] hover:underline">
-                Go to the Classroom
+                Go to Classrooms
               </Link>
             </div>
           )}
@@ -246,6 +253,7 @@ export default function MyVaultPage() {
                     key={entry.id}
                     entry={entry}
                     where={Number.isInteger(entry.module_order) ? `Module ${entry.module_order}` : null}
+                    context={contexts[entry.id]}
                     canEdit={canSaveToVault}
                     onSaved={handleSaved}
                     onDelete={handleDelete}

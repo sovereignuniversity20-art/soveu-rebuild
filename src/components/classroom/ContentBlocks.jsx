@@ -127,12 +127,33 @@ const CALLOUT_STYLES = {
   deeper: 'border-dashed border-[var(--color-gold)]/40 bg-transparent',
 }
 
+/**
+ * The Sankofa bird (2026-12-05, Hero's file): marks every Sankofa callout,
+ * where scholars look back and add to their System Web. Drawn as a mask so
+ * it takes the gold in both reading modes. Decorative; the title says it.
+ * Symbol by LunaEclipse on Wikimedia Commons, CC0.
+ */
+function SankofaMark() {
+  const mask = 'url(/media/symbols/sankofa-bird.svg) center / contain no-repeat'
+  return (
+    <span
+      aria-hidden="true"
+      className="inline-block h-9 w-[1.66rem] shrink-0 bg-[var(--color-gold)]"
+      style={{ WebkitMask: mask, mask }}
+    />
+  )
+}
+
 function CalloutBlock({ block }) {
+  const sankofa = typeof block.title === 'string' && /^Sankofa\b/.test(block.title)
   return (
     <aside className={`rounded-sm border p-5 ${CALLOUT_STYLES[block.variant] || CALLOUT_STYLES.remember}`}>
       {block.title && (
-        <p className="font-display text-lg font-semibold text-[var(--color-paper)]">
-          <Inline text={block.title} />
+        <p className="flex items-center gap-3 font-display text-lg font-semibold text-[var(--color-paper)]">
+          {sankofa && <SankofaMark />}
+          <span>
+            <Inline text={block.title} />
+          </span>
         </p>
       )}
       <div className={`${block.title ? 'mt-2' : ''} ${bodyText}`}>
@@ -466,6 +487,9 @@ function QuizBlock({ block, where, layer }) {
               question: q.q,
               chosen: q.options[next[i]],
               correct: next[i] === q.answer,
+              // 2026-12-05: the right answer too, so the vault note makes
+              // sense on its own later.
+              answer: q.options[q.answer],
             })),
           },
           vault_version: '1.0',
@@ -617,12 +641,8 @@ function CareerBlock({ block }) {
         <div className={`mx-auto grid max-w-md gap-4 px-5 pt-5 ${block.portraits.length > 1 ? 'grid-cols-2' : 'max-w-[14rem] grid-cols-1'}`}>
           {block.portraits.map((p) => (
             <figure key={p.src}>
-              <img
-                src={p.src}
-                alt={p.alt || ''}
-                className="aspect-[4/5] w-full rounded-sm object-cover"
-                loading="lazy"
-              />
+              {/* 2026-12-05: whole photo, never cropped or enlarged past its own size. */}
+              <img src={p.src} alt={p.alt || ''} className="mx-auto block h-auto w-auto max-w-full max-h-[50svh] rounded-sm" loading="lazy" />
               <Credit credit={p.credit} />
             </figure>
           ))}

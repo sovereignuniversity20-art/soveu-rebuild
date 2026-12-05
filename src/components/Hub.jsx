@@ -59,7 +59,7 @@ const LINKS = [
 const TILES = [
   {
     key: 'classroom',
-    label: 'Classroom',
+    label: 'Classrooms',
     description: 'Step through the doors into a class.',
     to: '/classroom',
     comingSoon: false,

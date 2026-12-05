@@ -14,18 +14,71 @@ import { EDITABLE_TYPES, entryFields, entryKind, entrySketch, entryTitle, format
  */
 const hand = { fontFamily: 'var(--font-hand)', lineHeight: `${LINE}px` }
 
-function Meta({ entry, where }) {
+/**
+ * Where a note came from (2026-12-05, Hero: one note should carry enough
+ * context to understand it later): the module's title, then the lesson
+ * section and the activity it was written in.
+ */
+function Context({ context, className = '' }) {
+  if (!context) return null
+  const path = []
+  for (const part of [context.section, context.heading, context.blockTitle]) {
+    if (part && !path.includes(part)) path.push(part)
+  }
+  if (!context.moduleTitle && !path.length) return null
   return (
-    <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pl-14 pr-4 pt-3 text-[11px] text-[#1f2240]/65">
-      <span>
-        <span className="font-semibold text-[#1f2240]/85">{entryTitle(entry)}</span>
-        {where ? `, ${where}` : ''}
-      </span>
-      <span>
-        {formatDate(entry.created_at)}
-        {entry.updated_at && entry.updated_at !== entry.created_at ? `, edited ${formatDate(entry.updated_at)}` : ''}
-      </span>
+    <div className={`text-[11px] leading-snug text-[#1f2240]/70 ${className}`}>
+      {context.moduleTitle && <p>{context.moduleTitle}</p>}
+      {path.length > 0 && <p className="text-[#1f2240]/60">{path.join(' › ')}</p>}
     </div>
+  )
+}
+
+function Meta({ entry, where, context }) {
+  return (
+    <div className="pl-14 pr-4 pt-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-[11px] text-[#1f2240]/65">
+        <span>
+          <span className="font-semibold text-[#1f2240]/85">{entryTitle(entry)}</span>
+          {where ? `, ${where}` : ''}
+        </span>
+        <span>
+          {formatDate(entry.created_at)}
+          {entry.updated_at && entry.updated_at !== entry.created_at ? `, edited ${formatDate(entry.updated_at)}` : ''}
+        </span>
+      </div>
+      <Context context={context} className="mt-0.5" />
+    </div>
+  )
+}
+
+/** A quick check's questions and the scholar's answers, when they were saved. */
+function Answers({ answers }) {
+  const rows = Array.isArray(answers) ? answers.filter((a) => a && typeof a.question === 'string') : []
+  if (!rows.length) return null
+  return (
+    <ol className="mt-3 space-y-2.5 text-[13px] leading-snug text-[#1f2240]/85">
+      {rows.map((a, i) => (
+        <li key={i} className="flex gap-2">
+          <span className="font-semibold text-[#1f2240]/60">{i + 1}.</span>
+          <div>
+            <p>{a.question}</p>
+            {typeof a.chosen === 'string' && (
+              <p className="mt-0.5 text-[17px]" style={{ ...hand, lineHeight: 1.25 }}>
+                <span aria-hidden="true" className={a.correct ? 'text-[#2f6b2b]' : 'text-[#b3342b]'}>
+                  {a.correct ? '✓ ' : '✗ '}
+                </span>
+                <span className="sr-only">{a.correct ? 'Correct: ' : 'Not quite: '}</span>
+                {a.chosen}
+              </p>
+            )}
+            {!a.correct && typeof a.answer === 'string' && (
+              <p className="mt-0.5 text-[11px] text-[#1f2240]/65">Right answer: {a.answer}</p>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
   )
 }
 
@@ -109,7 +162,7 @@ function EditNote({ entry, onCancel, onSaved }) {
 }
 
 /** Editing an app entry: each written field becomes a line to rewrite. */
-function EditFields({ entry, onCancel, onSaved }) {
+function EditFields({ entry, context, onCancel, onSaved }) {
   const fields = entryFields(entry, { includeEmpty: true }).filter((f) => f.editable)
   const [values, setValues] = useState(() => Object.fromEntries(fields.map((f) => [f.key, entry.content[f.key]])))
   const [status, setStatus] = useState(null)
@@ -126,7 +179,7 @@ function EditFields({ entry, onCancel, onSaved }) {
   return (
     <div>
       <PaperSheet>
-        <Meta entry={entry} />
+        <Meta entry={entry} context={context} />
         <div className="space-y-1 pb-4 pl-14 pr-4 pt-2">
           {fields.map((f) => (
             <label key={f.key} className="block">
@@ -170,7 +223,7 @@ function EditActions({ status, onCancel, onSave, disabled }) {
   )
 }
 
-export default function VaultNoteCard({ entry, where, canEdit, onSaved, onDelete, tilt = 0 }) {
+export default function VaultNoteCard({ entry, where, context, canEdit, onSaved, onDelete, tilt = 0 }) {
   const [editing, setEditing] = useState(false)
   const [confirming, setConfirming] = useState(false)
   const kind = entryKind(entry)
@@ -184,7 +237,7 @@ export default function VaultNoteCard({ entry, where, canEdit, onSaved, onDelete
     return kind === 'note' ? (
       <EditNote entry={entry} onCancel={() => setEditing(false)} onSaved={done} />
     ) : (
-      <EditFields entry={entry} onCancel={() => setEditing(false)} onSaved={done} />
+      <EditFields entry={entry} context={context} onCancel={() => setEditing(false)} onSaved={done} />
     )
   }
 
@@ -196,17 +249,23 @@ export default function VaultNoteCard({ entry, where, canEdit, onSaved, onDelete
           className="rounded-[3px] bg-[#fdfbf5] px-5 pb-5 pt-4 shadow-[0_14px_30px_-14px_rgba(0,0,0,0.8)]"
           style={{ color: INK, transform: tilt ? `rotate(${tilt}deg)` : undefined }}
         >
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-[#c0504a]/45 pb-2 text-[11px] text-[#1f2240]/65">
-            <span>
-              <span className="font-semibold text-[#1f2240]/85">{entryTitle(entry)}</span>
-              {where ? `, ${where}` : ''}
-            </span>
-            <span>{formatDate(entry.created_at)}</span>
+          <div className="border-b-2 border-[#c0504a]/45 pb-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 text-[11px] text-[#1f2240]/65">
+              <span>
+                <span className="font-semibold text-[#1f2240]/85">{entryTitle(entry)}</span>
+                {where ? `, ${where}` : ''}
+              </span>
+              <span>{formatDate(entry.created_at)}</span>
+            </div>
+            <Context context={context} className="mt-0.5" />
           </div>
           {kind === 'score' ? (
-            <p className="mt-3 text-[28px]" style={hand}>
-              Score: {entry.content.score} of {entry.content.total}
-            </p>
+            <>
+              <p className="mt-3 text-[28px]" style={hand}>
+                Score: {entry.content.score} of {entry.content.total}
+              </p>
+              <Answers answers={entry.content.answers} />
+            </>
           ) : (
             <p className="mt-3 text-[20px]" style={hand}>
               {entry.content?.activity || 'Saved activity'}
@@ -215,7 +274,7 @@ export default function VaultNoteCard({ entry, where, canEdit, onSaved, onDelete
         </div>
       ) : (
         <PaperSheet tilt={tilt}>
-          <Meta entry={entry} where={where} />
+          <Meta entry={entry} where={where} context={context} />
           <Prompt text={typeof entry.content?.prompt === 'string' ? entry.content.prompt : null} />
           {kind === 'note' ? <SavedNote entry={entry} /> : <SavedFields entry={entry} />}
         </PaperSheet>
