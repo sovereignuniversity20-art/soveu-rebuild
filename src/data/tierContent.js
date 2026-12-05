@@ -74,9 +74,11 @@ export const TIERS = {
     name: 'The Rooted Collective',
     price: '$99/month',
     priceNote: null,
+    location: 'In person in the St. Louis metro area',
+    locationNote: "Not near St. Louis? Origins and The Vanguard's Virtual plan are open to families anywhere.",
     eyebrow: 'Where Learning Takes Root in Community, Culture, and Care',
     intro:
-      "The Rooted Collective is Sovereign University's community-centered learning experience for middle and high school scholars who thrive through connection, creativity, and real-world engagement. This is where curiosity becomes practice. Our youth scholars learn with each other, not just beside one another. Through shared experiences, collective projects, and place-based learning, participants build confidence, cultural awareness, and a deeper understanding of the systems shaping their lives. This is not school as usual. This is learning in relationship.",
+      "The Rooted Collective is Sovereign University's community-centered learning experience for middle and high school scholars in and around the St. Louis metro area who thrive through connection, creativity, and real-world engagement. This is where curiosity becomes practice. Our youth scholars learn with each other, not just beside one another. Through shared experiences, collective projects, and place-based learning, participants build confidence, cultural awareness, and a deeper understanding of the systems shaping their lives. This is not school as usual. This is learning in relationship.",
     sections: [
       {
         title: 'What Is the Rooted Collective?',
@@ -88,7 +90,7 @@ export const TIERS = {
       {
         title: "Who It's For",
         bullets: [
-          'Middle and high school learners',
+          'Middle and high school learners who live in or near the St. Louis metro area',
           'Families seeking meaningful, culturally grounded learning experiences',
           'Youth who learn best through experience, movement, and collaboration',
           'Families looking for connection without overcommitment',
@@ -101,7 +103,7 @@ export const TIERS = {
           {
             title: 'Community Learning Experiences',
             bullets: [
-              '2 to 3 in-person meet-ups per month (September through May)',
+              '2 to 3 in-person meet-ups per month in the St. Louis metro area (September through May)',
               'Saturdays, 10:00 AM to 2:00 PM',
               'Collaborative projects, challenges, and discussions',
               'Learning rooted in culture, land, and lived experience',
@@ -109,7 +111,7 @@ export const TIERS = {
           },
           {
             title: 'Monthly Field Experiences',
-            body: 'Learners explore the city as a classroom through curated visits such as:',
+            body: 'Learners explore St. Louis as a classroom through curated visits such as:',
             bullets: ['Urban farms and food systems', 'Museums and cultural institutions', 'Community history sites', 'Interactive learning spaces'],
             trailing: 'These experiences help youth understand how systems function beyond textbooks.',
           },
@@ -163,7 +165,7 @@ export const TIERS = {
     closing: {
       title: 'Join the Rooted Collective',
       body:
-        'This is for families ready to grow together, to learn through doing, to ask deeper questions, and to build something meaningful.',
+        'This is for St. Louis area families ready to grow together, to learn through doing, to ask deeper questions, and to build something meaningful.',
       cta: 'Join the Rooted Collective',
     },
   },

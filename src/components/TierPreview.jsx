@@ -91,8 +91,9 @@ const TIERS = [
     // Rooted Collective price at all (see project plan doc).
     price: '$99/month',
     tagline: 'Where Learning Takes Root.',
+    location: 'In person in the St. Louis metro area',
     description:
-      'The Rooted Collective is our community-centered learning experience for middle and high school scholars who thrive through connection, creativity, and real-world engagement.',
+      'The Rooted Collective is our community-centered learning experience for middle and high school scholars in and around the St. Louis metro area who thrive through connection, creativity, and real-world engagement.',
   },
   {
     key: 'vanguard',
