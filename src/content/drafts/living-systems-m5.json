@@ -1,5 +1,5 @@
 {
-  "_status": "ON THE LIVE SITE AS AN UNPUBLISHED DRAFT (module 60a5f718-788a-4a92-be00-3ab567bd991b, published=false). Body md5 4ce3c2cfd1cabf56967b95dfbd85c300 (2026-12-05: food diagram dropped per Hero; farmer, Adinkra printing, and Kittrell photos added), board md5 0daeda2288db71f84adb00c1f9a2a88d. Copy awaiting Hero's approval; images requested (adinkra, Carver, icon).",
+  "_status": "LIVE (module 60a5f718-788a-4a92-be00-3ab567bd991b, published=true on 2026-12-05 at Hero\\'s go-ahead). Body md5 919e6655e6ca6cf517d1228a1bfbee38 (2026-12-05: traced two-crocodiles symbol, African Burial Ground photo, and Leah Penniman photo added), board md5 0daeda2288db71f84adb00c1f9a2a88d. Copy awaiting Hero's approval; images requested (adinkra, Carver, icon).",
   "classSlug": "living-systems-of-the-human-body",
   "moduleOrder": 5,
   "title": "The Digestive System: From Soil to Cell",
@@ -323,6 +323,33 @@
       {
         "type": "paragraph",
         "text": "Adinkra are symbols from Ghana, and each one carries a proverb. One of them is called **Funtunfunefu Denkyemfunefu**: two crocodiles that share one stomach. The proverb says the crocodiles share a stomach, yet they still fight over food, because each one wants to taste its sweetness as it goes down its own throat. The symbol stands for unity and cooperation: two creatures that must work together to survive.\n\nHere is the mystery: when you eat a bite of food, which parts of your body end up using it? And how does food you swallow reach your brain, your muscles, and even your toes?"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/media/human-body/m5/funtunfunefu-denkyemfunefu.svg",
+            "alt": "The Adinkra symbol of two crocodiles joined at one shared stomach, their heads, legs, and tails spreading out in four directions.",
+            "caption": "Funtunfunefu Denkyemfunefu: two crocodiles, one stomach.",
+            "credit": {
+              "text": "Traced by SoveU from a drawing by Bosomba Amosah.",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Funtunfunefu_denkyemfunefu.png",
+              "sourceLabel": "From Wikimedia Commons",
+              "licenseLabel": "public domain"
+            }
+          },
+          {
+            "src": "/media/human-body/m5/abg-funtunfunefu-nps.webp",
+            "alt": "The two crocodiles symbol carved in white on dark stone, above its name and the words Unity in Diversity.",
+            "caption": "The same symbol at the African Burial Ground National Monument in New York City, which honors thousands of free and enslaved Africans buried there in colonial times.",
+            "credit": {
+              "text": "National Park Service photo.",
+              "sourceUrl": "https://www.nps.gov/afbg/learn/historyculture/funtunfunefu-denkyemfunefu.htm",
+              "sourceLabel": "From the National Park Service",
+              "licenseLabel": "public domain"
+            }
+          }
+        ]
       },
       {
         "type": "image",
@@ -677,6 +704,21 @@
         "text": "Not every neighborhood has the same fresh food. In a city, a neighborhood more than a mile from a full grocery store counts as a **food desert** under the U.S. Department of Agriculture’s definition. When the City of St. Louis studied this, it found that Black residents were nearly twice as likely as white residents to live in areas with low access to healthy food. Many of those gaps came from grocery stores that closed or moved away, starting in the late 1990s.\n\n**Leah Penniman** knows that problem firsthand. When she lived in Albany, New York, she struggled to find fresh food for her family. So she and her husband co-founded Soul Fire Farm in Grafton, New York. The farm uses Indigenous African growing techniques, including raised beds, worm composting, and cover crops, and it trains new farmers of color. Penniman, a former science teacher, wrote the 2018 book *Farming While Black*."
       },
       {
+        "type": "image",
+        "narrow": true,
+        "src": "/media/human-body/m5/leah-penniman-2019.webp",
+        "alt": "Leah Penniman smiles during a TV interview. She wears her braided hair in a high bun with red beads, large silver earrings, and a yellow patterned shirt.",
+        "caption": "Leah Penniman on The Laura Flanders Show in 2019.",
+        "credit": {
+          "text": "Still from The Laura Flanders Show.",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leah_Penniman_on_The_Laura_Flanders_Show.jpg",
+          "sourceLabel": "From Wikimedia Commons",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "licenseLabel": "licensed under CC BY 3.0",
+          "adapted": "Resized by SoveU."
+        }
+      },
+      {
         "type": "paragraph",
         "text": "Become a food historian. With an adult, ask an elder in your family about a dish they grew up eating. Where did its ingredients grow? Who taught them to make it? Then follow one ingredient from the soil to your cells: the farm, the store, your plate, your small intestine, your blood. If you can, plant a seed from that dish, like a dried black-eyed pea or a raw peanut, and watch it grow."
       },
@@ -797,6 +839,10 @@
           {
             "label": "National Park Service, African Burial Ground: Funtunfunefu Denkyemfunefu (unity in diversity)",
             "url": "https://www.nps.gov/afbg/learn/historyculture/funtunfunefu-denkyemfunefu.htm"
+          },
+          {
+            "url": "https://www.nps.gov/afbg/",
+            "label": "National Park Service, African Burial Ground National Monument"
           },
           {
             "label": "Adinkra Symbols & Meanings, Funtunfunefu Denkyemfunefu (proverb, from W. Bruce Willis, The Adinkra Dictionary)",
