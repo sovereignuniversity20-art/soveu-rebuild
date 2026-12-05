@@ -1,5 +1,5 @@
 {
-  "_status": "ON THE LIVE SITE AS AN UNPUBLISHED DRAFT (module 60a5f718-788a-4a92-be00-3ab567bd991b, published=false). Body md5 891213ee9297db32b1c2bdc380fc34c4, board md5 0daeda2288db71f84adb00c1f9a2a88d. Copy awaiting Hero's approval; images requested (adinkra, Carver, icon).",
+  "_status": "ON THE LIVE SITE AS AN UNPUBLISHED DRAFT (module 60a5f718-788a-4a92-be00-3ab567bd991b, published=false). Body md5 015bc577d26abb560e83c1d7244c34b0 (2026-12-05: Follow the food diagram added), board md5 0daeda2288db71f84adb00c1f9a2a88d. Copy awaiting Hero's approval; images requested (adinkra, Carver, icon).",
   "classSlug": "living-systems-of-the-human-body",
   "moduleOrder": 5,
   "title": "The Digestive System: From Soil to Cell",
@@ -329,6 +329,261 @@
         "text": "Your **digestive system** breaks food into pieces small enough for your body to absorb and use for energy, growth, and repair. It is one long tube, from your mouth to your anus, with three helper organs along the way: the liver, the gallbladder, and the pancreas.\n\nIn the lab below, pick a food and drop it into the mouth. The tray holds foods from many tables, including black-eyed peas, plantain, sweet potato, collard greens, millet, and injera, a spongy flatbread from Ethiopia and Eritrea. Try a food you eat at home."
       },
       {
+        "type": "foodpath",
+        "prompt": "Press Swallow to send one bite through your digestive system. Tap any number to stop there.",
+        "swallowLabel": "Swallow",
+        "startText": "One bite of food travels one long tube, from your mouth to the end of the line. Press Swallow to follow it, or tap stop 1.",
+        "image": {
+          "src": "/media/human-body/m5/servier-digestive-tract.webp",
+          "panel": true,
+          "alt": "A drawing of the whole digestive system inside the outline of a person’s head and body, with a dotted path that follows food from the mouth, down the esophagus, through the stomach and the small and large intestines, to the rectum.",
+          "credit": {
+            "text": "Adapted from",
+            "sourceUrl": "https://smart.servier.com",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "sourceLabel": "Servier Medical Art",
+            "licenseLabel": "licensed under CC BY 4.0",
+            "adapted": "Labels removed by SoveU."
+          },
+          "width": 640,
+          "height": 2209
+        },
+        "path": [
+          [
+            21,
+            20.8
+          ],
+          [
+            34,
+            20.8
+          ],
+          [
+            46,
+            20.6
+          ],
+          [
+            51.5,
+            22.5
+          ],
+          [
+            53,
+            26
+          ],
+          [
+            53,
+            36
+          ],
+          [
+            53,
+            46
+          ],
+          [
+            54.5,
+            50.5
+          ],
+          [
+            57.5,
+            55
+          ],
+          [
+            63,
+            58.5
+          ],
+          [
+            68,
+            60.5
+          ],
+          [
+            61,
+            63
+          ],
+          [
+            51,
+            63
+          ],
+          [
+            44,
+            62.3
+          ],
+          [
+            36,
+            61.8
+          ],
+          [
+            28.5,
+            63.5
+          ],
+          [
+            28,
+            67.5
+          ],
+          [
+            36,
+            69.2
+          ],
+          [
+            46,
+            70
+          ],
+          [
+            47,
+            74.5
+          ],
+          [
+            64,
+            76.5
+          ],
+          [
+            54,
+            78.5
+          ],
+          [
+            40,
+            80
+          ],
+          [
+            62,
+            83
+          ],
+          [
+            42,
+            85.5
+          ],
+          [
+            31,
+            86.5
+          ],
+          [
+            19,
+            86.5
+          ],
+          [
+            11,
+            82
+          ],
+          [
+            10.5,
+            77
+          ],
+          [
+            11,
+            70
+          ],
+          [
+            16,
+            66.8
+          ],
+          [
+            30,
+            71
+          ],
+          [
+            45,
+            73
+          ],
+          [
+            62,
+            72
+          ],
+          [
+            76,
+            67.5
+          ],
+          [
+            85,
+            64.5
+          ],
+          [
+            88,
+            70
+          ],
+          [
+            89,
+            80
+          ],
+          [
+            87,
+            87
+          ],
+          [
+            75,
+            89.5
+          ],
+          [
+            60,
+            89
+          ],
+          [
+            52,
+            91
+          ],
+          [
+            51,
+            95
+          ],
+          [
+            52,
+            98
+          ]
+        ],
+        "stops": [
+          {
+            "at": 1,
+            "label": "Mouth",
+            "text": "Your teeth chew the bite into small pieces, and saliva starts breaking down starch. When you swallow, your tongue pushes the bite into your throat."
+          },
+          {
+            "at": 5,
+            "label": "Esophagus",
+            "text": "Once you swallow, the rest is automatic. Waves of muscle squeeze the bite down the esophagus. At the bottom, a ring of muscle opens to let it into your stomach, then closes again."
+          },
+          {
+            "at": 10,
+            "label": "Stomach",
+            "text": "Stomach muscles churn the bite and mix it with acid and digestive juices until it becomes a thick, soupy mix called chyme. The stomach lets it out a little at a time.",
+            "time": "On average, food spends about six hours in the stomach and small intestine together."
+          },
+          {
+            "at": 21,
+            "label": "Small intestine",
+            "text": "Your helper organs send in their juices: bile from the liver and gallbladder, and enzymes from the pancreas. Most digestion finishes here, and nutrients pass through the walls into your blood."
+          },
+          {
+            "at": 28,
+            "label": "Large intestine",
+            "text": "What your body could not use moves here. The large intestine soaks up water, and trillions of helpful bacteria break down some of what is left. The rest becomes stool.",
+            "time": "On average, this part of the trip takes a day or two."
+          },
+          {
+            "at": 42,
+            "label": "Rectum and anus",
+            "text": "Stool waits in the rectum until you go to the bathroom. Then it leaves your body through the anus. End of the line!"
+          }
+        ],
+        "helpers": [
+          {
+            "label": "Liver",
+            "x": 30,
+            "y": 51
+          },
+          {
+            "label": "Gallbladder",
+            "x": 20.5,
+            "y": 57
+          },
+          {
+            "label": "Pancreas",
+            "x": 40,
+            "y": 66.5
+          }
+        ],
+        "helperStop": 3,
+        "juice": [
+          32,
+          64
+        ]
+      },
+      {
         "type": "activity",
         "componentKey": "digestive-journey-lab",
         "title": "Digestive Journey Lab: follow a food through your body"
@@ -397,7 +652,9 @@
             "sourceLabel": "Servier Medical Art",
             "licenseLabel": "licensed under CC BY 4.0",
             "adapted": "Labels removed by SoveU."
-          }
+          },
+          "width": 640,
+          "height": 2209
         },
         "spots": [
           {

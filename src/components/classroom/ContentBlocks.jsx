@@ -6,9 +6,10 @@ import { blockVisibleIn } from '../../lib/learningLayer'
 import { saveVaultEntry } from '../../lib/vault'
 import VaultNote from '../vault/VaultNote'
 import EmbeddedActivity from './EmbeddedActivity'
-import { Credit, GlowFigure, HotspotsBlock, SystemsBlock, VideoBlock } from './MediaBlocks'
+import { Credit, FIT_IMG, GlowFigure, HotspotsBlock, SystemsBlock, VideoBlock } from './MediaBlocks'
 import ReflexArc from './ReflexArc'
 import AirPath from './AirPath'
+import FoodPath from './FoodPath'
 import LungModel from './LungModel'
 import SystemWeb from './SystemWeb'
 import Notepad from './Notepad'
@@ -213,7 +214,7 @@ function ArtifactBlock({ block }) {
   if (a.type === 'image' && a.mediaUrl) {
     return (
       <figure>
-        <img src={a.mediaUrl} alt={a.altText || ''} className="w-full rounded-sm" loading="lazy" />
+        <img src={a.mediaUrl} alt={a.altText || ''} className={`${FIT_IMG} rounded-sm`} loading="lazy" />
         {a.title && <p className="mt-2 text-sm text-[var(--color-paper)]">{a.title}</p>}
         {credit}
       </figure>
@@ -560,7 +561,7 @@ function GalleryBlock({ block }) {
     <div className="grid gap-5 sm:grid-cols-2">
       {block.items.map((item) => (
         <figure key={item.src}>
-          <img src={item.src} alt={item.alt || ''} className="aspect-[3/2] w-full rounded-sm object-cover" loading="lazy" />
+          <img src={item.src} alt={item.alt || ''} className="mx-auto block h-auto w-auto max-w-full max-h-[60svh] rounded-sm" loading="lazy" />
           {item.caption && <figcaption className="mt-2 text-sm text-[var(--color-titanium)]">{item.caption}</figcaption>}
           <Credit credit={item.credit} />
         </figure>
@@ -605,7 +606,7 @@ function CareerBlock({ block }) {
     <aside className="overflow-hidden rounded-sm border border-[var(--color-gold)]/30 bg-[var(--color-onyx-2)]/60">
       {block.image && (
         <figure className="border-b border-[var(--color-gold)]/20">
-          <img src={block.image.src} alt={block.image.alt || ''} className="w-full object-cover" loading="lazy" />
+          <img src={block.image.src} alt={block.image.alt || ''} className={FIT_IMG} loading="lazy" />
           <div className="px-5 pb-1">
             <Credit credit={block.image.credit} />
           </div>
@@ -715,6 +716,8 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <ReflexArc key={key} block={block} />
           case 'airpath':
             return <AirPath key={key} block={block} />
+          case 'foodpath':
+            return <FoodPath key={key} block={block} />
           case 'lungmodel':
             return <LungModel key={key} block={block} Inline={Inline} />
           case 'systemweb':
@@ -724,15 +727,15 @@ export default function ContentBlocks({ blocks, layer, where }) {
               <figure key={key} className={block.small ? 'mx-auto max-w-[13rem]' : block.narrow ? 'mx-auto max-w-sm' : undefined}>
                 {block.panel ? (
                   // Line-art figures (Servier) have dark outlines, so they sit on a white panel.
-                  <div className="rounded-sm bg-white p-3">
+                  <div className="mx-auto w-fit max-w-full rounded-sm bg-white p-3">
                     {block.glow ? (
                       <GlowFigure block={block} />
                     ) : (
-                      <img src={block.src} alt={block.alt || ''} className="w-full" loading="lazy" />
+                      <img src={block.src} alt={block.alt || ''} className={FIT_IMG} loading="lazy" />
                     )}
                   </div>
                 ) : (
-                  <img src={block.src} alt={block.alt || ''} className="w-full rounded-sm" loading="lazy" />
+                  <img src={block.src} alt={block.alt || ''} className={`${FIT_IMG} rounded-sm`} loading="lazy" />
                 )}
                 {block.caption && <figcaption className="mt-2 text-sm text-[var(--color-titanium)]">{block.caption}</figcaption>}
                 <Credit credit={block.credit} />

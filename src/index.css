@@ -103,3 +103,18 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .nerve-signal { display: none; }
 }
+
+/* Module 5 "Follow the food" (2026-12-05): helper-organ juices flow toward the small intestine. */
+@keyframes juice-flow {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+.juice-flow {
+  animation: juice-flow 0.8s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .juice-flow {
+    animation: none;
+  }
+}

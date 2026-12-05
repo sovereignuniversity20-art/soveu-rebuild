@@ -127,6 +127,14 @@ function LoopVideo({ src, poster }) {
 }
 
 /**
+ * Images fit the screen (2026-12-05, Hero: let the viewer see as much of
+ * each image as possible, ideally all of it, at one time). An image is never
+ * taller than most of the screen and never wider than its column, keeps its
+ * own shape (no cropping), and sits centered.
+ */
+export const FIT_IMG = 'mx-auto block h-auto w-auto max-w-full max-h-[80svh]'
+
+/**
  * A line-art figure with an animated glow layer (2026-12-02): the glow is
  * revealed by a band that sweeps from the brain down the nerves. Hidden for
  * reduced motion; pausable.
@@ -135,8 +143,8 @@ export function GlowFigure({ block }) {
   const reduced = usePrefersReducedMotion()
   const [paused, setPaused] = useState(false)
   return (
-    <div className="relative">
-      <img src={block.src} alt={block.alt || ''} className="w-full" loading="lazy" />
+    <div className="relative mx-auto w-fit max-w-full">
+      <img src={block.src} alt={block.alt || ''} className={FIT_IMG} loading="lazy" />
       {!reduced && (
         <>
           <img
@@ -192,17 +200,27 @@ export function HotspotsBlock({ block }) {
     setSeen((prev) => new Set(prev).add(i))
   }
 
-  // Tall figures (2026-12-03, Module 5's whole digestive tract): the picture
-  // stays narrow, and the info box sits beside it on wide screens or pins to
-  // the bottom of the screen on phones, so a tapped organ's text is always
-  // in view without scrolling back down.
+  // Tall figures (2026-12-03, Module 5's whole digestive tract). 2026-12-05
+  // (Hero: smaller, fit to the screen): the picture is sized by height so the
+  // whole figure fits on one screen, and the info box sits beside it on every
+  // screen size. Other figures fit the screen too, with the box below.
   const tall = !!block.tall
+  const imgClass = tall
+    ? 'block h-[min(70svh,44rem)] w-auto max-w-full select-none object-contain'
+    : 'block h-auto w-auto max-w-full max-h-[75svh] select-none'
   return (
-    <figure className={tall ? 'md:grid md:grid-cols-[16rem_minmax(0,1fr)] md:items-start md:gap-6' : undefined}>
-      {block.prompt && <p className={`mb-3 text-sm text-[var(--color-titanium)] ${tall ? 'md:col-span-2' : ''}`}>{block.prompt}</p>}
-      <div className={`${block.image.panel ? 'rounded-sm bg-white p-3' : ''} ${tall ? 'mx-auto max-w-[16rem]' : ''}`}>
+    <figure className={tall ? 'grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 sm:gap-6' : undefined}>
+      {block.prompt && <p className={`mb-1 text-sm text-[var(--color-titanium)] ${tall ? 'col-span-2' : 'mb-3'}`}>{block.prompt}</p>}
+      <div className={`${block.image.panel ? `rounded-sm bg-white ${tall ? 'p-1.5 sm:p-3' : 'p-3'}` : ''} ${tall ? '' : 'mx-auto w-fit max-w-full'}`}>
       <div className="relative">
-        <img src={block.image.src} alt={block.image.alt} className="w-full select-none" draggable="false" />
+        <img
+          src={block.image.src}
+          alt={block.image.alt}
+          width={block.image.width}
+          height={block.image.height}
+          className={imgClass}
+          draggable="false"
+        />
         {block.spots.map((s, i) => {
           const isActive = i === active
           return (
@@ -212,7 +230,7 @@ export function HotspotsBlock({ block }) {
               onClick={() => open(i)}
               aria-pressed={isActive}
               aria-label={`${s.label}${seen.has(i) ? ' (explored)' : ''}`}
-              className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full p-2"
+              className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full ${tall ? 'p-1' : 'p-2'}`}
               style={{ left: `${s.x}%`, top: `${s.y}%` }}
             >
               <span
@@ -225,12 +243,10 @@ export function HotspotsBlock({ block }) {
         })}
       </div>
       </div>
-      <div className={tall ? 'md:self-stretch' : undefined}>
+      <div>
       <div
         aria-live="polite"
-        className={`mt-3 min-h-[5.5rem] rounded-sm border border-[var(--color-gold)]/30 p-4 ${
-          tall ? 'sticky bottom-2 z-10 bg-[var(--color-onyx-2)] shadow-lg md:bottom-auto md:top-24 md:mt-0' : 'bg-[var(--color-onyx-2)]/60'
-        }`}
+        className={`min-h-[5.5rem] rounded-sm border border-[var(--color-gold)]/30 bg-[var(--color-onyx-2)]/60 ${tall ? 'p-3 sm:p-4' : 'mt-3 p-4'}`}
       >
         {spot ? (
           <>
