@@ -6,8 +6,9 @@ import { usePrefersReducedMotion } from '../classroom/MediaBlocks'
  * of the site's quiet starfield, on the campus page only: brighter stars
  * that twinkle on their own rhythms, a few with a four-point glint, and four
  * small planets that glow and drift very slowly. Each planet can be a NASA
- * photo (public domain): set `photo` to its file once it's added, and it
- * replaces the drawn one. Decorative; nothing here
+ * photo (public domain): Saturn (Cassini, PIA05429), Mars (Viking 1,
+ * PIA04304), Neptune (Voyager 2, PIA01492) and the Moon (LRO), cropped to
+ * the planet by SoveU (Saturn's black space turned transparent). The drawn planets remain as a fallback for any planet without one. Decorative; nothing here
  * can be clicked. With reduced motion everything holds still.
  */
 function seeded(seed) {
@@ -35,19 +36,18 @@ const STARS = (() => {
 
 const PLANETS = [
   // a ringed gold planet, upper left
-  { id: 'ringed', left: '7%', top: '16%', size: 64, light: '#f1d28a', mid: '#b8862f', dark: '#3a2a10', ring: true, drift: 26 },
+  { id: 'ringed', left: '7%', top: '16%', size: 64, light: '#f1d28a', mid: '#b8862f', dark: '#3a2a10', ring: true, drift: 26, photo: '/media/campus/planets/saturn.webp', photoWidth: 'clamp(110px, 12vw, 190px)' },
   // a small rust planet, upper right
-  { id: 'rust', left: '88%', top: '11%', size: 26, light: '#e08a5a', mid: '#9a3f22', dark: '#2a0f08', drift: 31 },
+  { id: 'rust', left: '88%', top: '11%', size: 26, light: '#e08a5a', mid: '#9a3f22', dark: '#2a0f08', drift: 31, photo: '/media/campus/planets/mars.webp', photoWidth: 'clamp(30px, 3.4vw, 50px)' },
   // an indigo planet with a lit crescent, lower right
-  { id: 'indigo', left: '86%', top: '64%', size: 44, light: '#9fa8ff', mid: '#3c3f9a', dark: '#0d0e2a', drift: 37, hideOnPhone: true },
+  { id: 'indigo', left: '86%', top: '64%', size: 44, light: '#9fa8ff', mid: '#3c3f9a', dark: '#0d0e2a', drift: 37, hideOnPhone: true, photo: '/media/campus/planets/neptune.webp', photoWidth: 'clamp(44px, 4.6vw, 70px)' },
   // a pale moon, lower left
-  { id: 'moon', left: '12%', top: '74%', size: 18, light: '#f3ead8', mid: '#a59c8c', dark: '#2a2620', drift: 23, hideOnPhone: true },
+  { id: 'moon', left: '12%', top: '74%', size: 18, light: '#f3ead8', mid: '#a59c8c', dark: '#2a2620', drift: 23, hideOnPhone: true, photo: '/media/campus/planets/moon.webp', photoWidth: 'clamp(26px, 2.6vw, 38px)' },
 ]
 
 /**
- * A NASA photo of the real planet, when one has been added (`photo`). Its
- * black space background is dropped with a screen blend, so only the lit
- * planet shows against the sky.
+ * A NASA photo of the real planet (`photo`), cut out so only the planet
+ * shows against the sky.
  */
 function PhotoPlanet({ p, still }) {
   return (
@@ -60,7 +60,6 @@ function PhotoPlanet({ p, still }) {
         top: p.top,
         width: p.photoWidth || p.size,
         height: 'auto',
-        mixBlendMode: 'screen',
         transform: 'translate(-50%, -50%)',
         animation: still ? undefined : `campus-drift ${p.drift}s ease-in-out infinite alternate`,
       }}
