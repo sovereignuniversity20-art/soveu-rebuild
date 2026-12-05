@@ -238,6 +238,12 @@ export default function TierPreview() {
                   {tier.price}
                 </motion.p>
               )}
+              {/* 2026-12-05: where the path meets, when it meets in person. */}
+              {tier.location && (
+                <motion.p variants={revealItem} className="mt-1 text-xs font-medium tracking-wide text-[var(--color-paper)]">
+                  {tier.location}
+                </motion.p>
+              )}
               <motion.p
                 variants={revealItem}
                 className="mt-4 text-sm font-medium uppercase tracking-wide text-[var(--color-gold)] md:mt-3 md:text-xs"

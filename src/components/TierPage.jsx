@@ -239,6 +239,18 @@ function TierFramedPhoto({ src }) {
  * Add the plan to LIVE_PLAN_KEYS (and to both Edge Functions' price/tier
  * maps) once its Price ID exists.
  */
+/** A map pin, drawn inline so it takes the gold. Decorative. */
+function PinIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-[var(--color-gold)]" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"
+      />
+    </svg>
+  )
+}
+
 export default function TierPage({ tier: tierKey }) {
   const tier = TIERS[tierKey]
   const { user } = useAuth()
@@ -316,6 +328,18 @@ export default function TierPage({ tier: tierKey }) {
             <p className="mt-5 rounded-sm border border-[var(--color-gold)]/30 bg-[var(--color-onyx)]/60 px-5 py-2 text-sm text-[var(--color-titanium)]">
               {tier.price}
             </p>
+          )}
+          {/* Where a path meets (2026-12-05, Hero: the Rooted Collective
+              page must say plainly that it's for families in and around the
+              St. Louis metro area). Shown only when the tier has one. */}
+          {tier.location && (
+            <p className="mt-3 inline-flex items-center gap-2 rounded-sm border border-[var(--color-gold)]/60 bg-[var(--color-onyx)]/75 px-4 py-2 text-sm font-medium text-[var(--color-paper)] md:text-base">
+              <PinIcon />
+              {tier.location}
+            </p>
+          )}
+          {tier.locationNote && (
+            <p className="mt-2 max-w-md text-sm text-[var(--color-titanium)]">{tier.locationNote}</p>
           )}
           <p className="mt-8 max-w-2xl rounded-sm bg-[var(--color-onyx)]/55 px-5 py-4 text-base leading-relaxed text-[var(--color-titanium)] backdrop-blur-[1px] md:text-lg">
             {tier.intro}

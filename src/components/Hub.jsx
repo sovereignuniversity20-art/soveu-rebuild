@@ -135,7 +135,7 @@ export default function Hub() {
     <div className="mx-auto max-w-5xl px-6 pb-20 pt-10">
       <div className="mb-8 text-center md:mb-0">
         <h1 className="font-impact text-2xl uppercase tracking-wide text-[var(--color-paper)] md:text-3xl">
-          Your Hub
+          SoveU Campus
         </h1>
         <p className="mt-2 text-sm text-[var(--color-titanium)]">Select a Destination</p>
       </div>

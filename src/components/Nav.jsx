@@ -62,7 +62,7 @@ export default function Nav() {
           onClick={() => setOpen(false)}
           className="text-sm font-medium tracking-[0.08em] text-[var(--color-paper)]"
         >
-          {user ? 'SoveU Hub' : 'SOVEREIGN UNIVERSITY'}
+          {user ? 'SoveU Campus' : 'SOVEREIGN UNIVERSITY'}
         </Link>
 
         <button
