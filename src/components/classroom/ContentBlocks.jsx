@@ -13,6 +13,9 @@ import FoodPath from './FoodPath'
 import LungModel from './LungModel'
 import SkinLab from './SkinLab'
 import MuscleLab from './MuscleLab'
+import MuscleTypes from './MuscleTypes'
+import SystemHub from './SystemHub'
+import BackpackCompare from './BackpackCompare'
 import SystemWeb from './SystemWeb'
 import Notepad from './Notepad'
 import { useSketchState } from '../sketch/SketchSurface'
@@ -746,6 +749,12 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <SkinLab key={key} block={block} Inline={Inline} />
           case 'musclelab':
             return <MuscleLab key={key} block={block} Inline={Inline} />
+          case 'muscletypes':
+            return <MuscleTypes key={key} block={block} Inline={Inline} />
+          case 'systemhub':
+            return <SystemHub key={key} block={block} Inline={Inline} />
+          case 'backpackcompare':
+            return <BackpackCompare key={key} block={block} Inline={Inline} />
           case 'systemweb':
             return <SystemWeb key={key} block={block} where={where} />
           case 'image':

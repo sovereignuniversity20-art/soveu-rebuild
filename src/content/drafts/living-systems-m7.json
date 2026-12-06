@@ -1,5 +1,5 @@
 {
- "_status": "LIVE (module 744fa287-9d88-4c8a-bbea-d3d4000ec33c, content b7e4c490-0602-438b-84b0-cfa111604db8, published=true on 2026-12-06, approved by Hero). 38 blocks, body md5 d884519aa0359747acbd6c8ed1783d39.",
+ "_status": "LIVE (module 744fa287-9d88-4c8a-bbea-d3d4000ec33c, content b7e4c490-0602-438b-84b0-cfa111604db8, published=true on 2026-12-06, approved by Hero). 38 blocks, body md5 d884519aa0359747acbd6c8ed1783d39. | EDITS PENDING (2026-12-06): 3 drawn blocks and 6 images; wording awaiting Hero.",
  "classSlug": "living-systems-of-the-human-body",
  "moduleOrder": 7,
  "title": "The Muscular System: Power in Motion",
@@ -51,6 +51,17 @@
    {
     "type": "paragraph",
     "text": "In many places in Africa, women carry water, food, and firewood on their heads. They walk for miles with straight backs and steady steps.\n\nIn the 1970s, a team of scientists working in Kenya noticed something surprising. Women of the **Luo** community carried loads on their heads that weighed as much as **70 percent** of their own body weight. **Kikuyu** women carried loads just as large using a strap across the forehead.\n\nSo the scientists measured how much energy the women used. When most people carry something heavy, they burn more energy for every extra pound. But the Luo and Kikuyu women could carry up to **one fifth of their own weight** using almost no extra energy at all."
+   },
+   {
+    "type": "image",
+    "src": "/media/human-body/m7/headloading-representation.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "A painting of two women seen from behind, walking on a red dirt road at sunset. Each balances a large clay water jar on a woven ring on her head.",
+    "caption": "An artist’s representation of Luo women carrying water. Luo women often rest a jar on a coil of grass or papyrus reed called a tach. This is not a photo of the women in the study.",
+    "credit": {
+     "text": "Illustration by SoveU, made with Midjourney."
+    }
    },
    {
     "type": "reflection",
@@ -203,6 +214,46 @@
     "text": "Your body has **three kinds of muscle**.\n\n**Skeletal muscles** attach to your bones with strong cords called **tendons**. They move when you decide to move: walking, writing, jumping, smiling.\n\n**Smooth muscles** line organs like your stomach, intestines, and blood vessels. They work automatically. They push food along and help control blood flow.\n\n**Cardiac muscle** is found only in your heart. It is built to keep working your whole life without resting."
    },
    {
+    "type": "muscletypes",
+    "title": "Three kinds of muscle",
+    "labels": {
+     "where": "Where:",
+     "looks": "Up close:",
+     "control": "Do you control it?",
+     "yes": "Yes",
+     "no": "No, it works on its own"
+    },
+    "types": [
+     {
+      "key": "skeletal",
+      "name": "Skeletal muscle",
+      "control": true,
+      "where": "attached to your bones, like your biceps and the big muscles in your legs.",
+      "looks": "long fibers with fine stripes.",
+      "does": "It moves your body when you decide to move.",
+      "alt": "A small brown figure with its upper arm and thigh muscles colored red. A magnifier shows long red fibers with fine stripes and small dark nuclei along their edges."
+     },
+     {
+      "key": "smooth",
+      "name": "Smooth muscle",
+      "control": false,
+      "where": "in the walls of your stomach, intestines, and blood vessels.",
+      "looks": "short cells shaped like long, thin footballs, with no stripes.",
+      "does": "It squeezes slowly to push food along and help control blood flow.",
+      "alt": "The same figure with its stomach and intestines colored orange. A magnifier shows orange cells shaped like thin footballs, each with one dark nucleus and no stripes."
+     },
+     {
+      "key": "cardiac",
+      "name": "Cardiac muscle",
+      "control": false,
+      "where": "only in your heart.",
+      "looks": "branching fibers with stripes, joined by thin dark lines.",
+      "does": "It pumps blood all day and all night, your whole life.",
+      "alt": "The same figure with its heart colored deep red. A magnifier shows striped, branching red fibers joined by thin dark lines, each cell with one nucleus."
+     }
+    ]
+   },
+   {
     "type": "paragraph",
     "text": "Muscles can only pull, so skeletal muscles work in **pairs** on opposite sides of a joint. To bend your elbow, the biceps contracts while the triceps relaxes. To straighten it, the triceps contracts while the biceps relaxes. Your bones act like levers, and your joints are the hinges.\n\nMuscles get stronger when you use them. Exercise, good food, water, and sleep help them grow and repair."
    },
@@ -269,14 +320,53 @@
     "text": "Muscles move, but systems power them"
    },
    {
-    "type": "list",
-    "items": [
-     "**Nervous system:** your brain and nerves tell each muscle when to contract.",
-     "**Skeletal system:** muscles pull on bones to move you. Bones give muscles something to pull against.",
-     "**Circulatory system:** your blood brings oxygen and fuel to working muscles and carries waste away.",
-     "**Respiratory system:** your lungs bring in the oxygen your muscles need for energy.",
-     "**Digestive system:** food gives your muscles fuel and the building blocks to grow.",
-     "**Integumentary system:** sweat cools you down when your muscles make heat."
+    "type": "systemhub",
+    "center": "Muscles",
+    "alt": "Muscles in the center of a circle of six body parts: brain, lungs, heart, stomach, bones, and skin. A line joins each one to the muscles, labeled signal, oxygen, blood, fuel, anchor, and cooling.",
+    "intro": "Tap a circle to see what each system gives your muscles.",
+    "nodes": [
+     {
+      "id": "brain",
+      "label": "Brain",
+      "system": "Nervous system",
+      "gives": "signal",
+      "text": "Your brain and nerves tell each muscle when to contract."
+     },
+     {
+      "id": "lungs",
+      "label": "Lungs",
+      "system": "Respiratory system",
+      "gives": "oxygen",
+      "text": "Your lungs bring in the oxygen your muscles need for energy."
+     },
+     {
+      "id": "heart",
+      "label": "Heart",
+      "system": "Circulatory system",
+      "gives": "blood",
+      "text": "Your blood brings oxygen and fuel to working muscles and carries waste away."
+     },
+     {
+      "id": "stomach",
+      "label": "Stomach",
+      "system": "Digestive system",
+      "gives": "fuel",
+      "text": "Food gives your muscles fuel and the building blocks to grow."
+     },
+     {
+      "id": "bones",
+      "label": "Bones",
+      "system": "Skeletal system",
+      "gives": "anchor",
+      "text": "Muscles pull on bones to move you. Bones give muscles something to pull against."
+     },
+     {
+      "id": "skin",
+      "label": "Skin",
+      "system": "Integumentary system",
+      "gives": "cooling",
+      "text": "Sweat cools you down when your muscles make heat."
+     }
     ]
    },
    {
@@ -337,8 +427,52 @@
     "minutes": "10 to 15 min"
    },
    {
+    "type": "image",
+    "src": "/media/human-body/m7/backpack-representation.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "A painting of a boy with deep brown skin standing tall on a sidewalk at sunrise, wearing a dark backpack.",
+    "caption": "An artist’s representation of a scholar heading to school.",
+    "credit": {
+     "text": "Illustration by SoveU, made with Midjourney."
+    }
+   },
+   {
     "type": "paragraph",
     "text": "The women in Kenya carried their loads right on top of their bodies, close to their center. Loads that hang far from your center make your muscles work harder to keep you balanced.\n\nWhat about your backpack? Many doctors and physical therapists suggest a backpack weigh no more than **10 to 15 percent** of your body weight. Experts say there is no single rule for everyone, but a pack that makes you lean forward is too heavy."
+   },
+   {
+    "type": "backpackcompare",
+    "title": "Two ways to carry a backpack",
+    "figures": [
+     {
+      "tone": "heavy",
+      "label": "Too heavy, worn loose",
+      "percent": 22,
+      "alt": "A scholar with brown skin in a blue shirt leaning forward under a big red backpack that hangs low, below the waist, on long straps.",
+      "notes": [
+       "Leans forward to balance the load.",
+       "The pack hangs low, below the waist.",
+       "Long, loose straps let it pull away from the back."
+      ]
+     },
+     {
+      "tone": "good",
+      "label": "Just right, worn snug",
+      "percent": 10,
+      "alt": "A scholar with brown skin in a gold shirt standing tall with a smaller green backpack sitting high and snug against the back.",
+      "notes": [
+       "Stands tall.",
+       "The pack sits high and snug against the back.",
+       "Both straps are on and tight, with the heaviest things closest to the back."
+      ]
+     }
+    ],
+    "gauge": {
+     "label": "Backpack weight as a percent of body weight",
+     "band": "10 to 15 suggested",
+     "unit": "percent"
+    }
    },
    {
     "type": "list",
@@ -367,6 +501,60 @@
     "type": "career",
     "role": "Physical therapist",
     "text": "A **physical therapist** helps people move better, build strength, and recover after an injury, an illness, or an operation. They plan exercises and stretches, and they coach patients through them.\n\n**DeLois Jackson Wilkinson** (1924 to 2005) was a pioneering physical therapist. In Nashville, Tennessee, Meharry Medical College, one of the first Black medical schools in the country, hired her to set up its physical therapy department. It was the first time Black families in the area could get physical therapy care.\n\nOne of her young patients was **Wilma Rudolph**. As a small child, Wilma had polio, which left her leg weak. Her parents brought her 50 miles to Meharry, where Wilkinson treated her, and her family helped care for her leg at home. Wilma grew up to become a world-famous sprinter. At the 1960 Olympics, she won three gold medals.\n\nPhysical therapists earn a Doctor of Physical Therapy degree and a state license. In May 2025, half of them earned more than $102,760 a year, and their jobs are expected to grow 12 percent from 2025 to 2035, much faster than average."
+   },
+   {
+    "type": "gallery",
+    "items": [
+     {
+      "src": "/media/human-body/m7/relay-team-1960.webp",
+      "alt": "A black and white photo of four young Black women in U.S.A. track uniforms, standing close together and smiling.",
+      "caption": "Wilma Rudolph (left) with Lucinda Williams, Barbara Jones, and Martha Hudson at the 1960 Olympics in Rome. All four ran for Tennessee State, then called Tennessee A&I, and together they won gold in the 4 by 100 meter relay.",
+      "credit": {
+       "text": "Photographer unknown (ANSA).",
+       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wilma_Rudolph,_Lucinda_Williams,_Barbara_Jones,_Martha_Hudson_1960.jpg",
+       "sourceLabel": "From Wikimedia Commons",
+       "licenseLabel": "public domain"
+      }
+     },
+     {
+      "src": "/media/human-body/m7/wilma-rudolph-1960.webp",
+      "alt": "A black and white photo of Wilma Rudolph in a U.S.A. team blazer, holding a booklet and standing under an umbrella.",
+      "caption": "Wilma Rudolph arrives in Amsterdam on September 15, 1960, after winning three gold medals in Rome.",
+      "credit": {
+       "text": "Nationaal Archief (Dutch National Archives).",
+       "sourceUrl": "",
+       "sourceLabel": "From Wikimedia Commons",
+       "licenseLabel": "LICENSE TO CONFIRM"
+      }
+     }
+    ]
+   },
+   {
+    "type": "gallery",
+    "items": [
+     {
+      "src": "/media/human-body/m7/pt-range-of-motion.webp",
+      "alt": "A physical therapist in a Navy uniform and face mask holds the raised arm of a patient lying on a treatment table.",
+      "caption": "A physical therapist moves a patient’s arm through its range of motion and loosens the muscles around the joint.",
+      "credit": {
+       "text": "U.S. Navy photo by Deidre Smith, Naval Hospital Jacksonville.",
+       "sourceUrl": "https://www.dvidshub.net/image/6884959/navy-hospital-jacksonville-physical-therapy-clinic",
+       "sourceLabel": "From DVIDS",
+       "licenseLabel": "public domain"
+      }
+     },
+     {
+      "src": "/media/human-body/m7/pt-knee-exam.webp",
+      "alt": "A physical therapist bends the knee of a patient lying on an exam table, in a room with muscle and joint posters on the wall.",
+      "caption": "Dr. Teddy Ortiz, a physical therapist, checks how a patient’s knee and hip bend.",
+      "credit": {
+       "text": "U.S. Army photo by Jason W. Edwards, Brooke Army Medical Center.",
+       "sourceUrl": "https://www.dvidshub.net/image/7813350/service-members-training-physical-therapy-clinic",
+       "sourceLabel": "From DVIDS",
+       "licenseLabel": "public domain"
+      }
+     }
+    ]
    },
    {
     "type": "phase",
@@ -472,6 +660,10 @@
       "url": "https://research.birmingham.ac.uk/en/publications/health-impacts-of-pedestrian-head-loading-a-review-of-the-evidenc/"
      },
      {
+      "label": "Pitt Rivers Museum, Luo Visual History (water jars carried on a tach)",
+      "url": "https://luo.prm.ox.ac.uk/photo/1998.189.11.2/index.html"
+     },
+     {
       "label": "Cleveland Clinic, Muscles: types, structure and function",
       "url": "https://my.clevelandclinic.org/health/body/muscles"
      },
@@ -510,6 +702,14 @@
      {
       "label": "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook: Physical Therapists",
       "url": "https://www.bls.gov/ooh/healthcare/physical-therapists.htm"
+     },
+     {
+      "label": "Brooks, S. N. & Goudsouzian, A., Remembering Wilma Rudolph, the “Queen of the Olympics.” Black Perspectives (AAIHS)",
+      "url": "https://www.aaihs.org/remembering-wilma-rudolph-the-queen-of-the-olympics/"
+     },
+     {
+      "label": "HealthyChildren.org (American Academy of Pediatrics), Backpack safety",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Backpack-Safety.aspx"
      }
     ]
    }
