@@ -81,10 +81,10 @@ export default function Hub() {
     <div className="mx-auto max-w-6xl px-4 pb-20 pt-10 md:px-6">
       <CampusSky />
       <div className="relative text-center">
-        <h1 className="font-impact text-2xl uppercase tracking-wide text-[var(--color-paper)] md:text-3xl">
-          SoveU Campus
-        </h1>
-        <p className="mt-2 text-sm text-[var(--color-titanium)]">Select a Destination</p>
+        {/* Visible heading removed 2026-12-05 at Hero's request; kept for
+            screen readers so the page still has a title. */}
+        <h1 className="sr-only">SoveU Campus</h1>
+        <p className="text-sm text-[var(--color-titanium)]">Select a Destination</p>
       </div>
       <div className="relative mt-4 md:mt-2">
         <CampusMap tiles={TILES} />

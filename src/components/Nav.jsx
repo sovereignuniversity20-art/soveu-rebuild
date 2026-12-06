@@ -151,16 +151,19 @@ export default function Nav() {
           </>
         )}
 
-        {/* Classroom added 2026-11-27 alongside the real Classroom Doors
-            port -- doors themselves are publicly browsable (see RLS), so
-            this link shows regardless of sign-in state. */}
-        <Link
-          to="/classroom"
-          onClick={() => setOpen(false)}
-          className="rounded-sm px-2 py-2 text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]"
-        >
-          Classrooms
-        </Link>
+        {/* Classrooms: visitors only since 2026-12-05 (Hero: take it out of
+            the menu for subscribers "to see how it feels having to navigate
+            thru the campus page only"). Signed in, the campus map is the way
+            in. The doors stay publicly browsable (see RLS). */}
+        {!loading && !user && (
+          <Link
+            to="/classroom"
+            onClick={() => setOpen(false)}
+            className="rounded-sm px-2 py-2 text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]"
+          >
+            Classrooms
+          </Link>
+        )}
 
         {/* Library, Bookstore, Arcade for visitors (2026-12-02, Hero: "add
             the arcade, bookstore and library to the logged out hamburger
