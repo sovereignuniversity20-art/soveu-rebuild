@@ -1,0 +1,518 @@
+{
+ "_status": "DRAFT (2026-12-06). Copy awaiting Hero's approval. Not in Supabase.",
+ "classSlug": "living-systems-of-the-human-body",
+ "moduleOrder": 7,
+ "title": "The Muscular System: Power in Motion",
+ "whiteboard": {
+  "v": 1,
+  "title": "Power in motion",
+  "lines": [
+   "- Muscles **pull**, never push",
+   "- They work in **pairs**: biceps and triceps",
+   "- Three kinds: skeletal, smooth, cardiac",
+   "",
+   "Think like a **physical therapist**"
+  ],
+  "textWidth": 64
+ },
+ "coverArt": "/media/module-icons/human-body/m7.webp",
+ "body": {
+  "blocks": [
+   {
+    "type": "meta",
+    "identity": "Today you think like a **physical therapist**: a movement expert who helps people build strength, move well, and recover after an injury or illness.",
+    "minutes": "About 50 minutes. Explorer adds 20.",
+    "realWorld": "How do our muscles carry heavy loads, and how heavy is too heavy for your own backpack?",
+    "softSkills": [
+     "Problem solving",
+     "Collaboration"
+    ],
+    "career": "Physical therapist, featuring DeLois Jackson Wilkinson"
+   },
+   {
+    "type": "video",
+    "src": "/media/human-body/systems/muscular.mp4",
+    "poster": "/media/human-body/systems/muscular.jpg",
+    "alt": "A glowing figure in motion, its muscles lit in warm red and gold against a dark background.",
+    "caption": "Every step, jump, and smile happens because muscles pull."
+   },
+   {
+    "type": "callout",
+    "variant": "ritual",
+    "title": "Opening breath",
+    "text": "Sit tall. Breathe in slowly for a count of four and lift your shoulders up toward your ears. Hold them there. Feel those muscles squeeze.\n\nNow breathe out for a count of four and let your shoulders drop. Feel them let go. Do it three times. You just felt your muscles **contract** and **relax**."
+   },
+   {
+    "type": "phase",
+    "phase": "engage",
+    "title": "A load that seems to float",
+    "minutes": "5 to 10 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "In many places in Africa, women carry water, food, and firewood on their heads. They walk for miles with straight backs and steady steps.\n\nIn the 1970s, a team of scientists working in Kenya noticed something surprising. Women of the **Luo** community carried loads on their heads that weighed as much as **70 percent** of their own body weight. **Kikuyu** women carried loads just as large using a strap across the forehead.\n\nSo the scientists measured how much energy the women used. When most people carry something heavy, they burn more energy for every extra pound. But the Luo and Kikuyu women could carry up to **one fifth of their own weight** using almost no extra energy at all."
+   },
+   {
+    "type": "reflection",
+    "promptId": "hb-m7-hypothesis",
+    "prompt": "Make your best guess. How could someone carry a heavy load without their muscles using more energy?",
+    "hint": "Think about balance, practice, and how you walk. Write your **hypothesis**. You will test it today.",
+    "placeholder": "I think..."
+   },
+   {
+    "type": "phase",
+    "phase": "explore",
+    "title": "Muscles that pull",
+    "minutes": "15 to 20 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "You have **more than 600 muscles**. Every one of them works the same simple way: it gets shorter and pulls. Muscles can pull, but they can’t push. So how does your arm straighten again?\n\nFind out in the lab below. Hold the fist and pull the arm up and down. Watch the red **biceps** and the purple **triceps**."
+   },
+   {
+    "type": "musclelab",
+    "title": "Muscle Motion Lab",
+    "alt": "A see-through drawing of an arm with brown skin. Inside are the upper arm bone and the two forearm bones, the red biceps muscle on the front of the upper arm, and the purple triceps muscle on the back. White tendons join each muscle to the bones. A partner’s hand holds the fist.",
+    "labels": {
+     "tab_move": "Move the arm",
+     "tab_stretch": "Stretch",
+     "tab_signal": "Brain to muscle",
+     "biceps": "Biceps",
+     "triceps": "Triceps",
+     "tendon": "Tendon",
+     "elbow": "Elbow joint",
+     "straight": "Straight",
+     "bent": "Bent",
+     "elbowAngle": "Bend the elbow",
+     "relaxed": "Relaxed",
+     "tight": "Tight",
+     "stretched": "Gently stretched",
+     "stretchSlider": "Stretch the biceps",
+     "next": "Next question",
+     "promptsDone": "Nice work! You can tell which muscle is pulling."
+    },
+    "move": {
+     "start": "Hold the fist with the partner’s hand and drag it up and down. Or use the slider.",
+     "bending": "**The biceps is contracting.** It gets shorter and thicker and pulls the forearm up. The triceps relaxes and stretches.",
+     "straightening": "**Now the triceps is contracting.** It pulls the forearm back down. The biceps relaxes and gets longer."
+    },
+    "prompts": [
+     {
+      "q": "When the arm bends, which muscle is getting shorter?",
+      "options": [
+       "Biceps",
+       "Triceps"
+      ],
+      "answer": 0,
+      "right": "Yes! The biceps shortens to bend the arm.",
+      "wrong": "Look again. Which muscle gets thicker as the arm bends?"
+     },
+     {
+      "q": "When the arm bends, which muscle is relaxing?",
+      "options": [
+       "Biceps",
+       "Triceps"
+      ],
+      "answer": 1,
+      "right": "Right! The triceps relaxes and stretches.",
+      "wrong": "Not quite. The working muscle shortens. The other one relaxes."
+     },
+     {
+      "q": "What pulls on the bone?",
+      "options": [
+       "The skin",
+       "The tendon",
+       "The elbow"
+      ],
+      "answer": 1,
+      "right": "Yes! Tendons connect muscles to bones and carry the pull.",
+      "wrong": "Try again. Look for the white cords at each end of the muscle."
+     }
+    ],
+    "stretch": {
+     "alt": "The same arm, slowly straightening as the slider moves. Gold tension lines appear beside the red biceps as it stretches.",
+     "relaxed": "**Relaxed:** the arm hangs easy and the muscles are at rest.",
+     "tight": "**Tight:** as the arm straightens, the biceps gets longer. You can feel it start to pull.",
+     "stretched": "**Gently stretched:** the biceps is long and its fibers spread out. Stretching like this helps muscles stay flexible and healthy.",
+     "safety": "Stretch slowly and hold still. Never bounce, and stop if a stretch hurts."
+    },
+    "signal": {
+     "button": "Move the arm",
+     "alt": "Five steps in a row: brain, nerves, muscle, bone, movement.",
+     "nodes": [
+      "Brain",
+      "Nerves",
+      "Muscle",
+      "Bone",
+      "Movement"
+     ],
+     "intro": "Your muscles don’t move on their own. Press the button to send a message.",
+     "steps": [
+      "**Brain:** you decide to bend your arm. Your brain sends a message.",
+      "**Nerves:** the message races down your spinal cord and along a nerve to your arm.",
+      "**Muscle:** the biceps gets the message and contracts.",
+      "**Bone:** the biceps pulls on its tendon, and the tendon pulls the forearm bone.",
+      "**Movement:** your arm bends! It all happens in a fraction of a second."
+     ]
+    }
+   },
+   {
+    "type": "heading",
+    "text": "Hands on: the movement lab"
+   },
+   {
+    "type": "paragraph",
+    "text": "Your muscles need oxygen to keep working, so your heart and lungs speed up when you move. Measure it."
+   },
+   {
+    "type": "list",
+    "ordered": true,
+    "items": [
+     "Sit still for one minute. Then find your pulse on your wrist or the side of your neck. Count the beats for 15 seconds, and multiply by 4. That is your **heart rate** in beats per minute.",
+     "Count your breaths for 15 seconds, and multiply by 4.",
+     "Now move for one minute. Choose **jump rope or double dutch**, **stepping**, or the **ginga**, the rocking step of capoeira.",
+     "Right away, measure your heart rate and breathing again.",
+     "Rest for two minutes and measure once more. Make a table of all three times."
+    ]
+   },
+   {
+    "type": "paragraph",
+    "text": "These movements come from our communities. **Double dutch** grew up on the sidewalks of New York. In 1973, two New York City police detectives, **David A. Walker** and **Ulysses Williams**, turned it into a team sport, and nearly 600 young people jumped in the first tournament the next year. **Capoeira** is an Afro-Brazilian art that is a fight and a dance at the same time. Players form a circle, called a roda, while others sing, clap, and play music. In 2014, UNESCO recognized the capoeira circle as part of the cultural heritage of all humanity."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Move safely",
+    "text": "Clear a safe space, wear shoes that grip, and drink water. Stop and tell an adult if you feel dizzy or have pain."
+   },
+   {
+    "type": "callout",
+    "variant": "deeper",
+    "layer": "explorer",
+    "title": "Go deeper: inside a muscle fiber",
+    "text": "A muscle is made of bundles of long cells called **muscle fibers**. Inside each fiber are even thinner threads made of two proteins, **actin** and **myosin**. When a message arrives from a nerve, the myosin threads grab the actin threads and pull them closer, like hands pulling a rope. Millions of tiny pulls add up to one strong pull.\n\nSome fibers contract fast and tire quickly, good for sprinting and jumping. Others contract more slowly and keep going for a long time, good for walking and holding you upright. Which kind did you use most in the movement lab?"
+   },
+   {
+    "type": "phase",
+    "phase": "explain",
+    "title": "Pull, pair, power",
+    "minutes": "10 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "Your body has **three kinds of muscle**.\n\n**Skeletal muscles** attach to your bones with strong cords called **tendons**. They move when you decide to move: walking, writing, jumping, smiling.\n\n**Smooth muscles** line organs like your stomach, intestines, and blood vessels. They work automatically. They push food along and help control blood flow.\n\n**Cardiac muscle** is found only in your heart. It is built to keep working your whole life without resting."
+   },
+   {
+    "type": "paragraph",
+    "text": "Muscles can only pull, so skeletal muscles work in **pairs** on opposite sides of a joint. To bend your elbow, the biceps contracts while the triceps relaxes. To straighten it, the triceps contracts while the biceps relaxes. Your bones act like levers, and your joints are the hinges.\n\nMuscles get stronger when you use them. Exercise, good food, water, and sleep help them grow and repair."
+   },
+   {
+    "type": "reveal",
+    "buttonLabel": "Show how the mystery was solved",
+    "prompt": "Look back at your hypothesis first. Then see what scientists found.",
+    "title": "Solving the mystery",
+    "text": "When you walk, your body swings like a **pendulum**. With each step, your body rises up over your foot, then falls forward into the next step. As you rise, you slow down a little. As you fall forward, you speed up. Energy swaps back and forth between the two, so your muscles don’t have to supply all of it.\n\nIn 1995, some of the same scientists measured the women’s steps on a force plate, a special floor that measures every push of the feet. They found that the Luo and Kikuyu women swapped this energy back and forth **better** when they carried a load. That meant their muscles had to do less extra work. People who had not practiced head-loading did not do this.\n\nThe scientists suggested that skill and training explain it. Many of the women had carried loads since childhood. Their bodies had learned an energy-saving way to walk."
+   },
+   {
+    "type": "callout",
+    "variant": "think",
+    "title": "When scientists disagree",
+    "text": "Good science gets tested again. In 2010, a different team studied **Xhosa** women in South Africa who also carry loads on their heads. They found no energy “free ride”: carrying on the head and carrying in a backpack cost about the same energy.\n\nBoth studies were careful. So what could explain the difference? Think about who was studied, how much practice they had, and how each team measured. What study would you design to find out?"
+   },
+   {
+    "type": "vocab",
+    "terms": [
+     {
+      "term": "Muscular system",
+      "meaning": "All the muscles in your body, working together to move you and keep you alive."
+     },
+     {
+      "term": "Skeletal muscle",
+      "meaning": "Muscle attached to bones that moves when you decide to move."
+     },
+     {
+      "term": "Smooth muscle",
+      "meaning": "Muscle in the walls of organs and blood vessels. It works automatically."
+     },
+     {
+      "term": "Cardiac muscle",
+      "meaning": "The muscle of the heart."
+     },
+     {
+      "term": "Contract",
+      "meaning": "To get shorter and pull."
+     },
+     {
+      "term": "Relax",
+      "meaning": "To stop pulling and let go."
+     },
+     {
+      "term": "Tendon",
+      "meaning": "A strong cord that connects a muscle to a bone."
+     },
+     {
+      "term": "Muscle pair",
+      "meaning": "Two muscles that pull in opposite directions, like the biceps and triceps."
+     },
+     {
+      "term": "Joint",
+      "meaning": "A place where two bones meet and move, like your elbow or knee."
+     },
+     {
+      "term": "Heart rate",
+      "meaning": "How many times your heart beats in one minute."
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "text": "Muscles move, but systems power them"
+   },
+   {
+    "type": "list",
+    "items": [
+     "**Nervous system:** your brain and nerves tell each muscle when to contract.",
+     "**Skeletal system:** muscles pull on bones to move you. Bones give muscles something to pull against.",
+     "**Circulatory system:** your blood brings oxygen and fuel to working muscles and carries waste away.",
+     "**Respiratory system:** your lungs bring in the oxygen your muscles need for energy.",
+     "**Digestive system:** food gives your muscles fuel and the building blocks to grow.",
+     "**Integumentary system:** sweat cools you down when your muscles make heat."
+    ]
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Sankofa: add to your System Web",
+    "text": "Your System Web has a new circle: **Muscles**. Connect the Muscles to the Brain, the Heart, and the Lungs. On each line, write what passes between them: a message, blood, or oxygen."
+   },
+   {
+    "type": "systemweb",
+    "promptId": "system-web",
+    "nodes": [
+     "brain",
+     "spinal-cord",
+     "heart",
+     "lungs",
+     "stomach",
+     "skin",
+     "muscles"
+    ]
+   },
+   {
+    "type": "phase",
+    "phase": "express",
+    "title": "Show what you know",
+    "minutes": "15 min"
+   },
+   {
+    "type": "choices",
+    "title": "Choose one way to show how muscles move you.",
+    "options": [
+     {
+      "title": "Build an arm",
+      "text": "Make a model arm from cardboard, a paper fastener for the elbow, and two pieces of string for the biceps and triceps. Pull each string to bend and straighten the arm."
+     },
+     {
+      "title": "Movement science comic",
+      "text": "Draw a comic of a double dutch jumper or a capoeira player. Label the muscles working, and show the heart and lungs helping."
+     },
+     {
+      "title": "Three kinds of muscle",
+      "text": "Make a sketchnote with one panel each for skeletal, smooth, and cardiac muscle. Show where each one is and what it does."
+     },
+     {
+      "title": "Griot teach-back",
+      "text": "Tell someone at home the story of Wilma Rudolph and the physical therapist who helped her walk. Then ask them who helped them grow strong."
+     },
+     {
+      "title": "My movement routine",
+      "text": "Design a 5-minute warm-up for your family with at least three moves. For each move, name the muscles it uses."
+     }
+    ]
+   },
+   {
+    "type": "phase",
+    "phase": "empower",
+    "title": "How heavy is too heavy?",
+    "minutes": "10 to 15 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "The women in Kenya carried their loads right on top of their bodies, close to their center. Loads that hang far from your center make your muscles work harder to keep you balanced.\n\nWhat about your backpack? Many doctors and physical therapists suggest a backpack weigh no more than **10 to 15 percent** of your body weight. Experts say there is no single rule for everyone, but a pack that makes you lean forward is too heavy."
+   },
+   {
+    "type": "list",
+    "ordered": true,
+    "items": [
+     "With an adult, weigh yourself, then weigh yourself holding your packed backpack. Subtract to find the backpack’s weight.",
+     "Divide the backpack’s weight by your weight, then multiply by 100. That is the percent.",
+     "If it is over 15 percent, take out what you don’t need. Put the heaviest things closest to your back, and wear both straps."
+    ]
+   },
+   {
+    "type": "reflection",
+    "promptId": "hb-m7-backpack",
+    "prompt": "**My backpack check.** What percent of your body weight was your backpack? What did you change, and why does it help your muscles?",
+    "hint": "Show your math. Use what you learned about loads close to your center.",
+    "placeholder": "My backpack was..."
+   },
+   {
+    "type": "callout",
+    "variant": "deeper",
+    "layer": "explorer",
+    "title": "Go deeper: skill, and a cost",
+    "text": "Head-loading is a real skill, but it is also hard work. Across Africa, women and children carry water and firewood on their heads most often where there are no water pipes, no electricity, and no affordable transportation. Researchers who reviewed the science in 2013 said heavy head-loading may harm health over time, but that there is still too little research to know for sure.\n\nWho do you think should be responsible for making sure families can get clean water close to home? What would change for the women and children who carry it now?"
+   },
+   {
+    "type": "career",
+    "role": "Physical therapist",
+    "text": "A **physical therapist** helps people move better, build strength, and recover after an injury, an illness, or an operation. They plan exercises and stretches, and they coach patients through them.\n\n**DeLois Jackson Wilkinson** (1924 to 2005) was a pioneering physical therapist. In Nashville, Tennessee, Meharry Medical College, one of the first Black medical schools in the country, hired her to set up its physical therapy department. It was the first time Black families in the area could get physical therapy care.\n\nOne of her young patients was **Wilma Rudolph**. As a small child, Wilma had polio, which left her leg weak. Her parents brought her 50 miles to Meharry, where Wilkinson treated her, and her family helped care for her leg at home. Wilma grew up to become a world-famous sprinter. At the 1960 Olympics, she won three gold medals.\n\nPhysical therapists earn a Doctor of Physical Therapy degree and a state license. In May 2025, half of them earned more than $102,760 a year, and their jobs are expected to grow 12 percent from 2025 to 2035, much faster than average."
+   },
+   {
+    "type": "phase",
+    "phase": "check",
+    "title": "Check your thinking"
+   },
+   {
+    "type": "quiz",
+    "title": "Quick check",
+    "promptId": "hb-m7-quick-check",
+    "questions": [
+     {
+      "q": "How do muscles move bones?",
+      "options": [
+       "They push the bones",
+       "They pull the bones",
+       "They spin the bones",
+       "They bend the bones"
+      ],
+      "answer": 1,
+      "explain": "Muscles can only pull. They work in pairs to move bones both ways."
+     },
+     {
+      "q": "When you bend your elbow, which muscle contracts?",
+      "options": [
+       "Triceps",
+       "Biceps",
+       "Heart",
+       "Tendon"
+      ],
+      "answer": 1,
+      "explain": "The biceps contracts and the triceps relaxes."
+     },
+     {
+      "q": "What connects a muscle to a bone?",
+      "options": [
+       "A tendon",
+       "A nerve",
+       "A vein",
+       "Skin"
+      ],
+      "answer": 0,
+      "explain": "Tendons are strong cords that carry a muscle’s pull to the bone."
+     },
+     {
+      "q": "Which kind of muscle works automatically to push food through your intestines?",
+      "options": [
+       "Skeletal",
+       "Smooth",
+       "Cardiac",
+       "Biceps"
+      ],
+      "answer": 1,
+      "explain": "Smooth muscle lines organs like your stomach and intestines."
+     },
+     {
+      "q": "Two studies of women carrying loads on their heads found different results. What is the best next step?",
+      "layer": "explorer",
+      "options": [
+       "Ignore the newer study",
+       "Decide the first study was wrong",
+       "Design more studies to explain the difference",
+       "Stop studying it"
+      ],
+      "answer": 2,
+      "explain": "When careful studies disagree, scientists test again to find out why."
+     }
+    ]
+   },
+   {
+    "type": "reflection",
+    "promptId": "hb-m7-exit",
+    "prompt": "**Exit ticket.** A friend says, “Your triceps pushes your arm straight.” Are they right? Explain what really happens, using the words contract and relax.",
+    "placeholder": "My friend is..."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Remember this",
+    "text": "Your muscles are your body’s movers. They pull in pairs, they are powered by your heart, lungs, and food, and they are guided by your brain."
+   },
+   {
+    "type": "sources",
+    "items": [
+     {
+      "label": "Maloiy, G. M. O., Heglund, N. C., Prager, L. M., Cavagna, G. A. & Taylor, C. R. (1986). Energetic cost of carrying loads: have African women discovered an economic way? Nature 319",
+      "url": "https://link.springer.com/article/10.1038/319668a0"
+     },
+     {
+      "label": "Heglund, N. C., Willems, P. A., Penta, M. & Cavagna, G. A. (1995). Energy-saving gait mechanics with head-supported loads. Nature 375",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7723841/"
+     },
+     {
+      "label": "Zimmer, C. (1995). No Skycaps Needed. Discover",
+      "url": "https://www.discovermagazine.com/no-skycaps-needed-11786"
+     },
+     {
+      "label": "Lloyd, R., Parr, B., Davies, S. & Cooke, C. (2010). No ‘free ride’ for African women: a comparison of head-loading versus back-loading among Xhosa women. South African Journal of Science 106",
+      "url": "https://journals.sajs.aosis.co.za/index.php/sajs/article/view/153"
+     },
+     {
+      "label": "Porter, G. et al. (2013). Health impacts of pedestrian head-loading: a review of the evidence with particular reference to women and children in sub-Saharan Africa. Social Science & Medicine 88",
+      "url": "https://research.birmingham.ac.uk/en/publications/health-impacts-of-pedestrian-head-loading-a-review-of-the-evidenc/"
+     },
+     {
+      "label": "Cleveland Clinic, Muscles: types, structure and function",
+      "url": "https://my.clevelandclinic.org/health/body/muscles"
+     },
+     {
+      "label": "Merck Manual Consumer Version, Muscles",
+      "url": "https://www.merckmanuals.com/home/bone-joint-and-muscle-disorders/biology-of-the-musculoskeletal-system/muscles"
+     },
+     {
+      "label": "UNESCO, Capoeira circle (Representative List of the Intangible Cultural Heritage of Humanity, 2014)",
+      "url": "https://ich.unesco.org/en/RL/capoeira-in-brazil-00892"
+     },
+     {
+      "label": "NPR (2022), How the Fantastic Four took Double Dutch to new heights",
+      "url": "https://www.npr.org/2022/12/04/1140504217/double-dutch-fantastic-four-holiday-classic"
+     },
+     {
+      "label": "National Double Dutch League, The history of Double Dutch",
+      "url": "https://nationaldoubledutchleague.com/history/"
+     },
+     {
+      "label": "Cleveland Clinic Health Essentials, Tips for a lighter, safer school backpack",
+      "url": "https://health.clevelandclinic.org/7-tips-to-a-lighter-safer-school-backpack/"
+     },
+     {
+      "label": "PBS NewsHour, How heavy school backpacks can strain kids’ bodies",
+      "url": "https://pbs.org/newshour/health/how-heavy-school-backpacks-can-strain-kids-bodies"
+     },
+     {
+      "label": "Northwestern University Galter Library, Black History Month: DeLois Jackson Wilkinson, BS, PT",
+      "url": "https://galter.northwestern.edu/News/black-history-month-delois-wilkinson"
+     },
+     {
+      "label": "Encyclopedia.com, Rudolph, Wilma (1940 to 1994)",
+      "url": "https://encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/rudolph-wilma-1940-1994"
+     },
+     {
+      "label": "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook: Physical Therapists",
+      "url": "https://www.bls.gov/ooh/healthcare/physical-therapists.htm"
+     }
+    ]
+   }
+  ]
+ }
+}

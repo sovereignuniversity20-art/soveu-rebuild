@@ -28,6 +28,8 @@ export const ORGANS = {
   lungs: { label: 'Lungs', system: 'Respiratory', color: '#6cc3e6', image: `${MEDIA}/lungs.jpg` },
   stomach: { label: 'Stomach', system: 'Digestive', color: '#4fb47c', image: `${MEDIA}/stomach.jpg` },
   skin: { label: 'Skin', system: 'Integumentary', color: '#d6a44f', image: `${MEDIA}/skin.jpg` },
+  // Module 7 (2026-12-06): Hero's muscular clip
+  muscles: { label: 'Muscles', system: 'Muscular', color: '#e0803a', image: `${MEDIA}/muscular.jpg` },
 }
 const ORDER = Object.keys(ORGANS)
 const pairKey = (a, b) => [a, b].sort().join('+')
