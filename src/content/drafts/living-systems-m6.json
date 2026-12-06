@@ -1,5 +1,5 @@
 {
- "_status": "LIVE (module cbb6703e-f7ed-4ce3-905a-6d4d8a78cf13, content 6fc41315-580d-4c2b-b19f-0f31f4587016, published=true on 2026-12-06 at Hero's go-ahead). Body md5 f056c3a4b18dff2c8d6d2fc696fc8256.",
+ "_status": "LIVE (module cbb6703e-f7ed-4ce3-905a-6d4d8a78cf13, content 6fc41315-580d-4c2b-b19f-0f31f4587016, published=true on 2026-12-06 at Hero's go-ahead). Body md5 f056c3a4b18dff2c8d6d2fc696fc8256. | EDITS PENDING (2026-12-06): mystery line (approved), 5 new images (captions awaiting approval).",
  "classSlug": "living-systems-of-the-human-body",
  "moduleOrder": 6,
  "title": "The Integumentary System: Your Living Shield",
@@ -50,7 +50,7 @@
    },
    {
     "type": "paragraph",
-    "text": "Look at the back of your hand. Now think about the people in your family. Some may have skin a little lighter or darker than yours. Human skin comes in a beautiful range of browns, from deep to light.\n\nHere is a mystery scientists worked on for a long time: **why?** For centuries, people made up stories about skin color that were not true and used them to treat people unfairly. Today, scientists have a real answer, and it starts with the sun."
+    "text": "Look at the back of your hand. Now think about the people in your family. Some may have skin a little lighter or darker than yours. Human skin comes in a beautiful range of browns, from deep to light.\n\n**Why do we have so many skin colors?** For centuries, people made up stories about skin color that were not true and used them to treat people unfairly. Scientists have an answer, and it starts with the sun."
    },
    {
     "type": "paragraph",
@@ -259,11 +259,60 @@
     "text": "Your skin does three big jobs.\n\n**It protects.** The epidermis blocks germs, water, and much of the sun’s UV. You grow a whole new outer layer about once a month.\n\n**It controls your temperature.** When you are hot, you sweat, and the sweat cools you as it dries. Blood vessels in your dermis widen to let heat out. When you are cold, they narrow to hold heat in. Keeping your body steady like this is called **homeostasis**.\n\n**It senses.** Nerve endings in your skin feel touch, pressure, heat, cold, and pain, and send messages to your brain."
    },
    {
+    "type": "image",
+    "src": "/media/human-body/m6/skin-layers-3d.webp",
+    "width": 1200,
+    "height": 940,
+    "panel": true,
+    "alt": "A drawing of a block of skin cut open. Hairs grow up through the thin top layer, the epidermis. Below it, the thick dermis holds hair roots, an oil gland, a coiled sweat gland, red and blue blood vessels, yellow nerves, and a tiny muscle attached to a hair. At the bottom, the hypodermis is full of round fat cells.",
+    "caption": "Find the parts that do each job. The epidermis on top protects. Sweat glands and blood vessels in the dermis control your temperature. Nerves and touch sensors carry feelings to your brain.",
+    "credit": {
+     "text": "OpenStax, Anatomy and Physiology 2e.",
+     "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+     "sourceLabel": "From OpenStax",
+     "licenseLabel": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   {
     "type": "reveal",
     "buttonLabel": "Show how the mystery was solved",
     "prompt": "Look back at your hypothesis first. Then see what scientists found.",
     "title": "Solving the mystery",
     "text": "The answer is **melanin**. Everyone has melanocytes, about the same number in every skin tone. Skin color depends on how much melanin they make and what kind.\n\nMelanin is a natural sunscreen. It soaks up UV light near the surface of your skin. That matters because UV breaks down **folate**, a B vitamin your body needs to grow new cells and to grow healthy babies. Near the equator, where UV is strongest, deep brown skin full of melanin protected folate. That is why the first humans, who lived in Africa, had dark skin.\n\nBut skin also needs some UV to make **vitamin D**, which helps your bones use calcium. As some people’s ancestors moved far from the equator, where sunlight is weaker, lighter skin let in enough UV to make vitamin D.\n\nSo every skin tone is an answer to the sunlight where a family’s ancestors lived. Anthropologist **Nina Jablonski** and geographer **George Chaplin** mapped this in their research. Their map of UV light and skin color lines up closely."
+   },
+   {
+    "type": "image",
+    "src": "/media/human-body/m6/melanin-dark-light.webp",
+    "width": 1133,
+    "height": 894,
+    "panel": true,
+    "alt": "Two side-by-side drawings of the top layer of skin, labeled Dark and Light. At the bottom of each sits a melanocyte with long, branching arms. On the dark side, the melanocyte and the skin cells above it are filled with many dark brown dots of melanin. On the light side, there are fewer, paler bundles of melanin.",
+    "caption": "Melanocytes sit at the bottom of the epidermis in every skin. They reach out with long arms and hand melanin to the skin cells around them. In deep brown skin, the cells fill with more melanin, and it is darker.",
+    "credit": {
+     "text": "OpenStax, Anatomy and Physiology 2e.",
+     "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+     "sourceLabel": "From OpenStax",
+     "licenseLabel": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   {
+    "type": "image",
+    "layer": "explorer",
+    "src": "/media/human-body/m6/melanin-granules-tem.webp",
+    "width": 1200,
+    "height": 957,
+    "narrow": true,
+    "alt": "A black and white electron microscope picture of skin cells. Long gray cells are dotted with many small, dark, oval grains.",
+    "caption": "Go deeper: an electron microscope can magnify skin thousands of times. The tiny dark ovals are grains of melanin inside skin cells.",
+    "credit": {
+     "text": "Mike Kayser, Wellcome Collection.",
+     "sourceUrl": "https://wellcomecollection.org/works/mjkb2rjn",
+     "sourceLabel": "From Wellcome Collection",
+     "licenseLabel": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
    },
    {
     "type": "callout",
@@ -410,6 +459,27 @@
     "text": "Your skin is also a doorway that doctors have used to protect people. In the early 1700s, a West African man named **Onesimus** was enslaved in Boston by a minister, Cotton Mather. Onesimus explained that back in Africa, he had been **inoculated** against smallpox, a deadly disease. Doctors made a tiny cut in the skin and put in a little material from a smallpox sore. The person got a mild case and was protected afterward.\n\nIn 1721, smallpox swept through Boston. A doctor named Zabdiel Boylston used Onesimus’s method on more than 240 people. About **1 in 40** of them died. Among people who caught smallpox the usual way, about **1 in 7** died. It was one of the first inoculation campaigns in American history, and it began with African medical knowledge."
    },
    {
+    "type": "image",
+    "src": "/media/human-body/m6/inoculation-pamphlet-1721.webp",
+    "width": 600,
+    "height": 944,
+    "small": false,
+    "narrow": true,
+    "alt": "The yellowed title page of an old printed pamphlet, with a brown stain near the middle and a handwritten date, 1721, at the bottom.",
+    "caption": "Dr. Zabdiel Boylston published this pamphlet in Boston in 1721 to explain inoculation. It shared reports from doctors in the Ottoman Empire, where the practice was also known. It does not name Onesimus.",
+    "credit": {
+     "text": "Houghton Library, Harvard University.",
+     "sourceUrl": "https://sites.harvard.edu/houghton-library/2020/06/04/three-bostonians-and-the-smallpox-epidemic-of-1721",
+     "sourceLabel": "From Houghton Library",
+     "licenseLabel": "public domain"
+    },
+    "transcript": [
+     "Some Account Of what is said of Inoculating or Transplanting the Small Pox. By the Learned Dr. Emanuel Timonius, and Jacobus Pylarinus. With some Remarks thereon. To which are added, A Few Quaeries in Answer to the Scruples of many about the Lawfulness of this Method.",
+     "Published by Dr. Zabdiel Boylstone. Boston: Sold by S. Gerrish at his Shop in Corn-Hill. 1721."
+    ],
+    "transcriptLabel": "Read the title page"
+   },
+   {
     "type": "callout",
     "variant": "think",
     "title": "Who gets the credit?",
@@ -430,6 +500,33 @@
     "type": "career",
     "role": "Dermatologist",
     "text": "A **dermatologist** is a doctor who diagnoses and treats conditions of the skin, hair, and nails. Dermatologists treat rashes, acne, and burns, and they check for skin cancer.\n\n**Dr. Susan C. Taylor** founded the **Skin of Color Society** to improve care and research for people with darker skin. In 2025 she became president of the American Academy of Dermatology, the first African American dermatologist to lead it.\n\nGenerations earlier, **Dr. Theodore K. Lawless** (1892 to 1971) became one of the best-known dermatologists in the country. Patients came from across the United States to his practice in Chicago. In 1954 he won the NAACP’s Spingarn Medal for pioneering work in dermatology.\n\nBecoming a dermatologist takes four years of college, four years of medical school, a year-long internship, and three years of training in dermatology. In May 2025, half of all U.S. physicians and surgeons earned more than $275,930 a year, and their jobs are expected to grow 4 percent from 2025 to 2035."
+   },
+   {
+    "type": "gallery",
+    "items": [
+     {
+      "src": "/media/human-body/m6/dermatoscope-exam.webp",
+      "alt": "A health care worker in a face mask holds a round, lighted magnifier close to a patient’s face to look at his skin.",
+      "caption": "A physician assistant in a dermatology clinic uses a lighted magnifier, called a dermatoscope, to look closely at a patient’s skin.",
+      "credit": {
+       "text": "U.S. Navy photo by Deidre Smith, Naval Hospital Jacksonville.",
+       "licenseLabel": "public domain",
+       "sourceUrl": "https://dvidshub.net/image/6651539/naval-hospital-jacksonville-dermatology-clinic",
+       "sourceLabel": "From DVIDS"
+      }
+     },
+     {
+      "src": "/media/human-body/m6/skin-biopsy.webp",
+      "alt": "A dermatologist in navy scrubs, glasses, a mask, and gloves leans over a patient lying down and works carefully near the patient’s hairline.",
+      "caption": "A dermatologist takes a tiny sample of skin, called a biopsy, so it can be studied under a microscope.",
+      "credit": {
+       "text": "U.S. Navy photo by Deidre Smith, Naval Hospital Jacksonville.",
+       "licenseLabel": "public domain",
+       "sourceUrl": "https://dvidshub.net/image/7201094/naval-hospital-jacksonville-dermatology",
+       "sourceLabel": "From DVIDS"
+      }
+     }
+    ]
    },
    {
     "type": "callout",
