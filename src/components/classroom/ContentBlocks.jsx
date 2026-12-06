@@ -11,6 +11,7 @@ import ReflexArc from './ReflexArc'
 import AirPath from './AirPath'
 import FoodPath from './FoodPath'
 import LungModel from './LungModel'
+import SkinLab from './SkinLab'
 import SystemWeb from './SystemWeb'
 import Notepad from './Notepad'
 import { useSketchState } from '../sketch/SketchSurface'
@@ -740,6 +741,8 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <FoodPath key={key} block={block} />
           case 'lungmodel':
             return <LungModel key={key} block={block} Inline={Inline} />
+          case 'skinlab':
+            return <SkinLab key={key} block={block} Inline={Inline} />
           case 'systemweb':
             return <SystemWeb key={key} block={block} where={where} />
           case 'image':

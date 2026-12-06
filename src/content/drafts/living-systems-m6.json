@@ -1,0 +1,612 @@
+{
+ "_status": "APPROVED by Hero 2026-12-06 (\"Onesimus framing ok ... Ship it\"); publishing.",
+ "classSlug": "living-systems-of-the-human-body",
+ "moduleOrder": 6,
+ "title": "The Integumentary System: Your Living Shield",
+ "whiteboard": {
+  "v": 1,
+  "title": "Your living shield",
+  "lines": [
+   "- **Epidermis**: the shield, with melanin",
+   "- **Dermis**: feels, cools, grows hair",
+   "- **Hypodermis**: padding and warmth",
+   "",
+   "Think like a **dermatologist**"
+  ],
+  "textWidth": 64
+ },
+ "coverArt": "/media/module-icons/human-body/m6.webp",
+ "body": {
+  "blocks": [
+   {
+    "type": "meta",
+    "identity": "Today you think like a **dermatologist**: a doctor who studies and cares for skin, hair, and nails.",
+    "minutes": "About 50 minutes. Explorer adds 20.",
+    "realWorld": "Why does human skin come in so many shades, and why do doctors need to learn on every skin tone?",
+    "softSkills": [
+     "Critical thinking",
+     "Ethical reasoning"
+    ],
+    "career": "Dermatologist, featuring Dr. Susan C. Taylor and Dr. Theodore K. Lawless"
+   },
+   {
+    "type": "video",
+    "src": "/media/human-body/systems/skin.mp4",
+    "poster": "/media/human-body/systems/skin.jpg",
+    "alt": "A glowing golden outline of a human figure, its skin lit like a soft shield against a dark blue background.",
+    "caption": "Your skin covers all of you. It is your body’s largest organ."
+   },
+   {
+    "type": "callout",
+    "variant": "ritual",
+    "title": "Opening breath",
+    "text": "Sit tall. Breathe in slowly through your nose for a count of four, then out for a count of four. Do it three times.\n\nAs you breathe, notice your skin. Can you feel the air on your face? Your clothes on your arms? The floor under your feet? Your skin is sending those messages to your brain right now."
+   },
+   {
+    "type": "phase",
+    "phase": "engage",
+    "title": "The sunscreen you were born with",
+    "minutes": "5 to 10 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "Look at the back of your hand. Now think about the people in your family. Some may have skin a little lighter or darker than yours. Human skin comes in a beautiful range of browns, from deep to light.\n\nHere is a mystery scientists worked on for a long time: **why?** For centuries, people made up stories about skin color that were not true and used them to treat people unfairly. Today, scientists have a real answer, and it starts with the sun."
+   },
+   {
+    "type": "paragraph",
+    "text": "Sunlight carries invisible rays called **ultraviolet light**, or **UV**. UV is strongest near the **equator**, the middle of the Earth, where the sun shines most directly. It is weaker near the North and South Poles."
+   },
+   {
+    "type": "image",
+    "src": "/media/human-body/m6/uv-map-june-2001.webp",
+    "width": 654,
+    "height": 294,
+    "alt": "A world map in rainbow colors. A wide red and orange band stretches across the middle of the Earth, darkest red over North Africa and the Middle East. The colors fade through yellow and green to blue toward the North and South Poles.",
+    "caption": "How much UV light reached the ground around the world in June 2001, measured from space by a NASA satellite. Red shows the most UV and blue the least. The strongest UV falls in a wide band around the middle of the Earth.",
+    "credit": {
+     "text": "NASA/Goddard Space Flight Center Scientific Visualization Studio.",
+     "sourceUrl": "https://svs.gsfc.nasa.gov/2222",
+     "sourceLabel": "From NASA",
+     "licenseLabel": "public domain"
+    }
+   },
+   {
+    "type": "reflection",
+    "promptId": "hb-m6-hypothesis",
+    "prompt": "Make your best guess. People whose families lived for thousands of years near the equator, in places like West Africa, often have deep brown skin. Why do you think that is?",
+    "hint": "Write your **hypothesis**. You will test it today.",
+    "placeholder": "I think..."
+   },
+   {
+    "type": "phase",
+    "phase": "explore",
+    "title": "Inside your skin",
+    "minutes": "15 to 20 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "Your skin, hair, nails, and sweat glands make up your **integumentary system** (in-TEG-you-MEN-tuh-ree). Your skin has three layers, stacked like the layers of the Earth. Explore them in the lab below. Then slide the melanin bar and turn on the sun."
+   },
+   {
+    "type": "skinlab",
+    "title": "Skin Explorer Lab",
+    "alt": "A cut-away drawing of skin. On top is the epidermis, colored the shade of the melanin slider, with melanocytes along its bottom edge. Below it is the pink dermis, holding a hair follicle, a coiled sweat gland, red and blue blood vessels, and yellow nerve endings. At the bottom is the golden hypodermis, full of rounded fat cells.",
+    "labels": {
+     "explore": "Explore",
+     "build": "Build-a-Skin",
+     "melanin": "Melanin",
+     "melaninLess": "Less",
+     "melaninMore": "More",
+     "sun": "Turn on the sun",
+     "protection": "Protection mode",
+     "cut": "Show a cut",
+     "clean": "Wash and cover it",
+     "showLabels": "Show labels",
+     "learnMore": "Go deeper",
+     "foundationsMode": "Foundations",
+     "explorerMode": "Explorer",
+     "inside": "What’s inside:",
+     "why": "Why it matters:",
+     "deeper": "Go deeper:",
+     "tapPrompt": "Tap a layer or a part of the skin to learn what it does. Or pick one from the list.",
+     "partsList": "Parts of the skin",
+     "uv": "UV light",
+     "folate": "Folate",
+     "vitaminD": "Vitamin D"
+    },
+    "layers": {
+     "epidermis": {
+      "name": "Epidermis",
+      "does": "The **outer layer**, the part you can see and touch. It is your shield. It keeps germs and water out and keeps moisture in.",
+      "inside": "tough skin cells that are always being replaced, and **melanocytes**, the cells that make melanin.",
+      "why": "You grow a whole new outer layer about once a month.",
+      "deeper": "You shed old skin cells from the surface all day long. New cells form at the bottom of the epidermis and take about a month to rise to the top. Melanocytes pass melanin up to the cells above them, where it sits like a tiny umbrella over each cell’s center."
+     },
+     "dermis": {
+      "name": "Dermis",
+      "does": "The **middle layer**. It does most of the skin’s work: feeling, cooling, and growing hair.",
+      "inside": "nerve endings, blood vessels, sweat glands, hair follicles, and strong, stretchy fibers called collagen.",
+      "why": "This is where your skin feels touch and helps control your temperature.",
+      "deeper": "The dermis makes up most of your skin’s thickness. Collagen makes it strong, and another fiber, elastin, lets it stretch and spring back. Tiny blood vessels here also feed the epidermis above, which has no blood vessels of its own."
+     },
+     "hypodermis": {
+      "name": "Hypodermis",
+      "does": "The **bottom layer**. It stores fat that keeps you warm and cushions your muscles and bones.",
+      "inside": "fat cells, plus larger blood vessels and nerves that connect your skin to the rest of your body.",
+      "why": "It is your body’s built-in padding and blanket.",
+      "deeper": "Some scientists don’t count the hypodermis as part of the skin itself, because it is mostly fat that joins the skin to the muscles below. Fat here is also stored energy your body can use later."
+     }
+    },
+    "parts": {
+     "melanocyte": {
+      "name": "Melanocytes",
+      "home": "epidermis",
+      "does": "Cells at the bottom of the epidermis that make **melanin**, the brown pigment that gives skin its color. People of every skin tone have about the same number of melanocytes. Darker skin makes more melanin, and a darker kind."
+     },
+     "hair": {
+      "name": "Hair follicle",
+      "home": "dermis",
+      "does": "A tiny pocket in the dermis where a hair grows. A small muscle attached to it can pull the hair upright. That’s a goosebump!"
+     },
+     "sweat": {
+      "name": "Sweat gland",
+      "home": "dermis",
+      "does": "A coiled tube that makes sweat and sends it up to a pore on your skin. As sweat dries, it carries heat away and cools you down."
+     },
+     "vessel": {
+      "name": "Blood vessels",
+      "home": "dermis",
+      "does": "Tubes that carry blood. When you’re hot, they widen to let heat escape through your skin. When you’re cold, they narrow to hold heat in."
+     },
+     "nerve": {
+      "name": "Nerve endings",
+      "home": "dermis",
+      "does": "Sensors that feel touch, pressure, heat, cold, and pain. They send messages along nerves to your brain."
+     },
+     "fat": {
+      "name": "Fat cells",
+      "home": "hypodermis",
+      "does": "Cells that store fat in the hypodermis. They keep you warm, cushion you when you fall, and save energy for later."
+     }
+    },
+    "melanin": {
+     "more": "**More melanin:** most of the UV is stopped near the surface. That protects **folate**, a B vitamin in your blood that your body needs to grow new cells. UV breaks folate down. Your skin still makes **vitamin D** where sunlight is strong.",
+     "middle": "**In between:** some UV is stopped near the surface and some goes deeper. Skin like this fits places where the sunlight changes a lot with the seasons.",
+     "less": "**Less melanin:** more UV gets through. That helps skin make **vitamin D** in places with weak sunlight, far from the equator. But more UV also reaches the blood and breaks down **folate**."
+    },
+    "protection": {
+     "on": "Germs are all around us. Most of them bounce right off your epidermis. Unbroken skin is your body’s first wall of defense.",
+     "cut": "A cut opens a doorway through the shield. Germs can slip into the dermis, where blood vessels could carry them around your body.",
+     "clean": "Washing a cut with clean water and covering it helps keep germs out while new skin cells grow and close the gap. Ask an adult for help with any cut."
+    },
+    "build": {
+     "alt": "An empty outline of skin with three dashed layer spaces. Layers and parts appear in the drawing as you place them.",
+     "intro": "Build a skin! Pick a layer or a part below, then tap where it belongs in the drawing. Start with the three layers, top to bottom.",
+     "trayLabel": "Pieces to place",
+     "zonesLabel": "Places in the skin",
+     "zones": [
+      "Top layer",
+      "Middle layer",
+      "Bottom layer"
+     ],
+     "nowTap": "Now tap where the {item} belongs.",
+     "pickFirst": "First pick a piece from the list below.",
+     "slotFull": "That layer is already filled. Try another spot.",
+     "layersFirst": "Place the layers first. Then you can fill them with parts.",
+     "tryLayer": "Not quite. Think top to bottom: the shield on the outside, the busy working layer in the middle, the soft padding on the bottom.",
+     "tryPart": "Try again. Look for the layer where this part does its job. Most parts live in the middle layer.",
+     "correct": {
+      "epidermis": "Nice! The epidermis is your outer shield.",
+      "dermis": "Yes! The dermis is the busy middle layer where you feel and cool down.",
+      "hypodermis": "Right! The hypodermis is your padding and blanket.",
+      "melanocyte": "Yes! Melanocytes sit at the bottom of the epidermis and make melanin.",
+      "hair": "Nice! The hair follicle starts deep in the dermis and grows up through the skin.",
+      "sweat": "Correct! The sweat gland coils in the dermis and opens at a pore.",
+      "vessel": "Yes! Blood vessels in the dermis help you hold or release heat.",
+      "nerve": "Right! Nerve endings in the dermis feel touch, heat, and cold.",
+      "fat": "Yes! Fat cells fill the hypodermis."
+     },
+     "activate": "Activate the skin",
+     "reset": "Start over",
+     "complete": "You built a complete skin! It protects, feels, and cools. That is a whole system in one organ."
+    },
+    "activate": {
+     "touch": "**Touch:** a fingertip presses the skin. Nerve endings light up and send a message toward your brain.",
+     "heat": "**Heat:** the sun warms you. Sweat rises out of a pore and cools you as it dries.",
+     "shield": "**Shield:** germs land on the skin and bounce off the epidermis."
+    }
+   },
+   {
+    "type": "heading",
+    "text": "Hands on: the two-point touch test"
+   },
+   {
+    "type": "paragraph",
+    "text": "Some parts of your skin have many more nerve endings than others. Test it with a partner."
+   },
+   {
+    "type": "list",
+    "ordered": true,
+    "items": [
+     "Bend a paper clip into a U so its two ends are about 1 centimeter apart (a little less than half an inch).",
+     "Your partner closes their eyes. Gently touch their fingertip with **one** end or **both** ends at the same time. Ask: one point or two?",
+     "Try it 5 times on the fingertip, then 5 times on the back of the hand, the forearm, and between the shoulder blades.",
+     "Record how many times your partner got it right in each place. Then switch.",
+     "Where could your partner feel two points? Where did two points feel like one?"
+    ]
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Touch kindly",
+    "text": "Ask your partner first, and press very lightly. The paper clip ends should never be sharp. Only test skin on the hands, arms, and back."
+   },
+   {
+    "type": "callout",
+    "variant": "deeper",
+    "layer": "explorer",
+    "title": "Go deeper: your body map",
+    "text": "Your fingertips have about **100 times** more touch receptors per square centimeter than the skin on your back. Your brain gives more space to the places with more receptors. That is why you read Braille with your fingertips, not your elbows.\n\nGraph your class’s results. Which body part had the most correct answers? Does your graph match what you know about receptors?"
+   },
+   {
+    "type": "phase",
+    "phase": "explain",
+    "title": "Shield, thermostat, messenger",
+    "minutes": "10 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "Your skin does three big jobs.\n\n**It protects.** The epidermis blocks germs, water, and much of the sun’s UV. You grow a whole new outer layer about once a month.\n\n**It controls your temperature.** When you are hot, you sweat, and the sweat cools you as it dries. Blood vessels in your dermis widen to let heat out. When you are cold, they narrow to hold heat in. Keeping your body steady like this is called **homeostasis**.\n\n**It senses.** Nerve endings in your skin feel touch, pressure, heat, cold, and pain, and send messages to your brain."
+   },
+   {
+    "type": "reveal",
+    "buttonLabel": "Show how the mystery was solved",
+    "prompt": "Look back at your hypothesis first. Then see what scientists found.",
+    "title": "Solving the mystery",
+    "text": "The answer is **melanin**. Everyone has melanocytes, about the same number in every skin tone. Skin color depends on how much melanin they make and what kind.\n\nMelanin is a natural sunscreen. It soaks up UV light near the surface of your skin. That matters because UV breaks down **folate**, a B vitamin your body needs to grow new cells and to grow healthy babies. Near the equator, where UV is strongest, deep brown skin full of melanin protected folate. That is why the first humans, who lived in Africa, had dark skin.\n\nBut skin also needs some UV to make **vitamin D**, which helps your bones use calcium. As some people’s ancestors moved far from the equator, where sunlight is weaker, lighter skin let in enough UV to make vitamin D.\n\nSo every skin tone is an answer to the sunlight where a family’s ancestors lived. Anthropologist **Nina Jablonski** and geographer **George Chaplin** mapped this in their research. Their map of UV light and skin color lines up closely."
+   },
+   {
+    "type": "callout",
+    "variant": "think",
+    "title": "Myth check: does melanin mean no sunscreen?",
+    "text": "No. Melanin gives deep brown skin a lot of protection, but not complete protection. People of every skin tone can get sunburned, and people of every skin tone can get skin cancer. It is less common in darker skin, but doctors often find it later, when it is harder to treat. Sometimes it shows up in places the sun rarely touches, like the palms, the soles of the feet, or under the nails.\n\nThat is why dermatologists recommend sun protection for everyone: shade, a hat, and sunscreen. Today there are tinted sunscreens made to blend with every skin tone.\n\nWhy do you think the myth spread? Who could it hurt?"
+   },
+   {
+    "type": "vocab",
+    "terms": [
+     {
+      "term": "Integumentary system",
+      "meaning": "Your skin, hair, nails, and sweat and oil glands, working together."
+     },
+     {
+      "term": "Epidermis",
+      "meaning": "The outer layer of skin. It is your shield."
+     },
+     {
+      "term": "Dermis",
+      "meaning": "The middle layer of skin, with nerves, blood vessels, sweat glands, and hair follicles."
+     },
+     {
+      "term": "Hypodermis",
+      "meaning": "The bottom layer, mostly fat that cushions you and keeps you warm."
+     },
+     {
+      "term": "Melanin",
+      "meaning": "The brown pigment that gives skin, hair, and eyes their color. It absorbs UV light."
+     },
+     {
+      "term": "Melanocyte",
+      "meaning": "A cell at the bottom of the epidermis that makes melanin."
+     },
+     {
+      "term": "UV light",
+      "meaning": "Invisible rays in sunlight. Some UV helps your body; too much damages skin."
+     },
+     {
+      "term": "Folate",
+      "meaning": "A B vitamin your body needs to grow new cells. UV light breaks it down."
+     },
+     {
+      "term": "Vitamin D",
+      "meaning": "A vitamin your skin makes with UV light. It helps your bones use calcium."
+     },
+     {
+      "term": "Homeostasis",
+      "meaning": "Your body keeping things steady, like your temperature."
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "text": "The skin does not work alone"
+   },
+   {
+    "type": "list",
+    "items": [
+     "**Nervous system:** nerve endings in your skin send touch, heat, cold, and pain messages to your brain.",
+     "**Circulatory system:** blood vessels in your skin widen or narrow to release or hold heat.",
+     "**Skeletal system:** the vitamin D your skin makes helps your bones use calcium to stay strong.",
+     "**Muscular system:** tiny muscles pull your hairs upright when you are cold. Those are goosebumps.",
+     "**Immune system:** your skin is the first wall against germs. If germs get past it, your white blood cells fight them."
+    ]
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Sankofa: add to your System Web",
+    "text": "Your System Web is below. Today, connect the **Skin** to the Brain, the Heart, and the Lungs. On each line, write what passes between them: a message, warm blood, or the air you can feel on your skin."
+   },
+   {
+    "type": "systemweb",
+    "promptId": "system-web",
+    "nodes": [
+     "brain",
+     "spinal-cord",
+     "heart",
+     "lungs",
+     "stomach",
+     "skin"
+    ]
+   },
+   {
+    "type": "phase",
+    "phase": "express",
+    "title": "Show what you know",
+    "minutes": "15 min"
+   },
+   {
+    "type": "choices",
+    "title": "Choose one way to show how your skin protects you.",
+    "options": [
+     {
+      "title": "Skin in three layers",
+      "text": "Build a skin model from clay, paper, or fabric, with all three layers. Add at least four parts: a hair follicle, a sweat gland, nerve endings, and blood vessels. Label what each one does."
+     },
+     {
+      "title": "The sun and the skin",
+      "text": "Draw a comic that explains why skin comes in so many shades. Include the sun, UV light, melanin, folate, and vitamin D."
+     },
+     {
+      "title": "Shield, thermostat, messenger",
+      "text": "Make a sketchnote with one panel for each of the skin’s three big jobs."
+     },
+     {
+      "title": "Griot teach-back",
+      "text": "Tell someone at home the story of Onesimus and how knowledge from West Africa protected people in Boston. Then ask them what they think."
+     },
+     {
+      "title": "A page for every skin",
+      "text": "Design one page of a guide that shows a sunburn, a bruise, or a scrape on three different skin tones. Use words that work for every skin tone."
+     }
+    ]
+   },
+   {
+    "type": "phase",
+    "phase": "empower",
+    "title": "Every skin, seen",
+    "minutes": "10 to 15 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "Doctors learn what illness looks like from pictures in their textbooks. In 2018, two researchers, **Patricia Louie** and **Rima Wilkes**, looked at more than 4,000 pictures in four major medical textbooks. Only about **4 or 5 of every 100** showed dark skin.\n\nWhy does that matter? A rash, a bruise, or a sign of skin cancer can look different on deep brown skin than on light skin. A doctor who has only seen light skin might miss it."
+   },
+   {
+    "type": "paragraph",
+    "text": "In 2020, **Malone Mukwende**, a medical student born in Zimbabwe and studying in London, noticed this gap in his own classes. With two of his teachers, he made **Mind the Gap**, a free handbook that shows how signs of illness can look on Black and brown skin. It also points out that words like “redness” don’t describe every skin tone. Within a year, people had downloaded it almost 250,000 times in more than 100 countries."
+   },
+   {
+    "type": "reflection",
+    "promptId": "hb-m6-every-skin",
+    "prompt": "**If doctors only learn on one skin tone, who gets missed?** Choose one sign the skin can show, like a bruise, a sunburn, or a rash. Describe how it might look on deep brown skin, using words that work for every skin tone.",
+    "hint": "Instead of only “red,” try words like darker, purple, warm to the touch, or swollen.",
+    "placeholder": "On deep brown skin, a ... might look..."
+   },
+   {
+    "type": "heading",
+    "text": "Knowledge that crossed the ocean"
+   },
+   {
+    "type": "paragraph",
+    "text": "Your skin is also a doorway that doctors have used to protect people. In the early 1700s, a West African man named **Onesimus** was enslaved in Boston by a minister, Cotton Mather. Onesimus explained that back in Africa, he had been **inoculated** against smallpox, a deadly disease. Doctors made a tiny cut in the skin and put in a little material from a smallpox sore. The person got a mild case and was protected afterward.\n\nIn 1721, smallpox swept through Boston. A doctor named Zabdiel Boylston used Onesimus’s method on more than 240 people. About **1 in 40** of them died. Among people who caught smallpox the usual way, about **1 in 7** died. It was one of the first inoculation campaigns in American history, and it began with African medical knowledge."
+   },
+   {
+    "type": "callout",
+    "variant": "think",
+    "title": "Who gets the credit?",
+    "text": "For a long time, history books told this story as Mather’s and Boylston’s. Onesimus was often left out, even though the knowledge was his and his people’s. Boylston also learned from other enslaved Africans in Boston who described the same practice.\n\nWhy do you think Onesimus was left out? How can we tell the story more truthfully today?"
+   },
+   {
+    "type": "paragraph",
+    "text": "**Become a skin historian.** With an adult, ask an elder in your family how they cared for their skin and hair growing up. Many families used **shea butter**, made from the nuts of the shea tree, which grows across the dry grasslands of Africa from Senegal to Uganda. For centuries, women there have made it by hand, and it is still called “women’s gold.” Ask your elder where their care routine came from."
+   },
+   {
+    "type": "reflection",
+    "promptId": "hb-m6-skin-history",
+    "prompt": "**Skin care, then and now.** What did your elder tell you? Write one thing they did to care for their skin, and one question you would want to investigate about it.",
+    "hint": "Elders are primary sources. Write down what they remember in their own words.",
+    "placeholder": "My elder told me..."
+   },
+   {
+    "type": "career",
+    "role": "Dermatologist",
+    "text": "A **dermatologist** is a doctor who diagnoses and treats conditions of the skin, hair, and nails. Dermatologists treat rashes, acne, and burns, and they check for skin cancer.\n\n**Dr. Susan C. Taylor** founded the **Skin of Color Society** to improve care and research for people with darker skin. In 2025 she became president of the American Academy of Dermatology, the first African American dermatologist to lead it.\n\nGenerations earlier, **Dr. Theodore K. Lawless** (1892 to 1971) became one of the best-known dermatologists in the country. Patients came from across the United States to his practice in Chicago. In 1954 he won the NAACP’s Spingarn Medal for pioneering work in dermatology.\n\nBecoming a dermatologist takes four years of college, four years of medical school, a year-long internship, and three years of training in dermatology. In May 2025, half of all U.S. physicians and surgeons earned more than $275,930 a year, and their jobs are expected to grow 4 percent from 2025 to 2035."
+   },
+   {
+    "type": "callout",
+    "variant": "deeper",
+    "layer": "explorer",
+    "title": "Go deeper: one sun, many skins",
+    "text": "Skin color changes slowly over many generations, but skin can also tan in a few days. A tan is the skin making extra melanin after UV damage, so a tan is a sign of injury, not health.\n\nJablonski and Chaplin found that light skin evolved more than once, in different groups of people, through different genes. Skin color is about sunlight and ancestry, not about what is inside a person. Write one sentence you could use to explain this to someone who believes a myth about skin color."
+   },
+   {
+    "type": "phase",
+    "phase": "check",
+    "title": "Check your thinking"
+   },
+   {
+    "type": "quiz",
+    "title": "Quick check",
+    "promptId": "hb-m6-quick-check",
+    "questions": [
+     {
+      "q": "Which layer of skin is the outer shield you can see?",
+      "options": [
+       "Hypodermis",
+       "Dermis",
+       "Epidermis",
+       "Muscle"
+      ],
+      "answer": 2,
+      "explain": "The epidermis is the outer layer. It keeps germs and water out."
+     },
+     {
+      "q": "Where are most nerve endings, sweat glands, and blood vessels?",
+      "options": [
+       "Epidermis",
+       "Dermis",
+       "Hypodermis",
+       "Nails"
+      ],
+      "answer": 1,
+      "explain": "The dermis, the middle layer, does most of the skin’s work."
+     },
+     {
+      "q": "How does sweat cool you down?",
+      "options": [
+       "It makes your skin thicker",
+       "It carries heat away as it dries",
+       "It blocks the sun",
+       "It makes more melanin"
+      ],
+      "answer": 1,
+      "explain": "As sweat dries, it takes heat with it."
+     },
+     {
+      "q": "What does melanin do?",
+      "options": [
+       "It makes sweat",
+       "It absorbs UV light near the surface",
+       "It stores fat",
+       "It grows hair"
+      ],
+      "answer": 1,
+      "explain": "Melanin is a natural sunscreen. It soaks up UV light and protects folate in your blood."
+     },
+     {
+      "q": "Doctors in one study found that only about 4 or 5 of every 100 textbook pictures showed dark skin. Why is that a problem?",
+      "layer": "explorer",
+      "options": [
+       "It isn’t a problem",
+       "Doctors might miss signs of illness on darker skin",
+       "Dark skin never gets sick",
+       "Textbooks should have fewer pictures"
+      ],
+      "answer": 1,
+      "explain": "Signs of illness can look different on darker skin. Doctors need to learn on every skin tone."
+     }
+    ]
+   },
+   {
+    "type": "reflection",
+    "promptId": "hb-m6-exit",
+    "prompt": "**Exit ticket.** A friend says, “People with dark skin don’t ever need to worry about the sun.” Is that true? Use what you learned about melanin to explain your answer.",
+    "placeholder": "My friend is..."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Remember this",
+    "text": "Your skin is a living shield, a thermostat, and a messenger, all in one organ. Its color is a gift shaped by the sunlight where your ancestors lived."
+   },
+   {
+    "type": "sources",
+    "items": [
+     {
+      "label": "Jablonski, N. G. & Chaplin, G. (2010). Human skin pigmentation as an adaptation to UV radiation. PNAS 107 (Suppl 2)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3024016/"
+     },
+     {
+      "label": "Penn State News, Sepia rainbow (Jablonski and Chaplin’s skin color and UV map)",
+      "url": "https://www.psu.edu/news/research/story/sepia-rainbow"
+     },
+     {
+      "label": "Cleveland Clinic, Skin: layers, structure and function",
+      "url": "https://my.clevelandclinic.org/health/body/10978-skin"
+     },
+     {
+      "label": "University of Leeds Histology Guide, Skin pigmentation (melanocyte numbers)",
+      "url": "https://www.histology.leeds.ac.uk/skin/pigmentation.php"
+     },
+     {
+      "label": "Skin Cancer Foundation, 10 surprising things about your skin",
+      "url": "https://www.skincancer.org/blog/10-surprising-things-about-your-skin/"
+     },
+     {
+      "label": "Neuroscience for Kids (University of Washington), Two-point discrimination",
+      "url": "https://faculty.washington.edu/chudler/twopt.html"
+     },
+     {
+      "label": "Mayo Clinic News Network, Sunscreen needs for any complexion",
+      "url": "https://newsnetwork.mayoclinic.org/discussion/mayo-clinic-q-and-a-sunscreen-needs-for-any-complexion/"
+     },
+     {
+      "label": "American Academy of Dermatology, Skin Cancer Awareness Month (all skin tones)",
+      "url": "https://www.aad.org/public/public-health/awareness-campaigns/skin-cancer-awareness-month"
+     },
+     {
+      "label": "Louie, P. & Wilkes, R. (2018). Representations of race and skin tone in medical textbook imagery. Social Science & Medicine 202",
+      "url": "https://ideas.repec.org/a/eee/socmed/v202y2018icp38-42.html"
+     },
+     {
+      "label": "St George’s, University of London, Mind the Gap handbook now freely available online (2020)",
+      "url": "https://sgul.ac.uk/news/mind-the-gap-handbook-now-freely-available-online"
+     },
+     {
+      "label": "St George’s, University of London, Mind the Gap: One Year On (2021)",
+      "url": "https://sgul.ac.uk/news/mind-the-gap-one-year-on"
+     },
+     {
+      "label": "Harvard Houghton Library, Three Bostonians and the Smallpox Epidemic of 1721",
+      "url": "https://sites.harvard.edu/houghton-library/2020/06/04/three-bostonians-and-the-smallpox-epidemic-of-1721"
+     },
+     {
+      "label": "Paul Revere House, Onesimus Mather and the Origins of Inoculation in Boston",
+      "url": "https://www.paulreverehouse.org/onesimus-mather-and-the-origins-of-inoculation-in-boston/"
+     },
+     {
+      "label": "University of Toronto EPIC, Onesimus and the 1721 smallpox epidemic",
+      "url": "https://epic.utoronto.ca/?p=4094"
+     },
+     {
+      "label": "Africa Renewal (United Nations), Shea butter nourishes opportunities for African women",
+      "url": "https://africarenewal.un.org/en/magazine/shea-butter-nourishes-opportunities-african-women"
+     },
+     {
+      "label": "American Academy of Dermatology, Susan C. Taylor assumes presidency (2025)",
+      "url": "https://www.aad.org/news/susan-c-taylor-assumes-presidency"
+     },
+     {
+      "label": "Penn Medicine, Susan Taylor, MD, elected AAD president",
+      "url": "https://www.pennmedicine.org/news/susan-taylor-md-elected-aad-president"
+     },
+     {
+      "label": "Northwestern University Galter Library, Celebrating Black History: Theodore K. Lawless, MD",
+      "url": "https://galter.northwestern.edu/News/celebrating-black-history-theodore-k-lawless-md"
+     },
+     {
+      "label": "National Institutes of Health, Office of Dietary Supplements: Vitamin D fact sheet",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminD-Consumer/"
+     },
+     {
+      "label": "American Academy of Dermatology, What is a dermatologist?",
+      "url": "https://www.aad.org/what-is-a-derm"
+     },
+     {
+      "label": "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook: Physicians and Surgeons",
+      "url": "https://www.bls.gov/ooh/healthcare/physicians-and-surgeons.htm"
+     }
+    ]
+   }
+  ]
+ }
+}
