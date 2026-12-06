@@ -1,5 +1,5 @@
 {
- "_status": "LIVE (module 744fa287-9d88-4c8a-bbea-d3d4000ec33c, content b7e4c490-0602-438b-84b0-cfa111604db8, published=true on 2026-12-06, approved by Hero). 38 blocks, body md5 d884519aa0359747acbd6c8ed1783d39. | EDITS PENDING (2026-12-06): 3 drawn blocks and 6 images; wording awaiting Hero.",
+ "_status": "LIVE (module 744fa287-9d88-4c8a-bbea-d3d4000ec33c, content b7e4c490-0602-438b-84b0-cfa111604db8). Republished 2026-12-06 with 3 drawn blocks and 6 images (approved by Hero).",
  "classSlug": "living-systems-of-the-human-body",
  "moduleOrder": 7,
  "title": "The Muscular System: Power in Motion",
@@ -521,10 +521,10 @@
       "alt": "A black and white photo of Wilma Rudolph in a U.S.A. team blazer, holding a booklet and standing under an umbrella.",
       "caption": "Wilma Rudolph arrives in Amsterdam on September 15, 1960, after winning three gold medals in Rome.",
       "credit": {
-       "text": "Nationaal Archief (Dutch National Archives).",
-       "sourceUrl": "",
+       "text": "Henk Lindeboom / Anefo, Nationaal Archief (Dutch National Archives).",
+       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wilma_Rudolph_1960.jpg",
        "sourceLabel": "From Wikimedia Commons",
-       "licenseLabel": "LICENSE TO CONFIRM"
+       "licenseLabel": "license on the source page"
       }
      }
     ]
