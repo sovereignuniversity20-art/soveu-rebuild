@@ -1,30 +1,27 @@
-import { U, circle, ellipseRadii, iso, pts, spts } from './campusGeometry'
+import { U, circle, ellipseRadii, faceMatrix, faceRect, iso, pts, spts } from './campusGeometry'
 
 /**
- * The four campus buildings and the trees, drawn in code (2026-12-05).
- * Each building borrows from an African architectural tradition of
- * learning and gathering, simplified to clean shapes so it reads as a
- * drawing, not a rendering:
+ * The four campus buildings and the trees (2026-12-05). Each building is a
+ * model built from a photograph of a real African building of learning,
+ * gathering or trade, set on a stone plinth like a museum diorama:
  *
- *   Classrooms  Sudano-Sahelian adobe, after the mud-brick learning halls of
- *               Timbuktu and Djenné: buttressed walls, rows of toron beams,
- *               a tapering tower.
- *   Library     A Kemetic "house of life": a gateway of two sloped towers,
- *               a gold cornice, and a columned hall.
- *   Bookstore   Great Zimbabwe granite: coursed stone, a chevron band, and
- *               a conical tower beside it.
- *   Arcade      A domed earthen pavilion after Musgum houses, with raised
- *               chevrons and a doorway lit blue and violet.
+ *   Classrooms  a Sudano-Sahelian mud-brick building in Djenné, Mali
+ *   Library     the pylon of the Temple of Horus at Edfu, Ancient Kemet
+ *   Bookstore   the conical tower of Great Zimbabwe, beside coursed granite
+ *   Arcade      Musgum earthen shell houses from Pouss, Cameroon
  *
+ * Flat walls are laid onto the faces of each model (see faceMatrix); round
+ * buildings stand on round plinths. All photos share one moonlit grade.
  * Light falls from the upper left, so the left-facing walls are the lit
  * ones. A building that is "coming soon" keeps its doors dark.
+ * Photo credits and licences: docs/campus-photo-credits.md.
  */
 export const PAL = {
   // Moonlit, model-like materials (2026-12-05, Hero: "more serious ...
   // more realistic"): quieter colors, so the texture and shadows do the work.
-  adobe: { top: '#b38b66', lit: '#9b7150', shade: '#5c412d', line: '#3f2c1d' },
-  stone: { top: '#cbbf9f', lit: '#b2a481', shade: '#786c56', line: '#5a4f3d' },
-  granite: { top: '#a39a88', lit: '#878070', shade: '#565041', line: '#3e3a2f' },
+  adobe: { top: '#6e523d', lit: '#9b7150', shade: '#5c412d', line: '#3f2c1d' },
+  stone: { top: '#7c725e', lit: '#b2a481', shade: '#786c56', line: '#5a4f3d' },
+  granite: { top: '#5e584b', lit: '#878070', shade: '#565041', line: '#3e3a2f' },
   clay: { lit: '#82695a', shade: '#3b2d27' },
   wood: '#2f1f14',
   gold: '#b8974f',
@@ -41,17 +38,6 @@ function Box({ x, y, z = 0, w, d, h, c }) {
   )
 }
 
-/** A box whose top is smaller than its base: sloped walls. */
-function Taper({ x, y, z = 0, w, d, h, t, c }) {
-  const top = z + h
-  return (
-    <g>
-      <polygon points={pts([[x + w, y, z], [x + w, y + d, z], [x + w - t, y + d - t, top], [x + w - t, y + t, top]])} fill={c.shade} />
-      <polygon points={pts([[x, y + d, z], [x + w, y + d, z], [x + w - t, y + d - t, top], [x + t, y + d - t, top]])} fill={c.lit} />
-      <polygon points={pts([[x + t, y + t, top], [x + w - t, y + t, top], [x + w - t, y + d - t, top], [x + t, y + d - t, top]])} fill={c.top} />
-    </g>
-  )
-}
 
 /** An arched doorway on the wall facing +x (screen right) or +y (screen left). */
 function Door({ face, at, along, width, height, lit, glow = PAL.glow, fill }) {
@@ -66,120 +52,142 @@ function Door({ face, at, along, width, height, lit, glow = PAL.glow, fill }) {
   return <polygon points={spts(p)} fill={lit ? fill || glow : '#1b1410'} opacity={lit ? 0.95 : 0.9} />
 }
 
-function Toron({ face, at, from, to, v, out = 0.32, step = 0.9 }) {
-  const lines = []
-  for (let t = from; t <= to + 0.001; t += step) {
-    const a = face === 'x' ? iso(at, t, v) : iso(t, at, v)
-    const b = face === 'x' ? iso(at + out, t, v) : iso(t, at + out, v)
-    lines.push(<line key={`${face}${at}${t.toFixed(2)}${v}`} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} />)
-  }
-  return lines
-}
 
-function Pinnacles({ face, at, from, to, z, step = 1, fill }) {
-  const out = []
-  for (let t = from; t <= to + 0.001; t += step) {
-    const [sx, sy] = face === 'x' ? iso(at, t, z) : iso(t, at, z)
-    out.push(<rect key={`${face}${at}${t.toFixed(2)}`} x={sx - 3.5} y={sy - 11} width="7" height="12" rx="3.5" fill={fill} />)
-  }
-  return out
-}
 
-function ClassroomsHall({ lit }) {
-  const c = PAL.adobe
+const MEDIA = '/media/campus/buildings'
+
+/** A low stone base under each building, like the plinth of a museum model. */
+function Plinth({ x, y, w, d, h = 0.16 }) {
   return (
     <g>
-      <Box x={3} y={3.5} w={6} d={5} h={2.0} c={c} />
-      {/* buttress ridges */}
-      {[3.7, 5.2, 6.7, 8.2].map((xx) => (
-        <polyline key={`b${xx}`} points={pts([[xx, 8.5, 0], [xx, 8.5, 2.0]])} stroke={c.top} strokeOpacity="0.5" strokeWidth="3" />
-      ))}
-      {[4.2, 5.7].map((yy) => (
-        <polyline key={`bx${yy}`} points={pts([[9, yy, 0], [9, yy, 2.0]])} stroke={c.lit} strokeOpacity="0.45" strokeWidth="3" />
-      ))}
-      {/* toron: palm-wood beams that stick out of the walls */}
-      <g stroke={PAL.wood} strokeWidth="2.4" strokeLinecap="round">
-        <Toron face="y" at={8.5} from={4.4} to={8.4} v={0.7} />
-        <Toron face="y" at={8.5} from={4.4} to={8.4} v={1.4} />
-        <Toron face="x" at={9} from={3.9} to={5.7} v={0.7} />
-        <Toron face="x" at={9} from={3.9} to={5.7} v={1.4} />
-      </g>
-      <Pinnacles face="y" at={8.5} from={4.6} to={8.6} z={2.0} fill={c.lit} />
-      <Pinnacles face="x" at={9} from={3.6} to={8.6} z={2.0} fill={c.shade} />
-      {/* upper story */}
-      <Box x={4.3} y={4.6} w={3.4} d={2.8} h={0.95} z={2.0} c={c} />
-      <g stroke={PAL.wood} strokeWidth="2.2" strokeLinecap="round">
-        <Toron face="y" at={7.4} from={4.7} to={7.4} v={2.5} step={0.9} />
-        <Toron face="x" at={7.7} from={4.9} to={7.1} v={2.5} step={0.9} />
-      </g>
-      <Pinnacles face="y" at={7.4} from={4.5} to={7.7} z={2.95} step={0.8} fill={c.lit} />
-      <Pinnacles face="x" at={7.7} from={4.6} to={7.4} z={2.95} step={0.7} fill={c.shade} />
-      {/* windows and the main door, facing the quad */}
-      {[5.0, 6.4, 7.8].map((xx) => (
-        <polygon key={`w${xx}`} points={pts([[xx, 8.5, 0.95], [xx + 0.35, 8.5, 0.95], [xx + 0.35, 8.5, 1.35], [xx, 8.5, 1.35]])} fill={lit ? '#e9a850' : '#24180f'} opacity="0.85" />
-      ))}
-      <Door face="x" at={9} along={7.1} width={1.0} height={1.4} lit={lit} />
-      {/* tapering tower at the left corner, like the minaret towers of
-          Timbuktu's and Djenné's mud-brick halls */}
-      <Taper x={2.4} y={7.3} w={1.9} d={1.9} h={4.3} t={0.6} c={c} />
-      <g stroke={PAL.wood} strokeWidth="2.2" strokeLinecap="round">
-        {[1.0, 2.0, 3.0].map((v) => {
-          const t = 0.6 * (v / 4.3)
-          return (
-            <g key={v}>
-              <Toron face="y" at={9.2 - t} from={2.7 + t} to={3.9 - t} v={v} step={0.55} out={0.28} />
-              <Toron face="x" at={4.3 - t} from={7.6 + t} to={8.8 - t} v={v} step={0.55} out={0.28} />
-            </g>
-          )
-        })}
+      <Box x={x} y={y} z={0} w={w} d={d} h={h} c={PLINTH} />
+      <polyline points={pts([[x, y + d, h], [x + w, y + d, h], [x + w, y, h]])} fill="none" stroke={PAL.gold} strokeOpacity="0.35" strokeWidth="1" />
+    </g>
+  )
+}
+
+const PLINTH = { top: '#3b342b', lit: '#2c2620', shade: '#1b1713' }
+
+/** A round plinth; returns its top centre on screen. */
+function RoundPlinth({ x, y, r, h = 0.18 }) {
+  const [cx, cy] = iso(x, y, 0)
+  const [rx, ry] = ellipseRadii(r)
+  const top = cy - h * U
+  return (
+    <g>
+      <path d={`M${cx - rx},${top} L${cx - rx},${cy} A${rx},${ry} 0 0 0 ${cx + rx},${cy} L${cx + rx},${top} Z`} fill={PLINTH.lit} />
+      <path d={`M${cx},${top + ry} L${cx},${cy + ry} A${rx},${ry} 0 0 0 ${cx + rx},${cy} L${cx + rx},${top} A${rx},${ry} 0 0 1 ${cx},${top + ry} Z`} fill={PLINTH.shade} />
+      <ellipse cx={cx} cy={top} rx={rx} ry={ry} fill={PLINTH.top} />
+      <ellipse cx={cx} cy={top} rx={rx} ry={ry} fill="none" stroke={PAL.gold} strokeOpacity="0.3" strokeWidth="1" />
+    </g>
+  )
+}
+
+/** A photographed wall laid onto a face of the model. */
+function Face({ href, w, h, shade = false, lit = false, ...face }) {
+  return (
+    <image
+      href={href}
+      width={w}
+      height={h}
+      preserveAspectRatio="none"
+      transform={faceMatrix({ ...face, w, h })}
+      filter={shade ? 'url(#face-shade)' : lit ? 'url(#face-lit)' : undefined}
+    />
+  )
+}
+
+/** Moonlight catching the lit edges of a box: its front corner and top front edge. */
+function RimLight({ points }) {
+  return <polyline points={pts(points)} fill="none" stroke="#f1dcae" strokeOpacity="0.4" strokeWidth="1.1" strokeLinecap="round" />
+}
+
+/**
+ * Classrooms: a Sudano-Sahelian mud-brick building in Djenné, Mali (photo:
+ * UNESCO / Francesco Bandarin, Old Towns of Djenné 107937, CC BY-SA 3.0 IGO).
+ * The street front is rebuilt from the photograph without the trees, wires
+ * and signboard that stand in front of it, and mirrored to face the quad.
+ */
+function ClassroomsHall({ lit }) {
+  const X0 = 3.4
+  const X1 = 8.4
+  const Y0 = 5.7
+  const Y1 = 8.5
+  const wall = 2.67
+  const roof = 2.35
+  const door = faceRect({ face: 'y', at: Y1, from: 5.41, to: 6.03, z1: 1.77 })
+  return (
+    <g>
+      <Plinth x={X0 - 0.3} y={Y0 - 0.3} w={X1 - X0 + 0.6} d={Y1 - Y0 + 0.6} />
+      <g transform={`translate(0 ${-0.16 * U})`}>
+        <polygon points={pts([[X0, Y0, roof], [X1, Y0, roof], [X1, Y1, roof], [X0, Y1, roof]])} fill={PAL.adobe.top} filter="url(#grain)" />
+        <polygon points={pts([[X0, Y0, roof], [X1, Y0, roof], [X1, Y0, wall], [X0, Y0, wall]])} fill={PAL.adobe.shade} />
+        <Face href={`${MEDIA}/djenne-side.webp`} w={260} h={320} face="x" at={X1} from={Y1} to={Y0} z1={wall} shade />
+        <Face href={`${MEDIA}/djenne-front.webp`} w={600} h={391} face="y" at={Y1} from={X0} to={X1} z1={3.26} lit />
+        <polygon points={pts(door)} fill={lit ? PAL.glow : '#1b1410'} opacity={lit ? 0.28 : 0.5} style={{ mixBlendMode: lit ? 'screen' : 'multiply' }} />
+        <RimLight points={[[X1, Y1, 0], [X1, Y1, wall], [X1, Y0, wall]]} />
       </g>
     </g>
   )
 }
 
+/**
+ * Library: the first pylon of the Temple of Horus at Edfu, Ancient Kemet
+ * (modern-day Egypt), set in front of a stone hall (photo: Argenberg,
+ * Wikimedia Commons).
+ */
 function LibraryHall({ lit }) {
   const c = PAL.stone
+  const X0 = 15.3
+  const X1 = 20.7
+  const YF = 9.4
+  const YB = 8.5
+  const H = 5.4 * (351 / 680)
+  const gapL = X0 + (X1 - X0) * (1160 / 2576)
+  const gapR = X0 + (X1 - X0) * (1664 / 2576)
+  const lintel = H * (1 - 285 / 1330)
+  const door = faceRect({ face: 'y', at: YF, from: X0 + (X1 - X0) * (1180 / 2576), to: X0 + (X1 - X0) * (1410 / 2576), z1: H * (1 - 690 / 1330) })
   return (
     <g>
-      <Box x={15.5} y={4} w={5} d={4.5} h={1.8} c={c} />
-      {/* columned hall along the right wall */}
-      <polygon points={pts([[20.5, 4.4, 0], [20.5, 8.1, 0], [20.5, 8.1, 1.45], [20.5, 4.4, 1.45]])} fill="#3b3123" opacity="0.75" />
-      {[4.7, 5.4, 6.1, 6.8, 7.5].map((yy) => {
-        const [bx, by] = iso(20.62, yy, 0)
-        const [tx, ty] = iso(20.62, yy, 1.45)
-        return (
-          <g key={yy}>
-            <line x1={bx} y1={by} x2={tx} y2={ty} stroke={c.top} strokeWidth="5" />
-            <path d={`M${tx - 6},${ty - 5} L${tx + 6},${ty - 5} L${tx + 3},${ty + 2} L${tx - 3},${ty + 2} Z`} fill={c.top} />
-          </g>
-        )
-      })}
-      {/* gold cornice */}
-      <polyline points={pts([[15.5, 8.5, 1.8], [20.5, 8.5, 1.8], [20.5, 4, 1.8]])} fill="none" stroke={PAL.gold} strokeWidth="2.5" />
-      {/* gateway: two sloped towers and the door between them */}
-      <Taper x={16} y={8.5} w={1.75} d={0.95} h={2.9} t={0.24} c={c} />
-      <Box x={17.75} y={8.65} w={0.5} d={0.7} h={2.25} c={c} />
-      <Taper x={18.25} y={8.5} w={1.75} d={0.95} h={2.9} t={0.24} c={c} />
-      <polyline points={pts([[16.24, 9.21, 2.9], [17.51, 9.21, 2.9]])} stroke={PAL.gold} strokeWidth="2.5" />
-      <polyline points={pts([[18.49, 9.21, 2.9], [19.76, 9.21, 2.9]])} stroke={PAL.gold} strokeWidth="2.5" />
-      <Door face="y" at={9.35} along={18} width={0.46} height={1.65} lit={lit} />
-      {/* carved bands on the towers */}
-      {[0.9, 1.9].map((v) => (
-        <g key={v} stroke={c.line} strokeOpacity="0.55" strokeWidth="1.5">
-          <polyline points={pts([[16.05, 9.43, v], [17.7, 9.43, v]])} />
-          <polyline points={pts([[18.3, 9.43, v], [19.95, 9.43, v]])} />
+      <Plinth x={15.0} y={4.2} w={6.0} d={5.5} />
+      <g transform={`translate(0 ${-0.16 * U})`}>
+        <g filter="url(#grain)">
+          <Box x={16} y={4.5} w={4} d={4} h={1.3} c={c} />
+          <polygon points={pts([[20, 4.8, 0], [20, 8.1, 0], [20, 8.1, 1.05], [20, 4.8, 1.05]])} fill="#3b3123" opacity="0.75" />
+          {[5.1, 5.8, 6.5, 7.2, 7.9].map((yy) => {
+            const [bx, by] = iso(20.12, yy, 0)
+            const [tx, ty] = iso(20.12, yy, 1.05)
+            return (
+              <g key={yy}>
+                <line x1={bx} y1={by} x2={tx} y2={ty} stroke={c.top} strokeWidth="5" />
+                <path d={`M${tx - 6},${ty - 5} L${tx + 6},${ty - 5} L${tx + 3},${ty + 2} L${tx - 3},${ty + 2} Z`} fill={c.top} />
+              </g>
+            )
+          })}
+          <polyline points={pts([[20, 8.5, 1.3], [20, 4.5, 1.3]])} fill="none" stroke={PAL.gold} strokeWidth="2.5" />
+          {/* tops of the two towers, the lintel between them, and the inner wall seen through the gap */}
+          <polygon points={pts([[X0, YB, H], [gapL, YB, H], [gapL, YF, H], [X0, YF, H]])} fill={c.top} />
+          <polygon points={pts([[gapR, YB, H], [X1, YB, H], [X1, YF, H], [gapR, YF, H]])} fill={c.top} />
+          <polygon points={pts([[gapL, YB, lintel], [gapR, YB, lintel], [gapR, YF, lintel], [gapL, YF, lintel]])} fill={c.top} />
+          <polygon points={pts([[gapL, YB, lintel], [gapL, YF, lintel], [gapL, YF, H], [gapL, YB, H]])} fill={c.shade} />
         </g>
-      ))}
+        <Face href={`${MEDIA}/edfu-side.webp`} w={150} h={387} face="x" at={X1} from={YF} to={YB} z1={H} shade />
+        <Face href={`${MEDIA}/edfu-front.webp`} w={680} h={351} face="y" at={YF} from={X0} to={X1} z1={H} lit />
+        {lit && <polygon points={pts(door)} fill={PAL.glow} opacity="0.5" style={{ mixBlendMode: 'screen' }} />}
+        <RimLight points={[[X1, YF, 0], [X1, YF, H], [gapR, YF, H]]} />
+        <RimLight points={[[gapL, YF, H], [X0, YF, H]]} />
+      </g>
     </g>
   )
 }
 
+/**
+ * Bookstore: coursed granite with the chevron band of Great Zimbabwe, and the
+ * conical tower of the Great Enclosure beside it (photo: Fanny Schertzer,
+ * Wikimedia Commons).
+ */
 function Bookstore({ lit }) {
   const c = PAL.granite
-  const [tx, ty] = iso(2.95, 20.45, 0)
-  const [rx0, ry0] = ellipseRadii(0.8)
-  const [rx1, ry1] = ellipseRadii(0.45)
-  const th = 2.8 * U
   const chevron = (along, at, face, v0, v1, n) => {
     const out = []
     for (let i = 0; i <= n; i += 1) {
@@ -189,100 +197,62 @@ function Bookstore({ lit }) {
     }
     return pts(out)
   }
+  // the tower photo: 300 by 296, its base nearly the full width
+  const [tx, ty] = iso(2.85, 20.6, 0)
+  const top = ty - 0.18 * U
+  const tw = 92
+  const th = tw * (296 / 300)
+  const [brx, bry] = [tw / 2, (tw / 2) * Math.tan(Math.PI / 6)]
   return (
     <g>
-      <Box x={3.5} y={15.5} w={5} d={4.5} h={1.7} c={c} />
-      {/* coursed stone */}
-      <g stroke={c.line} strokeOpacity="0.35" strokeWidth="1">
-        {[0.2, 0.4, 0.6, 0.8, 1.0, 1.55].map((v) => (
-          <g key={v}>
-            <polyline points={pts([[3.5, 20, v], [8.5, 20, v]])} />
-            <polyline points={pts([[8.5, 15.5, v], [8.5, 20, v]])} />
-          </g>
+      <Plinth x={3.2} y={15.2} w={5.6} d={5.1} />
+      <g transform={`translate(0 ${-0.16 * U})`}>
+        <Box x={3.5} y={15.5} w={5} d={4.5} h={1.7} c={c} />
+        <Face href={`${MEDIA}/granite-wall.webp`} w={480} h={269} face="y" at={20} from={3.5} to={8.5} z1={1.7} lit />
+        <Face href={`${MEDIA}/granite-wall.webp`} w={480} h={269} face="x" at={8.5} from={20} to={15.5} z1={1.7} shade />
+        <g fill="none" stroke={c.top} strokeWidth="1.6" strokeOpacity="0.9">
+          <polyline points={chevron([3.6, 8.4], 20, 'y', 1.18, 1.42, 16)} />
+          <polyline points={chevron([15.6, 19.9], 8.5, 'x', 1.18, 1.42, 14)} />
+        </g>
+        <Door face="x" at={8.5} along={17.6} width={0.9} height={1.1} lit={lit} />
+        {[0, 1, 2, 3].map((i) => (
+          <polygon
+            key={i}
+            points={pts([
+              [8.5, 17.05 + i * 0.275, 1.2],
+              [8.5, 17.325 + i * 0.275, 1.2],
+              [8.95, 17.325 + i * 0.275, 1.0],
+              [8.95, 17.05 + i * 0.275, 1.0],
+            ])}
+            fill={i % 2 ? '#141414' : PAL.gold}
+          />
         ))}
       </g>
-      {/* chevron band */}
-      <g fill="none" stroke={c.top} strokeWidth="1.6" strokeOpacity="0.9">
-        <polyline points={chevron([3.6, 8.4], 20, 'y', 1.18, 1.42, 16)} />
-        <polyline points={chevron([15.6, 19.9], 8.5, 'x', 1.18, 1.42, 14)} />
+      <g transform={`translate(0 ${-0.16 * U})`}>
+        <RimLight points={[[8.5, 20, 0], [8.5, 20, 1.7], [8.5, 15.5, 1.7]]} />
       </g>
-      {/* conical tower, after the one inside the Great Enclosure */}
-      <path
-        d={`M${tx - rx0},${ty} L${tx - rx1},${ty - th} A${rx1},${ry1} 0 0 0 ${tx + rx1},${ty - th} L${tx + rx0},${ty} A${rx0},${ry0} 0 0 1 ${tx - rx0},${ty} Z`}
-        fill={c.lit}
-      />
-      <path d={`M${tx},${ty + ry0} L${tx},${ty - th + ry1} L${tx + rx1},${ty - th} L${tx + rx0},${ty} A${rx0},${ry0} 0 0 1 ${tx},${ty + ry0} Z`} fill={c.shade} opacity="0.6" />
-      <ellipse cx={tx} cy={ty - th} rx={rx1} ry={ry1} fill={c.top} />
-      {[0.5, 1.1, 1.7, 2.3].map((v) => {
-        const k = v / 2.8
-        const rx = rx0 + (rx1 - rx0) * k
-        const ry = ry0 + (ry1 - ry0) * k
-        const cy = ty - v * U
-        return <path key={v} d={`M${tx - rx},${cy} A${rx},${ry} 0 0 0 ${tx + rx},${cy}`} fill="none" stroke={c.line} strokeOpacity="0.5" strokeWidth="1.2" />
-      })}
-      {/* door and striped awning */}
-      <Door face="x" at={8.5} along={17.6} width={0.9} height={1.1} lit={lit} />
-      {[0, 1, 2, 3].map((i) => (
-        <polygon
-          key={i}
-          points={pts([
-            [8.5, 17.05 + i * 0.275, 1.2],
-            [8.5, 17.325 + i * 0.275, 1.2],
-            [8.95, 17.325 + i * 0.275, 1.0],
-            [8.95, 17.05 + i * 0.275, 1.0],
-          ])}
-          fill={i % 2 ? '#141414' : PAL.gold}
-        />
-      ))}
-      {/* pennant */}
-      <line x1={iso(8.9, 20.3, 0)[0]} y1={iso(8.9, 20.3, 0)[1]} x2={iso(8.9, 20.3, 2.9)[0]} y2={iso(8.9, 20.3, 2.9)[1]} stroke="#2b241e" strokeWidth="2" />
-      <polygon points={pts([[8.9, 20.3, 2.85], [8.9, 20.3, 2.35], [9.9, 20.3, 2.6]])} fill={PAL.gold} />
-      <polygon points={pts([[8.9, 20.3, 2.65], [8.9, 20.3, 2.55], [9.5, 20.3, 2.6]])} fill="#141414" />
-    </g>
-  )
-}
-
-function Dome({ x, y, r, H, chevrons = true, door, lit }) {
-  const [cx, cy] = iso(x, y, 0)
-  const [rx, ry] = ellipseRadii(r)
-  const h = H * U
-  const d = `M${cx - rx},${cy} C${cx - rx},${cy - h * 0.55} ${cx - rx * 0.35},${cy - h * 0.95} ${cx},${cy - h} C${cx + rx * 0.35},${cy - h * 0.95} ${cx + rx},${cy - h * 0.55} ${cx + rx},${cy} A${rx},${ry} 0 0 1 ${cx - rx},${cy} Z`
-  const id = `dome-${x}-${y}`
-  const rows = []
-  if (chevrons) {
-    for (let k = 1; k <= 6; k += 1) {
-      const f = k / 7.2
-      const yy = cy - h * f
-      const half = rx * Math.sqrt(Math.max(0, 1 - f * f)) * 0.82
-      const n = Math.max(2, Math.round((half * 2) / 16))
-      for (let i = 0; i < n; i += 1) {
-        const px = cx - half + ((i + 0.5) * (half * 2)) / n
-        rows.push(<path key={`${k}-${i}`} d={`M${px - 4},${yy - 4} L${px},${yy + 2} L${px + 4},${yy - 4}`} fill="none" stroke="#a08672" strokeOpacity="0.45" strokeWidth="1.3" />)
-      }
-    }
-  }
-  return (
-    <g>
+      <RoundPlinth x={2.85} y={20.6} r={1.55} />
       <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor={PAL.clay.lit} />
-          <stop offset="1" stopColor={PAL.clay.shade} />
-        </linearGradient>
+        <clipPath id="tower-base">
+          <path d={`M${tx - brx},${top - th} L${tx + brx},${top - th} L${tx + brx},${top} A${brx},${bry} 0 0 1 ${tx - brx},${top} Z`} />
+        </clipPath>
       </defs>
-      <path d={d} fill={`url(#${id})`} />
-      {rows}
-      {door && (
-        <path
-          d={`M${cx - 11},${cy + ry - 1} L${cx - 11},${cy + ry - 24} A11,11 0 0 1 ${cx + 11},${cy + ry - 24} L${cx + 11},${cy + ry - 1} Z`}
-          fill={lit ? 'url(#arcade-door)' : '#1b1410'}
-        />
-      )}
+      <image href={`${MEDIA}/zimbabwe.webp`} x={tx - tw / 2} y={top + bry - th + 2} width={tw} height={th} clipPath="url(#tower-base)" />
     </g>
   )
 }
 
+/**
+ * Arcade: Musgum "case obus" (shell houses) of earth, at Pouss, Cameroon
+ * (photo: Cam0505, Wikimedia Commons).
+ */
 function Arcade({ lit }) {
   const [cx, cy] = iso(18, 18, 0)
+  const W = 150
+  const H = W * (467 / 520)
+  const top = cy - 0.18 * U
+  const left = cx - 0.52 * W
+  const base = top + 16
   return (
     <g>
       <defs>
@@ -296,8 +266,15 @@ function Arcade({ lit }) {
         </radialGradient>
       </defs>
       {lit && <ellipse cx={cx} cy={cy + 34} rx="120" ry="42" fill="url(#arcade-glow)" />}
-      <Dome x={20.6} y={16.3} r={1.0} H={1.9} />
-      <Dome x={18} y={18} r={2.0} H={3.4} door lit={lit} />
+      <RoundPlinth x={18.2} y={18.1} r={2.55} />
+      <image href={`${MEDIA}/musgum.webp`} x={left} y={base - 0.985 * H} width={W} height={H} />
+      <path
+        d={`M${cx - 8},${base - 3} L${cx - 8},${base - 18} A8,8 0 0 1 ${cx + 8},${base - 18} L${cx + 8},${base - 3} Z`}
+        fill={lit ? 'url(#arcade-door)' : '#1b1410'}
+        stroke="#2a1d16"
+        strokeWidth="1.5"
+        opacity={lit ? 0.75 : 0.85}
+      />
     </g>
   )
 }
@@ -397,7 +374,7 @@ export function Scholar({ x, y, tone }) {
 }
 
 export const BUILDINGS = {
-  classroom: { Draw: ClassroomsHall, depth: 11, anchor: [5.6, 5.6, 3.3] },
+  classroom: { Draw: ClassroomsHall, depth: 12, anchor: [5.6, 5.6, 3.3] },
   library: { Draw: LibraryHall, depth: 24, anchor: [18, 6.5, 3.2] },
   bookstore: { Draw: Bookstore, depth: 24.5, anchor: [5.6, 17.4, 2.3] },
   arcade: { Draw: Arcade, depth: 36, anchor: [19.6, 19.6, -0.4], below: true },

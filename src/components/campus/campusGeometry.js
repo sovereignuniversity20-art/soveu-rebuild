@@ -61,3 +61,23 @@ export function roundedSquare(a, b, r, n = 10) {
 export function toPercent([sx, sy], vb) {
   return { left: `${((sx - vb.x) / vb.w) * 100}%`, top: `${((sy - vb.y) / vb.h) * 100}%` }
 }
+
+/**
+ * SVG transform that lays an image flat onto a wall (2026-12-05). The wall
+ * is the plane x = at (face "x", facing screen right) or y = at (face "y",
+ * facing screen left). The image's left edge sits at `from`, its right edge
+ * at `to`, its bottom at height z0 and its top at z1. Use it on an <image>
+ * that is drawn at its own pixel size (w by h).
+ */
+export function faceMatrix({ face, at, from, to, z0 = 0, z1, w, h }) {
+  const dt = face === 'y' ? [C * U, 0.5 * U] : [-C * U, 0.5 * U]
+  const k = (to - from) / w
+  const [e, f] = face === 'y' ? iso(from, at, z1) : iso(at, from, z1)
+  return `matrix(${dt[0] * k} ${dt[1] * k} 0 ${(U * (z1 - z0)) / h} ${e} ${f})`
+}
+
+/** Corners of a rectangle on a wall, for overlays that match a face image. */
+export function faceRect({ face, at, from, to, z0 = 0, z1 }) {
+  const p = (t, z) => (face === 'y' ? [t, at, z] : [at, t, z])
+  return [p(from, z0), p(to, z0), p(to, z1), p(from, z1)]
+}

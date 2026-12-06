@@ -4,7 +4,6 @@ import { Link, useNavigate } from 'react-router-dom'
 import { usePrefersReducedMotion } from '../classroom/MediaBlocks'
 import { Acacia, BUILDINGS, Baobab, Lamp, PAL, Scholar } from './CampusBuildings'
 import { U, circle, ellipseRadii, iso, pts, roundedSquare, spts, toPercent } from './campusGeometry'
-import { SANKOFA_D, SANKOFA_H, SANKOFA_W } from './sankofaPath'
 
 /**
  * SoveU Campus as a map (2026-12-05 draft, Hero: "maybe this page should be
@@ -12,10 +11,12 @@ import { SANKOFA_D, SANKOFA_H, SANKOFA_W } from './sankofaPath'
  * cosmic backdrop"). The campus is one plot of earth floating in the site's
  * starfield, its soil showing in layers along the edge, circled by a thin
  * gold orbit (the same orbit motif as the home page). A ring walk and four
- * paths meet at a round plaza with the Sankofa bird set into the floor.
+ * paths meet at a round plaza with the SoveU seal set into the floor.
  *
- * Every shape is drawn in code from grid coordinates (see
- * campusGeometry.js), so nothing here is a generated image.
+ * The ground, paths, trees and plinths are drawn in code from grid
+ * coordinates (see campusGeometry.js); the buildings are models made from
+ * real photographs (see CampusBuildings.jsx). Nothing here is a generated
+ * image.
  *
  * The drawing itself is decorative for screen readers; the building names
  * (on wide screens) and the list under the map (on phones) are the links.
@@ -98,11 +99,10 @@ function Grounds() {
   const [ringRx, ringRy] = ellipseRadii(7.4)
   const [plazaRx, plazaRy] = ellipseRadii(3.4)
   const [cx, cy] = iso(...CENTER)
-  // The Sankofa bird laid flat in the plaza floor: ground-plane foreshortening
-  // is a straight vertical squash, so a scale is enough.
-  const k = 4.1 / SANKOFA_H
-  const sx = k * Math.SQRT2 * Math.cos(Math.PI / 6) * U
-  const sy = k * Math.SQRT2 * 0.5 * U
+  // The logo laid flat in the plaza floor: ground-plane foreshortening is a
+  // straight vertical squash (tan 30°), so plain width and height are enough.
+  const LOGO_W = plazaRx * 1.32
+  const LOGO_H = LOGO_W * (324 / 580) * Math.tan(Math.PI / 6)
   return (
     <g>
       {/* lawns */}
@@ -128,12 +128,12 @@ function Grounds() {
           <polyline points={pts(line)} fill="none" stroke={PAL.gold} strokeOpacity="0.25" strokeWidth="1" strokeDasharray="2 9" />
         </g>
       ))}
-      {/* the plaza, with Sankofa in the floor */}
+      {/* the plaza, with the SoveU seal set into the floor */}
       <ellipse cx={cx} cy={cy} rx={plazaRx} ry={plazaRy} fill="#6e604c" filter="url(#grain)" />
       <ellipse cx={cx} cy={cy} rx={plazaRx * 0.9} ry={plazaRy * 0.9} fill="none" stroke={PAL.gold} strokeOpacity="0.6" strokeWidth="1.5" />
-      <g transform={`translate(${cx - (SANKOFA_W / 2) * sx} ${cy - (SANKOFA_H / 2) * sy}) scale(${sx} ${sy})`}>
-        <path d={SANKOFA_D} fill={PAL.gold} opacity="0.6" />
-      </g>
+      <ellipse cx={cx} cy={cy} rx={plazaRx * 0.82} ry={plazaRy * 0.82} fill="#c9b994" filter="url(#grain)" />
+      <ellipse cx={cx} cy={cy} rx={plazaRx * 0.82} ry={plazaRy * 0.82} fill="none" stroke="#3a3127" strokeOpacity="0.5" strokeWidth="2" />
+      <image href="/media/campus/buildings/soveu-logo.webp" x={cx - LOGO_W / 2} y={cy - LOGO_H / 2} width={LOGO_W} height={LOGO_H} preserveAspectRatio="none" opacity="0.95" />
     </g>
   )
 }
@@ -141,9 +141,9 @@ function Grounds() {
 /** Soft shadows cast by the moon (upper left) onto the ground. */
 function Shadows() {
   const foot = [
-    [[2.4, 3.5], [9, 3.5], [9, 9.2], [2.4, 9.2]],
-    [[15.5, 4], [20.5, 4], [20.5, 9.45], [16, 9.45]],
-    [[2.2, 15.5], [8.5, 15.5], [8.5, 21.2], [2.2, 21.2]],
+    [[3.1, 5.4], [8.7, 5.4], [8.7, 8.8], [3.1, 8.8]],
+    [[15.0, 4.2], [21.0, 4.2], [21.0, 9.7], [15.0, 9.7]],
+    [[2.0, 15.2], [8.8, 15.2], [8.8, 21.6], [2.0, 21.6]],
   ]
   const shift = ([x, y]) => [x + 1.1, y + 0.35]
   return (
@@ -206,6 +206,21 @@ export default function CampusMap({ tiles }) {
               <feBlend in="SourceGraphic" in2="soft" mode="multiply" result="textured" />
               <feComposite in="textured" in2="SourceGraphic" operator="in" />
             </filter>
+            {/* the moon-facing-away walls of the photo models */}
+            <filter id="face-shade" colorInterpolationFilters="sRGB">
+              <feComponentTransfer>
+                <feFuncR type="linear" slope="0.6" />
+                <feFuncG type="linear" slope="0.62" />
+                <feFuncB type="linear" slope="0.7" />
+              </feComponentTransfer>
+            </filter>
+            <filter id="face-lit" colorInterpolationFilters="sRGB">
+              <feComponentTransfer>
+                <feFuncR type="linear" slope="0.86" />
+                <feFuncG type="linear" slope="0.84" />
+                <feFuncB type="linear" slope="0.84" />
+              </feComponentTransfer>
+            </filter>
             <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
               <feGaussianBlur stdDeviation="7" />
             </filter>
@@ -239,9 +254,7 @@ export default function CampusMap({ tiles }) {
                       .join(' ') || undefined,
                   }}
                 >
-                  <g filter="url(#grain)">
-                    <Draw lit={open} />
-                  </g>
+                  <Draw lit={open} />
                 </g>
               )
             }
