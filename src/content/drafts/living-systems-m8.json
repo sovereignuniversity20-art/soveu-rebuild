@@ -1,0 +1,623 @@
+{
+ "_status": "DRAFT (2026-12-06). Copy awaiting Hero's approval. Not in Supabase.",
+ "classSlug": "living-systems-of-the-human-body",
+ "moduleOrder": 8,
+ "title": "The Skeletal System: The Living Frame",
+ "whiteboard": {
+  "v": 1,
+  "title": "The living frame",
+  "lines": [
+   "- Bone = **collagen** (bendy) + **calcium phosphate** (hard)",
+   "- Bones are **alive**: they grow, heal, and rebuild",
+   "- Born with about 300 bones, grown adults have 206",
+   "",
+   "Think like an **orthopedic surgeon**"
+  ],
+  "textWidth": 64
+ },
+ "coverArt": "/media/module-icons/human-body/m8.webp",
+ "body": {
+  "blocks": [
+   {
+    "type": "meta",
+    "identity": "Today you think like an **orthopedic surgeon**: a doctor who cares for bones, joints, and the muscles and ligaments that move them.",
+    "minutes": "About 50 minutes. Explorer adds 20.",
+    "realWorld": "How can a bone last 20,000 years, and how do you build strong bones while you are still growing?",
+    "softSkills": [
+     "Critical thinking",
+     "Communication"
+    ],
+    "career": "Orthopedic surgeon, featuring Dr. Augustus A. White III"
+   },
+   {
+    "type": "video",
+    "src": "/media/human-body/systems/skeletal.mp4",
+    "poster": "/media/human-body/systems/skeletal.jpg",
+    "alt": "A glowing golden skeleton turning and swinging its arms against a deep blue background.",
+    "caption": "Your skeleton is alive. It grows, heals, and moves with you."
+   },
+   {
+    "type": "callout",
+    "variant": "ritual",
+    "title": "Opening breath",
+    "text": "Stand or sit tall. Breathe in slowly for a count of four and feel your spine lengthen, one bone stacked on the next. Breathe out for a count of four and let your shoulders drop.\n\nDo it three times. Then gently tap your collarbones, your ribs, and your knees. You just found three parts of your skeleton."
+   },
+   {
+    "type": "phase",
+    "phase": "engage",
+    "title": "The bone that counts",
+    "minutes": "5 to 10 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "About 20,000 years ago, people lived and fished along the Semliki River, near today’s border between the Democratic Republic of the Congo and Uganda. Someone in that community took a small animal bone, about 10 centimeters long, and carved groups of notches into it in three neat columns.\n\nToday it is called the **Ishango bone**, after the place where it was found. Many scientists think the notches were used for counting, which would make it one of the oldest math tools in the world. Others think the notches meant something else. Scientists still debate it. An even older notched bone, about 40,000 years old, comes from the Lebombo Mountains of southern Africa.\n\nHere is the mystery. When a living thing dies, its skin, muscles, and blood break down and disappear. So how could a bone last 20,000 years?"
+   },
+   {
+    "type": "reflection",
+    "promptId": "hb-m8-hypothesis",
+    "prompt": "Make your best guess. What could bone be made of that lets it last so much longer than skin or muscle?",
+    "hint": "Think about how a bone feels compared with your skin. Write your **hypothesis**. You will test it today.",
+    "placeholder": "I think..."
+   },
+   {
+    "type": "phase",
+    "phase": "explore",
+    "title": "Inside the frame",
+    "minutes": "15 to 20 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "Your skeleton is the frame that holds you up. A grown adult has **206 bones**. But you were born with **about 275 to 300**! Many small bones join together as you grow, so right now your skeleton is still changing.\n\nUse the X-Ray Body Lab to look inside. Slide the scanner over the body, tap a bone to learn its job, find a broken bone, and compare a growing hand with a grown one."
+   },
+   {
+    "type": "xraylab",
+    "title": "X-Ray Body Lab",
+    "alt": "A drawing of a person with brown skin. A blue X-ray scanner band slides up and down the body, showing the white bones inside: skull, collarbones, ribs, spine, arm bones, hands, hip bones, thigh bones, kneecaps, shin bones, and feet.",
+    "labels": {
+     "tab_scan": "Scan the body",
+     "tab_break": "Find the break",
+     "tab_grow": "Growing bones",
+     "scanner": "X-ray",
+     "bonesList": "Tap a bone",
+     "scanHint": "Drag the X-ray scanner up and down the body, or use the slider. Bones look white on an X-ray because they block the rays. Softer parts let the rays pass through and look dark.",
+     "pickBone": "Tap a bone name to find it and learn what it does."
+    },
+    "bones": [
+     {
+      "id": "skull",
+      "name": "Skull",
+      "info": "A hard helmet of bones that protects your **brain**. The bones of your skull are joined by wavy seams that do not move."
+     },
+     {
+      "id": "clavicle",
+      "name": "Collarbones",
+      "info": "Two bones across the top of your chest. They connect your arms to the rest of your skeleton."
+     },
+     {
+      "id": "ribs",
+      "name": "Ribs",
+      "info": "A cage of curved bones that protects your **heart** and **lungs**. Your ribs move up and out each time you breathe in."
+     },
+     {
+      "id": "spine",
+      "name": "Spine",
+      "info": "A stack of small bones called **vertebrae**. It holds you upright, lets you bend and twist, and protects your **spinal cord**."
+     },
+     {
+      "id": "humerus",
+      "name": "Upper arm bones",
+      "info": "The **humerus** is the long bone in your upper arm. Your biceps and triceps pull on the bones around it."
+     },
+     {
+      "id": "forearm",
+      "name": "Forearm bones",
+      "info": "Two bones, the **radius** and the **ulna**, run side by side from your elbow to your wrist. They let you turn your hand over."
+     },
+     {
+      "id": "hand",
+      "name": "Hands",
+      "info": "Each hand and wrist has 27 bones. That is why your fingers can move in so many careful ways."
+     },
+     {
+      "id": "pelvis",
+      "name": "Hip bones",
+      "info": "The **pelvis** is a bowl of bones that holds up your upper body and connects it to your legs."
+     },
+     {
+      "id": "femur",
+      "name": "Thigh bones",
+      "info": "The **femur** is the longest and strongest bone in your body. Inside, soft **bone marrow** makes new blood cells."
+     },
+     {
+      "id": "patella",
+      "name": "Kneecaps",
+      "info": "The **patella** protects the front of your knee joint. Babies’ kneecaps are mostly soft cartilage that slowly turns into bone."
+     },
+     {
+      "id": "tibia",
+      "name": "Shin bones",
+      "info": "The **tibia** and **fibula** run from your knee to your ankle. The tibia carries most of your weight."
+     },
+     {
+      "id": "foot",
+      "name": "Feet",
+      "info": "Each foot and ankle has 26 bones that work together to balance you and push you forward when you walk."
+     }
+    ],
+    "fracture": {
+     "alt": "A blue and white X-ray of a forearm showing two long bones side by side. One of them has a small crack.",
+     "intro": "A scholar fell off a bike and their arm hurts. The doctor ordered an X-ray. **Can you find the break?**",
+     "tapHint": "Look closely at both bones. Tap where you see a break.",
+     "miss": "Not there. Look for a spot where a bone has a dark line across it.",
+     "showMe": "Show me the break",
+     "found": "**You found it!** The radius has a crack across it. Bones are alive, so they can heal themselves.",
+     "healButton": "See how a bone heals",
+     "next": "Next step",
+     "again": "Try it again",
+     "stepLabels": [
+      "Break",
+      "Clot",
+      "Soft callus",
+      "New bone"
+     ],
+     "steps": [
+      "**Break:** the bone cracks. A doctor lines up the pieces and a cast holds them still, so they can heal straight.",
+      "**Clot:** blood forms a clot around the break. It protects the area and brings in the cells that will repair it.",
+      "**Soft callus:** a soft, rubbery patch of new tissue grows across the gap and holds the pieces together.",
+      "**New bone:** bone-building cells called **osteoblasts** turn the patch into hard bone. Over time, the bone reshapes itself until it is strong again."
+     ]
+    },
+    "growth": {
+     "alt": "A blue and white X-ray of a hand and wrist. Dark gaps appear near the ends of the finger bones and wrist bones of a young hand and disappear in a grown hand.",
+     "slider": "Choose an age",
+     "stages": [
+      {
+       "label": "Young child",
+       "text": "See the dark gaps near the ends of the bones? Those are **growth plates**, made of soft cartilage, where new bone forms. Cartilage does not show up on an X-ray, so the growth plates look like empty spaces. Many wrist bones are still cartilage too."
+      },
+      {
+       "label": "About 12",
+       "text": "The bones are longer, and more wrist bones have hardened enough to show up. The growth plates are still open, so this hand still has growing to do."
+      },
+      {
+       "label": "Grown",
+       "text": "The growth plates have closed. They have turned into solid bone, so this hand is done growing longer. Doctors can tell how much growing a scholar has left by looking at an X-ray of the hand and wrist."
+      }
+     ]
+    }
+   },
+   {
+    "type": "heading",
+    "text": "Hands on: the bendy bone"
+   },
+   {
+    "type": "paragraph",
+    "text": "Test what bone is made of. You will need an adult, two cleaned, cooked chicken leg bones, a jar with a lid, and white vinegar."
+   },
+   {
+    "type": "list",
+    "ordered": true,
+    "items": [
+     "Feel both bones. Try to bend them gently. Write down what you notice.",
+     "Put one bone in the jar and cover it with vinegar. Close the lid. Keep the other bone dry to compare.",
+     "Wait 3 days to a week. Then take the bone out, rinse it, and try to bend it again.",
+     "Compare the two bones. What changed? Draw and describe them."
+    ]
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Lab safety",
+    "text": "Work with an adult. Wash your hands after touching chicken bones, and keep vinegar away from your eyes. Never taste anything in a science experiment."
+   },
+   {
+    "type": "callout",
+    "variant": "deeper",
+    "layer": "explorer",
+    "title": "Go deeper: bake a bone",
+    "text": "Scientists sometimes do a second test. With an adult, a bone is baked in a low oven for a few hours. Baking breaks down the protein inside the bone, and the bone becomes **brittle** and snaps easily.\n\nSo one bone lost its minerals and one lost its protein. Which one would make a better skeleton: a bone made only of hard mineral, or a bone made only of bendy protein? Why do you think your body uses both?"
+   },
+   {
+    "type": "phase",
+    "phase": "explain",
+    "title": "Strong, alive, and growing",
+    "minutes": "10 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "Your bones do five big jobs.\n\n**They hold you up** and give your body its shape.\n\n**They move you.** Muscles pull on bones, and your bones work like levers.\n\n**They protect you.** Your skull guards your brain, and your ribs guard your heart and lungs.\n\n**They make blood.** Soft **bone marrow** inside some bones makes new blood cells.\n\n**They store minerals** like calcium and phosphorus, and release them when your body needs them."
+   },
+   {
+    "type": "paragraph",
+    "text": "Bone is made mostly of two things. **Collagen** is a protein that makes a bendy framework. **Calcium phosphate** is a hard mineral that fills in the framework and makes it strong. Together, they make bone strong but not brittle. Almost all of the calcium in your body is stored in your bones and teeth.\n\nBone is **alive**. Bone-building cells called **osteoblasts** make new bone, and other cells called **osteoclasts** break down old bone. This swap never stops. Most of a grown adult’s skeleton is replaced about every 10 years."
+   },
+   {
+    "type": "reveal",
+    "buttonLabel": "Show how the mystery was solved",
+    "prompt": "Look back at your hypothesis first. Then see what scientists found.",
+    "title": "Solving the mystery",
+    "text": "About two thirds of bone, by weight, is hard **mineral**. After a living thing dies, tiny living things like bacteria quickly break down soft parts such as skin and muscle. The mineral in bone is much harder to break down, so bones can last for thousands of years, especially when they are buried.\n\nBut even bone does not last forever everywhere. In soil that is **acidic**, the mineral slowly dissolves, just like it did in your vinegar experiment. The Ishango bone survived because it was buried in the right kind of ground."
+   },
+   {
+    "type": "paragraph",
+    "text": "Where two bones meet, you have a **joint**. A **ball-and-socket joint**, like your shoulder or hip, lets you move in many directions. A **hinge joint**, like your knee, elbow, or fingers, only bends and straightens. Smooth **cartilage** covers the ends of the bones so they glide, and tough bands called **ligaments** hold the bones together.\n\nNear the ends of your long bones are **growth plates**, made of cartilage. New bone forms there as you grow. When you finish growing, they harden and close. Most people reach their **peak bone mass**, the strongest their bones will ever be, between about 18 and 25. That means the bones you build now have to last your whole life."
+   },
+   {
+    "type": "callout",
+    "variant": "think",
+    "layer": "explorer",
+    "title": "When scientists disagree",
+    "text": "Doctors use a calculator called **FRAX** to estimate an older adult’s chance of breaking a bone. For years, the version used in the United States asked for a patient’s race.\n\nIn 2024, a task force from the American Society for Bone and Mineral Research found little reason to include race and recommended removing it. That same year, the International Osteoporosis Foundation disagreed. It said removing race would treat Black, Asian, and Hispanic patients unfairly, and it recommended keeping race-specific versions.\n\nBoth groups say they want fair care. Remember the lung test in Module 4, where race was removed from the rules in 2023. What evidence would you want to see before you decided? Who should get a say?"
+   },
+   {
+    "type": "vocab",
+    "terms": [
+     {
+      "term": "Skeletal system",
+      "meaning": "All your bones, joints, cartilage, and ligaments, working together."
+     },
+     {
+      "term": "Bone marrow",
+      "meaning": "Soft tissue inside some bones that makes new blood cells."
+     },
+     {
+      "term": "Collagen",
+      "meaning": "A protein that gives bone a bendy framework."
+     },
+     {
+      "term": "Calcium phosphate",
+      "meaning": "The hard mineral that makes bone strong."
+     },
+     {
+      "term": "Joint",
+      "meaning": "A place where two bones meet."
+     },
+     {
+      "term": "Cartilage",
+      "meaning": "Smooth, rubbery tissue that covers the ends of bones and cushions joints."
+     },
+     {
+      "term": "Ligament",
+      "meaning": "A tough band that connects one bone to another."
+     },
+     {
+      "term": "Growth plate",
+      "meaning": "A layer of cartilage near the end of a long bone where new bone grows."
+     },
+     {
+      "term": "Fracture",
+      "meaning": "A broken or cracked bone."
+     },
+     {
+      "term": "X-ray",
+      "meaning": "A picture made with invisible rays that pass through soft parts of the body but are blocked by bone."
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "text": "Bones hold you up, but systems keep them alive"
+   },
+   {
+    "type": "list",
+    "items": [
+     "**Muscular system:** muscles pull on bones to move you. Using your muscles also makes your bones stronger.",
+     "**Circulatory system:** blood vessels feed your bones, and bone marrow makes new blood cells.",
+     "**Nervous system:** your skull and spine protect your brain and spinal cord.",
+     "**Respiratory system:** your ribs protect your lungs and move each time you breathe.",
+     "**Digestive system:** food gives your bones the calcium and other minerals they are built from.",
+     "**Integumentary system:** your skin makes vitamin D in sunlight, and vitamin D helps your body use calcium."
+    ]
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Sankofa: add to your System Web",
+    "text": "Your System Web has a new circle: **Bones**. Connect the Bones to the Muscles, the Heart, and the Skin. On each line, write what passes between them: a pull, blood, or vitamin D."
+   },
+   {
+    "type": "systemweb",
+    "promptId": "system-web",
+    "nodes": [
+     "brain",
+     "spinal-cord",
+     "heart",
+     "lungs",
+     "stomach",
+     "skin",
+     "muscles",
+     "bones"
+    ]
+   },
+   {
+    "type": "phase",
+    "phase": "express",
+    "title": "Show what you know",
+    "minutes": "15 min"
+   },
+   {
+    "type": "choices",
+    "title": "Choose one way to show how your skeleton works.",
+    "options": [
+     {
+      "title": "Build two joints",
+      "text": "Make a hinge joint from two craft sticks and a paper fastener, and a ball-and-socket joint from a small ball in a cup. Show how each one moves, and name a joint in your body that works the same way."
+     },
+     {
+      "title": "X-ray art",
+      "text": "Trace your hand on black paper. Use white chalk or crayon to draw the bones inside it. Label the finger bones, the wrist, and where the growth plates are."
+     },
+     {
+      "title": "How a bone heals",
+      "text": "Draw a four-panel comic of a broken bone healing: break, clot, soft callus, new bone."
+     },
+     {
+      "title": "Griot teach-back",
+      "text": "Tell someone at home the story of the Ishango bone. Then ask them: what would you want people to find and remember about our family 20,000 years from now?"
+     },
+     {
+      "title": "Bone builder week",
+      "text": "Plan a week of bone-building moves for your family, like jumping rope, dancing, or running games. Explain why moving makes bones stronger."
+     }
+    ]
+   },
+   {
+    "type": "phase",
+    "phase": "empower",
+    "title": "Build your bones now",
+    "minutes": "10 to 15 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "Right now, while you are growing, your body builds bone faster than it breaks it down. What you do now helps your bones stay strong for life.\n\n**Move and jump.** Bones get stronger when they carry weight and feel a push. Running, jumping rope, dancing, and climbing all count.\n\n**Eat calcium.** Scholars ages 9 to 18 need more calcium than any other age group, about 1,300 milligrams a day. Milk, yogurt, and cheese have calcium. So do fortified soy milk and orange juice, tofu, canned salmon or sardines with their soft bones, and greens like collards and turnip greens. If milk does not agree with you, there are many other ways to get calcium.\n\n**Get vitamin D.** Your body needs vitamin D to use calcium. Your skin makes some in sunlight, and some foods have it added."
+   },
+   {
+    "type": "list",
+    "ordered": true,
+    "items": [
+     "List three calcium foods you already like or want to try.",
+     "List three ways you like to move that put weight on your bones.",
+     "Make a plan to do at least one of each every day for a week. Check off each day you do it."
+    ]
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Protect your growing bones",
+    "text": "Wear a helmet when you ride, and use pads and guards for sports. If a bone hurts or swells after a fall, or you cannot move it or stand on it, tell an adult right away. Growth plates can be injured more easily than solid bone."
+   },
+   {
+    "type": "reflection",
+    "promptId": "hb-m8-bone-plan",
+    "prompt": "**My bone builder plan.** What three foods and three activities did you choose? After a week, what was easy and what was hard?",
+    "hint": "Use what you learned about calcium, vitamin D, and moving.",
+    "placeholder": "My plan is..."
+   },
+   {
+    "type": "callout",
+    "variant": "deeper",
+    "layer": "explorer",
+    "title": "Go deeper: who keeps the Ishango bone?",
+    "text": "The Ishango bone was dug up in 1950, when Belgium ruled the Congo as a colony. Today it is kept in a museum in Brussels, Belgium, more than 6,000 kilometers from where it was made.\n\nWho do you think should decide where an object like this lives? The country it came from? The museum that has cared for it? The people whose ancestors made it? What reasons would each one give?"
+   },
+   {
+    "type": "career",
+    "role": "Orthopedic surgeon",
+    "text": "An **orthopedic surgeon** is a doctor who treats bones, joints, ligaments, and the muscles around them. They set broken bones, repair injured knees and shoulders, and help people with back pain move again.\n\n**Dr. Augustus A. White III** grew up in Memphis, Tennessee, when the city was segregated. In 1961 he became the first African American to graduate from Stanford’s medical school. He went on to be the first Black surgical resident at Yale, and he served as an Army surgeon in Vietnam. Later he became orthopedic surgeon-in-chief at Beth Israel Hospital in Boston, the first Black department chief at a Harvard teaching hospital.\n\nDr. White studied how the spine moves and wrote books about back pain. He also wrote *Seeing Patients*, about how bias in medicine harms patients and how doctors can do better.\n\nOrthopedic surgeons go to four years of college, four years of medical school, and then five years of training called a **residency**.\n\nAnother bone career is the **radiologic technologist**, the person who takes your X-ray. Most start with a two-year associate’s degree. In May 2025, half earned more than $80,110 a year, and their jobs are expected to grow 5 percent from 2025 to 2035. Computers are changing this field fast: of the 1,430 medical tools using artificial intelligence that the U.S. government approved through 2025, about 3 out of 4 were for radiology, the study of X-rays and other body scans. What do you think an X-ray job will look like when you are 25?"
+   },
+   {
+    "type": "phase",
+    "phase": "check",
+    "title": "Check your thinking"
+   },
+   {
+    "type": "quiz",
+    "title": "Quick check",
+    "promptId": "hb-m8-quick-check",
+    "questions": [
+     {
+      "q": "Why do babies have more bones than adults?",
+      "options": [
+       "Adults lose bones when they get old",
+       "Many small bones join together as you grow",
+       "Babies have extra bones in their feet",
+       "Adults' bones dissolve"
+      ],
+      "answer": 1,
+      "explain": "Babies are born with about 275 to 300 bones. Many of them join together, leaving 206 in a grown adult."
+     },
+     {
+      "q": "What makes bone hard?",
+      "options": [
+       "Collagen",
+       "Calcium phosphate",
+       "Cartilage",
+       "Bone marrow"
+      ],
+      "answer": 1,
+      "explain": "Calcium phosphate is the mineral that makes bone hard. Collagen makes it bendy so it does not snap."
+     },
+     {
+      "q": "Which part of a bone makes new blood cells?",
+      "options": [
+       "Cartilage",
+       "Ligaments",
+       "Bone marrow",
+       "Growth plates"
+      ],
+      "answer": 2,
+      "explain": "Soft bone marrow inside some bones makes new blood cells."
+     },
+     {
+      "q": "Your knee only bends and straightens. What kind of joint is it?",
+      "options": [
+       "Ball-and-socket",
+       "Hinge",
+       "Pivot",
+       "No joint"
+      ],
+      "answer": 1,
+      "explain": "A hinge joint bends and straightens, like a door."
+     },
+     {
+      "q": "Why does the vinegar make a chicken bone bendy?",
+      "layer": "explorer",
+      "options": [
+       "It adds collagen",
+       "It dissolves the calcium mineral",
+       "It makes the bone grow",
+       "It freezes the bone"
+      ],
+      "answer": 1,
+      "explain": "Vinegar is an acid. It dissolves the hard mineral and leaves the bendy collagen behind."
+     }
+    ]
+   },
+   {
+    "type": "reflection",
+    "promptId": "hb-m8-exit",
+    "prompt": "**Exit ticket.** A friend says, “Bones are dead, like rocks.” Are they right? Use at least two things you learned today to explain.",
+    "placeholder": "My friend is..."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Remember this",
+    "text": "Your skeleton is a living frame. It holds you up, protects you, makes your blood, and keeps growing and healing, and the bones you build now will carry you for life."
+   },
+   {
+    "type": "sources",
+    "items": [
+     {
+      "label": "Swetz, F. J., Mathematical Treasure: Ishango Bone. Mathematical Association of America",
+      "url": "https://old.maa.org/node/364071"
+     },
+     {
+      "label": "Pletser, V. (2012). Does the Ishango bone indicate knowledge of the base 12? arXiv",
+      "url": "https://arxiv.org/pdf/1204.1019"
+     },
+     {
+      "label": "Bruderer, H., Technical marvels, part 2: Lebombo and Ishango bones. Communications of the ACM",
+      "url": "https://cacm.acm.org/blogcacm/technical-marvels-part-2-lebombo-and-ishango-bones"
+     },
+     {
+      "label": "Cleveland Clinic Health Essentials, How many bones does a baby have?",
+      "url": "https://health.clevelandclinic.org/how-many-bones-does-a-baby-have"
+     },
+     {
+      "label": "National Institute of Arthritis and Musculoskeletal and Skin Diseases (NIAMS), Health lesson: learning about bones",
+      "url": "https://www.niams.nih.gov/health-topics/kids/healthy-bones"
+     },
+     {
+      "label": "NIAMS, What is bone?",
+      "url": "https://www.niams.nih.gov/health-topics/what-bone"
+     },
+     {
+      "label": "NIAMS, Growth plate injuries: diagnosis, treatment, and steps to take",
+      "url": "https://www.niams.nih.gov/health-topics/growth-plate-injuries/diagnosis-treatment-and-steps-to-take"
+     },
+     {
+      "label": "U.S. Surgeon General (2004), Bone Health and Osteoporosis, chapter 2: the basics of bone",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK45504/"
+     },
+     {
+      "label": "Kendall, C. et al. (2018). Diagenesis of archaeological bone and tooth. University of York",
+      "url": "https://eprints.whiterose.ac.uk/133807/1/Diagenesis_Review_Article_.pdf"
+     },
+     {
+      "label": "Archaeology (MDPI), volume 5, article 2: soil acidity and buried bone",
+      "url": "https://www.mdpi.com/2673-9461/5/1/2"
+     },
+     {
+      "label": "The Naked Scientists, Bendy and brittle bones",
+      "url": "https://www.thenakedscientists.com/get-naked/experiments/bendy-and-brittle-bones"
+     },
+     {
+      "label": "Royal Society of Chemistry, Bendy bones",
+      "url": "https://edu.rsc.org/primary-science/bendy-bones/1216.article"
+     },
+     {
+      "label": "Arizona State University, Ask A Biologist: bone experiments",
+      "url": "https://askabiologist.asu.edu/bone-experiments"
+     },
+     {
+      "label": "InformedHealth.org (IQWiG), How do hands work?",
+      "url": "https://www.informedhealth.org/how-do-hands-work.html"
+     },
+     {
+      "label": "Merck Manual Consumer Version, Joints",
+      "url": "https://www.merckmanuals.com/home/bone-joint-and-muscle-disorders/biology-of-the-musculoskeletal-system/joints"
+     },
+     {
+      "label": "Cedars-Sinai, Anatomy of a joint",
+      "url": "https://www.cedars-sinai.org/health-topics/anatomy-of-a-joint"
+     },
+     {
+      "label": "NYU Langone Health, Growth plate injuries in children",
+      "url": "https://nyulangone.org/conditions/growth-plate-injuries-in-children/diagnosis"
+     },
+     {
+      "label": "KidsHealth (Nemours), X-ray exam: bone age study",
+      "url": "https://kidshealth.org/Partnership/en/parents/xray-bone-age.html"
+     },
+     {
+      "label": "Bone Health and Osteoporosis Foundation, Bone basics",
+      "url": "https://www.bonehealthandosteoporosis.org/prevention/general-facts/bone-basics/"
+     },
+     {
+      "label": "Bone Health and Osteoporosis Foundation, Peak bone mass",
+      "url": "https://www.bonehealthandosteoporosis.org/?p=2926"
+     },
+     {
+      "label": "National Institutes of Health, Office of Dietary Supplements: Calcium fact sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Calcium-Consumer/"
+     },
+     {
+      "label": "MedlinePlus (National Library of Medicine), Calcium in diet",
+      "url": "https://medlineplus.gov/ency/article/002412.htm"
+     },
+     {
+      "label": "HealthyChildren.org (American Academy of Pediatrics), Calcium: the bone builder kids and teens need",
+      "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/calcium-the-bone-builder-kids-and-teens-need.aspx"
+     },
+     {
+      "label": "ASBMR Task Force on Clinical Algorithms for Fracture Risk report (2024). Journal of Bone and Mineral Research 39(5)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38590141/"
+     },
+     {
+      "label": "Kanis, J. A. et al. (2024). Race-specific FRAX models are evidence-based and support equitable care. Osteoporosis International 35",
+      "url": "https://orbi.uliege.be/handle/2268/324691"
+     },
+     {
+      "label": "American Academy of Orthopaedic Surgeons, AAOS Now: Augustus A. White III (2025)",
+      "url": "https://www.aaos.org/aaosnow/2025/june/youraaos/youraaos02"
+     },
+     {
+      "label": "Stanford Medicine, Surgeon, scientist, advocate for diversity to speak at commencement (2017)",
+      "url": "https://med.stanford.edu/news/all-news/2017/06/surgeon-urges-med-school-graduates-to-advocate-for-healthcare-equality.html"
+     },
+     {
+      "label": "Brown Alumni Magazine (2011), The Doctor of Prejudice",
+      "url": "https://www.brownalumnimagazine.com/content/view/2981/40"
+     },
+     {
+      "label": "Brown University Library, The Vietnam War: Our Veterans' Stories, Augustus A. White III",
+      "url": "https://library.brown.edu/create/vietnam/?p=159"
+     },
+     {
+      "label": "American College of Surgeons, So you want to be a surgeon: orthopaedic surgery",
+      "url": "https://www.facs.org/for-medical-professionals/education/programs/so-you-want-to-be-a-surgeon/section-iii-surgical-specialties/orthopaedic-surgery/"
+     },
+     {
+      "label": "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook: Radiologic and MRI Technologists",
+      "url": "https://www.bls.gov/ooh/healthcare/radiologic-technologists.htm"
+     },
+     {
+      "label": "AuntMinnie (2026), Radiology dominates thirty years of FDA AI device approvals",
+      "url": "https://www.auntminnie.com/imaging-informatics/artificial-intelligence/article/15830219/radiology-dominates-thirty-years-of-fda-ai-device-approvals"
+     }
+    ]
+   }
+  ]
+ }
+}
