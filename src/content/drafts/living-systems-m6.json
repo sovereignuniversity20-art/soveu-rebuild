@@ -1,5 +1,5 @@
 {
- "_status": "LIVE (module cbb6703e-f7ed-4ce3-905a-6d4d8a78cf13, content 6fc41315-580d-4c2b-b19f-0f31f4587016, published=true on 2026-12-06 at Hero's go-ahead). Body md5 f056c3a4b18dff2c8d6d2fc696fc8256. | EDITS PENDING (2026-12-06): mystery line (approved), 5 new images (captions awaiting approval).",
+ "_status": "LIVE (module cbb6703e-f7ed-4ce3-905a-6d4d8a78cf13, content 6fc41315-580d-4c2b-b19f-0f31f4587016). Updated 2026-12-06 with mystery line, 7 images (all wording approved by Hero).",
  "classSlug": "living-systems-of-the-human-body",
  "moduleOrder": 6,
  "title": "The Integumentary System: Your Living Shield",
@@ -468,6 +468,20 @@
    {
     "type": "paragraph",
     "text": "Your skin is also a doorway that doctors have used to protect people. In the early 1700s, a West African man named **Onesimus** was enslaved in Boston by a minister, Cotton Mather. Onesimus explained that back in Africa, he had been **inoculated** against smallpox, a deadly disease. Doctors made a tiny cut in the skin and put in a little material from a smallpox sore. The person got a mild case and was protected afterward.\n\nIn 1721, smallpox swept through Boston. A doctor named Zabdiel Boylston used Onesimus’s method on more than 240 people. About **1 in 40** of them died. Among people who caught smallpox the usual way, about **1 in 7** died. It was one of the first inoculation campaigns in American history, and it began with African medical knowledge."
+   },
+   {
+    "type": "image",
+    "src": "/media/human-body/m6/bonner-map-boston.webp",
+    "width": 1085,
+    "height": 800,
+    "alt": "An old engraved map of Boston seen from above, with streets, wharves, and rows of tiny buildings on a peninsula surrounded by water, and a list of dates in one corner.",
+    "caption": "Captain John Bonner’s map of Boston was first printed in 1722, the year after the outbreak. It lists the years smallpox struck the town. This copy was printed a few years later.",
+    "credit": {
+     "text": "Norman B. Leventhal Map & Education Center, Boston Public Library.",
+     "sourceUrl": "https://collections.leventhalmap.org/search/commonwealth:9s161f21f",
+     "sourceLabel": "From the Leventhal Map Center",
+     "licenseLabel": "no known copyright restrictions"
+    }
    },
    {
     "type": "image",
