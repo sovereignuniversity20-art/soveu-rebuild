@@ -656,9 +656,29 @@ function CareerBlock({ block }) {
       <div className="p-5">
         <p className="text-xs uppercase tracking-wide text-[var(--color-gold)]/90">Career spotlight</p>
         <p className="mt-1 font-display text-xl text-[var(--color-paper)]">{block.role}</p>
-        <div className={`mt-2 ${bodyText}`}>
-          <Paragraphs text={block.text} />
-        </div>
+        {/* Inserts (2026-12-06, Hero: put the photos "within the paragraph instead of
+            after it"): { after: n, items } shows a gallery right after paragraph n. */}
+        {block.inserts?.length ? (
+          block.text.split(/\n\n+/).map((para, i) => {
+            const ins = block.inserts.filter((x) => x.after === i)
+            return (
+              <div key={i}>
+                <div className={`mt-2 ${bodyText}`}>
+                  <Paragraphs text={para} />
+                </div>
+                {ins.map((x, j) => (
+                  <div key={j} className="my-5">
+                    <GalleryBlock block={x} />
+                  </div>
+                ))}
+              </div>
+            )
+          })
+        ) : (
+          <div className={`mt-2 ${bodyText}`}>
+            <Paragraphs text={block.text} />
+          </div>
+        )}
       </div>
     </aside>
   )

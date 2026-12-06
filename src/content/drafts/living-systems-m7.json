@@ -500,59 +500,61 @@
    {
     "type": "career",
     "role": "Physical therapist",
-    "text": "A **physical therapist** helps people move better, build strength, and recover after an injury, an illness, or an operation. They plan exercises and stretches, and they coach patients through them.\n\n**DeLois Jackson Wilkinson** (1924 to 2005) was a pioneering physical therapist. In Nashville, Tennessee, Meharry Medical College, one of the first Black medical schools in the country, hired her to set up its physical therapy department. It was the first time Black families in the area could get physical therapy care.\n\nOne of her young patients was **Wilma Rudolph**. As a small child, Wilma had polio, which left her leg weak. Her parents brought her 50 miles to Meharry, where Wilkinson treated her, and her family helped care for her leg at home. Wilma grew up to become a world-famous sprinter. At the 1960 Olympics, she won three gold medals.\n\nPhysical therapists earn a Doctor of Physical Therapy degree and a state license. In May 2025, half of them earned more than $102,760 a year, and their jobs are expected to grow 12 percent from 2025 to 2035, much faster than average."
-   },
-   {
-    "type": "gallery",
-    "items": [
+    "text": "A **physical therapist** helps people move better, build strength, and recover after an injury, an illness, or an operation. They plan exercises and stretches, and they coach patients through them.\n\n**DeLois Jackson Wilkinson** (1924 to 2005) was a pioneering physical therapist. In Nashville, Tennessee, Meharry Medical College, one of the first Black medical schools in the country, hired her to set up its physical therapy department. It was the first time Black families in the area could get physical therapy care.\n\nOne of her young patients was **Wilma Rudolph**. As a small child, Wilma had polio, which left her leg weak. Her parents brought her 50 miles to Meharry, where Wilkinson treated her, and her family helped care for her leg at home. Wilma grew up to become a world-famous sprinter. At the 1960 Olympics, she won three gold medals.\n\nPhysical therapists earn a Doctor of Physical Therapy degree and a state license. In May 2025, half of them earned more than $102,760 a year, and their jobs are expected to grow 12 percent from 2025 to 2035, much faster than average.",
+    "inserts": [
      {
-      "src": "/media/human-body/m7/relay-team-1960.webp",
-      "alt": "A black and white photo of four young Black women in U.S.A. track uniforms, standing close together and smiling.",
-      "caption": "Wilma Rudolph (left) with Lucinda Williams, Barbara Jones, and Martha Hudson at the 1960 Olympics in Rome. All four ran for Tennessee State, then called Tennessee A&I, and together they won gold in the 4 by 100 meter relay.",
-      "credit": {
-       "text": "Photographer unknown (ANSA).",
-       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wilma_Rudolph,_Lucinda_Williams,_Barbara_Jones,_Martha_Hudson_1960.jpg",
-       "sourceLabel": "From Wikimedia Commons",
-       "licenseLabel": "public domain"
-      }
+      "after": 0,
+      "items": [
+       {
+        "src": "/media/human-body/m7/pt-range-of-motion.webp",
+        "alt": "A physical therapist in a Navy uniform and face mask holds the raised arm of a patient lying on a treatment table.",
+        "caption": "A physical therapist moves a patient’s arm through its range of motion and loosens the muscles around the joint.",
+        "credit": {
+         "text": "U.S. Navy photo by Deidre Smith, Naval Hospital Jacksonville.",
+         "sourceUrl": "https://www.dvidshub.net/image/6884959/navy-hospital-jacksonville-physical-therapy-clinic",
+         "sourceLabel": "From DVIDS",
+         "licenseLabel": "public domain"
+        }
+       },
+       {
+        "src": "/media/human-body/m7/pt-knee-exam.webp",
+        "alt": "A physical therapist bends the knee of a patient lying on an exam table, in a room with muscle and joint posters on the wall.",
+        "caption": "Dr. Teddy Ortiz, a physical therapist, checks how a patient’s knee and hip bend.",
+        "credit": {
+         "text": "U.S. Army photo by Jason W. Edwards, Brooke Army Medical Center.",
+         "sourceUrl": "https://www.dvidshub.net/image/7813350/service-members-training-physical-therapy-clinic",
+         "sourceLabel": "From DVIDS",
+         "licenseLabel": "public domain"
+        }
+       }
+      ]
      },
      {
-      "src": "/media/human-body/m7/wilma-rudolph-1960.webp",
-      "alt": "A black and white photo of Wilma Rudolph in a U.S.A. team blazer, holding a booklet and standing under an umbrella.",
-      "caption": "Wilma Rudolph arrives in Amsterdam on September 15, 1960, after winning three gold medals in Rome.",
-      "credit": {
-       "text": "Henk Lindeboom / Anefo, Nationaal Archief (Dutch National Archives).",
-       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wilma_Rudolph_1960.jpg",
-       "sourceLabel": "From Wikimedia Commons",
-       "licenseLabel": "license on the source page"
-      }
-     }
-    ]
-   },
-   {
-    "type": "gallery",
-    "items": [
-     {
-      "src": "/media/human-body/m7/pt-range-of-motion.webp",
-      "alt": "A physical therapist in a Navy uniform and face mask holds the raised arm of a patient lying on a treatment table.",
-      "caption": "A physical therapist moves a patient’s arm through its range of motion and loosens the muscles around the joint.",
-      "credit": {
-       "text": "U.S. Navy photo by Deidre Smith, Naval Hospital Jacksonville.",
-       "sourceUrl": "https://www.dvidshub.net/image/6884959/navy-hospital-jacksonville-physical-therapy-clinic",
-       "sourceLabel": "From DVIDS",
-       "licenseLabel": "public domain"
-      }
-     },
-     {
-      "src": "/media/human-body/m7/pt-knee-exam.webp",
-      "alt": "A physical therapist bends the knee of a patient lying on an exam table, in a room with muscle and joint posters on the wall.",
-      "caption": "Dr. Teddy Ortiz, a physical therapist, checks how a patient’s knee and hip bend.",
-      "credit": {
-       "text": "U.S. Army photo by Jason W. Edwards, Brooke Army Medical Center.",
-       "sourceUrl": "https://www.dvidshub.net/image/7813350/service-members-training-physical-therapy-clinic",
-       "sourceLabel": "From DVIDS",
-       "licenseLabel": "public domain"
-      }
+      "after": 2,
+      "items": [
+       {
+        "src": "/media/human-body/m7/relay-team-1960.webp",
+        "alt": "A black and white photo of four young Black women in U.S.A. track uniforms, standing close together and smiling.",
+        "caption": "Wilma Rudolph (left) with Lucinda Williams, Barbara Jones, and Martha Hudson at the 1960 Olympics in Rome. All four ran for Tennessee State, then called Tennessee A&I, and together they won gold in the 4 by 100 meter relay.",
+        "credit": {
+         "text": "Photographer unknown (ANSA).",
+         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wilma_Rudolph,_Lucinda_Williams,_Barbara_Jones,_Martha_Hudson_1960.jpg",
+         "sourceLabel": "From Wikimedia Commons",
+         "licenseLabel": "public domain"
+        }
+       },
+       {
+        "src": "/media/human-body/m7/wilma-rudolph-1960.webp",
+        "alt": "A black and white photo of Wilma Rudolph in a U.S.A. team blazer, holding a booklet and standing under an umbrella.",
+        "caption": "Wilma Rudolph arrives in Amsterdam on September 15, 1960, after winning three gold medals in Rome.",
+        "credit": {
+         "text": "Henk Lindeboom / Anefo, Nationaal Archief (Dutch National Archives).",
+         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wilma_Rudolph_1960.jpg",
+         "sourceLabel": "From Wikimedia Commons",
+         "licenseLabel": "license on the source page"
+        }
+       }
+      ]
      }
     ]
    },

@@ -126,19 +126,22 @@ function Card({ t, labels, Inline }) {
         </g>
         <circle cx="150" cy="84" r="54" fill="none" stroke={color} strokeWidth="3" />
       </svg>
-      <div className="flex flex-1 flex-col gap-2 p-4 text-base leading-relaxed text-[var(--color-titanium)]">
+      <div className="flex flex-1 flex-col gap-2 px-3 py-4 text-base leading-relaxed text-[var(--color-titanium)]">
         <h4 className="font-impact text-xl uppercase tracking-wide">
           <span className="rounded-sm px-2 py-0.5 text-white" style={{ background: color }}>{t.name}</span>
         </h4>
         <p><span className="font-semibold text-[var(--color-paper)]">{labels.where} </span><Inline text={t.where} /></p>
         <p><span className="font-semibold text-[var(--color-paper)]">{labels.looks} </span><Inline text={t.looks} /></p>
         {t.does && <p><Inline text={t.does} /></p>}
-        <p className="mt-auto border-t border-[var(--color-gold)]/20 pt-2">
-          <span className="font-semibold text-[var(--color-paper)]">{labels.control} </span>
-          <span className={`ml-1 rounded-sm px-2 py-0.5 text-sm font-semibold ${t.control ? 'bg-emerald-700 text-white' : 'bg-[var(--color-gold)] text-[var(--color-ink-on-gold)]'}`}>
-            {t.control ? labels.yes : labels.no}
-          </span>
-        </p>
+        <div className="mt-auto border-t border-[var(--color-gold)]/20 pt-2">
+          <p className="font-semibold text-[var(--color-paper)]">{labels.control}</p>
+          {/* the answer always sits on its own row under the question (Hero, 2026-12-06) */}
+          <p className="mt-1.5">
+            <span className={`inline-block whitespace-nowrap rounded-sm px-2 py-0.5 text-sm font-semibold ${t.control ? 'bg-emerald-700 text-white' : 'bg-[var(--color-gold)] text-[var(--color-ink-on-gold)]'}`}>
+              {t.control ? labels.yes : labels.no}
+            </span>
+          </p>
+        </div>
       </div>
     </div>
   )
