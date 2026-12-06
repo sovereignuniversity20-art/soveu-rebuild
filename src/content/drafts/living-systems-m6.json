@@ -1,5 +1,5 @@
 {
- "_status": "DRAFT (2026-12-05). Copy awaiting Hero's approval. Not in Supabase.",
+ "_status": "APPROVED by Hero 2026-12-06 (\"Onesimus framing ok ... Ship it\"); publishing.",
  "classSlug": "living-systems-of-the-human-body",
  "moduleOrder": 6,
  "title": "The Integumentary System: Your Living Shield",
@@ -15,7 +15,7 @@
   ],
   "textWidth": 64
  },
- "coverArt": null,
+ "coverArt": "/media/module-icons/human-body/m6.webp",
  "body": {
   "blocks": [
    {
@@ -55,6 +55,20 @@
    {
     "type": "paragraph",
     "text": "Sunlight carries invisible rays called **ultraviolet light**, or **UV**. UV is strongest near the **equator**, the middle of the Earth, where the sun shines most directly. It is weaker near the North and South Poles."
+   },
+   {
+    "type": "image",
+    "src": "/media/human-body/m6/uv-map-june-2001.webp",
+    "width": 654,
+    "height": 294,
+    "alt": "A world map in rainbow colors. A wide red and orange band stretches across the middle of the Earth, darkest red over North Africa and the Middle East. The colors fade through yellow and green to blue toward the North and South Poles.",
+    "caption": "How much UV light reached the ground around the world in June 2001, measured from space by a NASA satellite. Red shows the most UV and blue the least. The strongest UV falls in a wide band around the middle of the Earth.",
+    "credit": {
+     "text": "NASA/Goddard Space Flight Center Scientific Visualization Studio.",
+     "sourceUrl": "https://svs.gsfc.nasa.gov/2222",
+     "sourceLabel": "From NASA",
+     "licenseLabel": "public domain"
+    }
    },
    {
     "type": "reflection",
