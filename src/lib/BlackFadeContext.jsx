@@ -1,4 +1,5 @@
-import { createContext, useCallback, useContext, useRef, useState } from 'react'
+import { createContext, useCallback, useContext, useLayoutEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 
 const BlackFadeContext = createContext(undefined)
 
@@ -35,9 +36,10 @@ const FADE_OUT_MS = 550
 function BlackFadeProvider({ children }) {
   const [visible, setVisible] = useState(false)
   const timeoutRef = useRef(null)
-  // 'idle' | 'mounting' | 'in' | 'out'
+  // 'idle' | 'mounting' | 'in' | 'hold' | 'out'
   const [phase, setPhase] = useState('idle')
   const fadeTimers = useRef([])
+  const inFlight = useRef(false)
 
   const triggerBlackFade = useCallback((durationMs) => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current)
@@ -52,6 +54,7 @@ function BlackFadeProvider({ children }) {
       return
     }
     fadeTimers.current.forEach(clearTimeout)
+    inFlight.current = true
     // mount transparent first, then flip to opaque on the next frame so the
     // opacity transition actually runs
     setPhase('mounting')
@@ -62,12 +65,34 @@ function BlackFadeProvider({ children }) {
         window.scrollTo(0, 0)
       }, FADE_IN_MS + 30),
       setTimeout(() => setPhase('out'), FADE_IN_MS + 30 + HOLD_MS),
-      setTimeout(() => setPhase('idle'), FADE_IN_MS + 30 + HOLD_MS + FADE_OUT_MS + 50),
+      setTimeout(() => {
+        setPhase('idle')
+        inFlight.current = false
+      }, FADE_IN_MS + 30 + HOLD_MS + FADE_OUT_MS + 50),
+    ]
+  }, [])
+
+  // For arrivals we couldn't fade out of (the browser's back button): start
+  // fully black before the new page paints, then ease it in.
+  const fadeFromBlack = useCallback(() => {
+    if (inFlight.current) return
+    const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (reduced) return
+    fadeTimers.current.forEach(clearTimeout)
+    inFlight.current = true
+    setPhase('hold')
+    fadeTimers.current = [
+      setTimeout(() => setPhase('out'), HOLD_MS + 60),
+      setTimeout(() => {
+        setPhase('idle')
+        inFlight.current = false
+      }, HOLD_MS + 60 + FADE_OUT_MS + 50),
     ]
   }, [])
 
   return (
     <BlackFadeContext.Provider value={{ triggerBlackFade, fadeThrough }}>
+      <CampusReturnFade fadeFromBlack={fadeFromBlack} />
       {children}
       {visible && (
         <div className="pointer-events-none fixed inset-0 z-[150] bg-black" aria-hidden="true" />
@@ -76,14 +101,34 @@ function BlackFadeProvider({ children }) {
         <div
           className={`fixed inset-0 z-[150] bg-black ${phase === 'out' ? 'pointer-events-none' : ''}`}
           style={{
-            opacity: phase === 'in' ? 1 : 0,
-            transition: `opacity ${phase === 'out' ? FADE_OUT_MS : FADE_IN_MS}ms ease-in-out`,
+            opacity: phase === 'in' || phase === 'hold' ? 1 : 0,
+            transition: phase === 'hold' ? 'none' : `opacity ${phase === 'out' ? FADE_OUT_MS : FADE_IN_MS}ms ease-in-out`,
           }}
           aria-hidden="true"
         />
       )}
     </BlackFadeContext.Provider>
   )
+}
+
+/** Paths that count as "inside a building" on the SoveU Campus. */
+export const isBuildingPath = (p) => p.startsWith('/classroom') || p.startsWith('/arcade')
+const isCampusPath = (p) => p === '/' || p === '/hub'
+
+/**
+ * Coming back to the campus from a building (2026-12-05, Hero: "fade should
+ * also occur when going back to campus"). Links that know where they're
+ * going fade out first (fadeThrough); this catches the rest, such as the
+ * browser's back button, by fading the campus in from black.
+ */
+function CampusReturnFade({ fadeFromBlack }) {
+  const { pathname } = useLocation()
+  const prev = useRef(pathname)
+  useLayoutEffect(() => {
+    if (isBuildingPath(prev.current) && isCampusPath(pathname)) fadeFromBlack()
+    prev.current = pathname
+  }, [pathname, fadeFromBlack])
+  return null
 }
 
 function useBlackFade() {

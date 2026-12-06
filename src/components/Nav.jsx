@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { isBuildingPath, useBlackFade } from '../lib/BlackFadeContext'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/AuthContext'
 
@@ -24,6 +25,7 @@ function ComingSoonItem({ label }) {
 export default function Nav() {
   const { user, profile, loading, signOut } = useAuth()
   const navigate = useNavigate()
+  const { fadeThrough } = useBlackFade()
   const [open, setOpen] = useState(false)
   const location = useLocation()
 
@@ -59,7 +61,14 @@ export default function Nav() {
       <div className="mx-auto flex max-w-5xl items-center justify-between">
         <Link
           to="/"
-          onClick={() => setOpen(false)}
+          onClick={(e) => {
+            setOpen(false)
+            // back to campus from a building: ease to black first (2026-12-05)
+            if (isBuildingPath(location.pathname) && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) {
+              e.preventDefault()
+              fadeThrough(() => navigate('/'))
+            }
+          }}
           className="text-sm font-medium tracking-[0.08em] text-[var(--color-paper)]"
         >
           {user ? 'SoveU Campus' : 'SOVEREIGN UNIVERSITY'}
