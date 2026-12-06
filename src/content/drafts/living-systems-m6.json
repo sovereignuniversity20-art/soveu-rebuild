@@ -456,6 +456,21 @@
    },
    {
     "type": "image",
+    "src": "/media/human-body/m6/onesimus-boston-street.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "A painting of a Black man in a white linen shirt and brown vest, seen from behind, standing on a narrow street of wooden houses at sunset and looking toward tall sailing ships in the harbor.",
+    "caption": "An artist’s representation of a man in Boston in the 1720s. No picture of Onesimus survives, so this painting does not show what he looked like.",
+    "credit": {
+     "text": "Illustration by SoveU, made with Midjourney."
+    }
+   },
+   {
+    "type": "paragraph",
+    "text": "Your skin is also a doorway that doctors have used to protect people. In the early 1700s, a West African man named **Onesimus** was enslaved in Boston by a minister, Cotton Mather. Onesimus explained that back in Africa, he had been **inoculated** against smallpox, a deadly disease. Doctors made a tiny cut in the skin and put in a little material from a smallpox sore. The person got a mild case and was protected afterward."
+   },
+   {
+    "type": "image",
     "src": "/media/human-body/m6/onesimus-representation.webp",
     "width": 1200,
     "height": 800,
@@ -467,7 +482,7 @@
    },
    {
     "type": "paragraph",
-    "text": "Your skin is also a doorway that doctors have used to protect people. In the early 1700s, a West African man named **Onesimus** was enslaved in Boston by a minister, Cotton Mather. Onesimus explained that back in Africa, he had been **inoculated** against smallpox, a deadly disease. Doctors made a tiny cut in the skin and put in a little material from a smallpox sore. The person got a mild case and was protected afterward.\n\nIn 1721, smallpox swept through Boston. A doctor named Zabdiel Boylston used Onesimus’s method on more than 240 people. About **1 in 40** of them died. Among people who caught smallpox the usual way, about **1 in 7** died. It was one of the first inoculation campaigns in American history, and it began with African medical knowledge."
+    "text": "In 1721, smallpox swept through Boston. A doctor named Zabdiel Boylston used Onesimus’s method on more than 240 people. About **1 in 40** of them died. Among people who caught smallpox the usual way, about **1 in 7** died. It was one of the first inoculation campaigns in American history, and it began with African medical knowledge."
    },
    {
     "type": "image",
