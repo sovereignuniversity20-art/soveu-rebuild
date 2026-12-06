@@ -350,8 +350,61 @@ export default function CampusMap({ tiles }) {
           )
         })}
       </ul>
+
+      {/* Credits for the photos the buildings are made from (required by
+          their Creative Commons licenses). See docs/campus-photo-credits.md. */}
+      <p className="mx-auto mt-8 max-w-3xl text-xs leading-relaxed text-[var(--color-titanium)]/80">
+        Building photos, cut out, retouched and recolored by SoveU:{' '}
+        {PHOTO_CREDITS.map((c, i) => (
+          <span key={c.href}>
+            {c.what} by{' '}
+            <a href={c.href} target="_blank" rel="noreferrer" className="underline decoration-[var(--color-gold)]/40 underline-offset-2 hover:text-[var(--color-paper)]">
+              {c.who}
+            </a>{' '}
+            ({c.licenseHref ? (
+              <a href={c.licenseHref} target="_blank" rel="noreferrer" className="underline decoration-[var(--color-gold)]/40 underline-offset-2 hover:text-[var(--color-paper)]">
+                {c.license}
+              </a>
+            ) : (
+              c.license
+            )})
+            {i < PHOTO_CREDITS.length - 1 ? '; ' : '.'}
+          </span>
+        ))}{' '}
+        Our versions are shared under the same licenses.
+      </p>
     </div>
   )
 }
+
+const PHOTO_CREDITS = [
+  {
+    what: 'Djenné, Mali',
+    who: 'Francesco Bandarin, © UNESCO',
+    href: 'https://commons.wikimedia.org/wiki/File:Old_Towns_of_Djenn%C3%A9-107937.jpg',
+    license: 'CC BY-SA 3.0 IGO',
+    licenseHref: 'https://creativecommons.org/licenses/by-sa/3.0/igo/',
+  },
+  {
+    what: 'Temple of Horus at Edfu',
+    who: 'Vyacheslav Argenberg',
+    href: 'https://commons.wikimedia.org/wiki/File:Temple_of_Edfu,_Pylon,_Egypt.jpg',
+    license: 'CC BY 4.0',
+    licenseHref: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  {
+    what: 'Great Zimbabwe conical tower',
+    who: 'Fanny Schertzer',
+    href: 'https://commons.wikimedia.org/wiki/File:Conical_tower_%E2%80%93_Great_Zimbabwe.jpg',
+    license: 'CC BY 3.0',
+    licenseHref: 'https://creativecommons.org/licenses/by/3.0/',
+  },
+  {
+    what: 'Musgum houses in Pouss, Cameroon',
+    who: 'its Wikimedia Commons author',
+    href: 'https://commons.wikimedia.org/wiki/File:Cam0505_Habitation_de_Pouss_Case_obus.jpg',
+    license: 'license on the source page',
+  },
+]
 
 export { spts }
