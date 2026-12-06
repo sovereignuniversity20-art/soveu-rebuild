@@ -32,6 +32,8 @@ const BlackFadeContext = createContext(undefined)
 const FADE_IN_MS = 450
 const HOLD_MS = 120
 const FADE_OUT_MS = 550
+const CLIP_MAX_MS = 4500
+const CLIP_START_MS = 900
 
 function BlackFadeProvider({ children }) {
   const [visible, setVisible] = useState(false)
@@ -40,6 +42,9 @@ function BlackFadeProvider({ children }) {
   const [phase, setPhase] = useState('idle')
   const fadeTimers = useRef([])
   const inFlight = useRef(false)
+  const [clip, setClip] = useState(null)
+  const pendingGo = useRef(null)
+  const clipStartTimer = useRef(null)
 
   const triggerBlackFade = useCallback((durationMs) => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current)
@@ -72,6 +77,55 @@ function BlackFadeProvider({ children }) {
     ]
   }, [])
 
+  /*
+   * videoThrough (2026-12-06, Hero: "use the attached vid as the new
+   * transition animation for entering into all classrooms, keep the fade to
+   * black after animation and before classroom loads"). Plays a full-screen
+   * clip, eases to black over its last frame, changes the route under the
+   * black, then eases the classroom in. If the clip can't start within a
+   * moment (slow network, autoplay refused), it skips straight to the fade.
+   * Reduced motion: the gentle fade only, no clip.
+   */
+  const videoThrough = useCallback(
+    (src, go) => {
+      const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      if (reduced || !src) {
+        fadeThrough(go)
+        return
+      }
+      fadeTimers.current.forEach(clearTimeout)
+      inFlight.current = true
+      pendingGo.current = go
+      setClip(src)
+      setPhase('video')
+      // safety net: never leave the scholar stuck on the clip
+      fadeTimers.current = [setTimeout(() => finishClip(), CLIP_MAX_MS)]
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [fadeThrough]
+  )
+
+  const finishClip = useCallback(() => {
+    const go = pendingGo.current
+    if (!go) return
+    pendingGo.current = null
+    fadeTimers.current.forEach(clearTimeout)
+    setPhase('clip-in')
+    requestAnimationFrame(() => requestAnimationFrame(() => setPhase('in')))
+    fadeTimers.current = [
+      setTimeout(() => {
+        go()
+        window.scrollTo(0, 0)
+        setClip(null)
+      }, FADE_IN_MS + 30),
+      setTimeout(() => setPhase('out'), FADE_IN_MS + 30 + HOLD_MS),
+      setTimeout(() => {
+        setPhase('idle')
+        inFlight.current = false
+      }, FADE_IN_MS + 30 + HOLD_MS + FADE_OUT_MS + 50),
+    ]
+  }, [])
+
   // For arrivals we couldn't fade out of (the browser's back button): start
   // fully black before the new page paints, then ease it in.
   const fadeFromBlack = useCallback(() => {
@@ -91,13 +145,38 @@ function BlackFadeProvider({ children }) {
   }, [])
 
   return (
-    <BlackFadeContext.Provider value={{ triggerBlackFade, fadeThrough }}>
+    <BlackFadeContext.Provider value={{ triggerBlackFade, fadeThrough, videoThrough }}>
       <CampusReturnFade fadeFromBlack={fadeFromBlack} />
       {children}
       {visible && (
         <div className="pointer-events-none fixed inset-0 z-[150] bg-black" aria-hidden="true" />
       )}
-      {phase !== 'idle' && (
+      {clip && (
+        <div className="fixed inset-0 z-[149] bg-black" aria-hidden="true">
+          <video
+            key={clip.mp4}
+            autoPlay
+            muted
+            playsInline
+            disablePictureInPicture
+            disableRemotePlayback
+            preload="auto"
+            tabIndex={-1}
+            className="pointer-events-none h-full w-full object-cover"
+            onLoadStart={() => {
+              clearTimeout(clipStartTimer.current)
+              clipStartTimer.current = setTimeout(() => finishClip(), CLIP_START_MS)
+            }}
+            onPlaying={() => clearTimeout(clipStartTimer.current)}
+            onEnded={() => finishClip()}
+            onError={() => finishClip()}
+          >
+            {clip.webm && <source src={clip.webm} type="video/webm" />}
+            <source src={clip.mp4} type="video/mp4" />
+          </video>
+        </div>
+      )}
+      {phase !== 'idle' && phase !== 'video' && (
         <div
           className={`fixed inset-0 z-[150] bg-black ${phase === 'out' ? 'pointer-events-none' : ''}`}
           style={{

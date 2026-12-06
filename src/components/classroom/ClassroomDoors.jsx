@@ -5,6 +5,8 @@ import { fetchClasses } from '../../lib/classroom'
 import { useBlackFade } from '../../lib/BlackFadeContext'
 
 import classroomBgVideo from '../../assets/classroom/classroom-bg.mp4'
+import enterClipMp4 from '../../assets/classroom/enter-classroom.mp4'
+import enterClipWebm from '../../assets/classroom/enter-classroom.webm'
 import door1 from '../../assets/classroom/door-1.webp'
 import door2 from '../../assets/classroom/door-2.webp'
 import spiralBurst from '../../assets/hero-spiral-burst.webp'
@@ -48,7 +50,7 @@ function makeTwinkles(count, seed) {
  */
 export default function ClassroomDoors() {
   const navigate = useNavigate()
-  const { triggerBlackFade } = useBlackFade()
+  const { triggerBlackFade, videoThrough } = useBlackFade()
   const [classes, setClasses] = useState(null)
   const [error, setError] = useState(null)
   const [zooming, setZooming] = useState(false)
@@ -74,37 +76,37 @@ export default function ClassroomDoors() {
     }
   }, [])
 
+  // Entering a classroom (2026-12-06, Hero): her clip plays full screen,
+  // then the usual fade to black, then the classroom loads. This replaced
+  // the zoom, spiral burst and hard cut below, which are kept unused in
+  // case she wants them back.
   function handleDoorClick(klass) {
+    setFadedDoorSlug(klass.slug)
+    videoThrough({ mp4: enterClipMp4, webm: enterClipWebm }, () => navigate(`/classroom/${klass.slug}`))
+  }
+
+  // eslint-disable-next-line no-unused-vars
+  function legacyDoorZoom(klass) {
     const doorEl = doorRefs.current[klass.id]
     const stageEl = stageRef.current
     if (!doorEl || !stageEl) {
-      // No layout to compute a zoom origin from -- just navigate plainly
-      // rather than block the click on a broken animation.
       navigate(`/classroom/${klass.slug}`)
       return
     }
-
     const doorRect = doorEl.getBoundingClientRect()
     const stageRect = stageEl.getBoundingClientRect()
     const cx = doorRect.left + doorRect.width / 2
     const cy = doorRect.top + doorRect.height * 0.4
-    const rawOriginX = ((cx - stageRect.left) / stageRect.width) * 100
-    const rawOriginY = ((cy - stageRect.top) / stageRect.height) * 100
-    const originX = Math.min(85, Math.max(15, rawOriginX))
-    const originY = Math.min(85, Math.max(15, rawOriginY))
-
+    const originX = Math.min(85, Math.max(15, ((cx - stageRect.left) / stageRect.width) * 100))
+    const originY = Math.min(85, Math.max(15, ((cy - stageRect.top) / stageRect.height) * 100))
     setTransformOrigin(`${originX}% ${originY}%`)
     setFadedDoorSlug(klass.slug)
     const burstId = Date.now()
     setActiveBurst({ id: burstId })
     requestAnimationFrame(() => setZooming(true))
-
-    const burstLifetime = 2000
-    const entryDelay = 1650
-
     triggerBlackFade(2600)
-    setTimeout(() => setActiveBurst((b) => (b?.id === burstId ? null : b)), burstLifetime)
-    setTimeout(() => navigate(`/classroom/${klass.slug}`), entryDelay)
+    setTimeout(() => setActiveBurst((b) => (b?.id === burstId ? null : b)), 2000)
+    setTimeout(() => navigate(`/classroom/${klass.slug}`), 1650)
   }
 
   return (
@@ -130,6 +132,7 @@ export default function ClassroomDoors() {
             to the attached 6 sec clip, loop it") -- same darken/desaturate
             treatment as the still had, so the twinkle overlay and the
             onyx-tint layers below it still read correctly against it. */}
+        <video src={enterClipMp4} preload="auto" muted playsInline aria-hidden="true" tabIndex={-1} className="hidden" />
         <video
           src={classroomBgVideo}
           autoPlay
