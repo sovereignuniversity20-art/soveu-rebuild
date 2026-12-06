@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
 import { usePrefersReducedMotion } from '../classroom/MediaBlocks'
+import { useBlackFade } from '../../lib/BlackFadeContext'
 import { Acacia, BUILDINGS, Baobab, Lamp, PAL, Scholar } from './CampusBuildings'
 import { U, circle, ellipseRadii, iso, pts, roundedSquare, spts, toPercent } from './campusGeometry'
 
@@ -172,6 +173,14 @@ function useVideoProps() {
 
 export default function CampusMap({ tiles }) {
   const navigate = useNavigate()
+  const { fadeThrough } = useBlackFade()
+  // Entering a building eases to black first (2026-12-05).
+  const enter = (to) => fadeThrough(() => navigate(to))
+  const enterLink = (to) => (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+    e.preventDefault()
+    enter(to)
+  }
   const [hot, setHot] = useState(null)
   const videoProps = useVideoProps()
   const byKey = Object.fromEntries(tiles.map((t) => [t.key, t]))
@@ -244,7 +253,7 @@ export default function CampusMap({ tiles }) {
                   key={item.key}
                   onMouseEnter={() => setHot(item.key)}
                   onMouseLeave={() => setHot(null)}
-                  onClick={open ? () => navigate(tile.to) : undefined}
+                  onClick={open ? () => enter(tile.to) : undefined}
                   className={`transition-[filter,opacity] duration-300 ${open ? 'cursor-pointer' : ''}`}
                   // Coming-soon buildings are dimmed with a filter, not
                   // transparency, so the paths underneath never show through.
@@ -314,6 +323,7 @@ export default function CampusMap({ tiles }) {
               onBlur={() => setHot(null)}
               tabIndex={-1}
               aria-hidden="true"
+              onClick={enterLink(tile.to)}
             >
               {inner}
             </Link>
@@ -342,7 +352,7 @@ export default function CampusMap({ tiles }) {
               {tile.comingSoon || !tile.to ? (
                 <div className={`${base} border-[var(--color-titanium)]/15 opacity-70`}>{row}</div>
               ) : (
-                <Link to={tile.to} className={`${base} border-[var(--color-gold)]/35 hover:border-[var(--color-gold)]/80`} onFocus={() => setHot(tile.key)} onBlur={() => setHot(null)}>
+                <Link to={tile.to} className={`${base} border-[var(--color-gold)]/35 hover:border-[var(--color-gold)]/80`} onFocus={() => setHot(tile.key)} onBlur={() => setHot(null)} onClick={enterLink(tile.to)}>
                   {row}
                 </Link>
               )}
