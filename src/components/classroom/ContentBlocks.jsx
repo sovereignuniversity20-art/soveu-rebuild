@@ -11,6 +11,7 @@ import ReflexArc from './ReflexArc'
 import AirPath from './AirPath'
 import FoodPath from './FoodPath'
 import LungModel from './LungModel'
+import BoneSoak from './BoneSoak'
 import SkinLab from './SkinLab'
 import MuscleLab from './MuscleLab'
 import MuscleTypes from './MuscleTypes'
@@ -766,6 +767,8 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <FoodPath key={key} block={block} />
           case 'lungmodel':
             return <LungModel key={key} block={block} Inline={Inline} />
+          case 'bonesoak':
+            return <BoneSoak key={key} block={block} Inline={Inline} />
           case 'skinlab':
             return <SkinLab key={key} block={block} Inline={Inline} />
           case 'musclelab':

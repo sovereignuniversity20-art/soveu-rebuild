@@ -50,7 +50,26 @@
    },
    {
     "type": "paragraph",
-    "text": "About 20,000 years ago, people lived and fished along the Semliki River, near today’s border between the Democratic Republic of the Congo and Uganda. Someone in that community took a small animal bone, about 10 centimeters long, and carved groups of notches into it in three neat columns.\n\nToday it is called the **Ishango bone**, after the place where it was found. Many scientists think the notches were used for counting, which would make it one of the oldest math tools in the world. Others think the notches meant something else. Scientists still debate it. An even older notched bone, about 40,000 years old, comes from the Lebombo Mountains of southern Africa.\n\nHere is the mystery. When a living thing dies, its skin, muscles, and blood break down and disappear. So how could a bone last 20,000 years?"
+    "text": "About 20,000 years ago, people lived and fished along the Semliki River, near today’s border between the Democratic Republic of the Congo and Uganda. Someone in that community took a small animal bone, about 10 centimeters long, and carved groups of notches into it in three neat columns."
+   },
+   {
+    "type": "image",
+    "src": "/media/human-body/m8/ishango-bone-cropped.webp",
+    "width": 891,
+    "height": 1230,
+    "narrow": true,
+    "alt": "A short, dark brown bone standing upright in a museum case. Rows of small carved notches run along its length, and a chip of quartz sits at its top.",
+    "caption": "The Ishango bone. Look closely to see the groups of notches carved along it.",
+    "credit": {
+     "text": "Photo by Joey Kentin, via Wikimedia Commons.",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ishango_bone_(cropped).jpg",
+     "sourceLabel": "From Wikimedia Commons",
+     "licenseLabel": "CC BY-SA 4.0"
+    }
+   },
+   {
+    "type": "paragraph",
+    "text": "Today it is called the **Ishango bone**, after the place where it was found. Many scientists think the notches were used for counting, which would make it one of the oldest math tools in the world. Others think the notches meant something else. Scientists still debate it. An even older notched bone, about 40,000 years old, comes from the Lebombo Mountains of southern Africa.\n\nHere is the mystery. When a living thing dies, its skin, muscles, and blood break down and disappear. So how could a bone last 20,000 years?"
    },
    {
     "type": "reflection",
@@ -188,6 +207,99 @@
    },
    {
     "type": "heading",
+    "text": "Real X-rays"
+   },
+   {
+    "type": "paragraph",
+    "text": "These are real X-rays of children’s hands. Look for the dark gaps of the growth plates, and watch more wrist bones appear as the children grow."
+   },
+   {
+    "type": "gallery",
+    "items": [
+     {
+      "src": "/media/human-body/m8/hand-xray-age-2.webp",
+      "width": 989,
+      "height": 1287,
+      "alt": "An X-ray of a child’s hand and wrist, age 2. The bones look white against a dark background.",
+      "caption": "Age 2. Only two wrist bones have hardened enough to show up.",
+      "credit": {
+       "text": "Staff at the Department of Radiology, UC San Diego Health, via Wikimedia Commons.",
+       "sourceUrl": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_hand_of_a_2_year_old_male_-_dorsoplantar.jpg",
+       "sourceLabel": "From Wikimedia Commons",
+       "licenseLabel": "public domain"
+      }
+     },
+     {
+      "src": "/media/human-body/m8/hand-xray-age-4.webp",
+      "width": 835,
+      "height": 1193,
+      "alt": "An X-ray of a child’s hand and wrist, age 4. The bones look white against a dark background.",
+      "caption": "Age 4. See the dark lines near the ends of the finger bones? Those are growth plates.",
+      "credit": {
+       "text": "Staff at the Department of Radiology, UC San Diego Health, via Wikimedia Commons.",
+       "sourceUrl": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_hand_of_a_4_year_old_male_-_dorsoplantar.jpg",
+       "sourceLabel": "From Wikimedia Commons",
+       "licenseLabel": "public domain"
+      }
+     },
+     {
+      "src": "/media/human-body/m8/hand-xray-age-6.webp",
+      "width": 605,
+      "height": 874,
+      "alt": "An X-ray of a child’s hand and wrist, age 6. The bones look white against a dark background.",
+      "caption": "Age 6. More wrist bones have hardened enough to show up.",
+      "credit": {
+       "text": "Staff at the Department of Radiology, UC San Diego Health, via Wikimedia Commons.",
+       "sourceUrl": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_hand_of_a_6_year_old_male_-_dorsoplantar.jpg",
+       "sourceLabel": "From Wikimedia Commons",
+       "licenseLabel": "public domain"
+      }
+     },
+     {
+      "src": "/media/human-body/m8/hand-xray-age-9.webp",
+      "width": 1162,
+      "height": 1600,
+      "alt": "An X-ray of a child’s hand and wrist, age 9. The bones look white against a dark background.",
+      "caption": "Age 9. The bones are longer, and the growth plates are still open.",
+      "credit": {
+       "text": "Staff at the Department of Radiology, UC San Diego Health, via Wikimedia Commons.",
+       "sourceUrl": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_hand_of_a_9_year_old_male_-_dorsoplantar.jpg",
+       "sourceLabel": "From Wikimedia Commons",
+       "licenseLabel": "public domain"
+      }
+     },
+     {
+      "src": "/media/human-body/m8/hand-xray-adult-side.webp",
+      "width": 517,
+      "height": 1600,
+      "alt": "An X-ray of a grown adult’s hand and wrist seen from the side, with the thumb pointing away from the fingers.",
+      "caption": "A grown adult’s hand, seen from the side. The growth plates have closed into solid bone.",
+      "credit": {
+       "text": "Mikael Häggström, M.D., via Wikimedia Commons.",
+       "sourceUrl": "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_hand_by_lateral_projection.jpg",
+       "sourceLabel": "From Wikimedia Commons",
+       "licenseLabel": "CC0 (public domain)"
+      }
+     }
+    ]
+   },
+   {
+    "type": "image",
+    "src": "/media/human-body/m8/greenstick-forearm-xray.webp",
+    "width": 843,
+    "height": 1600,
+    "narrow": true,
+    "alt": "An X-ray of a child’s forearm and wrist. Two red arrows point to thin cracks across both long forearm bones.",
+    "caption": "A real X-ray of a child’s broken forearm. The arrows point to greenstick fractures in both bones. In a greenstick fracture, a young bone bends and cracks partway, like a fresh green twig.",
+    "credit": {
+     "text": "Hellerhoff, via Wikimedia Commons.",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gruenholzfraktur_-_Unterarmfraktur.jpg",
+     "sourceLabel": "From Wikimedia Commons",
+     "licenseLabel": "license on the source page"
+    }
+   },
+   {
+    "type": "heading",
     "text": "Hands on: the bendy bone"
    },
    {
@@ -195,14 +307,37 @@
     "text": "Test what bone is made of. You will need an adult, two cleaned, cooked chicken leg bones, a jar with a lid, and white vinegar."
    },
    {
-    "type": "list",
-    "ordered": true,
-    "items": [
+    "type": "bonesoak",
+    "steps": [
      "Feel both bones. Try to bend them gently. Write down what you notice.",
      "Put one bone in the jar and cover it with vinegar. Close the lid. Keep the other bone dry to compare.",
      "Wait 3 days to a week. Then take the bone out, rinse it, and try to bend it again.",
-     "Compare the two bones. What changed? Draw and describe them."
-    ]
+     "Compare the two bones. What changed? Draw and describe them. Then use the model: choose how many days the bone soaked, and bend both bones."
+    ],
+    "labels": {
+     "bones": "Two chicken leg bones",
+     "vinegar": "Vinegar",
+     "dryBone": "Dry bone",
+     "soakedBone": "Vinegar bone",
+     "mineral": "Mineral dissolves",
+     "wait": "3 to 7 days",
+     "days": "Days in vinegar",
+     "bend": "Bend both bones",
+     "letGo": "Let go",
+     "mineralKey": "Hard mineral",
+     "collagenKey": "Bendy collagen"
+    },
+    "alts": [
+     "Two chicken leg bones lying one above the other. Arrows at the ends and middle of each bone show a gentle push to test whether it bends.",
+     "A closed glass jar filled with vinegar, with a chicken bone under the liquid. A second, dry bone lies on the table next to the jar.",
+     "The jar with the bone still in the vinegar. Small gray specks of mineral float away from the bone into the vinegar. Next to the jar, a calendar shows seven days crossed off.",
+     "A working model with two bones. The dry bone is full of gray mineral dots. The vinegar bone loses its mineral dots the longer it soaks, but keeps its red collagen lines. Choose the days, then bend both bones."
+    ],
+    "status": {
+     "day0": "Both bones stay stiff. The second bone has not gone into the vinegar yet.",
+     "early": "The vinegar bone bends just a little. The vinegar has started to dissolve its hard mineral. Keep waiting.",
+     "soft": "The vinegar bone bends like rubber! The vinegar dissolved most of its hard mineral and left the bendy collagen behind. The dry bone stays stiff."
+    }
    },
    {
     "type": "callout",
@@ -394,6 +529,22 @@
     "placeholder": "My plan is..."
    },
    {
+    "type": "image",
+    "layer": "explorer",
+    "src": "/media/human-body/m8/ishango-bone-museum.webp",
+    "width": 1159,
+    "height": 1600,
+    "narrow": true,
+    "alt": "The Ishango bone held up on a thin metal rod inside a glass display case, with museum halls in the background.",
+    "caption": "The Ishango bone on display at the Royal Belgian Institute of Natural Sciences in Brussels.",
+    "credit": {
+     "text": "Photo by Joey Kentin, via Wikimedia Commons.",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ishango_bone.jpg",
+     "sourceLabel": "From Wikimedia Commons",
+     "licenseLabel": "CC BY-SA 4.0"
+    }
+   },
+   {
     "type": "callout",
     "variant": "deeper",
     "layer": "explorer",
@@ -403,7 +554,27 @@
    {
     "type": "career",
     "role": "Orthopedic surgeon",
-    "text": "An **orthopedic surgeon** is a doctor who treats bones, joints, ligaments, and the muscles around them. They set broken bones, repair injured knees and shoulders, and help people with back pain move again.\n\n**Dr. Augustus A. White III** grew up in Memphis, Tennessee, when the city was segregated. In 1961 he became the first African American to graduate from Stanford’s medical school. He went on to be the first Black surgical resident at Yale, and he served as an Army surgeon in Vietnam. Later he became orthopedic surgeon-in-chief at Beth Israel Hospital in Boston, the first Black department chief at a Harvard teaching hospital.\n\nDr. White studied how the spine moves and wrote books about back pain. He also wrote *Seeing Patients*, about how bias in medicine harms patients and how doctors can do better.\n\nOrthopedic surgeons go to four years of college, four years of medical school, and then five years of training called a **residency**.\n\nAnother bone career is the **radiologic technologist**, the person who takes your X-ray. Most start with a two-year associate’s degree. In May 2025, half earned more than $80,110 a year, and their jobs are expected to grow 5 percent from 2025 to 2035. Computers are changing this field fast: of the 1,430 medical tools using artificial intelligence that the U.S. government approved through 2025, about 3 out of 4 were for radiology, the study of X-rays and other body scans. What do you think an X-ray job will look like when you are 25?"
+    "text": "An **orthopedic surgeon** is a doctor who treats bones, joints, ligaments, and the muscles around them. They set broken bones, repair injured knees and shoulders, and help people with back pain move again.\n\n**Dr. Augustus A. White III** grew up in Memphis, Tennessee, when the city was segregated. In 1961 he became the first African American to graduate from Stanford’s medical school. He went on to be the first Black surgical resident at Yale, and he served as an Army surgeon in Vietnam. Later he became orthopedic surgeon-in-chief at Beth Israel Hospital in Boston, the first Black department chief at a Harvard teaching hospital.\n\nDr. White studied how the spine moves and wrote books about back pain. He also wrote *Seeing Patients*, about how bias in medicine harms patients and how doctors can do better.\n\nOrthopedic surgeons go to four years of college, four years of medical school, and then five years of training called a **residency**.\n\nAnother bone career is the **radiologic technologist**, the person who takes your X-ray. Most start with a two-year associate’s degree.\n\nIn May 2025, half earned more than $80,110 a year, and their jobs are expected to grow 5 percent from 2025 to 2035. Computers are changing this field fast: of the 1,430 medical tools using artificial intelligence that the U.S. government approved through 2025, about 3 out of 4 were for radiology, the study of X-rays and other body scans. What do you think an X-ray job will look like when you are 25?",
+    "inserts": [
+     {
+      "after": 4,
+      "items": [
+       {
+        "src": "/media/human-body/m8/xray-tech-hill-afb.webp",
+        "width": 1200,
+        "height": 675,
+        "alt": "A technologist in a face mask and purple gown gently positions a patient’s shoulder against a tall X-ray panel.",
+        "caption": "Rhonda Janroy, a diagnostic imaging technologist, positions a patient for an X-ray at Hill Air Force Base in Utah.",
+        "credit": {
+         "text": "U.S. Air Force photo by R. Nial Bradshaw.",
+         "sourceUrl": "https://www.hill.af.mil/News/Photos/igphoto/2002889045/",
+         "sourceLabel": "From Hill Air Force Base",
+         "licenseLabel": "public domain"
+        }
+       }
+      ]
+     }
+    ]
    },
    {
     "type": "phase",
