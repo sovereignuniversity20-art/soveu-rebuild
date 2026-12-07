@@ -129,8 +129,8 @@
      },
      "move": "Time spent moving",
      "moveGoal": "Kids and teens need 60 minutes or more of movement every day. Anything that makes your heart beat faster counts!",
-     "food": "Food groups today",
-     "foodHint": "How many of the five food groups did you eat today? Fruits, vegetables, grains, protein foods, and dairy or calcium-rich foods like fortified soy milk.",
+     "food": "Colors I ate today",
+     "foodHint": "Count the colors of the fruits and vegetables you ate today, like red tomatoes, orange sweet potatoes, yellow corn, green collards, and purple grapes. Different foods bring your body different nutrients.",
      "water": "Drank water today?",
      "calm": "Took a calm break?",
      "yes": "Yes",
@@ -145,7 +145,7 @@
      "tips": {
       "sleep": "**Needs more sleep.** While you sleep, your body grows, repairs itself, and gets your brain ready for the next day. A regular bedtime helps.",
       "move": "**Needs more movement.** Running, jumping, dancing, climbing, and playing tag all count. Try to reach 60 minutes, a little at a time.",
-      "food": "**Needs more food groups.** Each food group gives your body different nutrients. Try adding a fruit or vegetable of a new color.",
+      "food": "**Needs more variety.** Different foods bring your body different nutrients. Try adding a fruit or vegetable of a new color.",
       "water": "**Needs water.** Your body uses water to stay at a healthy temperature, cushion your joints, and carry away wastes.",
       "calm": "**Needs a calm break.** A few slow breaths, a quiet walk, or time with someone you trust can help your body settle."
      },
@@ -189,7 +189,7 @@
         "move",
         "food"
        ],
-       "strong": "Jumping and running help build strong bones, and calcium-rich foods give them building material."
+       "strong": "Jumping and running help build strong bones, and foods with calcium, like leafy greens, beans, and tofu, give them building material."
       },
       {
        "id": "digestive",
@@ -199,7 +199,7 @@
         "food",
         "water"
        ],
-       "strong": "A mix of food groups and plenty of water keep your digestive system moving."
+       "strong": "Fruits, vegetables, whole grains, beans, and plenty of water keep your digestive system moving."
       }
      ],
      "alt": "Five body systems, each with a bar that fills when the day gives that system what it needs. Green means strong, yellow means doing okay, and red means it needs help."
@@ -343,7 +343,7 @@
    },
    {
     "type": "paragraph",
-    "text": "**Sleep** is one of your body’s biggest balance tools. When you fall asleep, your heart rate and blood pressure drop, and your heart gets to rest. While you sleep, your body makes hormones that help you grow, build muscle, and repair your body. Sleep also helps your brain sort what you learned and get ready for tomorrow.\n\n**Movement** makes your heart and lungs stronger. Jumping and running also help build strong bones, and climbing builds strong muscles.\n\n**Food and water** give your body building materials and fuel. Eating from all five food groups gives you a mix of different nutrients. A colorful plate is a good sign you are getting variety."
+    "text": "**Sleep** is one of your body’s biggest balance tools. When you fall asleep, your heart rate and blood pressure drop, and your heart gets to rest. While you sleep, your body makes hormones that help you grow, build muscle, and repair your body. Sleep also helps your brain sort what you learned and get ready for tomorrow.\n\n**Movement** makes your heart and lungs stronger. Jumping and running also help build strong bones, and climbing builds strong muscles.\n\n**Food and water** give your body building materials and fuel. Try to fill half your plate with fruits and vegetables of many colors, and add whole grains and healthy proteins like beans, nuts, seeds, fish, eggs, or chicken. Different foods bring different nutrients, so a colorful plate is a good sign you are getting variety. Water is the best drink for your body."
    },
    {
     "type": "reveal",
@@ -638,8 +638,12 @@
       "url": "https://kidshealth.org/en/teens/stress.html"
      },
      {
-      "label": "USDA MyPlate, Teens: eat a variety of foods",
-      "url": "https://www.myplate.gov/life-stages/teens"
+      "label": "Harvard T.H. Chan School of Public Health, Kid’s Healthy Eating Plate",
+      "url": "https://nutritionsource.hsph.harvard.edu/kids-healthy-eating-plate/"
+     },
+     {
+      "label": "MedlinePlus, Calcium in diet",
+      "url": "https://medlineplus.gov/ency/article/002412.htm"
      },
      {
       "label": "Stanford Graduate School of Education (2021), How to calm a stressed kid? A one-minute video can help",

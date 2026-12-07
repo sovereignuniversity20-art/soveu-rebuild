@@ -156,7 +156,7 @@ function DayTab({ d, Inline }) {
             <span className="font-semibold text-[var(--color-paper)]">{d.food}</span>
             <span className="text-[var(--color-titanium)]">{food} / 5</span>
           </span>
-          <input type="range" min="1" max="5" step="1" value={food} onChange={(e) => setFood(Number(e.target.value))} className="mt-1 w-full accent-[var(--color-gold)]" />
+          <input type="range" min="0" max="5" step="1" value={food} onChange={(e) => setFood(Number(e.target.value))} className="mt-1 w-full accent-[var(--color-gold)]" />
           <span className="text-xs text-[var(--color-titanium)]">{d.foodHint}</span>
         </label>
         <Toggle label={d.water} value={water} setValue={setWater} yes={d.yes} no={d.no} />
