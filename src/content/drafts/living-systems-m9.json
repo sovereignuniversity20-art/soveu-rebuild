@@ -30,6 +30,20 @@
     "career": "Paramedic, featuring the Freedom House Ambulance Service"
    },
    {
+    "type": "image",
+    "src": "/media/human-body/m9/paramedic-anderson-greenville.webp",
+    "width": 1000,
+    "height": 665,
+    "alt": "A paramedic in a dark uniform and cap guides a yellow stretcher out of the back of an orange and yellow ambulance, helped by a man in a military uniform.",
+    "caption": "Paramedic Robert Anderson (left) unloads a stretcher from his ambulance in Greenville, Mississippi, with Air Force Lt. Col. Stephen Rath, who worked as a paramedic in college.",
+    "credit": {
+     "text": "Photo by Airman 1st Class Lauren McMullen, 150th Special Operations Wing.",
+     "sourceUrl": "https://www.dvidshub.net/image/6728293/ems-ride-along",
+     "sourceLabel": "From DVIDS",
+     "licenseLabel": "public domain"
+    }
+   },
+   {
     "type": "callout",
     "variant": "ritual",
     "title": "Opening breath",
@@ -46,8 +60,40 @@
     "text": "On September 10, 1960, 69 runners lined up in Rome, Italy, for the Olympic marathon, a race of about 42 kilometers (26.2 miles). The race began at 5:30 in the evening to avoid the worst of the heat. After the sun went down, soldiers held torches to light the road.\n\nOne of the runners was **Abebe Bikila**, a soldier in the Imperial Body Guard of Ethiopia. He grew up herding cattle in the Ethiopian highlands, and about a month before the Olympics he won Ethiopia’s marathon trials at more than 2,400 meters (almost 8,000 feet) above the sea, where each breath holds less oxygen. His running shoes wore out before the Games, and the new pair gave him blisters. So he ran barefoot."
    },
    {
+    "type": "image",
+    "src": "/media/human-body/m9/bikila-finish-1960.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "A black and white photo at night. A slim runner wearing number 11 and no shoes runs past a cheering crowd behind a wooden fence, his arms spread wide.",
+    "caption": "Abebe Bikila, barefoot, wins the Olympic marathon in Rome on the night of September 10, 1960.",
+    "credit": {
+     "text": "Organizing Committee of the Games of the XVII Olympiad, via Wikimedia Commons.",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abebe_Bikila_maratona_olimpica_Roma_1960.jpg",
+     "sourceLabel": "From Wikimedia Commons",
+     "licenseLabel": "public domain"
+    }
+   },
+   {
     "type": "paragraph",
-    "text": "Abebe Bikila won in 2 hours, 15 minutes, and 16 seconds, a new world record. He became the first athlete from sub-Saharan Africa to win an Olympic gold medal. Four years later in Tokyo, he won the marathon again. At those same 1960 Olympics, Wilma Rudolph, who you met in Module 7, won three gold medals.\n\nHere is the mystery. For more than two hours, his brain, heart, lungs, muscles, bones, skin, and stomach all had to keep working. What was each one doing? And what would have happened if just one of them had quit?"
+    "text": "Abebe Bikila won in 2 hours, 15 minutes, and 16 seconds, a new world record. He became the first athlete from sub-Saharan Africa to win an Olympic gold medal. Four years later in Tokyo, he won the marathon again. At those same 1960 Olympics, Wilma Rudolph, who you met in Module 7, won three gold medals."
+   },
+   {
+    "type": "image",
+    "src": "/media/human-body/m9/bikila-podium-1960.webp",
+    "width": 1200,
+    "height": 810,
+    "alt": "A black and white photo of three smiling runners with medals around their necks. Abebe Bikila stands in the middle with his arms around the other two.",
+    "caption": "Abebe Bikila (center) with silver medalist Rhadi Ben Abdesselam of Morocco (left) and bronze medalist Barry Magee of New Zealand (right).",
+    "credit": {
+     "text": "Photographer unknown, via Wikimedia Commons.",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rhadi_Ben_Abdesselam,_Abebe_Bikila,_Barry_Magee_1960.jpg",
+     "sourceLabel": "From Wikimedia Commons",
+     "licenseLabel": "public domain"
+    }
+   },
+   {
+    "type": "paragraph",
+    "text": "Here is the mystery. For more than two hours, his brain, heart, lungs, muscles, bones, skin, and stomach all had to keep working. What was each one doing? And what would have happened if just one of them had quit?"
    },
    {
     "type": "reflection",
@@ -506,7 +552,27 @@
    {
     "type": "career",
     "role": "Paramedic",
-    "text": "A **paramedic** is a medical first responder. When someone calls 911, paramedics rush to help. In the first minutes, they check the airway, breathing, and heartbeat, because every system depends on the others. Paramedics can give medicines and keep a patient alive on the way to the hospital.\n\nIn the 1960s in Pittsburgh’s Hill District, a mostly Black neighborhood, people in an emergency often got the police instead of medical care. In 1967, Freedom House Enterprises, a Hill District community organization founded by James McCoy Jr., joined with doctors at Presbyterian Hospital and the Maurice Falk Medical Fund to start the **Freedom House Ambulance Service**. They recruited Black men and women from the neighborhood and trained them in a 32-week course designed by Dr. Peter Safar, a pioneer of modern CPR. They became America’s first paramedics with medical training beyond basic first aid.\n\nIn its first year, Freedom House answered about 5,800 calls and saved about 200 lives. Its training and ambulance design became a model for emergency care across the country. One of its paramedics, **John Moon**, performed the first breathing-tube rescue outside a hospital in American history, and later became assistant chief of Pittsburgh’s emergency medical services.\n\nMost paramedics start with an emergency medical technician (**EMT**) course, then train more to become paramedics. In May 2025, half of all paramedics earned more than $60,600 a year, and jobs for EMTs and paramedics are expected to grow 6 percent from 2025 to 2035."
+    "text": "A **paramedic** is a medical first responder. When someone calls 911, paramedics rush to help. In the first minutes, they check the airway, breathing, and heartbeat, because every system depends on the others. Paramedics can give medicines and keep a patient alive on the way to the hospital.\n\nIn the 1960s in Pittsburgh’s Hill District, a mostly Black neighborhood, people in an emergency often got the police instead of medical care. In 1967, Freedom House Enterprises, a Hill District community organization founded by James McCoy Jr., joined with doctors at Presbyterian Hospital and the Maurice Falk Medical Fund to start the **Freedom House Ambulance Service**. They recruited Black men and women from the neighborhood and trained them in a 32-week course designed by Dr. Peter Safar, a pioneer of modern CPR. They became America’s first paramedics with medical training beyond basic first aid.\n\nIn its first year, Freedom House answered about 5,800 calls and saved about 200 lives. Its training and ambulance design became a model for emergency care across the country. One of its paramedics, **John Moon**, performed the first breathing-tube rescue outside a hospital in American history, and later became assistant chief of Pittsburgh’s emergency medical services.\n\nMost paramedics start with an emergency medical technician (**EMT**) course, then train more to become paramedics. In May 2025, half of all paramedics earned more than $60,600 a year, and jobs for EMTs and paramedics are expected to grow 6 percent from 2025 to 2035.",
+    "inserts": [
+     {
+      "after": 0,
+      "items": [
+       {
+        "src": "/media/human-body/m9/paramedic-estrada-sanderson.webp",
+        "width": 1000,
+        "height": 667,
+        "alt": "Two people in dark uniforms check medical bags and a heart monitor on a stretcher at the open back of a white ambulance, on a sunny day in the desert.",
+        "caption": "At the start of a shift, paramedic Anthony M. Estrada (right) shows Navy Hospitalman Jessica Sanderson how to get the ambulance’s equipment ready, in Twentynine Palms, California.",
+        "credit": {
+         "text": "U.S. Navy photo by Christopher C. Jones, Naval Hospital Twentynine Palms.",
+         "sourceUrl": "https://www.dvidshub.net/image/9087004/navy-corpsmen-ride-along-with-local-ambulance-paramedics-bolster-patient-care-and-readiness",
+         "sourceLabel": "From DVIDS",
+         "licenseLabel": "public domain"
+        }
+       }
+      ]
+     }
+    ]
    },
    {
     "type": "callout",

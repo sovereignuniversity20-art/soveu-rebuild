@@ -590,7 +590,7 @@ function ChoicesBlock({ block }) {
 /** Two or more photos side by side (2026-12-03), each with its own caption and credit. */
 function GalleryBlock({ block }) {
   return (
-    <div className="grid gap-5 sm:grid-cols-2">
+    <div className={`grid gap-5 ${block.items.length > 1 ? 'sm:grid-cols-2' : ''}`}>
       {block.items.map((item) => (
         <figure key={item.src}>
           <img src={item.src} alt={item.alt || ''} className="mx-auto block h-auto w-auto max-w-full max-h-[60svh] rounded-sm" loading="lazy" />
