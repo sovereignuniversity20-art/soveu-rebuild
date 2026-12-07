@@ -1,5 +1,5 @@
 {
- "_status": "DRAFT (2026-12-07). Copy awaiting Hero's approval. Not in Supabase.",
+ "_status": "LIVE (2026-12-07). Approved by Hero. Published to Supabase.",
  "classSlug": "living-systems-of-the-human-body",
  "moduleOrder": 9,
  "title": "Systems Working Together: The Power of Connection",
@@ -28,6 +28,13 @@
      "Problem solving"
     ],
     "career": "Paramedic, featuring the Freedom House Ambulance Service"
+   },
+   {
+    "type": "video",
+    "src": "/media/human-body/systems/connection.mp4",
+    "poster": "/media/human-body/systems/connection.jpg",
+    "alt": "A glowing figure turns slowly against a deep blue background. Golden lines branch through the whole body, linking the brain, spine, chest, and limbs.",
+    "caption": "Every part of you is connected. Your body systems work as one team."
    },
    {
     "type": "image",
