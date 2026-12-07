@@ -1,5 +1,5 @@
 {
- "_status": "DRAFT (2026-12-06). Copy awaiting Hero's approval. Not in Supabase.",
+ "_status": "LIVE (2026-12-06). Approved by Hero with bone clip B. Published to Supabase.",
  "classSlug": "living-systems-of-the-human-body",
  "moduleOrder": 8,
  "title": "The Skeletal System: The Living Frame",
@@ -31,9 +31,9 @@
    },
    {
     "type": "video",
-    "src": "/media/human-body/systems/skeletal.mp4",
-    "poster": "/media/human-body/systems/skeletal.jpg",
-    "alt": "A glowing golden skeleton turning and swinging its arms against a deep blue background.",
+    "src": "/media/human-body/systems/skeletal-b.mp4",
+    "poster": "/media/human-body/systems/skeletal-b.jpg",
+    "alt": "A close view of a glowing skeleton’s spine and ribs, lit in orange light against a deep blue background.",
     "caption": "Your skeleton is alive. It grows, heals, and moves with you."
    },
    {

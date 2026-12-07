@@ -30,7 +30,7 @@ export const ORGANS = {
   skin: { label: 'Skin', system: 'Integumentary', color: '#d6a44f', image: `${MEDIA}/skin.jpg` },
   // Module 7 (2026-12-06): Hero's muscular clip
   muscles: { label: 'Muscles', system: 'Muscular', color: '#e0803a', image: `${MEDIA}/muscular.jpg` },
-  bones: { label: 'Bones', system: 'Skeletal', color: '#d8cdb4', image: `${MEDIA}/skeletal.jpg` },
+  bones: { label: 'Bones', system: 'Skeletal', color: '#d8cdb4', image: `${MEDIA}/skeletal-b.jpg` },
 }
 const ORDER = Object.keys(ORGANS)
 const pairKey = (a, b) => [a, b].sort().join('+')
