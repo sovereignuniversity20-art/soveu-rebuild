@@ -383,6 +383,37 @@
     "text": "When you start to run, your systems pass the job along like a relay team.\n\n**Your nervous system** sends the message: move!\n\n**Your muscles** contract and pull on your **bones** to swing your arms and legs.\n\n**Your lungs** breathe faster and deeper to take in more oxygen.\n\n**Your heart** beats faster and harder to pump more blood to your muscles.\n\n**Your digestive system** already turned your food into glucose and other nutrients, and your blood carries them to your muscles.\n\n**Your muscle cells** use oxygen to release energy from glucose. That is why your heart and lungs work harder when you run.\n\n**Your skin** sweats to keep you from overheating.\n\nDuring hard exercise, your body even shifts more blood to your muscles and less to your stomach and intestines. The team decides who needs it most right now."
    },
    {
+    "type": "gallery",
+    "items": [
+     {
+      "src": "/media/human-body/m9/relay-moody-afb.webp",
+      "width": 1000,
+      "height": 667,
+      "alt": "Two men in black athletic clothes run on a blue track. The runner on the right reaches out with a yellow baton, and the runner on the left reaches back to take it.",
+      "caption": "Airmen pass the baton in a relay race at Moody Air Force Base, Georgia, in 2023. Each runner has to be ready the moment the last one arrives.",
+      "credit": {
+       "text": "U.S. Air Force photo by Airman 1st Class Whitney Gillespie, 23rd Wing.",
+       "sourceUrl": "https://www.dvidshub.net/image/8046516/moody-hosts-super-sports-day",
+       "sourceLabel": "From DVIDS",
+       "licenseLabel": "public domain"
+      }
+     },
+     {
+      "src": "/media/human-body/m9/relay-lejeune-hs.webp",
+      "width": 1000,
+      "height": 667,
+      "alt": "Two teenage girls in red track uniforms on a dark track. One presses a black baton into the other’s open hand as they both run.",
+      "caption": "High school runners at Camp Lejeune, North Carolina, make a hand-off in 2014. Your body systems hand off the work the same way.",
+      "credit": {
+       "text": "U.S. Marine Corps photo by Lance Cpl. Mark Watola, Marine Corps Installations East.",
+       "sourceUrl": "https://www.dvidshub.net/image/1220320/lhs-girls-track-team-wins-relay-race",
+       "sourceLabel": "From DVIDS",
+       "licenseLabel": "public domain"
+      }
+     }
+    ]
+   },
+   {
     "type": "paragraph",
     "text": "Your body works hard to keep some things steady, like your temperature, even when the world around you changes. This balance is called **homeostasis**. A normal body temperature is about 37°C (98.6°F).\n\nYour body keeps that balance with **feedback loops**. Here is how it cools you down during a run:"
    },
@@ -523,6 +554,20 @@
    {
     "type": "paragraph",
     "text": "Hot days test the whole team. Your body normally cools itself by sweating, but on very hot days, sweating is sometimes not enough, and your body can overheat. Young athletes are at risk: about 9,000 high school athletes are treated for heat illness in the United States every year.\n\nSome neighborhoods get hotter than others. Roads, roofs, and parking lots soak up the sun’s heat, while trees and grass help cool the air. In U.S. cities, daytime temperatures can be about 1 to 7°F higher than in the areas around them. Places with more trees and shade stay cooler."
+   },
+   {
+    "type": "image",
+    "src": "/media/human-body/m9/youth-camp-water-break.webp",
+    "width": 1000,
+    "height": 591,
+    "alt": "A row of young boys in matching gray camp T-shirts sit on metal bleachers in the sun. Several hold water bottles or sports drinks.",
+    "caption": "Young campers take a water break at a summer football camp at Camp Pendleton, California, in 2011. Every drop of sweat is water your body needs to replace.",
+    "credit": {
+     "text": "U.S. Marine Corps photo by Pfc. Timothy J. Lenzo, 1st Marine Division.",
+     "sourceUrl": "https://www.dvidshub.net/image/433284/monarch-marines-hosts-youth-football-camp",
+     "sourceLabel": "From DVIDS",
+     "licenseLabel": "public domain"
+    }
    },
    {
     "type": "callout",
