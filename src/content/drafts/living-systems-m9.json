@@ -1,0 +1,805 @@
+{
+ "_status": "LIVE (2026-12-07). Approved by Hero. Published to Supabase.",
+ "classSlug": "living-systems-of-the-human-body",
+ "moduleOrder": 9,
+ "title": "Systems Working Together: The Power of Connection",
+ "whiteboard": {
+  "v": 1,
+  "title": "One body, one team",
+  "lines": [
+   "- **Interdependence**: every system depends on the others",
+   "- **Homeostasis**: your body keeps things steady",
+   "- **Feedback loop**: you warm up, you sweat, you cool down",
+   "",
+   "Think like a **paramedic**"
+  ],
+  "textWidth": 64
+ },
+ "coverArt": "/media/module-icons/human-body/m9.webp",
+ "body": {
+  "blocks": [
+   {
+    "type": "meta",
+    "identity": "Today you think like a **paramedic**: a medical first responder who checks a person’s breathing, heartbeat, and brain all at once, because every system depends on the others.",
+    "minutes": "About 50 minutes. Explorer adds 20.",
+    "realWorld": "How do all your body systems work as one team, and how can you keep that team safe on a hot day?",
+    "softSkills": [
+     "Collaboration",
+     "Problem solving"
+    ],
+    "career": "Paramedic, featuring the Freedom House Ambulance Service"
+   },
+   {
+    "type": "video",
+    "src": "/media/human-body/systems/connection.mp4",
+    "poster": "/media/human-body/systems/connection.jpg",
+    "alt": "A glowing figure turns slowly against a deep blue background. Golden lines branch through the whole body, linking the brain, spine, chest, and limbs.",
+    "caption": "Every part of you is connected. Your body systems work as one team."
+   },
+   {
+    "type": "image",
+    "src": "/media/human-body/m9/paramedic-anderson-greenville.webp",
+    "width": 1000,
+    "height": 665,
+    "alt": "A paramedic in a dark uniform and cap guides a yellow stretcher out of the back of an orange and yellow ambulance, helped by a man in a military uniform.",
+    "caption": "Paramedic Robert Anderson (left) unloads a stretcher from his ambulance in Greenville, Mississippi, with Air Force Lt. Col. Stephen Rath, who worked as a paramedic in college.",
+    "credit": {
+     "text": "Photo by Airman 1st Class Lauren McMullen, 150th Special Operations Wing.",
+     "sourceUrl": "https://www.dvidshub.net/image/6728293/ems-ride-along",
+     "sourceLabel": "From DVIDS",
+     "licenseLabel": "public domain"
+    }
+   },
+   {
+    "type": "callout",
+    "variant": "ritual",
+    "title": "Opening breath",
+    "text": "Sit tall. Put two fingers on your wrist, just below your thumb, and find your pulse. Breathe in slowly for a count of four, then out for a count of four. Notice your heartbeat and your breath working at the same time.\n\nDo it three times. Two systems, one rhythm."
+   },
+   {
+    "type": "phase",
+    "phase": "engage",
+    "title": "The barefoot marathon",
+    "minutes": "5 to 10 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "On September 10, 1960, 69 runners lined up in Rome, Italy, for the Olympic marathon, a race of about 42 kilometers (26.2 miles). The race began at 5:30 in the evening to avoid the worst of the heat. After the sun went down, soldiers held torches to light the road.\n\nOne of the runners was **Abebe Bikila**, a soldier in the Imperial Body Guard of Ethiopia. He grew up herding cattle in the Ethiopian highlands, and about a month before the Olympics he won Ethiopia’s marathon trials at more than 2,400 meters (almost 8,000 feet) above the sea, where each breath holds less oxygen. His running shoes wore out before the Games, and the new pair gave him blisters. So he ran barefoot."
+   },
+   {
+    "type": "image",
+    "src": "/media/human-body/m9/bikila-finish-1960.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "A black and white photo at night. A slim runner wearing number 11 and no shoes runs past a cheering crowd behind a wooden fence, his arms spread wide.",
+    "caption": "Abebe Bikila, barefoot, wins the Olympic marathon in Rome on the night of September 10, 1960.",
+    "credit": {
+     "text": "Organizing Committee of the Games of the XVII Olympiad, via Wikimedia Commons.",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abebe_Bikila_maratona_olimpica_Roma_1960.jpg",
+     "sourceLabel": "From Wikimedia Commons",
+     "licenseLabel": "public domain"
+    }
+   },
+   {
+    "type": "paragraph",
+    "text": "Abebe Bikila won in 2 hours, 15 minutes, and 16 seconds, a new world record. He became the first athlete from sub-Saharan Africa to win an Olympic gold medal. Four years later in Tokyo, he won the marathon again. At those same 1960 Olympics, Wilma Rudolph, who you met in Module 7, won three gold medals."
+   },
+   {
+    "type": "image",
+    "src": "/media/human-body/m9/bikila-podium-1960.webp",
+    "width": 1200,
+    "height": 810,
+    "alt": "A black and white photo of three smiling runners with medals around their necks. Abebe Bikila stands in the middle with his arms around the other two.",
+    "caption": "Abebe Bikila (center) with silver medalist Rhadi Ben Abdesselam of Morocco (left) and bronze medalist Barry Magee of New Zealand (right).",
+    "credit": {
+     "text": "Photographer unknown, via Wikimedia Commons.",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rhadi_Ben_Abdesselam,_Abebe_Bikila,_Barry_Magee_1960.jpg",
+     "sourceLabel": "From Wikimedia Commons",
+     "licenseLabel": "public domain"
+    }
+   },
+   {
+    "type": "paragraph",
+    "text": "Here is the mystery. For more than two hours, his brain, heart, lungs, muscles, bones, skin, and stomach all had to keep working. What was each one doing? And what would have happened if just one of them had quit?"
+   },
+   {
+    "type": "reflection",
+    "promptId": "hb-m9-hypothesis",
+    "prompt": "Make your best guess. Pick three body systems. What was each one doing during Abebe Bikila’s race?",
+    "hint": "Think about what your own body does when you run hard. Write your **hypothesis**. You will test it today.",
+    "placeholder": "During the race, his..."
+   },
+   {
+    "type": "phase",
+    "phase": "explore",
+    "title": "One body, one team",
+    "minutes": "15 to 20 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "You have met eight body systems so far. None of them works alone. When one system changes, the others respond. Scientists call this **interdependence**.\n\nUse the Fuel to Motion Lab to see it. Follow a food from your mouth to your muscles. Start running and watch your systems respond. Then switch one system off and see what happens to the rest."
+   },
+   {
+    "type": "fuellab",
+    "title": "Fuel to Motion Lab",
+    "labels": {
+     "tab_fuel": "Fuel to motion",
+     "tab_run": "Run!",
+     "tab_switch": "System switch"
+    },
+    "fuel": {
+     "intro": "Your muscles need energy to move. Pick a food and follow it through your body, one system at a time.",
+     "pick": "Choose your fuel",
+     "foods": [
+      {
+       "id": "apple",
+       "name": "Apple"
+      },
+      {
+       "id": "bread",
+       "name": "Bread"
+      },
+      {
+       "id": "rice",
+       "name": "Rice"
+      },
+      {
+       "id": "beans",
+       "name": "Beans"
+      },
+      {
+       "id": "injera",
+       "name": "Injera",
+       "note": "**Injera** is a soft, spongy flatbread from Ethiopia, made from the flour of a tiny grain called **teff**. It is eaten with almost every meal in Ethiopia and Eritrea."
+      },
+      {
+       "id": "water",
+       "name": "Water"
+      }
+     ],
+     "waterNote": "**Water has no calories**, so it does not give your muscles energy. But your body still needs it! Water helps keep your body at a normal temperature, cushions your joints, and helps your body get rid of wastes.\n\nPick a food to power your muscles.",
+     "steps": [
+      {
+       "label": "Digest",
+       "text": "**Digestive system:** your teeth and stomach break the food into tiny pieces. In your small intestine, it becomes nutrients, like a sugar called **glucose**."
+      },
+      {
+       "label": "Into the blood",
+       "text": "**Circulatory system:** the nutrients pass through the wall of your small intestine and into your blood."
+      },
+      {
+       "label": "Add oxygen",
+       "text": "**Respiratory system:** your lungs pull oxygen from the air into your blood. Your muscles need oxygen to get the energy out of glucose."
+      },
+      {
+       "label": "Pump",
+       "text": "**Circulatory system:** your heart pumps blood full of glucose and oxygen out to your muscles."
+      },
+      {
+       "label": "Move!",
+       "text": "**Muscular system:** your muscle cells use oxygen to release the energy stored in glucose. Now they can contract and pull on your bones. Choose a move!"
+      }
+     ],
+     "next": "Next step",
+     "again": "Try another food",
+     "moveLabel": "Choose a move",
+     "moves": [
+      {
+       "id": "jump",
+       "label": "Jump"
+      },
+      {
+       "id": "run",
+       "label": "Run"
+      },
+      {
+       "id": "lift",
+       "label": "Lift"
+      }
+     ],
+     "chainTitle": "Your systems worked as a team",
+     "chain": [
+      "Food",
+      "Digestive system",
+      "Blood and oxygen",
+      "Muscles",
+      "Movement"
+     ],
+     "alt": "A drawing of a person with brown skin. Inside are the lungs, heart, stomach, intestines, a main blood vessel, and the thigh muscles. Glowing dots carry energy from the food through the body to the muscles."
+    },
+    "run": {
+     "intro": "Tap **Start running** and watch what each system does. Then stop and see how your body gets back to normal.",
+     "start": "Start running",
+     "stop": "Stop and rest",
+     "meters": [
+      {
+       "id": "brain",
+       "label": "Nervous system",
+       "rest": "Calm",
+       "active": "Sending signals to move"
+      },
+      {
+       "id": "lungs",
+       "label": "Respiratory system",
+       "rest": "Slow, easy breaths",
+       "active": "Faster, deeper breaths"
+      },
+      {
+       "id": "heart",
+       "label": "Circulatory system",
+       "rest": "Resting heartbeat",
+       "active": "Faster, stronger beats"
+      },
+      {
+       "id": "muscles",
+       "label": "Muscular system",
+       "rest": "Resting",
+       "active": "Using lots of energy"
+      },
+      {
+       "id": "skin",
+       "label": "Integumentary system",
+       "rest": "Dry and cool",
+       "active": "Sweating to cool down"
+      },
+      {
+       "id": "stomach",
+       "label": "Digestive system",
+       "rest": "Digesting",
+       "active": "Slowed down for now"
+      }
+     ],
+     "temp": "Body temperature",
+     "tempNote": "The white line is normal",
+     "rest": "**At rest.** Every system is doing its everyday job.",
+     "active": "**Running!** Your brain, lungs, heart, and muscles all speed up together. Your body is warming up.",
+     "steady": "**A feedback loop at work.** Your body made extra heat, so your skin started to sweat. Now your temperature holds steady near normal, even while you keep running.",
+     "cooling": "**Slowing down.** Your breathing, heartbeat, and sweating ease back down as your body returns to balance. That balance is called **homeostasis**.",
+     "alt": "A drawing of a person with brown skin who starts running when you tap the button. Their lungs, heart, and leg muscles glow, and drops of sweat appear on their skin."
+    },
+    "switchboard": {
+     "intro": "A thought experiment: what if one system stopped doing its job? Tap a system to switch it off.",
+     "off": "Off",
+     "reset": "Switch it back on",
+     "hint": "Tap any system. Red rings show the other systems that would be in trouble.",
+     "systems": [
+      {
+       "id": "nervous",
+       "name": "Nervous",
+       "organ": "brain",
+       "affects": [
+        "respiratory",
+        "circulatory",
+        "muscular"
+       ],
+       "text": "**Nervous system off.** No signals could reach your muscles, so you could not move. Your brain also controls your breathing and how fast your heart beats, so your lungs and heart would lose their messages."
+      },
+      {
+       "id": "respiratory",
+       "name": "Respiratory",
+       "organ": "lungs",
+       "affects": [
+        "nervous",
+        "circulatory",
+        "muscular"
+       ],
+       "text": "**Respiratory system off.** No new oxygen could get into your blood. Your brain and muscles need oxygen all the time, so they would quickly be in trouble."
+      },
+      {
+       "id": "circulatory",
+       "name": "Circulatory",
+       "organ": "heart",
+       "affects": [
+        "nervous",
+        "respiratory",
+        "digestive",
+        "muscular",
+        "skeletal",
+        "integumentary"
+       ],
+       "text": "**Circulatory system off.** Your blood would stop moving. Oxygen from your lungs and nutrients from your food could not reach any of your cells, so every other system would be in trouble."
+      },
+      {
+       "id": "digestive",
+       "name": "Digestive",
+       "organ": "stomach",
+       "affects": [
+        "nervous",
+        "muscular",
+        "skeletal"
+       ],
+       "text": "**Digestive system off.** Your body could not get energy or nutrients from food. Your brain and muscles would slowly run low on fuel, and your bones would miss the calcium they are built from."
+      },
+      {
+       "id": "muscular",
+       "name": "Muscular",
+       "organ": "muscles",
+       "affects": [
+        "respiratory",
+        "circulatory",
+        "skeletal"
+       ],
+       "text": "**Muscular system off.** You could not move your arms or legs. Your **diaphragm**, the muscle under your lungs, could not help you breathe. And your heart is a muscle too!"
+      },
+      {
+       "id": "skeletal",
+       "name": "Skeletal",
+       "organ": "bones",
+       "affects": [
+        "nervous",
+        "respiratory",
+        "circulatory",
+        "muscular"
+       ],
+       "text": "**Skeletal system off.** Your muscles would have nothing to pull on, so you could not stand or move. Your skull and ribs could not protect your brain, heart, and lungs, and your bone marrow could not make new blood cells."
+      },
+      {
+       "id": "integumentary",
+       "name": "Integumentary",
+       "organ": "skin",
+       "affects": [
+        "nervous",
+        "skeletal"
+       ],
+       "text": "**Integumentary system off.** Your skin could not sweat to cool you down, so you could overheat, and too much heat can confuse the brain. Germs could get in more easily, and your body would make less vitamin D, which your bones need."
+      }
+     ],
+     "alt": "Seven circles in a ring, one for each body system. When a system is switched off, it turns gray, and red dashed lines connect it to the systems it affects."
+    }
+   },
+   {
+    "type": "heading",
+    "text": "Hands on: your heart and lungs as a team"
+   },
+   {
+    "type": "paragraph",
+    "text": "You will need a partner, a timer or a clock with a second hand, and a pencil and paper. Work with an adult."
+   },
+   {
+    "type": "list",
+    "ordered": true,
+    "items": [
+     "Sit still for two minutes. Then put two fingers on your wrist, just below your thumb, and find your pulse. Count the beats for 15 seconds, then multiply by 4. That is your **heart rate** in beats per minute.",
+     "Have your partner count your breaths for 30 seconds while you sit still. Multiply by 2. That is your **breathing rate**.",
+     "Do jumping jacks or jog in place for one minute. Right away, count your pulse and your breaths again.",
+     "Sit and rest for two minutes. Count one more time.",
+     "Make a table of your three sets of numbers. What changed? How long did your body take to get back to normal?"
+    ]
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Safety first",
+    "text": "Move at a pace that feels good for you. Stop right away and tell an adult if you feel dizzy, feel pain in your chest, or have trouble breathing.\n\nEveryone’s numbers are different, and that is normal. You are comparing your body with itself."
+   },
+   {
+    "type": "phase",
+    "phase": "explain",
+    "title": "How the team stays in balance",
+    "minutes": "10 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "When you start to run, your systems pass the job along like a relay team.\n\n**Your nervous system** sends the message: move!\n\n**Your muscles** contract and pull on your **bones** to swing your arms and legs.\n\n**Your lungs** breathe faster and deeper to take in more oxygen.\n\n**Your heart** beats faster and harder to pump more blood to your muscles.\n\n**Your digestive system** already turned your food into glucose and other nutrients, and your blood carries them to your muscles.\n\n**Your muscle cells** use oxygen to release energy from glucose. That is why your heart and lungs work harder when you run.\n\n**Your skin** sweats to keep you from overheating.\n\nDuring hard exercise, your body even shifts more blood to your muscles and less to your stomach and intestines. The team decides who needs it most right now."
+   },
+   {
+    "type": "paragraph",
+    "text": "Your body works hard to keep some things steady, like your temperature, even when the world around you changes. This balance is called **homeostasis**. A normal body temperature is about 37°C (98.6°F).\n\nYour body keeps that balance with **feedback loops**. Here is how it cools you down during a run:"
+   },
+   {
+    "type": "list",
+    "ordered": true,
+    "items": [
+     "**Change:** running makes heat, and your body starts to warm up.",
+     "**Sensors:** nerves sense the heat and send the news to your brain.",
+     "**Control center:** a small part of your brain called the **hypothalamus** works like a thermostat.",
+     "**Response:** it tells your sweat glands to make sweat, and it widens the blood vessels in your skin so heat can leave your body. As sweat dries on your skin, it carries heat away.",
+     "**Back to balance:** your temperature moves back toward normal, so the sweating slows down."
+    ]
+   },
+   {
+    "type": "paragraph",
+    "text": "This is a **negative feedback loop**: the response pushes back against the change. Your body uses feedback loops to keep many things in balance, like the amount of sugar in your blood."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Sankofa: the fastest team play",
+    "text": "Remember the hot pan from Module 2? Your skin senses the heat, a message races to your spinal cord, and your spinal cord sends a message straight back to your arm muscles. Your hand pulls away before your brain even feels the pain. Skin, nerves, and muscles work as one team in less than a second."
+   },
+   {
+    "type": "reveal",
+    "buttonLabel": "Show how the mystery was solved",
+    "prompt": "Look back at your hypothesis first. Then see what scientists know.",
+    "title": "Solving the mystery",
+    "text": "During Abebe Bikila’s race, every system had a job. His **brain** and nerves kept sending signals to move and to hold a steady pace. His **muscles** pulled on his **bones** with every stride. His **lungs** pulled in oxygen, and his **heart** pumped oxygen-rich blood to his muscles. His **muscle cells** used that oxygen to release energy from food his **digestive system** had broken down. His **skin** sweated to keep him from overheating.\n\nIf one system had quit, the whole team would have been in trouble. That is interdependence: every system depends on the others."
+   },
+   {
+    "type": "callout",
+    "variant": "think",
+    "layer": "explorer",
+    "title": "When scientists disagree",
+    "text": "Since Abebe Bikila’s win, runners from Kenya and Ethiopia have won a large share of the world’s distance races. Scientists have studied many possible reasons: growing up and training high above the sea, walking and running long distances from a young age, a lean body build that moves efficiently, a traditional diet, and the drive to build a better life through running.\n\nSome scientists have searched for genes that could explain it. So far, no single gene does. One major review found the success is not based on a unique genetic or physical trait, but on many factors working together. A 2024 review, written in part by Kenyan scientist Vincent Onywera, agreed that lifestyle, training, and motivation matter, and said scientists still need to study genes more.\n\nWhy do you think people often look for one simple cause? How does thinking in systems change the way you answer a question like this?"
+   },
+   {
+    "type": "vocab",
+    "terms": [
+     {
+      "term": "Interdependence",
+      "meaning": "When parts of a system depend on each other to work."
+     },
+     {
+      "term": "Homeostasis",
+      "meaning": "Your body’s way of keeping things like temperature steady and balanced."
+     },
+     {
+      "term": "Feedback loop",
+      "meaning": "A chain of steps where your body senses a change and responds to it."
+     },
+     {
+      "term": "Negative feedback",
+      "meaning": "A response that pushes back against a change and returns the body to normal."
+     },
+     {
+      "term": "Hypothalamus",
+      "meaning": "A small part of your brain that works like a thermostat for your body."
+     },
+     {
+      "term": "Glucose",
+      "meaning": "A sugar from food that your cells use for energy."
+     },
+     {
+      "term": "Heart rate",
+      "meaning": "How many times your heart beats in one minute."
+     },
+     {
+      "term": "Breathing rate",
+      "meaning": "How many breaths you take in one minute."
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "text": "Eight systems, one web"
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Sankofa: finish your System Web",
+    "text": "Your System Web now has all eight circles. Find three lines you have not drawn yet, and write what passes between each pair. Then look at your whole web. Can you trace one path that touches every system?"
+   },
+   {
+    "type": "systemweb",
+    "promptId": "system-web",
+    "nodes": [
+     "brain",
+     "spinal-cord",
+     "heart",
+     "lungs",
+     "stomach",
+     "skin",
+     "muscles",
+     "bones"
+    ]
+   },
+   {
+    "type": "phase",
+    "phase": "express",
+    "title": "Show what you know",
+    "minutes": "15 min"
+   },
+   {
+    "type": "choices",
+    "title": "Choose one way to show how your systems work as a team.",
+    "options": [
+     {
+      "title": "Chain reaction comic",
+      "text": "Draw a six-panel comic of one action, like kicking a ball, moving through at least five body systems."
+     },
+     {
+      "title": "Body machine",
+      "text": "Design a machine where each part passes energy to the next, the way your body does. Label which body system each part stands for."
+     },
+     {
+      "title": "Griot teach-back",
+      "text": "Tell someone at home the story of the barefoot marathon. Then have them take their pulse before and after one minute of jumping, and explain what their heart and lungs were doing."
+     },
+     {
+      "title": "System switch story",
+      "text": "Write a short story where one body system takes a day off. Show what happens to every other system."
+     },
+     {
+      "title": "30-second explainer",
+      "text": "Explain homeostasis in 30 seconds or less, using the sweat feedback loop. Perform it for your class or family."
+     }
+    ]
+   },
+   {
+    "type": "phase",
+    "phase": "empower",
+    "title": "Keep your team safe in the heat",
+    "minutes": "10 to 15 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "Hot days test the whole team. Your body normally cools itself by sweating, but on very hot days, sweating is sometimes not enough, and your body can overheat. Young athletes are at risk: about 9,000 high school athletes are treated for heat illness in the United States every year.\n\nSome neighborhoods get hotter than others. Roads, roofs, and parking lots soak up the sun’s heat, while trees and grass help cool the air. In U.S. cities, daytime temperatures can be about 1 to 7°F higher than in the areas around them. Places with more trees and shade stay cooler."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Know the warning signs",
+    "text": "**Heat exhaustion:** heavy sweating; cold, pale, clammy skin; a fast, weak pulse; muscle cramps; feeling tired, weak, or dizzy; headache; feeling sick to your stomach; fainting.\n**What to do:** move to a cool place, loosen your clothes, put cool, wet cloths on your body, and sip water. Get medical help right away if you throw up, if you feel worse, or if it lasts longer than an hour.\n\n**Heat stroke:** a very high body temperature; hot, red, dry or damp skin; a fast, strong pulse; headache; dizziness; confusion; passing out.\n**What to do:** heat stroke is an emergency. Call 911 right away. Move the person to a cooler place and cool them with cool cloths or a cool bath. Do not give them anything to drink."
+   },
+   {
+    "type": "list",
+    "items": [
+     "**Drink water often**, even before you feel thirsty.",
+     "**Dress light:** loose, lightweight, light-colored clothes.",
+     "**Play smart:** practice or play outside in the cooler morning or evening, and take breaks in the shade.",
+     "**Never stay in a parked car.** On a hot day, the inside of a car can heat up 20 degrees in just 10 minutes, even with a window open."
+    ]
+   },
+   {
+    "type": "list",
+    "ordered": true,
+    "items": [
+     "Make a **heat safety card** for your family, team, or class.",
+     "On the front, write three ways to stay cool.",
+     "On the back, write the warning signs of heat exhaustion and heat stroke, and what to do for each one.",
+     "Give your card to someone who plays or works outside, and teach them how to use it."
+    ]
+   },
+   {
+    "type": "reflection",
+    "promptId": "hb-m9-heat-card",
+    "prompt": "**My heat safety card.** Who did you give it to? What was one thing they did not know?",
+    "hint": "Think about the systems that help keep you cool: your skin, your blood vessels, and your brain.",
+    "placeholder": "I gave my card to..."
+   },
+   {
+    "type": "career",
+    "role": "Paramedic",
+    "text": "A **paramedic** is a medical first responder. When someone calls 911, paramedics rush to help. In the first minutes, they check the airway, breathing, and heartbeat, because every system depends on the others. Paramedics can give medicines and keep a patient alive on the way to the hospital.\n\nIn the 1960s in Pittsburgh’s Hill District, a mostly Black neighborhood, people in an emergency often got the police instead of medical care. In 1967, Freedom House Enterprises, a Hill District community organization founded by James McCoy Jr., joined with doctors at Presbyterian Hospital and the Maurice Falk Medical Fund to start the **Freedom House Ambulance Service**. They recruited Black men and women from the neighborhood and trained them in a 32-week course designed by Dr. Peter Safar, a pioneer of modern CPR. They became America’s first paramedics with medical training beyond basic first aid.\n\nIn its first year, Freedom House answered about 5,800 calls and saved about 200 lives. Its training and ambulance design became a model for emergency care across the country. One of its paramedics, **John Moon**, performed the first breathing-tube rescue outside a hospital in American history, and later became assistant chief of Pittsburgh’s emergency medical services.\n\nMost paramedics start with an emergency medical technician (**EMT**) course, then train more to become paramedics. In May 2025, half of all paramedics earned more than $60,600 a year, and jobs for EMTs and paramedics are expected to grow 6 percent from 2025 to 2035.",
+    "inserts": [
+     {
+      "after": 0,
+      "items": [
+       {
+        "src": "/media/human-body/m9/paramedic-estrada-sanderson.webp",
+        "width": 1000,
+        "height": 667,
+        "alt": "Two people in dark uniforms check medical bags and a heart monitor on a stretcher at the open back of a white ambulance, on a sunny day in the desert.",
+        "caption": "At the start of a shift, paramedic Anthony M. Estrada (right) shows Navy Hospitalman Jessica Sanderson how to get the ambulance’s equipment ready, in Twentynine Palms, California.",
+        "credit": {
+         "text": "U.S. Navy photo by Christopher C. Jones, Naval Hospital Twentynine Palms.",
+         "sourceUrl": "https://www.dvidshub.net/image/9087004/navy-corpsmen-ride-along-with-local-ambulance-paramedics-bolster-patient-care-and-readiness",
+         "sourceLabel": "From DVIDS",
+         "licenseLabel": "public domain"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "callout",
+    "variant": "deeper",
+    "layer": "explorer",
+    "title": "Go deeper: who benefits, and who is left out?",
+    "text": "In 1975, Pittsburgh’s mayor ended the Freedom House contract. The city started its own citywide paramedic service, and most of the original Freedom House paramedics lost their jobs. The new service was mostly white.\n\nFreedom House changed emergency care for the whole country, but most of the people who built it were pushed out. Who benefited from their work? Who was harmed when the program ended? How could a city make sure the people who build something also get to lead it?"
+   },
+   {
+    "type": "phase",
+    "phase": "check",
+    "title": "Check your thinking"
+   },
+   {
+    "type": "quiz",
+    "title": "Quick check",
+    "promptId": "hb-m9-quick-check",
+    "questions": [
+     {
+      "q": "What does interdependence mean?",
+      "options": [
+       "Each body system works alone",
+       "Body systems depend on each other",
+       "Only the brain matters",
+       "Systems take turns resting"
+      ],
+      "answer": 1,
+      "explain": "Every system depends on the others. When one changes, the others respond."
+     },
+     {
+      "q": "Why does your heart beat faster when you run?",
+      "options": [
+       "To pump more oxygen-rich blood to your muscles",
+       "To help you digest food",
+       "To make your bones grow",
+       "To cool your skin"
+      ],
+      "answer": 0,
+      "explain": "Your working muscles need more oxygen and glucose, so your heart pumps more blood to them."
+     },
+     {
+      "q": "What do your muscle cells use to release energy from glucose?",
+      "options": [
+       "Sweat",
+       "Oxygen",
+       "Melanin",
+       "Bone marrow"
+      ],
+      "answer": 1,
+      "explain": "Muscle cells use oxygen to release the energy stored in glucose. That is why you breathe harder when you run."
+     },
+     {
+      "q": "Your body warms up during a run. What does your brain tell your body to do?",
+      "options": [
+       "Shiver",
+       "Sweat",
+       "Stop breathing",
+       "Digest more food"
+      ],
+      "answer": 1,
+      "explain": "Your hypothalamus tells your sweat glands to make sweat. As sweat dries, it carries heat away."
+     },
+     {
+      "q": "A teammate is confused and has hot, red skin after practice on a hot day. What should you do first?",
+      "options": [
+       "Tell them to keep playing",
+       "Call 911 right away",
+       "Give them a big snack",
+       "Wait and see if it gets better"
+      ],
+      "answer": 1,
+      "explain": "Confusion and hot, red skin can be signs of heat stroke, a medical emergency. Call 911 right away, then help cool them down."
+     },
+     {
+      "q": "In a negative feedback loop, what does the body's response do?",
+      "layer": "explorer",
+      "options": [
+       "Makes the change bigger",
+       "Pushes back against the change",
+       "Turns off all the systems",
+       "Nothing at all"
+      ],
+      "answer": 1,
+      "explain": "A negative feedback loop pushes back against a change and brings the body back toward normal, like sweating when you get too warm."
+     }
+    ]
+   },
+   {
+    "type": "reflection",
+    "promptId": "hb-m9-exit",
+    "prompt": "**Exit ticket.** A friend says, “When I run, only my legs are working.” Are they right? Name at least four body systems that help them run and what each one does.",
+    "placeholder": "My friend is..."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Remember this",
+    "text": "Your body is one team. Every step, breath, and heartbeat happens because your systems work together, and feedback loops keep the whole team in balance."
+   },
+   {
+    "type": "sources",
+    "items": [
+     {
+      "label": "World Athletics, Abebe Bikila wins the marathon at the 1960 Olympic Games in Rome",
+      "url": "https://worldathletics.org/heritage/news/abebe-bikila-1960-olympic-marathon-victory"
+     },
+     {
+      "label": "Olympics.com, Barefooted Bikila steps in for heroic marathon triumph",
+      "url": "https://olympics.com/en/news/barefooted-bikila-steps-in-for-heroic-marathon-triumph"
+     },
+     {
+      "label": "Encyclopaedia Britannica, Abebe Bikila",
+      "url": "https://www.britannica.com/biography/Abebe-Bikila"
+     },
+     {
+      "label": "Encyclopaedia Britannica, Teff",
+      "url": "https://www.britannica.com/plant/teff"
+     },
+     {
+      "label": "Frontiers for Young Minds (2021), How do your heart, lungs, and muscles work together when you exercise?",
+      "url": "https://kids.frontiersin.org/articles/10.3389/frym.2021.682141"
+     },
+     {
+      "label": "Britannica Kids, Cellular respiration",
+      "url": "https://kids.britannica.com/students/article/cellular-respiration/603291"
+     },
+     {
+      "label": "National Geographic, Your body changes in fascinating ways during the first 10 minutes of exercise",
+      "url": "https://www.nationalgeographic.com/science/article/exercise-affects-body-brain-quick"
+     },
+     {
+      "label": "Centers for Disease Control and Prevention (CDC), About water and healthier drinks",
+      "url": "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html"
+     },
+     {
+      "label": "CDC, Water and healthier drinks (what water does for your body)",
+      "url": "https://www.cdc.gov/healthyweight/healthy_eating/water-and-healthier-drinks.html"
+     },
+     {
+      "label": "OpenStax, Anatomy and Physiology 2e, 1.5 Homeostasis",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-5-homeostasis"
+     },
+     {
+      "label": "Loyola Marymount University, Concepts in Biology: introduction to homeostasis",
+      "url": "https://lmu.pressbooks.pub/conceptsinbiology/chapter/introduction-to-homeostasis"
+     },
+     {
+      "label": "Children’s Health, Is your child’s heart rate healthy?",
+      "url": "https://www.childrens.com/health-wellness/is-your-childs-heart-rate-healthy"
+     },
+     {
+      "label": "Wilber, R. L. and Pitsiladis, Y. P. (2012). Kenyan and Ethiopian distance runners: what makes them so good? International Journal of Sports Physiology and Performance",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22634972/"
+     },
+     {
+      "label": "Grivas, G. V., Onywera, V. O., et al. (2024). Why the dominance of East Africans in distance running? A narrative review. Translational Exercise Biomedicine",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/teb-2024-0018/html"
+     },
+     {
+      "label": "Vancini, R. L. et al. (2014). Genetic aspects of athletic performance: the African runners phenomenon. Open Access Journal of Sports Medicine",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4037248"
+     },
+     {
+      "label": "Galbraith, A. (2016), Can genetics explain the success of East African distance runners? The Conversation",
+      "url": "https://theconversation.com/can-genetics-explain-the-success-of-east-african-distance-runners-62586"
+     },
+     {
+      "label": "CDC, Heat-related illnesses: what to look for and what to do",
+      "url": "https://cdc.gov/natural-disasters/media/pdfs/2026/09/Heat_Related_Illness-NEWLOGO.pdf"
+     },
+     {
+      "label": "CDC, Infants and children and heat",
+      "url": "https://www.cdc.gov/heat-health/heat-and-children.html"
+     },
+     {
+      "label": "CDC, Heat and athletes",
+      "url": "https://www.cdc.gov/heat-health/heat-and-athletes.html"
+     },
+     {
+      "label": "Maricopa County, Signs of heat-related illness",
+      "url": "https://www.maricopa.gov/2457/Signs-of-Heat-Illness"
+     },
+     {
+      "label": "U.S. Environmental Protection Agency (EPA), Heat and teenage athletes",
+      "url": "https://epa.gov/children/heat-and-teenage-athletes"
+     },
+     {
+      "label": "EPA, What are heat islands?",
+      "url": "https://www.epa.gov/heatislands/what-are-heat-islands"
+     },
+     {
+      "label": "EPA, Protecting children from extreme heat",
+      "url": "https://epa.gov/perspectives/protecting-children-extreme-heat"
+     },
+     {
+      "label": "Heinz History Center (2022), The history and legacy of the Freedom House",
+      "url": "https://www.heinzhistorycenter.org/blog/general-the-history-and-legacy-of-the-freedom-house"
+     },
+     {
+      "label": "Smithsonian Magazine, These trailblazing Black paramedics are the reason you don't have to ride a hearse or a police van to the hospital",
+      "url": "https://www.smithsonianmag.com/history/these-trailblazing-black-paramedics-are-the-reason-you-dont-have-to-ride-a-hearse-or-a-police-van-to-the-hospital-180986662/"
+     },
+     {
+      "label": "UCSF Healthforce Center, America's first paramedics were Black. Their achievements were overlooked for decades",
+      "url": "https://healthforce.ucsf.edu/news/americas-first-paramedics-were-black-their-achievements-were-overlooked-decades"
+     },
+     {
+      "label": "NPR (2022), How working-class Black men in Pittsburgh pioneered emergency medicine",
+      "url": "https://www.npr.org/2022/09/20/1124008613/how-working-class-black-men-in-pittsburgh-pioneered-emergency-medicine"
+     },
+     {
+      "label": "University of Pittsburgh School of Health and Rehabilitation Sciences, From the Freedom House to The Pitt",
+      "url": "https://www.shrs.pitt.edu/?p=82578"
+     },
+     {
+      "label": "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook: EMTs and Paramedics",
+      "url": "https://www.bls.gov/ooh/healthcare/emts-and-paramedics.htm"
+     }
+    ]
+   }
+  ]
+ }
+}
