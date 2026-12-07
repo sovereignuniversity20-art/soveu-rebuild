@@ -1,5 +1,5 @@
 {
- "_status": "DRAFT (2026-12-07) for Hero's review. Not published. Waiting on Hero's clip, cover icon, and the Crumpler title page file.",
+ "_status": "DRAFT (2026-12-07) for Hero's review. Not published. Clip and cover icon from Hero added 2026-12-07. Waiting on the Crumpler title page file.",
  "classSlug": "living-systems-of-the-human-body",
  "moduleOrder": 10,
  "title": "Health, Care & Balance",
@@ -28,6 +28,13 @@
      "Caring for others"
     ],
     "career": "Pediatrician and community health worker"
+   },
+   {
+    "type": "video",
+    "src": "/media/human-body/systems/balance.mp4",
+    "poster": "/media/human-body/systems/balance.jpg",
+    "alt": "Open hands hold a glowing orange medical cross as sparks drift around it. Behind it, a person in a long coat stands against a deep blue background.",
+    "caption": "Care is something we hold for each other."
    },
    {
     "type": "callout",
