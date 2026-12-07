@@ -346,6 +346,20 @@
     "text": "**Sleep** is one of your body’s biggest balance tools. When you fall asleep, your heart rate and blood pressure drop, and your heart gets to rest. While you sleep, your body makes hormones that help you grow, build muscle, and repair your body. Sleep also helps your brain sort what you learned and get ready for tomorrow.\n\n**Movement** makes your heart and lungs stronger. Jumping and running also help build strong bones, and climbing builds strong muscles.\n\n**Food and water** give your body building materials and fuel. Try to fill half your plate with fruits and vegetables of many colors, and add whole grains and healthy proteins like beans, nuts, seeds, fish, eggs, or chicken. Different foods bring different nutrients, so a colorful plate is a good sign you are getting variety. Water is the best drink for your body."
    },
    {
+    "type": "image",
+    "src": "/media/human-body/m10/farmers-market-produce-usda.webp",
+    "width": 1200,
+    "height": 797,
+    "alt": "Red baskets tipped on their sides spill tomatoes, green beans, broccoli, cabbage, carrots, and sweet potatoes across a market table, with handwritten price signs.",
+    "caption": "Tomatoes, green beans, broccoli, cabbage, and carrots at the USDA Farmers Market in Washington, D.C. Every color brings something different to your plate.",
+    "credit": {
+     "text": "USDA photo by Edward Ragland.",
+     "sourceUrl": "https://www.flickr.com/photos/usdagov/9126066281",
+     "sourceLabel": "From the USDA on Flickr",
+     "licenseLabel": "public domain"
+    }
+   },
+   {
     "type": "reveal",
     "buttonLabel": "Show how the mystery was solved",
     "prompt": "Look back at your hypothesis first. Then see what Dr. Crumpler wrote.",
@@ -477,7 +491,58 @@
    {
     "type": "career",
     "role": "Pediatrician and community health worker",
-    "text": "A **pediatrician** is a doctor for babies, children, and teens. At checkups, pediatricians track how children grow, give vaccines, and help families with sleep, food, movement, and feelings. They also treat illnesses and injuries, and they send children to specialists when needed.\n\nTo become a pediatrician, you usually go to college for 4 years, medical school for 4 years, and then train in pediatrics for 3 or more years in a **residency**. In May 2025, half of all physicians and surgeons earned more than $275,930 a year, and jobs for physicians and surgeons are expected to grow 4 percent from 2025 to 2035.\n\nA **community health worker** helps people in their own neighborhood stay healthy. They visit families, share health information, help people find doctors and services, and speak up for what their community needs. Like Dr. Crumpler’s aunt, they are often trusted neighbors. Many start with a high school diploma and on-the-job training, and some states require a certificate. In May 2025, half of all community health workers earned more than $51,850 a year, and their jobs are expected to grow 13 percent from 2025 to 2035, much faster than average."
+    "text": "A **pediatrician** is a doctor for babies, children, and teens. At checkups, pediatricians track how children grow, give vaccines, and help families with sleep, food, movement, and feelings. They also treat illnesses and injuries, and they send children to specialists when needed.\n\nTo become a pediatrician, you usually go to college for 4 years, medical school for 4 years, and then train in pediatrics for 3 or more years in a **residency**. In May 2025, half of all physicians and surgeons earned more than $275,930 a year, and jobs for physicians and surgeons are expected to grow 4 percent from 2025 to 2035.\n\nA **community health worker** helps people in their own neighborhood stay healthy. They visit families, share health information, help people find doctors and services, and speak up for what their community needs. Like Dr. Crumpler’s aunt, they are often trusted neighbors. Many start with a high school diploma and on-the-job training, and some states require a certificate. In May 2025, half of all community health workers earned more than $51,850 a year, and their jobs are expected to grow 13 percent from 2025 to 2035, much faster than average.",
+    "inserts": [
+     {
+      "after": 0,
+      "items": [
+       {
+        "src": "/media/human-body/m10/pediatrician-hume-dawson-walter-reed.webp",
+        "width": 1000,
+        "height": 667,
+        "alt": "A smiling medical officer in an Air Force camouflage uniform holds up an otoscope, a small light for looking into ears, while a teenage girl sits on an exam table.",
+        "caption": "Air Force Capt. Brittany Hume-Dawson examines a patient during a routine checkup in the Pediatric Department at Walter Reed National Military Medical Center in Bethesda, Maryland, in 2025.",
+        "credit": {
+         "text": "DOD photo by Ann Brandstadter. A cartoon sticker on the wall was removed by SoveU.",
+         "sourceUrl": "https://www.dvidshub.net/image/9185734/pediatric-department-staff-walter-reed",
+         "sourceLabel": "From DVIDS",
+         "licenseLabel": "public domain"
+        }
+       },
+       {
+        "src": "/media/human-body/m10/pediatrician-tan-kenner.webp",
+        "width": 1000,
+        "height": 582,
+        "alt": "A doctor in a white coat shines a light into a little boy’s open mouth as he sits on an exam table holding a purple balloon. His older sister opens her mouth wide too as she watches.",
+        "caption": "Dr. Ruby Tan looks at the back of a two-year-old’s throat during a checkup at Kenner Army Health Clinic in Fort Lee, Virginia, in 2019, while his big sister watches.",
+        "credit": {
+         "text": "Photo by Lesley Atkinson, Kenner Army Health Clinic. Cropped by SoveU.",
+         "sourceUrl": "https://www.dvidshub.net/image/5625415/pediatrics-kenner-army-health-clinic",
+         "sourceLabel": "From DVIDS",
+         "licenseLabel": "public domain"
+        }
+       }
+      ]
+     },
+     {
+      "after": 2,
+      "items": [
+       {
+        "src": "/media/human-body/m10/community-health-worker-cdc.webp",
+        "width": 700,
+        "height": 464,
+        "alt": "Two women sit at a wooden table. One listens closely while the other points to a page in a yellow spiral-bound health guide.",
+        "caption": "A community health worker answers a woman’s questions about staying healthy and active.",
+        "credit": {
+         "text": "CDC/Amanda Mills, Public Health Image Library.",
+         "sourceUrl": "https://wwwn.cdc.gov/phil/Details.aspx?pid=13724",
+         "sourceLabel": "From the CDC",
+         "licenseLabel": "public domain"
+        }
+       }
+      ]
+     }
+    ]
    },
    {
     "type": "phase",
