@@ -1,5 +1,5 @@
 {
- "_status": "DRAFT (2026-12-07) for Hero's review. Not published. Clip and cover icon from Hero added 2026-12-07. Waiting on the Crumpler title page file.",
+ "_status": "DRAFT (2026-12-07) for Hero's review. Not published. Approved by Hero 2026-12-07.",
  "classSlug": "living-systems-of-the-human-body",
  "moduleOrder": 10,
  "title": "Health, Care & Balance",
@@ -59,14 +59,14 @@
    {
     "type": "image",
     "src": "/media/human-body/m10/crumpler-title-page.webp",
-    "width": 800,
-    "height": 1200,
+    "width": 502,
+    "height": 723,
     "alt": "An old printed book page with the title A Book of Medical Discourses, in Two Parts, by Rebecca Crumpler, M.D., printed in Boston in 1883.",
     "caption": "The title page of Dr. Crumpler’s book. No photographs of Dr. Crumpler are known to exist.",
     "credit": {
-     "text": "U.S. National Library of Medicine.",
-     "sourceUrl": "http://resource.nlm.nih.gov/67521160R",
-     "sourceLabel": "From the National Library of Medicine",
+     "text": "U.S. National Library of Medicine, via Wikimedia Commons.",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crumpler_A-Book-of-Medical-Discourses.jpg",
+     "sourceLabel": "From Wikimedia Commons",
      "licenseLabel": "public domain"
     }
    },
