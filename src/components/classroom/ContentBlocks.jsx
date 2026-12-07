@@ -14,6 +14,7 @@ import LungModel from './LungModel'
 import BoneSoak from './BoneSoak'
 import FuelLab from './FuelLab'
 import BalanceLab from './BalanceLab'
+import ChallengeBoard from './ChallengeBoard'
 import SkinLab from './SkinLab'
 import MuscleLab from './MuscleLab'
 import MuscleTypes from './MuscleTypes'
@@ -144,13 +145,7 @@ const CALLOUT_STYLES = {
  */
 function SankofaMark() {
   const mask = 'url(/media/symbols/sankofa-bird.svg) center / contain no-repeat'
-  return (
-    <span
-      aria-hidden="true"
-      className="inline-block h-9 w-[1.66rem] shrink-0 bg-[var(--color-gold)]"
-      style={{ WebkitMask: mask, mask }}
-    />
-  )
+  return <span aria-hidden="true" className="inline-block h-9 w-[1.66rem] shrink-0 bg-[var(--color-gold)]" style={{ WebkitMask: mask, mask }} />
 }
 
 function CalloutBlock({ block }) {
@@ -262,8 +257,7 @@ function ArtifactBlock({ block }) {
  */
 function FlipCard({ term, meaning }) {
   const [flipped, setFlipped] = useState(false)
-  const face =
-    'col-start-1 row-start-1 flex flex-col justify-center rounded-sm border p-4 [backface-visibility:hidden]'
+  const face = 'col-start-1 row-start-1 flex flex-col justify-center rounded-sm border p-4 [backface-visibility:hidden]'
   return (
     <button
       type="button"
@@ -272,11 +266,7 @@ function FlipCard({ term, meaning }) {
       aria-label={flipped ? `${term}: ${meaning}` : `${term}. Tap to see what it means.`}
       className="group text-left [perspective:900px]"
     >
-      <span
-        className={`grid min-h-[7.5rem] transition-transform duration-500 [transform-style:preserve-3d] motion-reduce:transition-none ${
-          flipped ? '[transform:rotateY(180deg)]' : ''
-        }`}
-      >
+      <span className={`grid min-h-[7.5rem] transition-transform duration-500 [transform-style:preserve-3d] motion-reduce:transition-none ${flipped ? '[transform:rotateY(180deg)]' : ''}`}>
         <span className={`${face} border-[var(--color-gold)]/35 bg-[var(--color-onyx-2)]/60 group-hover:border-[var(--color-gold)]/70`}>
           <span className="font-display text-xl font-semibold text-[var(--color-gold)]">{term}</span>
           <span className="mt-2 text-xs text-[var(--color-titanium)]/80">Tap to flip</span>
@@ -410,9 +400,7 @@ function ReflectionBlock({ block, where }) {
   const id = `reflection-${block.promptId}`
   return (
     <div className="rounded-sm border border-[var(--color-titanium)]/25 bg-[var(--color-onyx-2)]/40 p-5">
-      {block.variant === 'exit_ticket' && (
-        <p className="text-xs uppercase tracking-wide text-[var(--color-gold)]/90">Exit ticket</p>
-      )}
+      {block.variant === 'exit_ticket' && <p className="text-xs uppercase tracking-wide text-[var(--color-gold)]/90">Exit ticket</p>}
       <label id={`${id}-label`} htmlFor={id} className="mt-1 block font-display text-lg text-[var(--color-paper)]">
         <Inline text={block.prompt} />
       </label>
@@ -560,8 +548,7 @@ function QuizBlock({ block, where, layer }) {
       </ol>
       {answered === total && (
         <p aria-live="polite" className="mt-5 text-sm text-[var(--color-paper)]">
-          You got {score} of {total}.{' '}
-          {saveStatus === 'saved' && <span className="text-[var(--color-titanium)]">Saved to your vault.</span>}
+          You got {score} of {total}. {saveStatus === 'saved' && <span className="text-[var(--color-titanium)]">Saved to your vault.</span>}
           {saveStatus === 'error' && <span className="text-[var(--color-titanium)]">Your score could not be saved.</span>}
         </p>
       )}
@@ -616,10 +603,7 @@ function AqiScale({ block }) {
       <ol className="overflow-hidden rounded-sm border border-[var(--color-titanium)]/20">
         {block.levels.map((lv) => (
           <li key={lv.name} className="flex items-stretch border-b border-[var(--color-titanium)]/15 last:border-b-0">
-            <span
-              className="flex w-24 shrink-0 items-center justify-center px-2 py-3 text-center text-sm font-semibold sm:w-28"
-              style={{ background: lv.color, color: lv.ink }}
-            >
+            <span className="flex w-24 shrink-0 items-center justify-center px-2 py-3 text-center text-sm font-semibold sm:w-28" style={{ background: lv.color, color: lv.ink }}>
               {lv.range}
             </span>
             <span className="px-4 py-3 text-sm leading-relaxed">
@@ -769,6 +753,8 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <FoodPath key={key} block={block} />
           case 'lungmodel':
             return <LungModel key={key} block={block} Inline={Inline} />
+          case 'challengeboard':
+            return <ChallengeBoard key={key} block={block} Inline={Inline} />
           case 'balancelab':
             return <BalanceLab key={key} block={block} Inline={Inline} />
           case 'fuellab':
@@ -795,11 +781,7 @@ export default function ContentBlocks({ blocks, layer, where }) {
                 {block.panel ? (
                   // Line-art figures (Servier) have dark outlines, so they sit on a white panel.
                   <div className="mx-auto w-fit max-w-full rounded-sm bg-white p-3">
-                    {block.glow ? (
-                      <GlowFigure block={block} />
-                    ) : (
-                      <img src={block.src} alt={block.alt || ''} className={FIT_IMG} loading="lazy" />
-                    )}
+                    {block.glow ? <GlowFigure block={block} /> : <img src={block.src} alt={block.alt || ''} className={FIT_IMG} loading="lazy" />}
                   </div>
                 ) : (
                   <img src={block.src} alt={block.alt || ''} className={`${FIT_IMG} rounded-sm`} loading="lazy" />
@@ -811,9 +793,7 @@ export default function ContentBlocks({ blocks, layer, where }) {
                     long for alt text. */}
                 {Array.isArray(block.transcript) && block.transcript.length > 0 && (
                   <details className="mt-3 rounded-sm border border-[var(--color-titanium)]/20 px-4 py-3 text-sm">
-                    <summary className="cursor-pointer text-[var(--color-gold)]">
-                      {block.transcriptLabel || 'Read the words in this image'}
-                    </summary>
+                    <summary className="cursor-pointer text-[var(--color-gold)]">{block.transcriptLabel || 'Read the words in this image'}</summary>
                     <div className="mt-3 space-y-3 text-[var(--color-paper)]/90">
                       {block.transcript.map((line, i) => (
                         <p key={i}>
