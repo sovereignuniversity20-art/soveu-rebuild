@@ -1,0 +1,716 @@
+{
+ "_status": "DRAFT (2026-12-07) for Hero's review. Not published. Approved by Hero 2026-12-07.",
+ "classSlug": "living-systems-of-the-human-body",
+ "moduleOrder": 10,
+ "title": "Health, Care & Balance",
+ "whiteboard": {
+  "v": 1,
+  "title": "Care keeps the team in balance",
+  "lines": [
+   "- **Prevention**: stop a sickness before it starts",
+   "- **Stress response**: the gas pedal",
+   "- **Slow breathing**: the brake",
+   "",
+   "Think like a **pediatrician**"
+  ],
+  "textWidth": 64
+ },
+ "coverArt": "/media/module-icons/human-body/m10.webp",
+ "body": {
+  "blocks": [
+   {
+    "type": "meta",
+    "identity": "Today you think like a **pediatrician**: a doctor for babies, children, and teens who helps young people stay healthy, not just get better when they are sick.",
+    "minutes": "About 50 minutes. Explorer adds 20.",
+    "realWorld": "What does your body need every day to stay in balance, and how can you help take care of the people around you?",
+    "softSkills": [
+     "Self-awareness",
+     "Caring for others"
+    ],
+    "career": "Pediatrician and community health worker"
+   },
+   {
+    "type": "video",
+    "src": "/media/human-body/systems/balance.mp4",
+    "poster": "/media/human-body/systems/balance.jpg",
+    "alt": "Open hands hold a glowing orange medical cross as sparks drift around it. Behind it, a person in a long coat stands against a deep blue background.",
+    "caption": "Care is something we hold for each other."
+   },
+   {
+    "type": "callout",
+    "variant": "ritual",
+    "title": "Opening breath",
+    "text": "Sit tall and rest your hands on your belly. Breathe in slowly through your nose, like you are smelling a flower. Breathe out slowly through your mouth, like you are blowing out a candle.\n\nDo it four times. Notice how your body feels after the fourth breath."
+   },
+   {
+    "type": "phase",
+    "phase": "engage",
+    "title": "A doctor who wrote for families",
+    "minutes": "5 to 10 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "**Rebecca Lee Crumpler** was born on February 8, 1831, in Christiana, Delaware. She grew up in Pennsylvania with her aunt. When neighbors got sick, they called on her aunt to help care for them, and young Rebecca went along to watch and help.\n\nBy 1852 she was working as a nurse in Charlestown, Massachusetts. There was no nursing school in the United States yet, so she learned by working beside doctors for eight years. Those doctors saw her skill and wrote letters so she could go to medical school. In 1864 she graduated from the New England Female Medical College in Boston, and her diploma named her a **Doctress of Medicine**. She was the first Black woman in the United States to earn a medical degree."
+   },
+   {
+    "type": "paragraph",
+    "text": "After the Civil War ended in 1865, Dr. Crumpler moved to Richmond, Virginia. She worked with the Freedmen’s Bureau, a government agency created to help people who had just been freed from slavery, and with church and community groups. Many of her patients were very poor and had no other way to see a doctor. She cared for them even though other doctors mocked her, some druggists would not fill her prescriptions, and local hospitals would not let her admit patients because she was Black.\n\nLater she moved back to Boston, where she cared for patients in the Black community. In 1883 she published **A Book of Medical Discourses**, the first medical book published by an African American woman. She dedicated it “to mothers, nurses, and all who may desire to mitigate the afflictions of the human race.” To **mitigate** means to make something less painful."
+   },
+   {
+    "type": "image",
+    "src": "/media/human-body/m10/crumpler-title-page.webp",
+    "width": 502,
+    "height": 723,
+    "alt": "An old printed book page with the title A Book of Medical Discourses, in Two Parts, by Rebecca Crumpler, M.D., printed in Boston in 1883.",
+    "caption": "The title page of Dr. Crumpler’s book. No photographs of Dr. Crumpler are known to exist.",
+    "credit": {
+     "text": "U.S. National Library of Medicine, via Wikimedia Commons.",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crumpler_A-Book-of-Medical-Discourses.jpg",
+     "sourceLabel": "From Wikimedia Commons",
+     "licenseLabel": "public domain"
+    }
+   },
+   {
+    "type": "paragraph",
+    "text": "Here is the mystery. Dr. Crumpler was a trained doctor. Why would she write a health book for mothers, nurses, and families instead of only for other doctors? What did she want families to be able to do on their own?"
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Sankofa: a person through other persons",
+    "text": "In Module 1 you learned **Ubuntu**: “A person is a person through other persons.” Dr. Crumpler learned to heal by following her aunt as she cared for neighbors. Then she spent her life caring for her community and teaching families to care for each other. Your body works the same way. Every organ helps the others, and the people around you help you stay well."
+   },
+   {
+    "type": "reflection",
+    "promptId": "hb-m10-hypothesis",
+    "prompt": "Make your best guess. Why do you think Dr. Crumpler wrote her book for families?",
+    "hint": "Think about who takes care of you when you feel sick, and who helps you stay healthy every day. Write your **hypothesis**. You will test it today.",
+    "placeholder": "I think she wrote it for families because..."
+   },
+   {
+    "type": "phase",
+    "phase": "explore",
+    "title": "Your body's balance",
+    "minutes": "15 to 20 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "In Module 9 you learned about **homeostasis**, your body’s way of keeping things steady. Your body does a lot of that work on its own. But some of it depends on the choices you make every day, like when you go to bed, how much you move, and what you eat and drink.\n\nUse the Balance Lab to explore. Build a day and see how each system does. Watch your body react to a stressful moment, then calm it with your breath. Then learn what your body is telling you when it sends a signal."
+   },
+   {
+    "type": "balancelab",
+    "title": "Balance Lab",
+    "labels": {
+     "tab_day": "Build a day",
+     "tab_stress": "Stress and calm",
+     "tab_listen": "Listen to your body"
+    },
+    "day": {
+     "intro": "Set up one day. Move the sliders and watch how each body system does. There is no perfect day. Look for the system that needs the most help, and read what it needs.",
+     "ageLabel": "My age",
+     "ages": [
+      {
+       "id": "kids",
+       "label": "6 to 12",
+       "min": 9,
+       "max": 12
+      },
+      {
+       "id": "teens",
+       "label": "13 to 18",
+       "min": 8,
+       "max": 10
+      }
+     ],
+     "sleep": "Sleep last night",
+     "sleepGoal": {
+      "kids": "Sleep experts say kids 6 to 12 need 9 to 12 hours a night.",
+      "teens": "Sleep experts say teens 13 to 18 need 8 to 10 hours a night."
+     },
+     "move": "Time spent moving",
+     "moveGoal": "Kids and teens need 60 minutes or more of movement every day. Anything that makes your heart beat faster counts!",
+     "food": "Food groups today",
+     "foodHint": "How many of the five food groups did you eat today? Fruits, vegetables, grains, protein foods, and dairy or calcium-rich foods like fortified soy milk.",
+     "water": "Drank water today?",
+     "calm": "Took a calm break?",
+     "yes": "Yes",
+     "no": "Not yet",
+     "hours": "hours",
+     "minutes": "minutes",
+     "levels": {
+      "strong": "Strong",
+      "okay": "Doing okay",
+      "low": "Needs help"
+     },
+     "tips": {
+      "sleep": "**Needs more sleep.** While you sleep, your body grows, repairs itself, and gets your brain ready for the next day. A regular bedtime helps.",
+      "move": "**Needs more movement.** Running, jumping, dancing, climbing, and playing tag all count. Try to reach 60 minutes, a little at a time.",
+      "food": "**Needs more food groups.** Each food group gives your body different nutrients. Try adding a fruit or vegetable of a new color.",
+      "water": "**Needs water.** Your body uses water to stay at a healthy temperature, cushion your joints, and carry away wastes.",
+      "calm": "**Needs a calm break.** A few slow breaths, a quiet walk, or time with someone you trust can help your body settle."
+     },
+     "systems": [
+      {
+       "id": "nervous",
+       "name": "Nervous system",
+       "organ": "brain",
+       "factors": [
+        "sleep",
+        "calm"
+       ],
+       "strong": "Rested and ready. Your brain can focus, remember, and handle big feelings."
+      },
+      {
+       "id": "circulatory",
+       "name": "Circulatory system",
+       "organ": "heart",
+       "factors": [
+        "move",
+        "sleep"
+       ],
+       "strong": "Your heart is getting the exercise it needs, and it gets to rest while you sleep."
+      },
+      {
+       "id": "muscular",
+       "name": "Muscular system",
+       "organ": "muscles",
+       "factors": [
+        "move",
+        "food",
+        "sleep"
+       ],
+       "strong": "Your muscles are working, getting fuel, and repairing while you sleep."
+      },
+      {
+       "id": "skeletal",
+       "name": "Skeletal system",
+       "organ": "bones",
+       "factors": [
+        "move",
+        "food"
+       ],
+       "strong": "Jumping and running help build strong bones, and calcium-rich foods give them building material."
+      },
+      {
+       "id": "digestive",
+       "name": "Digestive system",
+       "organ": "stomach",
+       "factors": [
+        "food",
+        "water"
+       ],
+       "strong": "A mix of food groups and plenty of water keep your digestive system moving."
+      }
+     ],
+     "alt": "Five body systems, each with a bar that fills when the day gives that system what it needs. Green means strong, yellow means doing okay, and red means it needs help."
+    },
+    "stress": {
+     "intro": "Your body has a built-in alarm called the **stress response**. Pick a moment and see what happens inside you.",
+     "triggers": [
+      {
+       "id": "quiz",
+       "label": "Surprise quiz!",
+       "text": "**Your stress alarm is on.** Your brain sees a challenge and tells your body to make stress hormones. Your heart beats faster, your breathing speeds up, your muscles tense, and you may feel butterflies in your stomach. Your body is getting ready to act."
+      },
+      {
+       "id": "dog",
+       "label": "A loud dog barks",
+       "text": "**Your stress alarm is on.** For a moment your brain treats the bark like danger. Your eyes open wide, your heart pounds, and your muscles get ready to run. This is called **fight or flight**."
+      },
+      {
+       "id": "stage",
+       "label": "Your turn to speak",
+       "text": "**Your stress alarm is on.** Speaking in front of people is not dangerous, but your body can react as if it were. Your heart races, your hands may shake or sweat, and your stomach may flutter."
+      },
+      {
+       "id": "friend",
+       "label": "An argument with a friend",
+       "text": "**Your stress alarm is on.** Hurt feelings can set off the same alarm. Your chest may feel tight, your muscles tense, and your thoughts may race."
+      }
+     ],
+     "meters": [
+      {
+       "id": "heart",
+       "label": "Heartbeat"
+      },
+      {
+       "id": "breath",
+       "label": "Breathing"
+      },
+      {
+       "id": "muscles",
+       "label": "Muscle tension"
+      },
+      {
+       "id": "stomach",
+       "label": "Butterflies in your stomach"
+      },
+      {
+       "id": "mind",
+       "label": "Racing thoughts"
+      }
+     ],
+     "breathe": "Breathe with me",
+     "inhale": "Breathe in",
+     "exhale": "Breathe out",
+     "again": "Try it again",
+     "calm": "**Four slow breaths later.** Slow breathing tells your nervous system it is safe to calm down. Your heartbeat slows, your muscles relax, and your thoughts get clearer. Scientists at Stanford University found that just a few slow breaths helped children’s bodies calm down.",
+     "help": "Some stress is normal and can even help you get ready. But if stress or worry feels too big, or it lasts a long time, **talk to a trusted adult**, like a parent, a teacher, a school counselor, or your doctor. Asking for help is a strong thing to do.",
+     "alt": "A circle grows as you breathe in and shrinks as you breathe out. Five bars show your heartbeat, breathing, muscle tension, butterflies, and racing thoughts. The bars jump up during stress and drop down with each slow breath."
+    },
+    "listen": {
+     "intro": "Your body sends you signals all day. Tap a signal to find out which system is talking and what it needs.",
+     "hint": "Tap any signal above.",
+     "signals": [
+      {
+       "id": "thirst",
+       "label": "I feel thirsty",
+       "system": "Nervous system: your hypothalamus",
+       "organ": "brain",
+       "text": "Sensors in your **hypothalamus** notice when your body is getting low on water. They make you feel thirsty so you will drink. Drink some water."
+      },
+      {
+       "id": "growl",
+       "label": "My stomach is growling",
+       "system": "Digestive system",
+       "organ": "stomach",
+       "text": "When your stomach is empty, it makes a hormone that tells your hypothalamus you are hungry. The growl is the sound of your stomach and intestines squeezing, which is louder when they are empty. Time for a meal or a snack."
+      },
+      {
+       "id": "sleepy",
+       "label": "My eyes feel heavy",
+       "system": "Nervous system",
+       "organ": "brain",
+       "text": "Your brain is telling you it needs rest. Sleep helps your brain get ready for the next day. If you feel sleepy during the day often, you may need an earlier bedtime."
+      },
+      {
+       "id": "shoulders",
+       "label": "My shoulders feel tight",
+       "system": "Muscular system",
+       "organ": "muscles",
+       "text": "Stress can make your muscles tense up without you noticing. Roll your shoulders, stretch, or take a few slow breaths. If you feel stressed a lot, talk to a trusted adult."
+      },
+      {
+       "id": "heart",
+       "label": "My heart is racing, and I am sitting still",
+       "system": "Circulatory system",
+       "organ": "heart",
+       "text": "Your heart speeds up when you exercise, but it can also race when you feel scared, nervous, or excited. Try four slow breaths. If your heart races often for no clear reason, or you feel chest pain or dizziness, tell an adult right away."
+      },
+      {
+       "id": "shiver",
+       "label": "I am shivering",
+       "system": "Muscular system",
+       "organ": "muscles",
+       "text": "Your muscles shake quickly to make heat when your body is too cold. This is homeostasis at work, just like sweating when you are too warm. Put on a layer or move somewhere warmer."
+      }
+     ]
+    }
+   },
+   {
+    "type": "heading",
+    "text": "Hands on: my body signals log"
+   },
+   {
+    "type": "paragraph",
+    "text": "For one day, keep a body signals log. You will need a pencil and paper, or a page in your notebook."
+   },
+   {
+    "type": "list",
+    "ordered": true,
+    "items": [
+     "Make three columns: **Time**, **Signal**, and **What I did**.",
+     "Every time you notice a body signal, like thirst, hunger, yawning, tight muscles, or a racing heart, write it down.",
+     "Write what you did about it, like drinking water, eating a snack, or taking slow breaths.",
+     "At the end of the day, look at your log. Which signal came up the most? Which body system was talking?"
+    ]
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Your body, your data",
+    "text": "Everyone’s body is different, and that is normal. This log is about noticing your own signals, not comparing yourself with anyone else. Keep it private if you want to."
+   },
+   {
+    "type": "phase",
+    "phase": "explain",
+    "title": "Stress, rest, and balance",
+    "minutes": "10 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "Your nervous system has two modes that work like a gas pedal and a brake.\n\n**The gas pedal** is the stress response, also called **fight or flight**. When your brain senses a challenge, your body makes stress hormones like cortisol. Your heart beats faster to pump oxygen to your muscles, you breathe faster, and your mind becomes more alert. This helped people survive real dangers.\n\n**The brake** is the part of your nervous system that calms you down. Scientists call it the **parasympathetic nervous system**. It slows your heartbeat and breathing and lets your body rest and digest food. Slow, deep breathing is one way to press the brake on purpose.\n\nWhen the danger or challenge is over, your brain turns off the stress alarm, and your body returns to balance. That is homeostasis again."
+   },
+   {
+    "type": "paragraph",
+    "text": "**Sleep** is one of your body’s biggest balance tools. When you fall asleep, your heart rate and blood pressure drop, and your heart gets to rest. While you sleep, your body makes hormones that help you grow, build muscle, and repair your body. Sleep also helps your brain sort what you learned and get ready for tomorrow.\n\n**Movement** makes your heart and lungs stronger. Jumping and running also help build strong bones, and climbing builds strong muscles.\n\n**Food and water** give your body building materials and fuel. Eating from all five food groups gives you a mix of different nutrients. A colorful plate is a good sign you are getting variety."
+   },
+   {
+    "type": "reveal",
+    "buttonLabel": "Show how the mystery was solved",
+    "prompt": "Look back at your hypothesis first. Then see what Dr. Crumpler wrote.",
+    "title": "Solving the mystery",
+    "text": "Dr. Crumpler explained her reason in her own book. She wrote that her “chief desire” was to help people understand “the possibilities of prevention.” **Prevention** means stopping a sickness before it starts.\n\nShe knew that most daily care happens at home, not in a doctor’s office. Mothers, nurses, and families were the ones watching children every day. If families understood how the body works, they could keep each other healthy. That is still the heart of a pediatrician’s work today: checkups, sleep, movement, food, and care that help children grow up healthy."
+   },
+   {
+    "type": "callout",
+    "variant": "think",
+    "layer": "explorer",
+    "title": "When scientists disagree: screens and well-being",
+    "text": "Many people worry that screens and social media are bad for young people’s mental health. Scientists do not all agree on how much screens matter.\n\nIn 2019, Amy Orben and Andrew Przybylski at the University of Oxford studied data from more than 350,000 young people. They found that technology use was linked to well-being, but only a tiny bit: it explained at most 0.4 percent of the differences in how young people felt.\n\nIn 2023, the U.S. Surgeon General, the nation’s top public health doctor, released an advisory on social media. It said social media can help some young people feel connected, but that there is not yet enough evidence to say it is safe enough for children and teens.\n\nBoth sides agree on one thing: more research is needed. The CDC also suggests keeping phones and other electronic devices out of the bedroom at night, because screens can get in the way of sleep. Why might two careful groups of scientists look at the same question and reach different answers? What would you want to know before deciding?"
+   },
+   {
+    "type": "callout",
+    "variant": "deeper",
+    "layer": "explorer",
+    "title": "Go deeper: who gets remembered?",
+    "text": "For many years, history books named **Dr. Rebecca Cole** as the first Black woman doctor in the United States. Dr. Cole was a pioneer too: she earned her medical degree in 1867 from the Woman’s Medical College of Pennsylvania. But Dr. Crumpler graduated three years earlier. The National Library of Medicine notes that the honor was once given to Dr. Cole before Dr. Crumpler’s story was rediscovered.\n\nDr. Crumpler died in 1895. Her grave in Boston had no headstone until 2020, 125 years later. Why do you think her story was overlooked for so long? Whose stories might still be missing from history books today?"
+   },
+   {
+    "type": "vocab",
+    "terms": [
+     {
+      "term": "Pediatrician",
+      "meaning": "A doctor who cares for babies, children, and teens."
+     },
+     {
+      "term": "Prevention",
+      "meaning": "Stopping a sickness or injury before it starts."
+     },
+     {
+      "term": "Stress response",
+      "meaning": "Your body’s alarm that gets you ready to act when you face a challenge. It is also called fight or flight."
+     },
+     {
+      "term": "Stress hormones",
+      "meaning": "Chemical messengers, like cortisol, that speed up your heart and breathing during stress."
+     },
+     {
+      "term": "Parasympathetic nervous system",
+      "meaning": "The part of your nervous system that calms your body down so it can rest and digest."
+     },
+     {
+      "term": "Homeostasis",
+      "meaning": "Your body’s way of keeping things like temperature steady and balanced."
+     },
+     {
+      "term": "Nutrients",
+      "meaning": "The parts of food your body uses to grow, repair itself, and get energy."
+     },
+     {
+      "term": "Mitigate",
+      "meaning": "To make something less painful or less serious."
+     }
+    ]
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Sankofa: your System Web",
+    "text": "Look at your System Web. Sleep, movement, food, water, and calm reach every system on it. Pick one daily habit and draw lines from it to every system it helps."
+   },
+   {
+    "type": "phase",
+    "phase": "express",
+    "title": "Show what you know",
+    "minutes": "15 min"
+   },
+   {
+    "type": "choices",
+    "title": "Choose one way to show what keeps your body in balance.",
+    "options": [
+     {
+      "title": "Family health page",
+      "text": "Like Dr. Crumpler, write one page of health advice for your family. Pick one topic, like sleep, water, or calm breathing, and explain how it helps the body."
+     },
+     {
+      "title": "Gas pedal and brake comic",
+      "text": "Draw a four-panel comic of a stressful moment. Show the gas pedal turning on in the body, then show how the character uses the brake to calm down."
+     },
+     {
+      "title": "Griot teach-back",
+      "text": "Tell someone at home the story of Dr. Crumpler. Then teach them the four slow breaths and explain what happens in their body."
+     },
+     {
+      "title": "Body signals guide",
+      "text": "Make a guide to five body signals. For each one, name the system that is talking and what it needs."
+     },
+     {
+      "title": "Balance poem or song",
+      "text": "Write a poem or song about sleep, movement, food, water, and calm, and how they help your body systems work as a team."
+     }
+    ]
+   },
+   {
+    "type": "phase",
+    "phase": "empower",
+    "title": "Care for yourself, care for others",
+    "minutes": "10 to 15 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "Dr. Crumpler believed that health is something families and communities build together. In this mission, you will make a plan for your own balance, and you will do one act of care for someone else."
+   },
+   {
+    "type": "list",
+    "ordered": true,
+    "items": [
+     "**Pick one habit** you want to build this week: a regular bedtime, 60 minutes of movement, a new color on your plate, drinking water with every meal, or four slow breaths when you feel stressed.",
+     "**Make a one-week balance plan.** Write your habit at the top, then make a box for each day of the week. Check a box each day you do it.",
+     "**Do one act of care** for someone else. You could teach a younger sibling the four slow breaths, help make a colorful meal, invite a friend to play outside, or check on a neighbor with an adult.",
+     "At the end of the week, look at your plan. What changed? What was hard? What will you keep doing?"
+    ]
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Be kind to yourself",
+    "text": "A balance plan is not about being perfect. Some days will be busy or hard, and that is okay. Every check mark is a step. If you ever feel sick, hurt, or worried, tell a trusted adult."
+   },
+   {
+    "type": "reflection",
+    "promptId": "hb-m10-balance-plan",
+    "prompt": "**My balance plan.** What habit did you pick? What act of care did you do, and how did the other person respond?",
+    "hint": "Think about which body systems your habit helps.",
+    "placeholder": "My habit was..."
+   },
+   {
+    "type": "career",
+    "role": "Pediatrician and community health worker",
+    "text": "A **pediatrician** is a doctor for babies, children, and teens. At checkups, pediatricians track how children grow, give vaccines, and help families with sleep, food, movement, and feelings. They also treat illnesses and injuries, and they send children to specialists when needed.\n\nTo become a pediatrician, you usually go to college for 4 years, medical school for 4 years, and then train in pediatrics for 3 or more years in a **residency**. In May 2025, half of all physicians and surgeons earned more than $275,930 a year, and jobs for physicians and surgeons are expected to grow 4 percent from 2025 to 2035.\n\nA **community health worker** helps people in their own neighborhood stay healthy. They visit families, share health information, help people find doctors and services, and speak up for what their community needs. Like Dr. Crumpler’s aunt, they are often trusted neighbors. Many start with a high school diploma and on-the-job training, and some states require a certificate. In May 2025, half of all community health workers earned more than $51,850 a year, and their jobs are expected to grow 13 percent from 2025 to 2035, much faster than average."
+   },
+   {
+    "type": "phase",
+    "phase": "check",
+    "title": "Check your thinking"
+   },
+   {
+    "type": "quiz",
+    "title": "Quick check",
+    "promptId": "hb-m10-quick-check",
+    "questions": [
+     {
+      "q": "What does prevention mean?",
+      "options": [
+       "Treating a sickness after it starts",
+       "Stopping a sickness before it starts",
+       "Going to the hospital",
+       "Taking medicine every day"
+      ],
+      "answer": 1,
+      "explain": "Prevention means stopping a sickness or injury before it starts. Dr. Crumpler wrote her book to teach families about the possibilities of prevention."
+     },
+     {
+      "q": "How much sleep do kids ages 6 to 12 need each night?",
+      "options": [
+       "5 to 6 hours",
+       "7 hours",
+       "9 to 12 hours",
+       "14 to 16 hours"
+      ],
+      "answer": 2,
+      "explain": "Sleep experts say kids 6 to 12 need 9 to 12 hours a night, and teens 13 to 18 need 8 to 10 hours."
+     },
+     {
+      "q": "Which of these happens during the stress response?",
+      "options": [
+       "Your heart slows down",
+       "Your heart beats faster and you breathe faster",
+       "You fall asleep",
+       "Your muscles relax"
+      ],
+      "answer": 1,
+      "explain": "Stress hormones make your heart beat faster and your breathing speed up so your body is ready to act."
+     },
+     {
+      "q": "What can help your body calm down after stress?",
+      "options": [
+       "A few slow, deep breaths",
+       "Holding your breath",
+       "Running in circles",
+       "Staying up late"
+      ],
+      "answer": 0,
+      "explain": "Slow, deep breathing helps your parasympathetic nervous system slow your heartbeat and calm your body."
+     },
+     {
+      "q": "Your stomach is growling. Which body system is sending the signal?",
+      "options": [
+       "Skeletal",
+       "Digestive",
+       "Integumentary",
+       "Respiratory"
+      ],
+      "answer": 1,
+      "explain": "Your empty stomach makes a hormone that tells your brain you are hungry, and the growl comes from your stomach and intestines squeezing."
+     },
+     {
+      "q": "Why did the 2019 Oxford study and the 2023 Surgeon General advisory reach different conclusions about screens?",
+      "layer": "explorer",
+      "options": [
+       "One of them made up its data",
+       "They asked different questions and weighed the evidence differently, and both said more research is needed",
+       "Screens are proven to be totally safe",
+       "Screens are proven to be totally harmful"
+      ],
+      "answer": 1,
+      "explain": "Careful scientists can look at limited evidence and weigh it differently. Both groups agreed that more research is needed."
+     }
+    ]
+   },
+   {
+    "type": "reflection",
+    "promptId": "hb-m10-exit",
+    "prompt": "**Exit ticket.** Name three things you can do this week to help your body stay in balance. For each one, name a body system it helps.",
+    "placeholder": "This week I can..."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Remember this",
+    "text": "Your body works hard to stay in balance, and your daily choices help: sleep, movement, food, water, and calm. Caring for your own body and caring for others go together. A person is a person through other persons."
+   },
+   {
+    "type": "sources",
+    "items": [
+     {
+      "label": "U.S. National Library of Medicine, Changing the Face of Medicine: Dr. Rebecca Lee Crumpler",
+      "url": "https://cfmedicine.nlm.nih.gov/physicians/biography_73.html"
+     },
+     {
+      "label": "National Park Service, Dr. Rebecca Lee Crumpler",
+      "url": "https://www.nps.gov/people/dr-rebecca-lee-crumpler.htm"
+     },
+     {
+      "label": "Encyclopaedia Britannica, Rebecca Lee Crumpler",
+      "url": "https://britannica.com/biography/Rebecca-Lee-Crumpler"
+     },
+     {
+      "label": "National Women’s History Museum, Rebecca Lee Crumpler",
+      "url": "https://www.womenshistory.org/education-resources/biographies/rebecca-lee-crumpler"
+     },
+     {
+      "label": "Smithsonian Magazine, The nation’s first Black female doctor blazed a path for women in medicine. But she was left out of the story for decades",
+      "url": "https://www.smithsonianmag.com/history/the-nations-first-black-female-doctor-blazed-a-path-for-women-in-medicine-but-she-was-left-out-of-the-story-for-decades-180986328/"
+     },
+     {
+      "label": "Scientific American, The women's health pioneer you've probably never heard of",
+      "url": "https://www.scientificamerican.com/blog/voices/the-womens-health-pioneer-youve-probably-never-heard-of/"
+     },
+     {
+      "label": "PBS NewsHour, Celebrating Rebecca Lee Crumpler, first African American woman physician",
+      "url": "https://www.pbs.org/newshour/health/celebrating-rebecca-lee-crumpler-first-african-american-physician"
+     },
+     {
+      "label": "Crumpler, R. (1883). A Book of Medical Discourses, in Two Parts. Project Gutenberg edition",
+      "url": "https://gutenberg.org/ebooks/65188"
+     },
+     {
+      "label": "U.S. National Library of Medicine Digital Collections, A Book of Medical Discourses (title page)",
+      "url": "http://resource.nlm.nih.gov/67521160R"
+     },
+     {
+      "label": "Internet Encyclopedia of Philosophy, Hunhu/Ubuntu in the Traditional Thought of Southern Africa",
+      "url": "https://iep.utm.edu/hunhu/"
+     },
+     {
+      "label": "Centers for Disease Control and Prevention (CDC), Do your children get enough sleep?",
+      "url": "https://www.cdc.gov/chronicdisease/resources/infographic/children-sleep.htm"
+     },
+     {
+      "label": "CDC, Child activity: an overview",
+      "url": "https://www.cdc.gov/physical-activity-basics/guidelines/children.html"
+     },
+     {
+      "label": "CDC, Physical activity guidelines for school-aged children and adolescents",
+      "url": "https://www.cdc.gov/physical-activity-education/guidelines/index.html"
+     },
+     {
+      "label": "National Heart, Lung, and Blood Institute (NHLBI), How sleep works: why sleep is important",
+      "url": "https://www.nhlbi.nih.gov/health/sleep/why-sleep-important"
+     },
+     {
+      "label": "NHLBI, Sleep deprivation and deficiency: how sleep affects your health",
+      "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects"
+     },
+     {
+      "label": "Eunice Kennedy Shriver National Institute of Child Health and Human Development (NICHD), About sleep",
+      "url": "https://www.nichd.nih.gov/health/topics/sleep/conditioninfo"
+     },
+     {
+      "label": "KidsHealth (Nemours), Stress (for kids)",
+      "url": "https://kidshealth.org/CookChildrens/en/kids/stress.html"
+     },
+     {
+      "label": "KidsHealth (Nemours), What is stress? (for teens)",
+      "url": "https://kidshealth.org/en/teens/stress.html"
+     },
+     {
+      "label": "KidsHealth (Nemours), MyPlate food guide",
+      "url": "https://kidshealth.org/CookChildrens/en/teens/myplate.html"
+     },
+     {
+      "label": "Stanford Graduate School of Education (2021), How to calm a stressed kid? A one-minute video can help",
+      "url": "https://ed.stanford.edu/node/16428"
+     },
+     {
+      "label": "Greater Good Science Center, How four deep breaths can help kids calm down",
+      "url": "https://greatergood.berkeley.edu/article/item/how_four_deep_breaths_can_help_kids_calm_down"
+     },
+     {
+      "label": "MedlinePlus, Hypothalamus",
+      "url": "https://medlineplus.gov/ency/article/002380.htm"
+     },
+     {
+      "label": "Frontiers for Young Minds, The hunger hormone ghrelin and the hypothalamus",
+      "url": "https://kids.frontiersin.org/article/10.3389/frym.2018.00053"
+     },
+     {
+      "label": "NLM Digital Gallery, A Book of Medical Discourses: In Two Parts",
+      "url": "https://digitalgallery.nlm.nih.gov/gallery/11/browse/nojspage/231/"
+     },
+     {
+      "label": "Medical News Today, Dr. Rebecca Lee Crumpler: the first Black woman MD in the US",
+      "url": "https://www.medicalnewstoday.com/articles/dr-rebecca-lee-crumpler-the-first-black-woman-md-in-the-us"
+     },
+     {
+      "label": "Encyclopaedia Britannica, Human nervous system: hunger and thirst",
+      "url": "https://www.britannica.com/science/human-nervous-system/Urination-and-defecation"
+     },
+     {
+      "label": "OpenStax, Anatomy and Physiology 2e, 1.5 Homeostasis",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-5-homeostasis"
+     },
+     {
+      "label": "Orben, A. and Przybylski, A. K. (2019). The association between adolescent well-being and digital technology use. Nature Human Behaviour",
+      "url": "https://link.springer.com/article/10.1038/s41562-018-0506-1"
+     },
+     {
+      "label": "University of Oxford (2019), Technology use explains at most 0.4% of adolescent wellbeing",
+      "url": "https://www.ox.ac.uk/node/1434409"
+     },
+     {
+      "label": "U.S. Surgeon General (2023), Social Media and Youth Mental Health advisory",
+      "url": "https://www.hhs.gov/surgeongeneral/reports-and-publications/youth-mental-health/social-media/index.html"
+     },
+     {
+      "label": "HealthyChildren.org (American Academy of Pediatrics), A pediatrician's training",
+      "url": "https://www.healthychildren.org/English/ages-stages/prenatal/decisions-to-make/Pages/A-Pediatricians-Training.aspx"
+     },
+     {
+      "label": "KidsHealth (Nemours), Health care providers: pediatricians",
+      "url": "https://kidshealth.org/en/parents/hcp-pediatrician.html"
+     },
+     {
+      "label": "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook: Physicians and Surgeons",
+      "url": "https://www.bls.gov/ooh/healthcare/physicians-and-surgeons.htm"
+     },
+     {
+      "label": "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook: Community Health Workers",
+      "url": "https://www.bls.gov/ooh/community-and-social-service/community-health-workers.htm"
+     }
+    ]
+   }
+  ]
+ }
+}
