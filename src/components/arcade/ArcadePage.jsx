@@ -119,9 +119,6 @@ export default function ArcadePage() {
         <h1 className="font-impact text-3xl uppercase tracking-wide text-[var(--color-paper)] md:text-5xl">
           Arcade
         </h1>
-        <p className="mt-3 max-w-xl font-serif text-sm text-[var(--color-paper)]/70 md:text-base">
-          Ten games, one cabinet. Pick one up, switch whenever you like.
-        </p>
       </div>
 
       {/* Cabinet screen. `maximized` promotes this same element to a

@@ -90,7 +90,7 @@
    {
     "type": "phase",
     "phase": "explore",
-    "title": "Your body's balance",
+    "title": "Your body’s balance",
     "minutes": "15 to 20 min"
    },
    {
@@ -594,7 +594,7 @@
       "url": "https://www.smithsonianmag.com/history/the-nations-first-black-female-doctor-blazed-a-path-for-women-in-medicine-but-she-was-left-out-of-the-story-for-decades-180986328/"
      },
      {
-      "label": "Scientific American, The women's health pioneer you've probably never heard of",
+      "label": "Scientific American, The women’s health pioneer you’ve probably never heard of",
       "url": "https://www.scientificamerican.com/blog/voices/the-womens-health-pioneer-youve-probably-never-heard-of/"
      },
      {
@@ -630,24 +630,16 @@
       "url": "https://www.nhlbi.nih.gov/health/sleep/why-sleep-important"
      },
      {
-      "label": "NHLBI, Sleep deprivation and deficiency: how sleep affects your health",
-      "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects"
-     },
-     {
       "label": "Eunice Kennedy Shriver National Institute of Child Health and Human Development (NICHD), About sleep",
       "url": "https://www.nichd.nih.gov/health/topics/sleep/conditioninfo"
-     },
-     {
-      "label": "KidsHealth (Nemours), Stress (for kids)",
-      "url": "https://kidshealth.org/CookChildrens/en/kids/stress.html"
      },
      {
       "label": "KidsHealth (Nemours), What is stress? (for teens)",
       "url": "https://kidshealth.org/en/teens/stress.html"
      },
      {
-      "label": "KidsHealth (Nemours), MyPlate food guide",
-      "url": "https://kidshealth.org/CookChildrens/en/teens/myplate.html"
+      "label": "USDA MyPlate, Teens: eat a variety of foods",
+      "url": "https://www.myplate.gov/life-stages/teens"
      },
      {
       "label": "Stanford Graduate School of Education (2021), How to calm a stressed kid? A one-minute video can help",
@@ -662,8 +654,8 @@
       "url": "https://medlineplus.gov/ency/article/002380.htm"
      },
      {
-      "label": "Frontiers for Young Minds, The hunger hormone ghrelin and the hypothalamus",
-      "url": "https://kids.frontiersin.org/article/10.3389/frym.2018.00053"
+      "label": "Cleveland Clinic, Ghrelin",
+      "url": "https://my.clevelandclinic.org/health/articles/22804-ghrelin"
      },
      {
       "label": "NLM Digital Gallery, A Book of Medical Discourses: In Two Parts",
@@ -674,16 +666,12 @@
       "url": "https://www.medicalnewstoday.com/articles/dr-rebecca-lee-crumpler-the-first-black-woman-md-in-the-us"
      },
      {
-      "label": "Encyclopaedia Britannica, Human nervous system: hunger and thirst",
-      "url": "https://www.britannica.com/science/human-nervous-system/Urination-and-defecation"
-     },
-     {
       "label": "OpenStax, Anatomy and Physiology 2e, 1.5 Homeostasis",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-5-homeostasis"
      },
      {
       "label": "Orben, A. and Przybylski, A. K. (2019). The association between adolescent well-being and digital technology use. Nature Human Behaviour",
-      "url": "https://link.springer.com/article/10.1038/s41562-018-0506-1"
+      "url": "https://ora.ox.ac.uk/objects/uuid:5d844350-a359-47d3-b10c-4bfb93ce613b"
      },
      {
       "label": "University of Oxford (2019), Technology use explains at most 0.4% of adolescent wellbeing",
@@ -694,7 +682,7 @@
       "url": "https://www.hhs.gov/surgeongeneral/reports-and-publications/youth-mental-health/social-media/index.html"
      },
      {
-      "label": "HealthyChildren.org (American Academy of Pediatrics), A pediatrician's training",
+      "label": "HealthyChildren.org (American Academy of Pediatrics), A pediatrician’s training",
       "url": "https://www.healthychildren.org/English/ages-stages/prenatal/decisions-to-make/Pages/A-Pediatricians-Training.aspx"
      },
      {

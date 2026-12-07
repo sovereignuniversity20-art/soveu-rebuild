@@ -39,14 +39,83 @@ const OXY = '#5fb8ff'
 // ---------- shared figure ----------
 
 /** A brown-skinned figure in a few poses. viewBox 0 0 240 480. */
-function Figure({ pose = 'stand', organs = false, glow = {}, sweat = 0, children }) {
-  const stride = pose === 'runA' ? 1 : pose === 'runB' ? -1 : 0
+const RUN_FRAMES = 8
+const RUN_MS = 85
+const rad = (d) => (d * Math.PI) / 180
+const seg = ([x, y], deg, len) => [x + Math.sin(rad(deg)) * len, y + Math.cos(rad(deg)) * len]
+const pt = ([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`
+
+/** One leg of the side-view runner. phi is the stride phase in radians. */
+function legAt(hip, phi) {
+  const thigh = 34 * Math.sin(phi)
+  const flex = 12 + 70 * Math.max(0, Math.cos(phi + 0.45))
+  const shin = thigh - flex
+  const knee = seg(hip, thigh, 92)
+  const ankle = seg(knee, shin, 86)
+  const toe = seg(ankle, shin + 92, 24)
+  return { knee, ankle, toe, thigh }
+}
+
+function armAt(shoulder, phi) {
+  const upper = -38 * Math.sin(phi)
+  const elbow = seg(shoulder, upper, 76)
+  const hand = seg(elbow, upper + 88, 62)
+  return { elbow, hand }
+}
+
+/** Side view, facing right, used while running so arms and legs swing forward and back. */
+function SideRunner({ phase = 1, organs, glow = {}, sweat = 0 }) {
+  const phi = (phase / RUN_FRAMES) * Math.PI * 2
+  const bob = 5 * Math.cos(2 * phi)
+  const hip = [118, 290]
+  const shoulder = [128, 104]
+  const nearLeg = legAt(hip, phi)
+  const farLeg = legAt(hip, phi + Math.PI)
+  const nearArm = armAt(shoulder, phi)
+  const farArm = armAt(shoulder, phi + Math.PI)
+  const legPath = (l) => `M${pt(hip)} L${pt(l.knee)} L${pt(l.ankle)} L${pt(l.toe)}`
+  const armPath = (a) => `M${pt(shoulder)} L${pt(a.elbow)} L${pt(a.hand)}`
+  const mid = seg(hip, nearLeg.thigh, 46)
+  return (
+    <g transform={`translate(0 ${bob.toFixed(1)})`}>
+      <ellipse cx="120" cy={470 - bob} rx="58" ry="7" fill="#000" opacity="0.08" />
+      <path d={armPath(farArm)} stroke={SKIN_DARK} strokeWidth="15" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <path d={legPath(farLeg)} stroke={SKIN_DARK} strokeWidth="21" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <path d="M108,94 Q130,84 150,98 L140,264 Q119,273 99,262 Z" fill={SKIN} />
+      <rect x="128" y="62" width="18" height="22" fill={SKIN} transform="rotate(10 137 73)" />
+      <circle cx="142" cy="40" r="27" fill={SKIN} />
+      <path d={legPath(nearLeg)} stroke={SKIN} strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <path d="M98,256 Q119,269 141,258 L139,302 Q118,309 99,302 Z" fill={SKIN_DARK} />
+      {organs && (
+        <g>
+          <ellipse cx={mid[0]} cy={mid[1]} rx="8" ry="30" fill={MUSCLE} opacity={glow.muscles ? 1 : 0.55} transform={`rotate(${(-nearLeg.thigh).toFixed(1)} ${pt(mid).replace(',', ' ')})`} />
+          <ellipse cx="124" cy="132" rx="15" ry="29" fill={LUNG} opacity={glow.lungs ? 1 : 0.6} />
+          <path d="M138,166 C128,158 124,148 131,143 C135,140 138,143 139,146 C140,143 144,140 148,143 C154,148 149,158 138,166 Z" fill={HEART} opacity={glow.heart ? 1 : 0.7} />
+          <path d="M122,180 C142,176 148,194 138,204 C128,212 112,206 116,196 C119,190 126,192 124,184 Z" fill={GUT} opacity={glow.gut ? 1 : 0.6} />
+          <path d="M138,160 C132,200 124,240 120,290" fill="none" stroke={BLOOD} strokeWidth="2" opacity={glow.blood ? 0.9 : 0.35} />
+        </g>
+      )}
+      <path d={armPath(nearArm)} stroke={SKIN} strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      {sweat > 0.05 && (
+        <g fill="#3d9be0" opacity={Math.min(1, sweat * 1.4)}>
+          <path d="M118,28 q-4,8 0,10 q4,-2 0,-10 Z" />
+          <path d="M164,50 q-4,8 0,10 q4,-2 0,-10 Z" />
+          <path d="M98,130 q-4,8 0,10 q4,-2 0,-10 Z" />
+          <path d="M100,200 q-4,8 0,10 q4,-2 0,-10 Z" />
+        </g>
+      )}
+    </g>
+  )
+}
+
+function Figure({ pose = 'stand', phase = 1, organs = false, glow = {}, sweat = 0, children }) {
+  if (pose === 'run') return <SideRunner phase={phase} organs={organs} glow={glow} sweat={sweat} />
   const armsUp = pose === 'lift'
   const lift = pose === 'jump' ? -26 : 0
-  const legL = stride ? `M106,296 L${100 - stride * 14},386 L${100 - stride * 26},462` : 'M106,296 L102,386 L102,462'
-  const legR = stride ? `M134,296 L${140 + stride * 14},386 L${140 + stride * 26},462` : 'M134,296 L138,386 L138,462'
-  const armL = armsUp ? 'M84,98 L62,52 L58,8' : stride ? `M84,98 L${70 + stride * 10},180 L${74 + stride * 22},240` : 'M84,98 L72,186 L66,262'
-  const armR = armsUp ? 'M156,98 L178,52 L182,8' : stride ? `M156,98 L${170 - stride * 10},180 L${166 - stride * 22},240` : 'M156,98 L168,186 L174,262'
+  const legL = 'M106,296 L102,386 L102,462'
+  const legR = 'M134,296 L138,386 L138,462'
+  const armL = armsUp ? 'M84,98 L62,52 L58,8' : 'M84,98 L72,186 L66,262'
+  const armR = armsUp ? 'M156,98 L178,52 L182,8' : 'M156,98 L168,186 L174,262'
   return (
     <g transform={`translate(0 ${lift})`} style={{ transition: 'transform 220ms ease-out' }}>
       <path d={armL} stroke={SKIN} strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" fill="none" />
@@ -60,8 +129,8 @@ function Figure({ pose = 'stand', organs = false, glow = {}, sweat = 0, children
       {organs && (
         <g>
           {/* thigh muscles */}
-          <ellipse cx={104 - stride * 7} cy="340" rx="8" ry="30" fill={MUSCLE} opacity={glow.muscles ? 1 : 0.55} transform={`rotate(${stride * 8} ${104 - stride * 7} 340)`} />
-          <ellipse cx={136 + stride * 7} cy="340" rx="8" ry="30" fill={MUSCLE} opacity={glow.muscles ? 1 : 0.55} transform={`rotate(${-stride * 8} ${136 + stride * 7} 340)`} />
+          <ellipse cx="104" cy="340" rx="8" ry="30" fill={MUSCLE} opacity={glow.muscles ? 1 : 0.55} />
+          <ellipse cx="136" cy="340" rx="8" ry="30" fill={MUSCLE} opacity={glow.muscles ? 1 : 0.55} />
           {/* lungs */}
           <ellipse cx="103" cy="124" rx="15" ry="26" fill={LUNG} opacity={glow.lungs ? 1 : 0.6} />
           <ellipse cx="137" cy="124" rx="15" ry="26" fill={LUNG} opacity={glow.lungs ? 1 : 0.6} />
@@ -129,7 +198,14 @@ function FoodIcon({ id, size = 34, x, y }) {
       {id === 'injera' && (
         <g>
           <circle cx="20" cy="20" r="15" fill="#c9a777" />
-          {[[14, 15], [24, 13], [20, 22], [12, 25], [27, 26], [19, 30]].map(([x, y], i) => (
+          {[
+            [14, 15],
+            [24, 13],
+            [20, 22],
+            [12, 25],
+            [27, 26],
+            [19, 30],
+          ].map(([x, y], i) => (
             <circle key={i} cx={x} cy={y} r="1.6" fill="#a8845a" />
           ))}
         </g>
@@ -161,12 +237,12 @@ function FuelTab({ f, Inline, reduced }) {
 
   useEffect(() => {
     if (!move || reduced) return
-    const id = setInterval(() => setFrame((n) => n + 1), move === 'run' ? 220 : 520)
+    const id = setInterval(() => setFrame((n) => n + 1), move === 'run' ? RUN_MS : 520)
     return () => clearInterval(id)
   }, [move, reduced])
 
   let pose = 'stand'
-  if (move === 'run') pose = reduced ? 'runA' : frame % 2 ? 'runA' : 'runB'
+  if (move === 'run') pose = 'run'
   if (move === 'jump') pose = reduced ? 'jump' : frame % 2 ? 'jump' : 'stand'
   if (move === 'lift') pose = reduced ? 'lift' : frame % 2 ? 'lift' : 'stand'
 
@@ -184,12 +260,10 @@ function FuelTab({ f, Inline, reduced }) {
     <div className="grid gap-5 md:grid-cols-[minmax(0,15rem)_1fr]">
       <div className="mx-auto w-full max-w-[10rem] rounded-sm bg-[#f4ede2] p-2 md:max-w-[15rem]">
         <svg viewBox="0 -30 240 510" role="img" aria-label={f.alt} className="block h-auto w-full">
-          <Figure pose={pose} organs glow={food && !isWater ? STEP_GLOW[step] : {}}>
+          <Figure pose={pose} phase={reduced ? 1 : frame % RUN_FRAMES} organs glow={food && !isWater ? STEP_GLOW[step] : {}}>
             {travel && <Travelers key={`a${step}`} path={travel.path} color={travel.color} end={travel.end} reduced={reduced} />}
             {travel?.also && <Travelers key={`b${step}`} path={travel.also} color={travel.color} reduced={reduced} />}
-            {food && step === 0 && (
-              <FoodIcon id={food} size={40} x={136} y={20} />
-            )}
+            {food && step === 0 && <FoodIcon id={food} size={40} x={136} y={20} />}
           </Figure>
         </svg>
       </div>
@@ -251,7 +325,11 @@ function FuelTab({ f, Inline, reduced }) {
               <Inline text={steps[step].text} />
             </div>
             {step < last && (
-              <button type="button" onClick={() => setStep(step + 1)} className="mt-3 rounded-sm bg-[var(--color-gold)] px-4 py-2 text-sm font-medium text-[var(--color-ink-on-gold)] hover:bg-[var(--color-gold-bright)]">
+              <button
+                type="button"
+                onClick={() => setStep(step + 1)}
+                className="mt-3 rounded-sm bg-[var(--color-gold)] px-4 py-2 text-sm font-medium text-[var(--color-ink-on-gold)] hover:bg-[var(--color-gold-bright)]"
+              >
                 {f.next}
               </button>
             )}
@@ -278,7 +356,11 @@ function FuelTab({ f, Inline, reduced }) {
                       {f.chain.map((c, i) => (
                         <li key={c} className="flex items-center gap-1.5">
                           <span className="rounded-sm border border-[var(--color-gold)]/40 px-2 py-0.5">{c}</span>
-                          {i < f.chain.length - 1 && <span aria-hidden="true" className="text-[var(--color-gold)]">›</span>}
+                          {i < f.chain.length - 1 && (
+                            <span aria-hidden="true" className="text-[var(--color-gold)]">
+                              ›
+                            </span>
+                          )}
                         </li>
                       ))}
                     </ol>
@@ -349,14 +431,14 @@ function RunTab({ r, Inline, reduced }) {
 
   useEffect(() => {
     if (!running || reduced) return
-    const id = setInterval(() => setFrame((n) => n + 1), 200)
+    const id = setInterval(() => setFrame((n) => n + 1), RUN_MS)
     return () => clearInterval(id)
   }, [running, reduced])
 
   const sweat = clamp((t - 0.35) / 0.65)
   // Temperature rises a little, then sweating pulls it back toward normal.
   const temp = 0.45 + 0.25 * Math.min(t, 1) - 0.21 * sweat
-  const pose = running ? (reduced || frame % 2 ? 'runA' : 'runB') : 'stand'
+  const pose = running ? 'run' : 'stand'
   const active = t > 0.5
   const status = running ? (t >= 0.99 ? r.steady : r.active) : t <= 0.01 ? r.rest : r.cooling
 
@@ -365,7 +447,7 @@ function RunTab({ r, Inline, reduced }) {
       <div className="mx-auto w-full max-w-[10rem] md:max-w-[13rem]">
         <div className="rounded-sm bg-[#f4ede2] p-2">
           <svg viewBox="0 -30 240 510" role="img" aria-label={r.alt} className="block h-auto w-full">
-            <Figure pose={pose} organs glow={active ? { lungs: 1, heart: 1, muscles: 1, blood: 1 } : {}} sweat={sweat} />
+            <Figure pose={pose} phase={reduced ? 1 : frame % RUN_FRAMES} organs glow={active ? { lungs: 1, heart: 1, muscles: 1, blood: 1 } : {}} sweat={sweat} />
           </svg>
         </div>
         <button
@@ -435,10 +517,7 @@ function SwitchTab({ s, Inline }) {
     <div className="grid gap-5 md:grid-cols-[minmax(0,20rem)_1fr]">
       <div className="mx-auto w-full max-w-[20rem]">
         <svg viewBox="0 0 340 340" role="img" aria-label={s.alt} className="block h-auto w-full">
-          {current &&
-            [...hit].map((id) => (
-              <line key={id} x1={pos[off].x} y1={pos[off].y} x2={pos[id].x} y2={pos[id].y} stroke="#e5554f" strokeWidth="2.5" strokeDasharray="6 5" />
-            ))}
+          {current && [...hit].map((id) => <line key={id} x1={pos[off].x} y1={pos[off].y} x2={pos[id].x} y2={pos[id].y} stroke="#e5554f" strokeWidth="2.5" strokeDasharray="6 5" />)}
           {systems.map((x) => {
             const p = pos[x.id]
             const organ = ORGANS[x.organ]
@@ -499,7 +578,11 @@ function SwitchTab({ s, Inline }) {
           {current ? <Inline text={current.text} /> : <Inline text={s.hint} />}
         </div>
         {current && (
-          <button type="button" onClick={() => setOff(null)} className="mt-3 rounded-sm border border-[var(--color-gold)]/50 px-4 py-2 text-sm text-[var(--color-gold)] hover:border-[var(--color-gold)]">
+          <button
+            type="button"
+            onClick={() => setOff(null)}
+            className="mt-3 rounded-sm border border-[var(--color-gold)]/50 px-4 py-2 text-sm text-[var(--color-gold)] hover:border-[var(--color-gold)]"
+          >
             {s.reset}
           </button>
         )}
