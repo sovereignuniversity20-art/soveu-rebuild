@@ -1,0 +1,773 @@
+{
+ "_status": "LIVE since 2026-12-08 (approved by Hero 2026-12-08). The Mound Bayou photo (pendingImage, after the first Engage paragraph) and the cover icon go in once Hero sends them.",
+ "classSlug": "living-systems-of-the-human-body",
+ "moduleOrder": 11,
+ "title": "Community Body Systems Lab",
+ "whiteboard": {
+  "v": 1,
+  "title": "Health is a whole community",
+  "lines": [
+   "- **Public health**: care for the whole community",
+   "- **Evidence, voices, ethics**",
+   "- Fix the **cause**, not only the symptom",
+   "",
+   "Think like a **public health worker**"
+  ],
+  "textWidth": 64
+ },
+ "coverArt": null,
+ "body": {
+  "blocks": [
+   {
+    "type": "meta",
+    "identity": "For this capstone you think like a **public health worker**: someone who protects the health of a whole community, not just one patient at a time.",
+    "minutes": "Three sessions of about 50 minutes each. Explorer adds 20 minutes to each session.",
+    "realWorld": "What health challenge does your community face, and how can what you know about the body help you do something about it?",
+    "softSkills": [
+     "Teamwork",
+     "Civic action",
+     "Research"
+    ],
+    "career": "Public health worker"
+   },
+   {
+    "type": "callout",
+    "variant": "ritual",
+    "title": "Opening breath",
+    "text": "Sit tall. Take the four slow breaths you learned in Module 10: in through your nose, out through your mouth.\n\nThen look around the room. Every person here has the same eleven body systems working inside them. Today you start a project for all of them."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "How this capstone works",
+    "text": "This module takes **three sessions**. Work with a team of 2 to 4 scholars, or on your own.\n\n**Session 1:** Hear the story, pick a community health challenge, and map it on your System Web.\n**Session 2:** Investigate. Find evidence, talk with an adult you trust, and think about fairness.\n**Session 3:** Build something that helps, and share it with a real audience."
+   },
+   {
+    "type": "heading",
+    "text": "Session 1: Pick your challenge"
+   },
+   {
+    "type": "phase",
+    "phase": "engage",
+    "title": "A health center that dug wells",
+    "minutes": "10 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "In 1887, **Isaiah T. Montgomery** and his cousin **Benjamin T. Green**, two men who had been born enslaved, bought land in the Mississippi Delta that was covered with swamp and thick forest. With other families, they cleared it and built **Mound Bayou**, a town run by Black people for Black people. It was planned from the start to stand on its own: its own farms, stores, schools, bank, and leaders."
+   },
+   {
+    "type": "paragraph",
+    "text": "By the 1960s, many families in the area around Mound Bayou, in Bolivar County, were very poor. Many worked in cotton fields for very little pay. Many children did not get enough to eat. Many homes had no clean water, so families drank from ditches and used outdoor toilets, called **privies**, that were falling apart.\n\nIn the mid-1960s, doctors from Tufts University, led by **Dr. H. Jack Geiger** and **Dr. Count D. Gibson**, won government money to open a health center in Mound Bayou. It became the first rural **community health center** in the United States. Sources give different start dates. The center’s records, kept at the University of North Carolina, say it opened in 1966 and began seeing patients in November 1967, in a church parsonage that had been turned into a clinic. That is why you may see either year."
+   },
+   {
+    "type": "paragraph",
+    "text": "The center did not wait for the community to come to it. **Dr. John W. Hatch**, a community organizer, helped families in each small community form their own health association and decide what they needed most. One of the people who stepped up was **L.C. Dorsey**. She was born in 1938 in Tribbett, Mississippi, one of seven children in a family of sharecroppers, and she worked in the cotton fields. She worked to help Black people register to vote. At the health center, she helped organize and lead the **North Bolivar County Farm Cooperative**, where families grew vegetables together.\n\nThen the health center’s staff did something surprising. They **dug wells and put in water pumps**. They built new privies, dug drainage ditches, fixed homes, and put screens on windows and doors."
+   },
+   {
+    "type": "paragraph",
+    "text": "Here is the mystery. A health center usually gives checkups and medicine. Why would this one dig wells and help grow food?"
+   },
+   {
+    "type": "callout",
+    "variant": "deeper",
+    "layer": "explorer",
+    "title": "Go deeper: a town that cared for its own",
+    "text": "Mound Bayou took care of its own health long before the 1960s. In 1942 the **Taborian Hospital** opened there and served Black patients from all over the Delta, in the days of segregation. Today the building is closed.\n\nL.C. Dorsey kept learning, too. She went back to school, earned college degrees, and from 1988 to 1995 she was the **executive director** of the Delta Health Center, the person in charge of the whole center. Why do you think it mattered that someone from the community became its leader?"
+   },
+   {
+    "type": "reflection",
+    "promptId": "hb-m11-hypothesis",
+    "prompt": "Make your best guess. Why would a health center dig wells and help grow food?",
+    "hint": "Think back over the course. What does your body need every day to stay healthy? Write your **hypothesis**.",
+    "placeholder": "I think they dug wells because..."
+   },
+   {
+    "type": "phase",
+    "phase": "explore",
+    "title": "Choose a community challenge",
+    "minutes": "25 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "A **public health worker** looks at what makes a whole community healthy or sick: water, food, air, homes, schools, and work. Then they work with the community to fix the causes, not only the symptoms.\n\nThe Challenge Board shows five community health challenges you studied this year. Pick one. See which body systems it touches, what you already know, and questions you could investigate."
+   },
+   {
+    "type": "challengeboard",
+    "title": "Challenge Board",
+    "intro": "Each challenge connects to a module you already finished. Look at all five before you choose.",
+    "alt": "A web with the chosen challenge in the center and lines out to each body system it affects.",
+    "labels": {
+     "pick": "Pick a challenge to investigate.",
+     "from": "From",
+     "systems": "Body systems it touches",
+     "know": "What you already know",
+     "ask": "Questions to investigate",
+     "ideas": "Ideas for action",
+     "mapTitle": "Your challenge web",
+     "mapHint": "Copy this web onto your own System Web below. Add more lines as you learn.",
+     "change": "Pick a challenge to see how it connects to your body systems. You can switch any time."
+    },
+    "challenges": [
+     {
+      "id": "air",
+      "name": "Clean air to breathe",
+      "short": "Air",
+      "module": "Module 4",
+      "icon": "lungs",
+      "systems": [
+       {
+        "organ": "lungs",
+        "name": "Respiratory",
+        "how": "Smoke, dust, and pollution can bother your airways and set off asthma."
+       },
+       {
+        "organ": "muscles",
+        "name": "Muscular",
+        "how": "On bad air days, hard play outside can be harder on your body, so experts suggest taking it easy."
+       },
+       {
+        "organ": "brain",
+        "name": "Nervous",
+        "how": "Asthma can wake people up at night and keep scholars home from school."
+       }
+      ],
+      "know": [
+       "In 2024, about 1 in 10 Black children in the United States had asthma, compared with about 1 in 15 children overall.",
+       "In Houston, Dr. Robert Bullard found that Houston placed its garbage dumps in Black neighborhoods, including Sunnyside.",
+       "The **Air Quality Index** (AQI) uses colors to show how clean the air is each day."
+      ],
+      "ask": [
+       "What is the AQI color near your school this week?",
+       "Where are the busy roads, factories, or smoke near where you live and learn?",
+       "What do people in your community do to protect their breathing?"
+      ],
+      "ideas": [
+       "Keep an AQI color chart for your school for two weeks.",
+       "Make a map of trees and smoke sources near your school.",
+       "Write a letter about buses or cars that sit running outside your school."
+      ]
+     },
+     {
+      "id": "food",
+      "name": "Fresh food nearby",
+      "short": "Food",
+      "module": "Module 5",
+      "icon": "stomach",
+      "systems": [
+       {
+        "organ": "stomach",
+        "name": "Digestive",
+        "how": "Fruits, vegetables, whole grains, and beans keep your digestive system working well."
+       },
+       {
+        "organ": "muscles",
+        "name": "Muscular",
+        "how": "Food is the fuel your muscles burn to move."
+       },
+       {
+        "organ": "bones",
+        "name": "Skeletal",
+        "how": "Foods like leafy greens, beans, and tofu give your bones building material."
+       },
+       {
+        "organ": "brain",
+        "name": "Nervous",
+        "how": "Your brain needs steady fuel to focus and learn."
+       }
+      ],
+      "know": [
+       "In a city, a neighborhood more than a mile from a full grocery store counts as a **food desert** under the U.S. Department of Agriculture’s definition.",
+       "When the City of St. Louis studied this, Black residents were nearly twice as likely as white residents to live in areas with low access to healthy food.",
+       "Leah Penniman co-founded Soul Fire Farm after she struggled to find fresh food for her family. The Delta Health Center helped families start a farm, too."
+      ],
+      "ask": [
+       "How far is the nearest full grocery store from your school?",
+       "How do people without a car get there?",
+       "Where could fresh food grow in your neighborhood?"
+      ],
+      "ideas": [
+       "Map every place to buy fresh food within one mile of your school.",
+       "Plan a school or community garden, with a list of what grows well where you live.",
+       "Write a letter about a bus route or market that could bring fresh food closer."
+      ]
+     },
+     {
+      "id": "backpack",
+      "name": "Heavy backpacks",
+      "short": "Backpacks",
+      "module": "Modules 7 and 8",
+      "icon": "bones",
+      "systems": [
+       {
+        "organ": "muscles",
+        "name": "Muscular",
+        "how": "Your back and shoulder muscles strain to hold up a heavy pack."
+       },
+       {
+        "organ": "bones",
+        "name": "Skeletal",
+        "how": "A heavy pack can pull your spine out of its natural curves and make you lean forward."
+       }
+      ],
+      "know": [
+       "Many doctors and physical therapists suggest a backpack weigh no more than **10 to 15 percent** of your body weight.",
+       "A pack that makes you lean forward is too heavy.",
+       "Put the heaviest things closest to your back, and wear both straps."
+      ],
+      "ask": [
+       "What percent of their body weight do scholars at your school carry? Collect numbers, not names.",
+       "Which books and supplies have to go home every day?",
+       "Are there lockers, class sets of books, or digital copies?"
+      ],
+      "ideas": [
+       "Run a backpack weigh-in survey and graph the results.",
+       "Write a proposal for lockers or class sets of books.",
+       "Teach younger scholars how to pack and wear a backpack."
+      ]
+     },
+     {
+      "id": "heat",
+      "name": "Hot days and shade",
+      "short": "Heat",
+      "module": "Module 9",
+      "icon": "skin",
+      "systems": [
+       {
+        "organ": "skin",
+        "name": "Integumentary",
+        "how": "Your skin sweats to cool you, but on very hot days sweating is sometimes not enough."
+       },
+       {
+        "organ": "heart",
+        "name": "Circulatory",
+        "how": "Your heart pumps extra blood to your skin to get rid of heat."
+       },
+       {
+        "organ": "brain",
+        "name": "Nervous",
+        "how": "Overheating can cause dizziness, headache, and confusion."
+       },
+       {
+        "organ": "muscles",
+        "name": "Muscular",
+        "how": "Heat and losing water through sweat can cause painful muscle cramps."
+       }
+      ],
+      "know": [
+       "About 9,000 high school athletes are treated for heat illness in the United States every year.",
+       "In U.S. cities, daytime temperatures can be about 1 to 7°F higher than in the areas around them, because roads and roofs soak up heat.",
+       "Places with more trees and shade stay cooler. Drink water often, even before you feel thirsty."
+      ],
+      "ask": [
+       "Where is the shade at your school, park, or field?",
+       "Where are the water fountains, and do they work?",
+       "What time of day do practices and recess happen in hot months?"
+      ],
+      "ideas": [
+       "Make a shade and water map of your school or park.",
+       "Create a heat safety guide for coaches and teams.",
+       "Write a proposal for where new trees should be planted."
+      ]
+     },
+     {
+      "id": "sleep",
+      "name": "Sleep and screens",
+      "short": "Sleep",
+      "module": "Module 10",
+      "icon": "brain",
+      "systems": [
+       {
+        "organ": "brain",
+        "name": "Nervous",
+        "how": "Sleep helps your brain focus, remember, and handle big feelings."
+       },
+       {
+        "organ": "heart",
+        "name": "Circulatory",
+        "how": "Your heart gets to rest while you sleep."
+       },
+       {
+        "organ": "muscles",
+        "name": "Muscular",
+        "how": "Your muscles repair themselves while you sleep."
+       }
+      ],
+      "know": [
+       "Sleep experts say kids 6 to 12 need 9 to 12 hours a night, and teens 13 to 18 need 8 to 10 hours.",
+       "Scientists do not all agree on how much screens matter. A 2019 Oxford study and the 2023 Surgeon General advisory weighed the evidence differently, and both said more research is needed."
+      ],
+      "ask": [
+       "How many hours do scholars at your school sleep? Use a survey with no names.",
+       "What keeps people up at night?",
+       "What helps families keep a regular bedtime?"
+      ],
+      "ideas": [
+       "Run an anonymous sleep survey and chart the results.",
+       "Make a family bedtime challenge kit.",
+       "Teach a lesson on what the brain does while you sleep."
+      ]
+     }
+    ]
+   },
+   {
+    "type": "paragraph",
+    "text": "Have a different challenge in mind, like clean water, safe places to play, or noise? Talk it over with your teacher or a grown-up. Any challenge works if it touches the body and the whole community."
+   },
+   {
+    "type": "systemweb",
+    "promptId": "hb-m11-challenge-web",
+    "nodes": [
+     "brain",
+     "spinal-cord",
+     "heart",
+     "lungs",
+     "stomach",
+     "skin",
+     "muscles",
+     "bones"
+    ]
+   },
+   {
+    "type": "reveal",
+    "buttonLabel": "Show how the mystery was solved",
+    "prompt": "Look back at your hypothesis first. Then see what the health center knew.",
+    "title": "Solving the mystery",
+    "text": "The doctors and families in Mound Bayou knew that medicine cannot fix a sickness if its cause is still there. Dirty water spreads germs that cause diarrhea and infections. Hungry children cannot grow and fight off sickness. So the health center treated the causes.\n\nDr. Geiger even wrote **prescriptions for food**. Families took them to local grocery stores, and the stores sent the bill to the health center, which paid it out of its medicine budget. When people asked how a doctor could prescribe food, he answered that, the last time he checked his medical textbooks, the treatment for hunger was food. Meanwhile, the farm cooperative grew vegetables for its member families.\n\nThis is **public health**: caring for the health of a whole community by changing the things that make people sick. Clean water and good food were medicine for every body system at once."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Know the goal from day one",
+    "text": "Your project will be judged on four things:\n\n**1. Systems map.** Your System Web shows which body systems your challenge touches and how.\n**2. Evidence.** You use at least three sources and cite each one.\n**3. Teamwork.** Everyone has a job, and everyone’s ideas are heard. If you work alone, you ask at least one person for feedback.\n**4. Ethical thinking.** You explain who your idea helps, who might be left out, and how you asked permission."
+   },
+   {
+    "type": "reflection",
+    "promptId": "hb-m11-pick",
+    "prompt": "**My challenge.** Which challenge did you pick, and why does it matter to your community? Name every body system it touches.",
+    "hint": "If you are on a team, write down each person’s job: researcher, mapper, writer, designer, or speaker.",
+    "placeholder": "Our challenge is..."
+   },
+   {
+    "type": "heading",
+    "text": "Session 2: Investigate"
+   },
+   {
+    "type": "phase",
+    "phase": "explain",
+    "title": "Investigate like a public health worker",
+    "minutes": "45 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "Public health workers use three tools: **evidence**, **voices**, and **ethics**. Evidence tells you what is true. Voices tell you what people in the community live with every day. Ethics helps you make sure your idea is fair."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Tool 1: Evidence",
+    "text": "Find **at least three sources** about your challenge. For each one, ask:\n\n**Who wrote it?** Government health agencies, universities, hospitals, and museums are good places to start.\n**When was it written?** Health facts can change, so look for a date.\n**Do other sources agree?** Check an important fact in two places.\n\nWhen good sources disagree, say so. You saw this with the Delta Health Center’s start date and with the research on screens. Saying “scientists do not all agree” is honest science.\n\nFor each source, write down the title, who made it, the year, and the link."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Tool 2: Voices",
+    "text": "Ask an adult you know and trust about your challenge, like a family member, a coach, a school nurse, or a neighbor you already know. Get your own grown-up’s OK first.\n\n**Keep it safe and private.**\n- Only talk with people your grown-up says are OK.\n- Ask the person if they agree to answer your questions.\n- Do not write down their name. Write “a coach” or “a family member” instead.\n- Do not take photos, videos, or recordings of people, and never upload them."
+   },
+   {
+    "type": "list",
+    "ordered": true,
+    "items": [
+     "What does this challenge look like in our community?",
+     "Who does it affect the most?",
+     "What has already been tried? What worked?",
+     "If you could change one thing, what would it be?"
+    ]
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Tool 3: Ethics",
+    "text": "Before you build, ask three fairness questions:\n\n**Who benefits?** Who will your idea help?\n**Who might be left out?** Think about people who do not have a car, who speak another language, who use a wheelchair, or who work at night.\n**Did people agree?** Good health work happens **with** a community, not **to** it. People should always get to say yes or no."
+   },
+   {
+    "type": "paragraph",
+    "text": "You have seen this all year. In Mound Bayou, organizers asked families what they needed, and local people led the farm. In Pittsburgh, the Freedom House paramedics came from the neighborhood they served. In Richmond and Boston, Dr. Crumpler wrote her book so families could care for themselves. In each story, the community helped lead."
+   },
+   {
+    "type": "callout",
+    "variant": "deeper",
+    "layer": "explorer",
+    "title": "Go deeper: food as medicine today",
+    "text": "More than 50 years later, the idea is back where it started. Researchers from Tufts University returned to Delta Health Center clinics for a study called **Delta GREENS**, in which patients get boxes of fresh, locally grown food. Some of it grows on a farm in Mound Bayou run by Alcorn State University, on land once used by the old cooperative.\n\nWhy do you think doctors today are studying an idea from the 1960s? What would you want to measure to find out if food boxes help people’s health?"
+   },
+   {
+    "type": "vocab",
+    "terms": [
+     {
+      "term": "Public health",
+      "meaning": "Protecting and improving the health of a whole community."
+     },
+     {
+      "term": "Community health center",
+      "meaning": "A clinic that serves a neighborhood or town and works on the things that make people sick, like water, food, and housing."
+     },
+     {
+      "term": "Cooperative",
+      "meaning": "A business owned and run by the people who work in it or use it."
+     },
+     {
+      "term": "Privy",
+      "meaning": "An outdoor toilet."
+     },
+     {
+      "term": "Evidence",
+      "meaning": "Facts and information that show whether something is true."
+     },
+     {
+      "term": "Citation",
+      "meaning": "A note that tells where a fact came from, so others can check it."
+     },
+     {
+      "term": "Consent",
+      "meaning": "Saying yes to something, freely, after you understand it."
+     },
+     {
+      "term": "Ethics",
+      "meaning": "Thinking about what is fair and right."
+     }
+    ]
+   },
+   {
+    "type": "reflection",
+    "promptId": "hb-m11-evidence",
+    "prompt": "**My evidence.** List your three sources. Then write the most important fact you learned and one thing an adult told you.",
+    "hint": "Remember: no names. Write “a neighbor” or “a coach.”",
+    "placeholder": "Source 1:..."
+   },
+   {
+    "type": "heading",
+    "text": "Session 3: Build and share"
+   },
+   {
+    "type": "phase",
+    "phase": "express",
+    "title": "Build something that helps",
+    "minutes": "30 min"
+   },
+   {
+    "type": "choices",
+    "title": "Choose one way to turn your investigation into action.",
+    "options": [
+     {
+      "title": "Teach-in kit",
+      "text": "Make a lesson your class could teach younger scholars or families: a poster, a short demonstration, and three questions to check what they learned."
+     },
+     {
+      "title": "Mini-documentary",
+      "text": "Make a 2 to 3 minute video or slideshow about your challenge. Use drawings, maps, charts, and objects instead of people’s faces, and narrate it in your own voice."
+     },
+     {
+      "title": "Model or prototype",
+      "text": "Build a model of a fix, like a shade structure, a backpack rack, a garden bed, or an air quality flag. Explain which body systems it protects."
+     },
+     {
+      "title": "Community map",
+      "text": "Map your challenge: trees and shade, water fountains, grocery stores, or smoke sources. Show places, not home addresses."
+     },
+     {
+      "title": "Letter to a decision-maker",
+      "text": "Write to someone who can make a change, like a principal, a city council member, or a park director. Explain the problem, the body science, your evidence, and what you are asking for."
+     }
+    ]
+   },
+   {
+    "type": "paragraph",
+    "text": "Whatever you build, include your **System Web**, your **three cited sources**, and a short note about **who your idea helps and who it might leave out**."
+   },
+   {
+    "type": "phase",
+    "phase": "empower",
+    "title": "Share it with a real audience",
+    "minutes": "20 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "The Delta Health Center did not stop at a report. It dug the wells. Your project is ready to leave the classroom, too."
+   },
+   {
+    "type": "list",
+    "ordered": true,
+    "items": [
+     "**Pick your audience**: younger scholars, your family, your school, or a community group.",
+     "**Practice** with your team. Each person presents one part.",
+     "**Present**, with a trusted adult there. If you wrote a letter, send it through your grown-up or teacher.",
+     "**Ask your audience one question**, like “What would help most here?” Listen to the answers.",
+     "**Decide one next step** your team or your family can take."
+    ]
+   },
+   {
+    "type": "reflection",
+    "promptId": "hb-m11-share",
+    "prompt": "**Report back.** Who was your audience? What did they say? What is your next step?",
+    "hint": "Think about what surprised you, and what you would change if you did it again.",
+    "placeholder": "We shared our project with..."
+   },
+   {
+    "type": "career",
+    "role": "Public health worker",
+    "text": "Public health has many jobs. A **health education specialist** teaches communities how to stay healthy and runs programs like the one you just built. Most start with a bachelor’s degree. In May 2025, half of all health education specialists earned more than $64,070 a year, and their jobs are expected to grow 6 percent from 2025 to 2035, faster than average.\n\nAn **epidemiologist** is a disease detective. Epidemiologists study who gets sick, where, and why, then use that evidence to stop sickness from spreading. Most need a master’s degree. In May 2025, half of all epidemiologists earned more than $87,220 a year, and their jobs are expected to grow 19 percent from 2025 to 2035, much faster than average.\n\n**Community health workers**, like the ones you met in Module 10, are often the bridge between a health center and the neighborhood. L.C. Dorsey started as a community organizer and grew into the leader of a whole health center."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Sankofa: ten careers, one body",
+    "text": "This year you met people who care for every system:\n\n**Physiologist**: Dr. Ernest Everett Just (Module 1)\n**Neurosurgeon**: Dr. Alexa Canady (Module 2)\n**Cardiothoracic surgeon**: Dr. Daniel Hale Williams (Module 3)\n**Respiratory therapist**, with Garrett Morgan and Dr. Robert Bullard (Module 4)\n**Dietitian**, with George Washington Carver and Leah Penniman (Module 5)\n**Dermatologist**: Dr. Susan C. Taylor and Dr. Theodore K. Lawless (Module 6)\n**Physical therapist**: DeLois Jackson Wilkinson (Module 7)\n**Orthopedic surgeon**: Dr. Augustus A. White III (Module 8)\n**Paramedic**: the Freedom House crews (Module 9)\n**Pediatrician and community health worker**, with Dr. Rebecca Lee Crumpler (Module 10)\n\nWhich one could you see yourself doing? Which one surprised you?"
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Sankofa: look back to go forward",
+    "text": "**Sankofa** means going back to get what you need to move forward. Look back at the stories that opened each module:\n\n**Module 1:** the case of the cold that took over the whole body.\n**Module 2:** the doctor’s notebook from Ancient Kemet (modern-day Egypt), the Surgical Papyrus.\n**Module 3:** the heart that speaks, in the scrolls of Ancient Kemet.\n**Module 4:** the breath of life.\n**Module 5:** two crocodiles that share one stomach, an Adinkra symbol.\n**Module 6:** melanin, the sunscreen you were born with.\n**Module 7:** a heavy load carried on the head that seems to float.\n**Module 8:** the Ishango bone, the bone that counts.\n**Module 9:** Abebe Bikila’s barefoot marathon.\n**Module 10:** Dr. Crumpler, a doctor who wrote for families.\n**Module 11:** a town and a health center that cared for a whole community.\n\nA person is a person through other persons. A body is a team of systems, and a community is a team of people."
+   },
+   {
+    "type": "reflection",
+    "promptId": "hb-m11-sankofa",
+    "prompt": "**Course reflection.** Which story from this course will you remember most, and why? What is one thing you will do differently because of what you learned about your body?",
+    "placeholder": "The story I will remember most is..."
+   },
+   {
+    "type": "phase",
+    "phase": "check",
+    "title": "Check your thinking"
+   },
+   {
+    "type": "quiz",
+    "title": "Quick check",
+    "promptId": "hb-m11-quick-check",
+    "questions": [
+     {
+      "q": "What does a public health worker focus on?",
+      "options": [
+       "One patient at a time",
+       "The health of a whole community",
+       "Only building hospitals",
+       "Only giving shots"
+      ],
+      "answer": 1,
+      "explain": "Public health workers protect the health of whole communities by changing the things that make people sick."
+     },
+     {
+      "q": "Why did the Delta Health Center dig wells?",
+      "options": [
+       "To water the cotton fields",
+       "Dirty drinking water was making people sick",
+       "To build a swimming pool",
+       "Wells were required by law"
+      ],
+      "answer": 1,
+      "explain": "Families were drinking from ditches. Clean water stops germs that cause diarrhea and infections."
+     },
+     {
+      "q": "Which source is usually most trustworthy for a health fact?",
+      "options": [
+       "A post with no author or date",
+       "A government health agency page with a date",
+       "A video comment",
+       "A rumor from a friend"
+      ],
+      "answer": 1,
+      "explain": "Look for sources that say who wrote them and when, like government health agencies, universities, and hospitals."
+     },
+     {
+      "q": "What should you do before you interview someone for your project?",
+      "options": [
+       "Record them without asking",
+       "Get your grown-up's OK and ask the person if they agree",
+       "Post their name online",
+       "Interview strangers"
+      ],
+      "answer": 1,
+      "explain": "Get your grown-up’s OK first, ask for the person’s consent, and keep their name private."
+     },
+     {
+      "q": "In a city, what counts as a food desert?",
+      "options": [
+       "A neighborhood with no restaurants",
+       "A neighborhood more than a mile from a full grocery store",
+       "A place where it never rains",
+       "A school with no lunch"
+      ],
+      "answer": 1,
+      "explain": "Under the U.S. Department of Agriculture’s definition, a city neighborhood more than a mile from a full grocery store counts as a food desert."
+     },
+     {
+      "q": "Why do different sources give 1966 and 1967 for the start of the Delta Health Center?",
+      "layer": "explorer",
+      "options": [
+       "One of the years is made up",
+       "The center opened in 1966 but began seeing patients in November 1967",
+       "The town changed its name",
+       "Nobody wrote anything down"
+      ],
+      "answer": 1,
+      "explain": "The center’s records say it opened in 1966 and began seeing patients in November 1967. Different sources count different starting points."
+     }
+    ]
+   },
+   {
+    "type": "reflection",
+    "promptId": "hb-m11-exit",
+    "prompt": "**Exit ticket.** In one or two sentences, explain how clean water or good food can be medicine for more than one body system.",
+    "placeholder": "Clean water helps..."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Remember this",
+    "text": "Health is not only what happens in a doctor’s office. It is the water we drink, the food we can reach, the air we breathe, and the care we give each other. When a community works together, every body is stronger."
+   },
+   {
+    "type": "sources",
+    "items": [
+     {
+      "label": "University of North Carolina, Southern Historical Collection, Jack Geiger Collection on the Delta Health Center (finding aid)",
+      "url": "https://finding-aids.lib.unc.edu/05699"
+     },
+     {
+      "label": "University of North Carolina Libraries, Delta Health Center Records, 1956 to 1992",
+      "url": "https://web.lib.unc.edu/afam/index.php/delta-health-center-records-1956-1992/index.html"
+     },
+     {
+      "label": "Geiger, H. J. (2016). The first community health centers: a model of enduring value. American Journal of Public Health",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5024409"
+     },
+     {
+      "label": "Rural Health Information Hub, Produce prescriptions (Dr. Geiger’s food prescriptions)",
+      "url": "https://www.ruralhealthinfo.org/rural-monitor/produce-prescriptions"
+     },
+     {
+      "label": "Mississippi Department of Archives and History, L.C. Dorsey Papers (biography)",
+      "url": "https://finding.mdah.ms.gov/manuscripts/t010"
+     },
+     {
+      "label": "Mississippi Today (2024), On this day in 1938, civil rights activist L.C. Dorsey was born",
+      "url": "https://mississippitoday.org/2024/12/17/on-this-day-in-1938-civil-rights-activist-l-c-dorsey-was-born/"
+     },
+     {
+      "label": "University of Mississippi Medical Center School of Population Health, Dr. Lula C. Dorsey",
+      "url": "https://www.umc.edu/SoPH/Departments-and-Faculty/Population-Health-Science/Education/GTEC/Dorsey%20Research%20Honor%20Society/Dr-LC-Dorsey.html"
+     },
+     {
+      "label": "Civil Rights Movement Archive, Dr. L.C. Dorsey",
+      "url": "https://www.crmvet.org/nars/dorseylc.htm"
+     },
+     {
+      "label": "BlackPast, Mound Bayou (1887 to present)",
+      "url": "https://blackpast.org/aah/mound-bayou-1887"
+     },
+     {
+      "label": "Smithsonian National Museum of African American History and Culture, Searchable Museum: Mound Bayou",
+      "url": "https://searchablemuseum.com/mound-bayou"
+     },
+     {
+      "label": "NPR (2017), Here’s what’s become of a historic all-Black town in the Mississippi Delta",
+      "url": "https://www.npr.org/transcripts/515814287"
+     },
+     {
+      "label": "Library of Congress, Russell Lee, residents in front of a general store, Mound Bayou, Mississippi (1939)",
+      "url": "https://www.loc.gov/item/2017738896/"
+     },
+     {
+      "label": "Farm Progress, Meet the farmers growing medicine in the Mississippi Delta (Delta GREENS)",
+      "url": "https://www.farmprogress.com/vegetables/meet-the-farmers-growing-medicine-in-the-mississippi-delta"
+     },
+     {
+      "label": "HHS Office of Minority Health, Asthma and Black/African Americans (2024 data)",
+      "url": "https://www.minorityhealth.hhs.gov/asthma-and-african-americans"
+     },
+     {
+      "label": "AirNow, Air Quality Index (AQI) Basics",
+      "url": "https://www.airnow.gov/aqi/aqi-basics/"
+     },
+     {
+      "label": "Texas A&M University, Sunnyside living laboratory",
+      "url": "https://ifsc.tamu.edu/engagement/living-laboratories/sunnyside"
+     },
+     {
+      "label": "City of St. Louis Department of Health, Food Deserts in St. Louis",
+      "url": "https://www.stlouis-mo.gov/archives/newsgram/Food-Deserts-in-St-Louis.cfm"
+     },
+     {
+      "label": "Union of Concerned Scientists, Farming While Black (Leah Penniman)",
+      "url": "https://ucsusa.org/resources/farming-while-black"
+     },
+     {
+      "label": "HealthyChildren.org (American Academy of Pediatrics), Backpack safety",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-play/pages/Backpack-Safety.aspx"
+     },
+     {
+      "label": "CDC, Heat and athletes",
+      "url": "https://www.cdc.gov/heat-health/heat-and-athletes.html"
+     },
+     {
+      "label": "U.S. Environmental Protection Agency (EPA), Heat and teenage athletes",
+      "url": "https://epa.gov/children/heat-and-teenage-athletes"
+     },
+     {
+      "label": "EPA, What are heat islands?",
+      "url": "https://www.epa.gov/heatislands/what-are-heat-islands"
+     },
+     {
+      "label": "Centers for Disease Control and Prevention (CDC), Do your children get enough sleep?",
+      "url": "https://www.cdc.gov/chronicdisease/resources/infographic/children-sleep.htm"
+     },
+     {
+      "label": "Orben, A. and Przybylski, A. K. (2019). The association between adolescent well-being and digital technology use. Nature Human Behaviour",
+      "url": "https://ora.ox.ac.uk/objects/uuid:5d844350-a359-47d3-b10c-4bfb93ce613b"
+     },
+     {
+      "label": "U.S. Surgeon General (2023), Social Media and Youth Mental Health advisory",
+      "url": "https://www.hhs.gov/surgeongeneral/reports-and-publications/youth-mental-health/social-media/index.html"
+     },
+     {
+      "label": "Heinz History Center (2022), The history and legacy of the Freedom House",
+      "url": "https://www.heinzhistorycenter.org/blog/general-the-history-and-legacy-of-the-freedom-house"
+     },
+     {
+      "label": "U.S. National Library of Medicine, Changing the Face of Medicine: Dr. Rebecca Lee Crumpler",
+      "url": "https://cfmedicine.nlm.nih.gov/physicians/biography_73.html"
+     },
+     {
+      "label": "Internet Encyclopedia of Philosophy, Hunhu/Ubuntu in the Traditional Thought of Southern Africa",
+      "url": "https://iep.utm.edu/hunhu/"
+     },
+     {
+      "label": "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook: Health Education Specialists",
+      "url": "https://www.bls.gov/ooh/community-and-social-service/health-educators.htm"
+     },
+     {
+      "label": "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook: Epidemiologists",
+      "url": "https://www.bls.gov/ooh/life-physical-and-social-science/epidemiologists.htm"
+     },
+     {
+      "label": "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook: Community Health Workers",
+      "url": "https://www.bls.gov/ooh/community-and-social-service/community-health-workers.htm"
+     }
+    ]
+   }
+  ]
+ },
+ "pendingImage": {
+  "type": "image",
+  "src": "/media/human-body/m11/mound-bayou-1939-lee.webp",
+  "alt": "A black and white photo of people standing and sitting in front of a general store in Mound Bayou, Mississippi, in 1939.",
+  "caption": "Residents of Mound Bayou in front of a general store in January 1939.",
+  "credit": {
+   "text": "Photo by Russell Lee for the Farm Security Administration. Library of Congress, Prints and Photographs Division.",
+   "sourceUrl": "https://www.loc.gov/item/2017738896/",
+   "sourceLabel": "From the Library of Congress",
+   "licenseLabel": "public domain"
+  }
+ }
+}
