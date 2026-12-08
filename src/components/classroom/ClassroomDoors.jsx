@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-import { fetchClasses } from '../../lib/classroom'
+import { fetchClasses, splitClassTitle } from '../../lib/classroom'
 import { useBlackFade } from '../../lib/BlackFadeContext'
 
 import classroomBgVideo from '../../assets/classroom/classroom-bg.mp4'
@@ -261,16 +261,22 @@ export default function ClassroomDoors() {
                           className="block font-serif leading-tight text-[var(--color-paper)]/90"
                           style={{ fontSize: 'clamp(7.5px, calc(var(--door-w) * 0.072), 13px)', textShadow: '0 0 6px rgba(232,200,116,0.35)' }}
                         >
-                          {doorStyle.nameplate === 'threshold' ? (
-                            <>
-                              {/* The small threshold plaque shows the name before the
-                                colon; screen readers still hear the full title. */}
-                              <span aria-hidden="true">{klass.title.split(':')[0]}</span>
-                              <span className="sr-only">{klass.title}</span>
-                            </>
-                          ) : (
-                            klass.title
-                          )}
+                          {/* Subject first, as a small gold label, then the name
+                              (Hero, 2026-12-08). Both stay inside the door's frame. */}
+                          {(() => {
+                            const { subject, name } = splitClassTitle(klass.title)
+                            return (
+                              <>
+                                {subject && (
+                                  <span className="mb-0.5 block uppercase tracking-[0.14em] text-[var(--color-gold)]" style={{ fontSize: '0.72em' }}>
+                                    {subject}
+                                    <span className="sr-only">: </span>
+                                  </span>
+                                )}
+                                <span className="block">{name}</span>
+                              </>
+                            )
+                          })()}
                         </span>
                         {klass.tier_required !== 'origins' && (
                           <span className="mt-1 block uppercase tracking-wide text-[var(--color-gold)]/70" style={{ fontSize: 'clamp(6px, calc(var(--door-w) * 0.05), 9px)' }}>

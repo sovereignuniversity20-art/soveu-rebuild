@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 
-import { fetchClassBySlug, fetchModules, isModuleLocked } from '../../lib/classroom'
+import { fetchClassBySlug, fetchModules, isModuleLocked, splitClassTitle } from '../../lib/classroom'
+import { useBlackFade } from '../../lib/BlackFadeContext'
 import { useAuth } from '../../lib/AuthContext'
 
 const TIER_LABEL = {
@@ -66,6 +67,14 @@ function ModuleIcon({ src, order, dim }) {
 export default function ClassDetail() {
   const { slug } = useParams()
   const { profile, user } = useAuth()
+  const navigate = useNavigate()
+  const { fadeThrough } = useBlackFade()
+  // Back to the hallway of doors through a soft fade to black (Hero, 2026-12-08).
+  const backToHallway = (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+    e.preventDefault()
+    fadeThrough(() => navigate('/classroom'))
+  }
   const [klass, setKlass] = useState(null)
   const [modules, setModules] = useState(null)
   const [error, setError] = useState(null)
@@ -115,14 +124,27 @@ export default function ClassDetail() {
 
   return (
     <div className="mx-auto max-w-2xl px-6 py-20">
-      <Link to="/classroom" className="text-xs uppercase tracking-wide text-[var(--color-titanium)]/60 hover:text-[var(--color-gold)]">
+      <Link to="/classroom" onClick={backToHallway} className="text-xs uppercase tracking-wide text-[var(--color-titanium)]/60 hover:text-[var(--color-gold)]">
         ← Back to Classrooms
       </Link>
       <h1
         className="mt-4 text-3xl text-[var(--color-paper)] md:text-4xl"
         style={{ fontFamily: 'var(--font-impact)' }}
       >
-        {klass.title}
+        {(() => {
+          const { subject, name } = splitClassTitle(klass.title)
+          return (
+            <>
+              {subject && (
+                <span className="mb-1 block text-sm uppercase tracking-[0.18em] text-[var(--color-gold)]" style={{ fontFamily: 'var(--font-body)' }}>
+                  {subject}
+                  <span className="sr-only">: </span>
+                </span>
+              )}
+              {name}
+            </>
+          )
+        })()}
       </h1>
       {klass.description && (
         <p className="mt-3 text-sm text-[var(--color-titanium)]">{klass.description}</p>

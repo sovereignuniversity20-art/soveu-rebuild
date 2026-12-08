@@ -193,6 +193,9 @@ function BlackFadeProvider({ children }) {
 /** Paths that count as "inside a building" on the SoveU Campus. */
 export const isBuildingPath = (p) => p.startsWith('/classroom') || p.startsWith('/arcade')
 const isCampusPath = (p) => p === '/' || p === '/hub'
+/** Inside one classroom (its room or one of its modules), and the hallway of doors. */
+const isInsideClassroom = (p) => /^\/classroom\/.+/.test(p)
+const isHallwayPath = (p) => p === '/classroom' || p === '/classroom/'
 
 /**
  * Coming back to the campus from a building (2026-12-05, Hero: "fade should
@@ -205,6 +208,9 @@ function CampusReturnFade({ fadeFromBlack }) {
   const prev = useRef(pathname)
   useLayoutEffect(() => {
     if (isBuildingPath(prev.current) && isCampusPath(pathname)) fadeFromBlack()
+    // Leaving a classroom for the hallway of doors fades through black too
+    // (2026-12-08, Hero: "a subtle fade to black when exiting a classroom").
+    else if (isInsideClassroom(prev.current) && isHallwayPath(pathname)) fadeFromBlack()
     prev.current = pathname
   }, [pathname, fadeFromBlack])
   return null

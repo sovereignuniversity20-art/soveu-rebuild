@@ -94,3 +94,15 @@ export function isModuleLocked({ classTierRequired, isFirstModule, profile }) {
   if (profile.is_admin) return false
   return TIER_RANK[profile.tier] < TIER_RANK[classTierRequired]
 }
+
+/**
+ * Class titles name the subject first (Hero, 2026-12-08), as in
+ * "Biology: The Living Systems of the Human Body". Splits on the first ": "
+ * so doors and rooms can show the subject as a small label above the name.
+ * A title without a colon comes back as just a name.
+ */
+export function splitClassTitle(title = '') {
+  const i = title.indexOf(': ')
+  if (i < 0) return { subject: null, name: title }
+  return { subject: title.slice(0, i), name: title.slice(i + 2) }
+}
