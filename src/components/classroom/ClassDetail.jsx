@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 
 import { fetchClassBySlug, fetchModules, isModuleLocked, splitClassTitle } from '../../lib/classroom'
 import { useBlackFade } from '../../lib/BlackFadeContext'
+import ClassroomRoom from './room/ClassroomRoom'
+import { roomThemeFor } from './room/roomThemes'
 import { useAuth } from '../../lib/AuthContext'
 
 const TIER_LABEL = {
@@ -68,6 +70,7 @@ export default function ClassDetail() {
   const { slug } = useParams()
   const { profile, user } = useAuth()
   const navigate = useNavigate()
+  const showRoom = new URLSearchParams(useLocation().search).has('room')
   const { fadeThrough } = useBlackFade()
   // Back to the hallway of doors through a soft fade to black (Hero, 2026-12-08).
   const backToHallway = (e) => {
@@ -121,6 +124,28 @@ export default function ClassDetail() {
   }
 
   const minOrder = Math.min(...modules.map((m) => m.order_index))
+
+  // The classroom room (2026-12-08). On the developer preview only for now:
+  // add ?room to a class's address to walk in. Classes without a room theme
+  // keep the list below.
+  const theme = roomThemeFor(slug)
+  if (theme && showRoom) {
+    return (
+      <ClassroomRoom
+        klass={klass}
+        modules={modules}
+        slug={slug}
+        theme={theme}
+        profile={profile}
+        user={user}
+        backLink={
+          <Link to="/classroom" onClick={backToHallway} className="rounded-sm bg-black/40 px-2.5 py-1.5 text-xs uppercase tracking-wide text-[var(--color-paper)]/80 backdrop-blur-sm hover:text-[var(--color-gold)]">
+            ← Back to Classrooms
+          </Link>
+        }
+      />
+    )
+  }
 
   return (
     <div className="mx-auto max-w-2xl px-6 py-20">
