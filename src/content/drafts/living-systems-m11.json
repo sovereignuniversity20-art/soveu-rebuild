@@ -1,5 +1,5 @@
 {
- "_status": "LIVE since 2026-12-08 (approved by Hero 2026-12-08). The Mound Bayou photo (pendingImage, after the first Engage paragraph) and the cover icon go in once Hero sends them.",
+ "_status": "LIVE since 2026-12-08 (approved by Hero 2026-12-08). Mound Bayou photo, cover icon and Bullard wording fix added 2026-12-08.",
  "classSlug": "living-systems-of-the-human-body",
  "moduleOrder": 11,
  "title": "Community Body Systems Lab",
@@ -15,7 +15,7 @@
   ],
   "textWidth": 64
  },
- "coverArt": null,
+ "coverArt": "/media/module-icons/human-body/m11.webp",
  "body": {
   "blocks": [
    {
@@ -55,6 +55,20 @@
    {
     "type": "paragraph",
     "text": "In 1887, **Isaiah T. Montgomery** and his cousin **Benjamin T. Green**, two men who had been born enslaved, bought land in the Mississippi Delta that was covered with swamp and thick forest. With other families, they cleared it and built **Mound Bayou**, a town run by Black people for Black people. It was planned from the start to stand on its own: its own farms, stores, schools, bank, and leaders."
+   },
+   {
+    "type": "image",
+    "src": "/media/human-body/m11/mound-bayou-1939-lee.webp",
+    "alt": "A black and white photo of people standing in front of a general store in Mound Bayou, Mississippi, in 1939.",
+    "caption": "Residents of Mound Bayou in front of a general store in January 1939.",
+    "credit": {
+     "text": "Photo by Russell Lee for the Farm Security Administration. Library of Congress, Prints and Photographs Division.",
+     "sourceUrl": "https://www.loc.gov/item/2017738896/",
+     "sourceLabel": "From the Library of Congress",
+     "licenseLabel": "public domain"
+    },
+    "width": 936,
+    "height": 648
    },
    {
     "type": "paragraph",
@@ -134,7 +148,7 @@
       ],
       "know": [
        "In 2024, about 1 in 10 Black children in the United States had asthma, compared with about 1 in 15 children overall.",
-       "In Houston, Dr. Robert Bullard found that Houston placed its garbage dumps in Black neighborhoods, including Sunnyside.",
+       "Dr. Robert Bullard found that Houston placed its garbage dumps in Black neighborhoods, including Sunnyside.",
        "The **Air Quality Index** (AQI) uses colors to show how clean the air is each day."
       ],
       "ask": [
@@ -757,17 +771,5 @@
     ]
    }
   ]
- },
- "pendingImage": {
-  "type": "image",
-  "src": "/media/human-body/m11/mound-bayou-1939-lee.webp",
-  "alt": "A black and white photo of people standing and sitting in front of a general store in Mound Bayou, Mississippi, in 1939.",
-  "caption": "Residents of Mound Bayou in front of a general store in January 1939.",
-  "credit": {
-   "text": "Photo by Russell Lee for the Farm Security Administration. Library of Congress, Prints and Photographs Division.",
-   "sourceUrl": "https://www.loc.gov/item/2017738896/",
-   "sourceLabel": "From the Library of Congress",
-   "licenseLabel": "public domain"
-  }
  }
 }
