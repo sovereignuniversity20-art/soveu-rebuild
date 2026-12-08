@@ -23,9 +23,10 @@ const DOOR_ART_FALLBACK = [door1, door2, door1]
 // widened to stand as tall as the others and its name sits on a dark plaque
 // at the threshold instead.
 // The Almanac's starry door has its panel molding at about 10% and a single
-// gold star at 17%, so its name sits lower, inside the starry panel.
+// gold star at 17%, so its name sits lower and narrower, inside the panel's
+// gold frame (about 20% to 81% across).
 const DOOR_STYLE = {
-  'ancient-astrologers-almanac': { nameplateTop: '21%' },
+  'ancient-astrologers-almanac': { nameplateTop: '21%', nameplateWidth: '52%' },
   'systems-of-change': { widthScale: 1.28, nameplate: 'threshold' },
 }
 
@@ -197,39 +198,47 @@ export default function ClassroomDoors() {
         {!classes && !error && <p className="relative z-10 mt-10 text-center text-sm text-[var(--color-titanium)]">Loading classes...</p>}
 
         {classes && (
-          <div className="relative z-10 flex h-[55vh] items-end justify-center gap-[4vw] px-4 pb-[4vh] md:gap-[5vw]">
-            {classes.map((klass, i) => {
-              const doorStyle = DOOR_STYLE[klass.slug] || {}
-              return (
-                <button
-                  key={klass.id}
-                  type="button"
-                  ref={(el) => {
-                    doorRefs.current[klass.id] = el
-                  }}
-                  onClick={() => handleDoorClick(klass)}
-                  className="group relative flex w-[clamp(110px,13vw,200px)] flex-col items-center transition-[transform,opacity] duration-700 ease-out"
-                  style={{
-                    width: doorStyle.widthScale ? `calc(clamp(110px, 13vw, 200px) * ${doorStyle.widthScale})` : undefined,
-                    animation: fadedDoorSlug ? undefined : `soveu-door-float 9s ease-in-out ${-3 * i}s infinite`,
-                    transform: fadedDoorSlug === klass.slug ? 'scale(1.08)' : undefined,
-                    opacity: fadedDoorSlug === klass.slug ? 0.3 : undefined,
-                  }}
-                >
-                  <span
-                    className="pointer-events-none absolute left-1/2 top-[46%] h-[85%] w-[150%] -translate-x-1/2 -translate-y-1/2"
-                    style={{
-                      background: 'radial-gradient(ellipse at center, rgba(90,86,70,0.35) 0%, rgba(40,38,34,0.18) 45%, transparent 72%)',
+          // The doors line a hallway (Hero, 2026-12-08): one horizontal row that
+          // never wraps. When there are more doors than fit (always on phones),
+          // scholars swipe or scroll sideways and each door snaps to center,
+          // like walking past classroom doors. Edges fade to show the hall goes on.
+          <div
+            className="relative z-10 h-[55vh] snap-x snap-mandatory overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            style={{ maskImage: 'linear-gradient(to right, transparent, #000 6%, #000 94%, transparent)', WebkitMaskImage: 'linear-gradient(to right, transparent, #000 6%, #000 94%, transparent)' }}
+          >
+            <div className="mx-auto flex h-full w-max min-w-full items-end justify-center gap-[9vw] px-[22vw] pb-[4vh] md:gap-[5vw] md:px-[6vw]">
+              {classes.map((klass, i) => {
+                const doorStyle = DOOR_STYLE[klass.slug] || {}
+                return (
+                  <button
+                    key={klass.id}
+                    type="button"
+                    ref={(el) => {
+                      doorRefs.current[klass.id] = el
                     }}
-                  />
-                  <div className="relative w-full">
-                    <img
-                      src={klass.door_art || DOOR_ART_FALLBACK[i % DOOR_ART_FALLBACK.length]}
-                      alt=""
-                      className="relative w-full transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                      style={{ filter: 'drop-shadow(0 0 18px rgba(232,200,116,0.28))' }}
+                    onClick={() => handleDoorClick(klass)}
+                    className="group relative flex w-[var(--door-w)] shrink-0 snap-center flex-col items-center transition-[transform,opacity] duration-700 ease-out [--door-w:min(40vw,200px)] md:[--door-w:clamp(110px,13vw,200px)]"
+                    style={{
+                      width: doorStyle.widthScale ? `calc(var(--door-w) * ${doorStyle.widthScale})` : undefined,
+                      animation: fadedDoorSlug ? undefined : `soveu-door-float 9s ease-in-out ${-3 * i}s infinite`,
+                      transform: fadedDoorSlug === klass.slug ? 'scale(1.08)' : undefined,
+                      opacity: fadedDoorSlug === klass.slug ? 0.3 : undefined,
+                    }}
+                  >
+                    <span
+                      className="pointer-events-none absolute left-1/2 top-[46%] h-[85%] w-[150%] -translate-x-1/2 -translate-y-1/2"
+                      style={{
+                        background: 'radial-gradient(ellipse at center, rgba(90,86,70,0.35) 0%, rgba(40,38,34,0.18) 45%, transparent 72%)',
+                      }}
                     />
-                    {/* Class name as a nameplate on the door itself (2026-11-27,
+                    <div className="relative w-full">
+                      <img
+                        src={klass.door_art || DOOR_ART_FALLBACK[i % DOOR_ART_FALLBACK.length]}
+                        alt=""
+                        className="relative w-full transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                        style={{ filter: 'drop-shadow(0 0 18px rgba(232,200,116,0.28))' }}
+                      />
+                      {/* Class name as a nameplate on the door itself (2026-11-27,
                       Hero's request), not below it. Repositioned 2026-11-28:
                       top-[25%] originally sat right on top of door-1's small
                       gold plaque icon and crowded door-2's handle line --
@@ -240,36 +249,40 @@ export default function ClassroomDoors() {
                       block layout lets it wrap to a second or third line
                       for longer titles instead of overflowing the door's
                       width or spilling into the plaque/handle zone below. */}
-                    <div
-                      className={
-                        doorStyle.nameplate === 'threshold'
-                          ? 'pointer-events-none absolute bottom-[5%] left-1/2 w-[64%] -translate-x-1/2 rounded-sm border border-[var(--color-gold)]/50 bg-[#0b0d26]/80 px-1.5 py-1 text-center'
-                          : 'pointer-events-none absolute left-1/2 top-[9%] w-[70%] -translate-x-1/2 text-center'
-                      }
-                      style={doorStyle.nameplateTop ? { top: doorStyle.nameplateTop } : undefined}
-                    >
-                      <span className="block font-serif leading-tight text-[var(--color-paper)]/90" style={{ fontSize: 'clamp(7.5px, 1.85vw, 13px)', textShadow: '0 0 6px rgba(232,200,116,0.35)' }}>
-                        {doorStyle.nameplate === 'threshold' ? (
-                          <>
-                            {/* The small threshold plaque shows the name before the
+                      <div
+                        className={
+                          doorStyle.nameplate === 'threshold'
+                            ? 'pointer-events-none absolute bottom-[5%] left-1/2 w-[64%] -translate-x-1/2 rounded-sm border border-[var(--color-gold)]/50 bg-[#0b0d26]/80 px-1.5 py-1 text-center'
+                            : 'pointer-events-none absolute left-1/2 top-[9%] w-[70%] -translate-x-1/2 text-center'
+                        }
+                        style={doorStyle.nameplateTop ? { top: doorStyle.nameplateTop, width: doorStyle.nameplateWidth } : undefined}
+                      >
+                        <span
+                          className="block font-serif leading-tight text-[var(--color-paper)]/90"
+                          style={{ fontSize: 'clamp(7.5px, calc(var(--door-w) * 0.072), 13px)', textShadow: '0 0 6px rgba(232,200,116,0.35)' }}
+                        >
+                          {doorStyle.nameplate === 'threshold' ? (
+                            <>
+                              {/* The small threshold plaque shows the name before the
                                 colon; screen readers still hear the full title. */}
-                            <span aria-hidden="true">{klass.title.split(':')[0]}</span>
-                            <span className="sr-only">{klass.title}</span>
-                          </>
-                        ) : (
-                          klass.title
-                        )}
-                      </span>
-                      {klass.tier_required !== 'origins' && (
-                        <span className="mt-1 block uppercase tracking-wide text-[var(--color-gold)]/70" style={{ fontSize: 'clamp(6px, 1.05vw, 9px)' }}>
-                          {klass.tier_required === 'rooted_collective' ? 'Rooted Collective' : 'Vanguard'}
+                              <span aria-hidden="true">{klass.title.split(':')[0]}</span>
+                              <span className="sr-only">{klass.title}</span>
+                            </>
+                          ) : (
+                            klass.title
+                          )}
                         </span>
-                      )}
+                        {klass.tier_required !== 'origins' && (
+                          <span className="mt-1 block uppercase tracking-wide text-[var(--color-gold)]/70" style={{ fontSize: 'clamp(6px, calc(var(--door-w) * 0.05), 9px)' }}>
+                            {klass.tier_required === 'rooted_collective' ? 'Rooted Collective' : 'Vanguard'}
+                          </span>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                </button>
-              )
-            })}
+                  </button>
+                )
+              })}
+            </div>
           </div>
         )}
 
