@@ -16,6 +16,9 @@ import FuelLab from './FuelLab'
 import BalanceLab from './BalanceLab'
 import ChallengeBoard from './ChallengeBoard'
 import EvidenceLab from './EvidenceLab'
+import ParticleStates from './ParticleStates'
+import ChangeSort from './ChangeSort'
+import AtomCount from './AtomCount'
 import SkinLab from './SkinLab'
 import MuscleLab from './MuscleLab'
 import MuscleTypes from './MuscleTypes'
@@ -754,6 +757,12 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <FoodPath key={key} block={block} />
           case 'lungmodel':
             return <LungModel key={key} block={block} Inline={Inline} />
+          case 'particlestates':
+            return <ParticleStates key={key} block={block} Inline={Inline} />
+          case 'changesort':
+            return <ChangeSort key={key} block={block} Inline={Inline} where={where} />
+          case 'atomcount':
+            return <AtomCount key={key} block={block} />
           case 'evidencelab':
             return <EvidenceLab key={key} block={block} Inline={Inline} where={where} />
           case 'challengeboard':

@@ -1,0 +1,410 @@
+{
+ "_status": "DRAFT 2026-12-09, awaiting Hero approval.",
+ "classSlug": "systems-of-change",
+ "moduleOrder": 2,
+ "title": "Foundations of Matter: What Changes, What Stays, and Why It Matters",
+ "whiteboard": null,
+ "coverArt": null,
+ "body": {
+  "blocks": [
+   {
+    "type": "meta",
+    "identity": "In this module you think like a **cosmetic chemist**: someone who designs soaps, lotions and other products, and tests them to make sure they are safe.",
+    "minutes": "About 50 minutes. Explorer adds 20 minutes.",
+    "realWorld": "When something changes, how can you tell whether it became a brand new substance?",
+    "softSkills": [
+     "Observation",
+     "Sorting evidence",
+     "Explaining your thinking"
+    ],
+    "career": "Cosmetic chemist"
+   },
+   {
+    "type": "phase",
+    "phase": "engage",
+    "title": "How ashes become soap",
+    "minutes": "10 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "Across West Africa, women have made **black soap** for generations. In Ghana it is often called *alata samina*. In Yoruba it is *ọṣẹ dúdú*. The recipe starts with things many people would throw away: plantain peels and cocoa pod husks.\n\nHere is how it is made. The peels and pods are **dried in the sun**. Then they are **roasted until they turn to ash**. The ash is **soaked in water and filtered**. Finally, the ash water is **stirred with shea butter and oils** for about a day, and the mixture is left to set for about two weeks.\n\nAsh and oil go in. Soap comes out. Here is the mystery: **which of those steps actually made something new?**"
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Safety first",
+    "text": "Ash water is strongly **alkaline**, like the lye in modern soap making. It can burn skin and eyes. Soap makers use gloves and know exactly what they are doing. **Do not try this at home.** In this module you will investigate it with your eyes and your mind."
+   },
+   {
+    "type": "reflection",
+    "promptId": "chem-m2-hypothesis",
+    "prompt": "Make your best guess. Which steps in making black soap created a new substance, and which only changed how something looked?",
+    "hint": "Think about which steps could be undone and which could not.",
+    "placeholder": "I think the step that made something new was..."
+   },
+   {
+    "type": "phase",
+    "phase": "explore",
+    "title": "What is matter made of?",
+    "minutes": "15 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "Everything you can see, touch or breathe is **matter**. Matter is anything that has **mass** and takes up **space**. Soap, shea butter, water and even the air around you are all matter.\n\nMatter is made of tiny particles, far too small to see. How those particles move decides whether matter is a **solid**, a **liquid** or a **gas**. Tap each state below and watch."
+   },
+   {
+    "type": "particlestates",
+    "title": "States of matter",
+    "alt": "A box of particles.",
+    "states": [
+     {
+      "key": "solid",
+      "name": "Solid",
+      "motion": "The particles are packed tightly and held in place. They **shake** but do not move around. A solid keeps its own shape.",
+      "examples": "Examples: ice, a bar of soap, shea butter on a cool day."
+     },
+     {
+      "key": "liquid",
+      "name": "Liquid",
+      "motion": "The particles are still close together, but they **slide past each other**. A liquid flows and takes the shape of its container, but keeps the same amount of space.",
+      "examples": "Examples: water, juice, melted shea butter."
+     },
+     {
+      "key": "gas",
+      "name": "Gas",
+      "motion": "The particles are **far apart** and move fast in every direction. A gas spreads out to fill whatever container it is in.",
+      "examples": "Examples: steam, the air you breathe, the bubbles in soda."
+     }
+    ]
+   },
+   {
+    "type": "paragraph",
+    "text": "When ice melts, the particles do not change. They only start sliding instead of shaking. It is still water. That is a clue for the rest of this module."
+   },
+   {
+    "type": "phase",
+    "phase": "explain",
+    "title": "Two kinds of change",
+    "minutes": "15 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "Scientists sort changes into two kinds.\n\nA **physical change** changes the size, shape or state of matter, but **not what it is made of**. Melted ice is still water. Cut paper is still paper.\n\nA **chemical change** makes a **new substance** with new properties. When paper burns, it becomes ash, smoke and gases. You cannot tape those back into paper."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Clues of a chemical change",
+    "text": "Look for evidence like:\n\n**1. A new color** (shiny iron turning red-brown rust)\n**2. Gas, bubbles or smoke**\n**3. Light or heat given off** (a flame)\n**4. A new smell**\n**5. A new substance that is hard to change back**\n\nThese are **clues, not proof**. Boiling water makes bubbles, but it is still a physical change: the bubbles are just water as a gas. Good scientists weigh all the evidence."
+   },
+   {
+    "type": "changesort",
+    "title": "Sort the Change",
+    "promptId": "chem-m2-change-sort",
+    "intro": "Eight changes, including every step of making black soap. Decide: physical or chemical?",
+    "labels": {
+     "physical": "Physical",
+     "chemical": "Chemical",
+     "right": "You got it.",
+     "notQuite": "Not quite.",
+     "next": "Next",
+     "back": "Back",
+     "finish": "See my sort",
+     "done": "You sorted",
+     "of": "of",
+     "again": "Try again",
+     "save": "Save to my Portfolio",
+     "saved": "Saved",
+     "error": "That could not be saved."
+    },
+    "items": [
+     {
+      "id": "ice",
+      "icon": "🧊",
+      "scenario": "Ice melting into water",
+      "answer": "physical",
+      "why": "Liquid water is still water. Put it back in the freezer and you get ice again. Only the **state** changed."
+     },
+     {
+      "id": "paper",
+      "icon": "🔥",
+      "scenario": "Paper burning",
+      "answer": "chemical",
+      "why": "Burning gives off **light and heat** and makes ash, smoke and gases. Those are **new substances**, and they cannot turn back into paper."
+     },
+     {
+      "id": "sugar",
+      "icon": "🥄",
+      "scenario": "Sugar dissolving in water",
+      "answer": "physical",
+      "why": "The sugar spreads out between the water particles, but it is still sugar. Let the water dry up and the sugar is left behind."
+     },
+     {
+      "id": "rust",
+      "icon": "🚲",
+      "scenario": "Rust forming on a bike chain",
+      "answer": "chemical",
+      "why": "Iron reacts with **oxygen and water** in the air to make rust, a new red-brown substance. The **new color** is a clue."
+     },
+     {
+      "id": "dry",
+      "icon": "☀️",
+      "scenario": "Drying plantain peels in the sun",
+      "answer": "physical",
+      "why": "The sun only drives the **water** out. A dry peel is still a peel."
+     },
+     {
+      "id": "ash",
+      "icon": "🔥",
+      "scenario": "Roasting dried cocoa pods into ash",
+      "answer": "chemical",
+      "why": "Heat turns the pods into **ash, smoke and gases**: new substances. The ash holds the alkaline minerals that soap needs."
+     },
+     {
+      "id": "filter",
+      "icon": "💧",
+      "scenario": "Soaking ash in water and filtering it through cloth",
+      "answer": "physical",
+      "why": "Some of the ash **dissolves** in the water and the cloth **separates** out the rest. Dissolving and filtering do not make anything new."
+     },
+     {
+      "id": "soap",
+      "icon": "🧼",
+      "scenario": "Stirring ash water with shea butter and oils until it becomes soap",
+      "answer": "chemical",
+      "why": "The alkaline ash water reacts with the oils and turns them into **soap**, a brand new substance. This reaction is called **saponification**, from the Latin word for soap."
+     }
+    ]
+   },
+   {
+    "type": "reveal",
+    "buttonLabel": "Show how the mystery was solved",
+    "prompt": "Look back at your hypothesis first. Then see which steps made something new.",
+    "title": "Solving the mystery",
+    "text": "Two steps were **chemical changes**: roasting the pods and peels into **ash**, and stirring the ash water with oils until it became **soap**. Drying, soaking and filtering were **physical changes**. They got the ingredients ready but did not make anything new. Soap makers have used this chemistry for generations, long before anyone wrote the word *saponification*."
+   },
+   {
+    "type": "heading",
+    "text": "Does matter disappear?"
+   },
+   {
+    "type": "paragraph",
+    "text": "When paper burns, the ash weighs much less than the paper did. Did matter vanish? **No.** Most of it turned into gases, like carbon dioxide and water vapor, that floated away into the air.\n\nIn a chemical change, **atoms are not created or destroyed**. They only **rearrange** into new substances. This is called the **conservation of mass**. Watch it happen below."
+   },
+   {
+    "type": "atomcount",
+    "title": "Atoms rearrange",
+    "alt": "Hydrogen and oxygen atoms.",
+    "labels": {
+     "before": "Before: hydrogen and oxygen gases",
+     "after": "After: water",
+     "react": "React",
+     "reset": "Start over",
+     "hydrogen": "Hydrogen atoms (H)",
+     "oxygen": "Oxygen atoms (O)",
+     "atoms": "Atoms",
+     "caption": "Same atoms, new partners. Nothing was lost.",
+     "beforeShort": "Before",
+     "afterShort": "After"
+    }
+   },
+   {
+    "type": "vocab",
+    "terms": [
+     {
+      "term": "Matter",
+      "meaning": "Anything that has mass and takes up space."
+     },
+     {
+      "term": "Mass",
+      "meaning": "How much matter something has."
+     },
+     {
+      "term": "Physical change",
+      "meaning": "A change in size, shape or state that does not make a new substance."
+     },
+     {
+      "term": "Chemical change",
+      "meaning": "A change that makes one or more new substances."
+     },
+     {
+      "term": "Saponification",
+      "meaning": "The chemical reaction that turns fats or oils into soap."
+     },
+     {
+      "term": "Conservation of mass",
+      "meaning": "In a chemical change, atoms are not created or destroyed, only rearranged."
+     }
+    ]
+   },
+   {
+    "type": "callout",
+    "variant": "deeper",
+    "layer": "explorer",
+    "title": "Go deeper: when rust gets heavier",
+    "text": "Burning paper seems to lose mass, because gases escape. Rusting iron does the opposite: a rusty nail **weighs more** than the clean nail did. Where does the extra mass come from? Iron joins with **oxygen** from the air, so the new substance carries those oxygen atoms too. Both changes follow the same rule. Count every atom, including the ones in the air, and nothing is gained or lost."
+   },
+   {
+    "type": "callout",
+    "variant": "deeper",
+    "layer": "explorer",
+    "title": "Go deeper: the one exception",
+    "text": "Conservation of mass holds for every chemical change. **Nuclear reactions** are different: in the core of the Sun, atoms of hydrogen fuse into helium, and a tiny amount of mass becomes energy. That is why the Sun shines. Chemistry rearranges atoms; nuclear reactions change the atoms themselves."
+   },
+   {
+    "type": "phase",
+    "phase": "express",
+    "title": "Be a change detective",
+    "minutes": "10 min"
+   },
+   {
+    "type": "choices",
+    "title": "Choose one way to show what you learned.",
+    "options": [
+     {
+      "title": "Kitchen detective",
+      "text": "With an adult, find three changes in your kitchen or home. For each one, say whether it is physical or chemical and name your evidence."
+     },
+     {
+      "title": "Black soap flow chart",
+      "text": "Draw the five steps of making black soap. Label each step physical or chemical, and draw what the particles are doing."
+     },
+     {
+      "title": "Teach it",
+      "text": "Explain physical and chemical changes to someone younger, using one example of each from your own life."
+     }
+    ]
+   },
+   {
+    "type": "reflection",
+    "promptId": "chem-m2-express",
+    "prompt": "**Share your work.** Write your three changes, describe your flow chart, or write how you explained it.",
+    "placeholder": "The first change I found was..."
+   },
+   {
+    "type": "phase",
+    "phase": "empower",
+    "title": "Why this matters",
+    "minutes": "5 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "Knowing how matter changes lets people **make medicine, build materials, design technology and protect the environment**. It also lets communities make what they need from what they have. Black soap turns farm waste into something valuable, and many soap makers today run their own businesses and cooperatives."
+   },
+   {
+    "type": "career",
+    "role": "Cosmetic chemist",
+    "text": "A **cosmetic chemist** designs products like soap, lotion and hair care. They choose ingredients, test how they react, and check that every product is safe for skin. Many study traditional recipes like black soap to understand why they work. Most start with a college degree in chemistry or a related science."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Sankofa: look back to go forward",
+    "text": "**Sankofa** means going back to get what you need to move forward. In Module 1, chemists in Kemet used natron and fire. Black soap makers use ash and oil. Both knew how to change matter on purpose, and both passed that knowledge down."
+   },
+   {
+    "type": "reflection",
+    "promptId": "chem-m2-sankofa",
+    "prompt": "Where do you see physical or chemical changes in your daily life? Name at least one of each.",
+    "placeholder": "A physical change I see is..."
+   },
+   {
+    "type": "phase",
+    "phase": "check",
+    "title": "Check your thinking"
+   },
+   {
+    "type": "quiz",
+    "title": "Quick check",
+    "promptId": "chem-m2-quick-check",
+    "questions": [
+     {
+      "q": "What is matter?",
+      "options": [
+       "Only solids",
+       "Anything that has mass and takes up space",
+       "Only things you can see",
+       "Only living things"
+      ],
+      "answer": 1,
+      "explain": "Matter is anything with mass that takes up space, including air."
+     },
+     {
+      "q": "In which state are the particles far apart and moving fast?",
+      "options": [
+       "Solid",
+       "Liquid",
+       "Gas",
+       "None of them"
+      ],
+      "answer": 2,
+      "explain": "Gas particles are far apart and spread out to fill their container."
+     },
+     {
+      "q": "Which of these is a chemical change?",
+      "options": [
+       "Ice melting",
+       "Sugar dissolving",
+       "Cutting paper",
+       "Oils turning into soap"
+      ],
+      "answer": 3,
+      "explain": "Saponification turns oils into soap, a new substance."
+     },
+     {
+      "q": "When paper burns, what happens to its atoms?",
+      "options": [
+       "They are destroyed",
+       "They rearrange into ash and gases",
+       "They turn into energy",
+       "They shrink"
+      ],
+      "answer": 1,
+      "explain": "Atoms are not created or destroyed in a chemical change. Many of them leave as gases."
+     }
+    ]
+   },
+   {
+    "type": "reflection",
+    "promptId": "chem-m2-exit",
+    "prompt": "**Exit ticket.** In one or two sentences, explain the difference between a physical change and a chemical change. Give one example of each.",
+    "placeholder": "A physical change is..."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Remember this",
+    "text": "A physical change changes how matter looks or moves. A chemical change makes something new. Either way, atoms are never lost. They only rearrange."
+   },
+   {
+    "type": "sources",
+    "items": [
+     {
+      "label": "Wikipedia, African black soap (history and local names)",
+      "url": "https://en.wikipedia.org/wiki/Black_soap"
+     },
+     {
+      "label": "USC Dornsife Scribe, From Village Craft to Global Staple: The History of African Black Soap",
+      "url": "https://dornsife.usc.edu/scribe/?p=859"
+     },
+     {
+      "label": "CUNY City Tech OpenLab, Ghana's Black Soap",
+      "url": "https://openlab.citytech.cuny.edu/ghanalive/?p=139"
+     },
+     {
+      "label": "Global Mamas, About African Black Soap (cocoa pod ash and saponification)",
+      "url": "https://globalmamas.org/handcrafting/african-black-soap/"
+     },
+     {
+      "label": "EBSCO Research Starters, Saponification",
+      "url": "https://ebsco.com/research-starters/chemistry/saponification"
+     },
+     {
+      "label": "Science Notes, Saponification: The Soap-Making Reaction Explained",
+      "url": "https://sciencenotes.org/saponification-the-soap-making-reaction-explained/"
+     }
+    ]
+   }
+  ]
+ }
+}

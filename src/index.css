@@ -223,6 +223,16 @@ body {
   }
 }
 
+/* Chemistry Module 2 (2026-12-09): new bonds appear once atoms arrive. */
+@keyframes bond-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @keyframes room-mote {
   0% {
     opacity: 0;
