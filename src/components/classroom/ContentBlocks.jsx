@@ -19,7 +19,10 @@ import EvidenceLab from './EvidenceLab'
 import ParticleStates from './ParticleStates'
 import ChangeSort from './ChangeSort'
 import AtomCount from './AtomCount'
+import AlchemyLab from './chem/AlchemyLab'
+import BuildAtom from './chem/BuildAtom'
 import ChangeDemo from './chem/ChangeDemo'
+import PeriodicTable from './chem/PeriodicTable'
 import LightGrid from './chem/LightGrid'
 import MatterZoom from './chem/MatterZoom'
 import ThenNow from './chem/ThenNow'
@@ -761,6 +764,12 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <FoodPath key={key} block={block} />
           case 'lungmodel':
             return <LungModel key={key} block={block} Inline={Inline} />
+          case 'periodictable':
+            return <PeriodicTable key={key} block={block} Inline={Inline} />
+          case 'buildatom':
+            return <BuildAtom key={key} block={block} />
+          case 'alchemylab':
+            return <AlchemyLab key={key} block={block} Inline={Inline} where={where} />
           case 'matterzoom':
             return <MatterZoom key={key} block={block} />
           case 'changedemo':

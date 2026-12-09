@@ -1,0 +1,567 @@
+{
+ "_status": "DRAFT 2026-12-09, awaiting Hero approval.",
+ "classSlug": "systems-of-change",
+ "moduleOrder": 3,
+ "title": "Matter & Elements: What Everything Is Made Of",
+ "whiteboard": null,
+ "coverArt": null,
+ "body": {
+  "blocks": [
+   {
+    "type": "meta",
+    "identity": "In this module you think like a **nuclear chemist**: someone who studies atoms down to their centers, and sometimes helps make elements no one has ever seen.",
+    "minutes": "About 50 minutes. Explorer adds 20 minutes.",
+    "realWorld": "If everything is made of atoms, what makes one kind of atom different from another?",
+    "softSkills": [
+     "Pattern finding",
+     "Modeling",
+     "Asking precise questions"
+    ],
+    "career": "Nuclear chemist"
+   },
+   {
+    "type": "phase",
+    "phase": "engage",
+    "title": "How do you make a new element?",
+    "minutes": "10 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "In 2010, scientists announced a brand-new element: **number 117**. Part of the work happened at **Oak Ridge National Laboratory** in Tennessee.\n\n**Clarice Phelps**, a nuclear chemist who had served in the U.S. Navy's nuclear power program, was on the Oak Ridge team that spent about **three months purifying** a rare element called **berkelium**. That berkelium went to a lab in Dubna, Russia, where it was combined with **calcium** to make element 117. In 2016 it was named **tennessine**, after Tennessee. Oak Ridge National Laboratory calls Phelps the first African American woman to be involved in discovering an element.\n\nHere is the mystery. Chemists can mix, heat and react substances all day long and **never** make a new element. So how did these scientists make one?"
+   },
+   {
+    "type": "reflection",
+    "promptId": "chem-m3-hypothesis",
+    "prompt": "Make your best guess. What do you think you would have to change about an atom to turn it into a different element?",
+    "hint": "Think about the tiny parts inside an atom.",
+    "placeholder": "I think you would have to change..."
+   },
+   {
+    "type": "phase",
+    "phase": "explore",
+    "title": "The building blocks",
+    "minutes": "15 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "In Module 2 you saw that everything is made of tiny particles. Those particles are built from **atoms**. An **element** is a substance made of only one kind of atom. Gold is made only of gold atoms. Oxygen is made only of oxygen atoms.\n\nScientists have found **118 elements**. The **periodic table** is a map of all of them. Each box is one kind of atom, and elements in the same column often behave in similar ways. Tap any element to learn about it."
+   },
+   {
+    "type": "periodictable",
+    "title": "The periodic table",
+    "hint": "Tap any element. Elements with a colored outline have extra facts.",
+    "start": "O",
+    "labels": {
+     "number": "Atomic number",
+     "family": "Family",
+     "uses": "Find it in:",
+     "more": "{name} is element {n}. Its atoms each have {n} protons."
+    },
+    "featured": {
+     "H": {
+      "icon": "💧",
+      "about": "The lightest element and the most common one in the universe. Stars like the Sun shine by fusing hydrogen.",
+      "uses": "water (two hydrogen atoms in every water molecule), rocket and fuel-cell fuel"
+     },
+     "He": {
+      "icon": "🎈",
+      "about": "A very light gas that does not react with anything.",
+      "uses": "party balloons, keeping the magnets in MRI machines cold"
+     },
+     "C": {
+      "icon": "✏️",
+      "about": "The element in every living thing. Diamond and the graphite in pencils are both pure carbon, with the atoms arranged differently.",
+      "uses": "pencils, diamonds, the food you eat"
+     },
+     "N": {
+      "icon": "🌱",
+      "about": "Makes up about 78 percent of the air you breathe. Plants need it to grow.",
+      "uses": "fertilizer for crops, keeping chips fresh in the bag"
+     },
+     "O": {
+      "icon": "🫁",
+      "about": "About 21 percent of the air. Your body uses it to release energy from food.",
+      "uses": "breathing, water, fire (burning needs oxygen)"
+     },
+     "Ne": {
+      "icon": "💡",
+      "about": "A gas that glows bright orange-red when electricity runs through it.",
+      "uses": "glowing signs"
+     },
+     "Na": {
+      "icon": "🧂",
+      "about": "A soft, silvery metal that reacts strongly with water. Its symbol, Na, comes from natron, the salt you met in Module 1.",
+      "uses": "table salt (with chlorine), baking soda"
+     },
+     "Mg": {
+      "icon": "✨",
+      "about": "A light metal that burns with a dazzling white light.",
+      "uses": "fireworks, light car and bike parts, chlorophyll in green plants"
+     },
+     "Al": {
+      "icon": "🥤",
+      "about": "A light metal that does not rust.",
+      "uses": "cans, foil, airplanes"
+     },
+     "Si": {
+      "icon": "💻",
+      "about": "The main element in sand and glass, after oxygen.",
+      "uses": "computer chips, solar panels, glass"
+     },
+     "P": {
+      "icon": "🦴",
+      "about": "Part of your bones, your teeth and your DNA.",
+      "uses": "fertilizer, match heads"
+     },
+     "S": {
+      "icon": "🌋",
+      "about": "A yellow solid often found near volcanoes.",
+      "uses": "fertilizer, making rubber tougher"
+     },
+     "Cl": {
+      "icon": "🏊",
+      "about": "A poisonous green-yellow gas on its own, but safe to eat when joined with sodium as salt.",
+      "uses": "table salt, cleaning water in pools and treatment plants"
+     },
+     "K": {
+      "icon": "🍌",
+      "about": "A soft metal your nerves and muscles need. Bananas and beans are good sources.",
+      "uses": "fertilizer, the ash in black soap (Module 2) is rich in it"
+     },
+     "Ca": {
+      "icon": "🥛",
+      "about": "A metal that builds bones, teeth and seashells.",
+      "uses": "chalk, cement, bones. Calcium also helped make tennessine."
+     },
+     "Fe": {
+      "icon": "🔨",
+      "about": "The most widely used metal. Mixed with a little carbon, it becomes steel. Your blood uses iron to carry oxygen.",
+      "uses": "steel buildings, bridges, cars, tools"
+     },
+     "Cu": {
+      "icon": "🔌",
+      "about": "A reddish metal that carries electricity very well. Mixed with tin, it makes bronze (Module 2).",
+      "uses": "electric wires, pipes, bronze"
+     },
+     "Zn": {
+      "icon": "🛡️",
+      "about": "A bluish metal used to protect steel from rust.",
+      "uses": "coating steel, batteries"
+     },
+     "Ag": {
+      "icon": "🥈",
+      "about": "The metal that carries electricity best of all.",
+      "uses": "jewelry, mirrors, electronics"
+     },
+     "Sn": {
+      "icon": "🥫",
+      "about": "A soft metal. Mixed with copper, it makes bronze, like the bronze cast at Kerma (Module 2).",
+      "uses": "bronze, solder, coating food cans"
+     },
+     "I": {
+      "icon": "🧪",
+      "about": "A purple-black solid. Your body needs a little for your thyroid gland.",
+      "uses": "added to table salt, cleaning wounds"
+     },
+     "Au": {
+      "icon": "💍",
+      "about": "A soft, shiny metal that never rusts or tarnishes. Ancient Kemet and Nubia were famous for their gold.",
+      "uses": "jewelry, electronics, the gold work you saw in Module 1"
+     },
+     "Hg": {
+      "icon": "🌡️",
+      "about": "The only metal that is liquid at room temperature. It is toxic.",
+      "uses": "old thermometers (now replaced by safer ones)"
+     },
+     "Pb": {
+      "icon": "⚠️",
+      "about": "A heavy, soft metal that is toxic, especially to children. It was in the ancient kohl you met in Module 1.",
+      "uses": "car batteries, shielding from X-rays"
+     },
+     "U": {
+      "icon": "⚛️",
+      "about": "A heavy, radioactive metal.",
+      "uses": "fuel for nuclear power plants"
+     },
+     "Bk": {
+      "icon": "🔬",
+      "about": "A radioactive element made only in nuclear reactors. Clarice Phelps's team purified berkelium to help make element 117.",
+      "uses": "research"
+     },
+     "Es": {
+      "icon": "🏅",
+      "about": "A radioactive element made in nuclear reactors and named after Albert Einstein. Clarice Phelps represents einsteinium on the Periodic Table of Younger Chemists.",
+      "uses": "research"
+     },
+     "Ts": {
+      "icon": "🧭",
+      "about": "Element 117, first made in 2010 by combining berkelium and calcium. Named after Tennessee in 2016. Its atoms fall apart in a fraction of a second.",
+      "uses": "research only"
+     }
+    }
+   },
+   {
+    "type": "paragraph",
+    "text": "Look at the numbers in the corners. Each element has an **atomic number**, and the table is in order by that number. What does the number count? To find out, you need to look inside an atom."
+   },
+   {
+    "type": "phase",
+    "phase": "explain",
+    "title": "Inside the atom",
+    "minutes": "15 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "An **atom** is the smallest piece of an element that is still that element. But atoms are made of even smaller parts:\n\n**Protons** have a **positive** charge. They sit in the center, called the **nucleus**.\n**Neutrons** have **no** charge. They sit in the nucleus too.\n**Electrons** have a **negative** charge. They move around the nucleus, far outside it.\n\nHere is the key: **the number of protons decides which element an atom is.** Every atom with 6 protons is carbon. Every atom with 8 protons is oxygen. That is the atomic number on the periodic table. Build some atoms below and see."
+   },
+   {
+    "type": "buildatom",
+    "title": "Build an atom",
+    "hint": "Add or remove protons, neutrons and electrons. Watch what changes.",
+    "labels": {
+     "protons": "Protons",
+     "neutrons": "Neutrons",
+     "electrons": "Electrons",
+     "element": "Element",
+     "none": "No element yet: add a proton",
+     "neutral": "Neutral atom: protons and electrons balance.",
+     "positive": "Positive ion: {n} more proton(s) than electrons.",
+     "negative": "Negative ion: {n} more electron(s) than protons.",
+     "mass": "Mass number (protons + neutrons)",
+     "isotope": "A less common isotope of {name}: same protons, different neutrons.",
+     "common": "The most common form of this element.",
+     "add": "Add",
+     "remove": "Remove",
+     "caption": "Change the protons and the element changes. Change the neutrons and you get an isotope of the same element. Change the electrons and you get an ion of the same element."
+    }
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "The big rule",
+    "text": "You can combine atoms to make **molecules** and **compounds**, but you **cannot** turn one element into another by mixing, heating or reacting. To change the element, you have to change the number of **protons** in the nucleus. That takes a **nuclear** reaction, not a chemical one."
+   },
+   {
+    "type": "reveal",
+    "buttonLabel": "Show how the mystery was solved",
+    "prompt": "Look back at your hypothesis first. Then see how element 117 was made.",
+    "title": "Solving the mystery",
+    "text": "Berkelium atoms have **97 protons**. Calcium atoms have **20 protons**. In Dubna, scientists fired calcium at the berkelium so hard that, once in a great while, two nuclei **fused** into one: **97 + 20 = 117 protons**. A new number of protons means a new element. That is a nuclear reaction. Chemistry rearranges atoms; it never changes how many protons they have."
+   },
+   {
+    "type": "vocab",
+    "terms": [
+     {
+      "term": "Element",
+      "meaning": "A substance made of only one kind of atom."
+     },
+     {
+      "term": "Atom",
+      "meaning": "The smallest piece of an element that is still that element."
+     },
+     {
+      "term": "Proton",
+      "meaning": "A positively charged particle in the nucleus. The number of protons decides the element."
+     },
+     {
+      "term": "Neutron",
+      "meaning": "A particle with no charge in the nucleus."
+     },
+     {
+      "term": "Electron",
+      "meaning": "A negatively charged particle that moves around the nucleus."
+     },
+     {
+      "term": "Atomic number",
+      "meaning": "The number of protons in an atom of an element."
+     },
+     {
+      "term": "Isotope",
+      "meaning": "Atoms of the same element with different numbers of neutrons."
+     },
+     {
+      "term": "Molecule",
+      "meaning": "Two or more atoms joined together."
+     },
+     {
+      "term": "Compound",
+      "meaning": "A substance made of two or more different elements joined together."
+     }
+    ]
+   },
+   {
+    "type": "callout",
+    "variant": "deeper",
+    "layer": "explorer",
+    "title": "Go deeper: electrons are not tiny planets",
+    "text": "The atom model above draws electrons on neat circles, like planets around the Sun. That picture helps you count, but it is a simplification. Electrons really move in fuzzy regions called **orbitals**, and scientists can only say where an electron is **likely** to be. Every model in science is a tool: useful, but never the whole truth."
+   },
+   {
+    "type": "callout",
+    "variant": "deeper",
+    "layer": "explorer",
+    "title": "Go deeper: isotopes that heal",
+    "text": "Some isotopes give off energy as they break down. Doctors use tiny, carefully measured amounts to find and treat diseases. Clarice Phelps's work at Oak Ridge includes separating isotopes for uses in **medicine** and industry. The same nucleus science that made element 117 also helps patients."
+   },
+   {
+    "type": "phase",
+    "phase": "express",
+    "title": "Alchemy Lab",
+    "minutes": "10 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "Now combine atoms, the safe way. You will not make any new elements. You will make **new substances** from the same atoms, just as you saw in Module 2."
+   },
+   {
+    "type": "alchemylab",
+    "title": "Alchemy Lab",
+    "hint": "Tap atoms to put them on the bench, then tap Combine. Can you make all seven?",
+    "promptId": "chem-m3-alchemy-lab",
+    "atoms": [
+     {
+      "symbol": "H",
+      "name": "hydrogen",
+      "color": "#f5e6d3"
+     },
+     {
+      "symbol": "C",
+      "name": "carbon",
+      "color": "#9aa3ab"
+     },
+     {
+      "symbol": "N",
+      "name": "nitrogen",
+      "color": "#7dd3fc"
+     },
+     {
+      "symbol": "O",
+      "name": "oxygen",
+      "color": "#e0603b"
+     },
+     {
+      "symbol": "Na",
+      "name": "sodium",
+      "color": "#c4b5fd"
+     },
+     {
+      "symbol": "Cl",
+      "name": "chlorine",
+      "color": "#8bd3a0"
+     }
+    ],
+    "recipes": [
+     {
+      "id": "h2o",
+      "atoms": {
+       "H": 2,
+       "O": 1
+      },
+      "name": "Water",
+      "formula": "H₂O",
+      "about": "Two hydrogen atoms joined to one oxygen atom. Every drop of water is made of these."
+     },
+     {
+      "id": "nacl",
+      "atoms": {
+       "Na": 1,
+       "Cl": 1
+      },
+      "name": "Table salt",
+      "formula": "NaCl",
+      "about": "Sodium and chlorine. On their own, one is a metal that reacts with water and the other is a poisonous gas. Together they make the salt you eat. Salt is a **compound** held together by charged atoms called **ions**."
+     },
+     {
+      "id": "co2",
+      "atoms": {
+       "C": 1,
+       "O": 2
+      },
+      "name": "Carbon dioxide",
+      "formula": "CO₂",
+      "about": "One carbon atom joined to two oxygen atoms. You breathe it out, and plants take it in to make food."
+     },
+     {
+      "id": "o2",
+      "atoms": {
+       "O": 2
+      },
+      "name": "Oxygen gas",
+      "formula": "O₂",
+      "about": "Two oxygen atoms joined together. This is the oxygen in the air you breathe."
+     },
+     {
+      "id": "h2",
+      "atoms": {
+       "H": 2
+      },
+      "name": "Hydrogen gas",
+      "formula": "H₂",
+      "about": "Two hydrogen atoms joined together. It is the lightest gas, and it can be used as a clean fuel."
+     },
+     {
+      "id": "ch4",
+      "atoms": {
+       "C": 1,
+       "H": 4
+      },
+      "name": "Methane",
+      "formula": "CH₄",
+      "about": "One carbon atom with four hydrogen atoms. Methane is the main part of the natural gas many stoves burn."
+     },
+     {
+      "id": "nh3",
+      "atoms": {
+       "N": 1,
+       "H": 3
+      },
+      "name": "Ammonia",
+      "formula": "NH₃",
+      "about": "One nitrogen atom with three hydrogen atoms. It is used to make fertilizer that helps feed the world."
+     }
+    ],
+    "labels": {
+     "bench": "Your bench",
+     "empty": "Tap atoms above to add them.",
+     "combine": "Combine",
+     "clear": "Clear the bench",
+     "made": "You made",
+     "noMatch": "Those atoms do not make a stable everyday substance this way. Clear the bench and try another recipe.",
+     "collection": "Your collection",
+     "of": "of",
+     "save": "Save to my Portfolio",
+     "saved": "Saved",
+     "error": "That could not be saved."
+    }
+   },
+   {
+    "type": "reflection",
+    "promptId": "chem-m3-express",
+    "prompt": "**Lab notes.** Which substances did you make? Pick one and explain how it is different from the elements it is made of.",
+    "placeholder": "I made... It is different because..."
+   },
+   {
+    "type": "phase",
+    "phase": "empower",
+    "title": "Why this matters",
+    "minutes": "5 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "Everything you will ever touch, eat or build is made from fewer than 100 kinds of atoms that occur in nature, arranged in different ways. Knowing the building blocks lets scientists design new medicines, materials and energy sources. And the periodic table is still growing: people like Clarice Phelps help add to it."
+   },
+   {
+    "type": "career",
+    "role": "Nuclear chemist",
+    "text": "A **nuclear chemist** studies the nucleus of the atom: how it holds together, how it breaks apart, and how to use it safely. They work on medicine, energy and new elements. Clarice Phelps began in the U.S. Navy's nuclear power program before joining Oak Ridge National Laboratory. Most nuclear chemists start with a college degree in chemistry or engineering, and many continue to graduate school."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Sankofa: look back to go forward",
+    "text": "**Sankofa** means going back to get what you need to move forward. The symbol for sodium, **Na**, comes from natron, the salt embalmers used in Kemet. The gold that goldsmiths soldered thousands of years ago is element 79 on today's table. Ancient knowledge is written right into the map of the elements."
+   },
+   {
+    "type": "reflection",
+    "promptId": "chem-m3-sankofa",
+    "prompt": "What surprised you most about atoms or elements? Why?",
+    "placeholder": "What surprised me most was..."
+   },
+   {
+    "type": "phase",
+    "phase": "check",
+    "title": "Check your thinking"
+   },
+   {
+    "type": "quiz",
+    "title": "Quick check",
+    "promptId": "chem-m3-quick-check",
+    "questions": [
+     {
+      "q": "What decides which element an atom is?",
+      "options": [
+       "Its number of neutrons",
+       "Its number of protons",
+       "Its number of electrons",
+       "Its size"
+      ],
+      "answer": 1,
+      "explain": "The number of protons is the atomic number. Change it and the element changes."
+     },
+     {
+      "q": "What charge does an electron have?",
+      "options": [
+       "Positive",
+       "No charge",
+       "Negative",
+       "It changes"
+      ],
+      "answer": 2,
+      "explain": "Electrons are negative, protons are positive, and neutrons have no charge."
+     },
+     {
+      "q": "What is water, H₂O?",
+      "options": [
+       "An element",
+       "A compound made of hydrogen and oxygen",
+       "A single atom",
+       "A kind of metal"
+      ],
+      "answer": 1,
+      "explain": "Water is a compound: two hydrogen atoms joined to one oxygen atom."
+     },
+     {
+      "q": "How was element 117 made?",
+      "options": [
+       "By mixing two chemicals in a beaker",
+       "By fusing berkelium and calcium nuclei, adding their protons",
+       "By heating salt",
+       "By cooling a gas"
+      ],
+      "answer": 1,
+      "explain": "97 protons + 20 protons = 117 protons. Only a nuclear reaction can change the number of protons."
+     }
+    ]
+   },
+   {
+    "type": "reflection",
+    "promptId": "chem-m3-exit",
+    "prompt": "**Exit ticket.** In one or two sentences, explain the difference between an element and a compound. Give one example of each.",
+    "placeholder": "An element is..."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Remember this",
+    "text": "Protons decide the element. Chemistry rearranges atoms into new substances, but only nuclear reactions can make a new element."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Up next",
+    "text": "Now that you know what matter is made of, Module 4 explores **how fast change can happen**."
+   },
+   {
+    "type": "sources",
+    "items": [
+     {
+      "label": "Oak Ridge National Laboratory, Phelps receives international honor for research, outreach (2019)",
+      "url": "https://ornl.gov/news/phelps-receives-international-honor-research-outreach"
+     },
+     {
+      "label": "IUPAC, Periodic Table of Younger Chemists: Clarice Phelps",
+      "url": "https://iupac.org/100/chemist/clarice-phelps-es/"
+     },
+     {
+      "label": "Oak Ridge National Laboratory, staff profile: Clarice E. Phelps",
+      "url": "https://www.ornl.gov/staff/clarice-e-phelps/"
+     },
+     {
+      "label": "NPR Short Wave, How Clarice Phelps Put Her Mark On The Periodic Table",
+      "url": "https://www.npr.org/transcripts/1110873817"
+     }
+    ]
+   }
+  ]
+ }
+}

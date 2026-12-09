@@ -233,6 +233,13 @@ body {
   }
 }
 
+/* Chemistry Module 3 (2026-12-09): electrons circling the nucleus. */
+@keyframes atom-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @keyframes room-mote {
   0% {
     opacity: 0;
