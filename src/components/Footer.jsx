@@ -1,4 +1,13 @@
+import { useLocation } from 'react-router-dom'
+
+// No footer in the classroom hallway or inside a classroom (Hero,
+// 2026-12-08): those pages are places to stand in, not pages to scroll.
+// Lessons (/classroom/<class>/module/<n>) keep it.
+const IMMERSIVE = /^\/classroom(\/[^/]+)?\/?$/
+
 export default function Footer() {
+  const { pathname } = useLocation()
+  if (IMMERSIVE.test(pathname)) return null
   return (
     <footer className="border-t border-[var(--color-onyx-2)] px-6 py-10">
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-3">
