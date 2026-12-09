@@ -30,6 +30,21 @@
     "text": "In 2010, scientists announced a brand-new element: **number 117**. Part of the work happened at **Oak Ridge National Laboratory** in Tennessee.\n\n**Clarice Phelps**, a nuclear chemist who had served in the U.S. Navy's nuclear power program, was on the Oak Ridge team that spent about **three months purifying** a rare element called **berkelium**. That berkelium went to a lab in Dubna, Russia, where it was combined with **calcium** to make element 117. In 2016 it was named **tennessine**, after Tennessee. Oak Ridge National Laboratory calls Phelps the first African American woman to be involved in discovering an element.\n\nHere is the mystery. Chemists can mix, heat and react substances all day long and **never** make a new element. So how did these scientists make one?"
    },
    {
+    "type": "image",
+    "src": "/media/chemistry/m3/clarice-phelps.webp",
+    "alt": "Clarice Phelps, smiling, in an office with framed art on the wall behind her.",
+    "caption": "Clarice Phelps, nuclear chemist at Oak Ridge National Laboratory, 2017.",
+    "narrow": true,
+    "credit": {
+     "text": "Oak Ridge National Laboratory, U.S. Department of Energy, 2017.",
+     "sourceUrl": "https://www.ornl.gov/content/phelps-wins-ywca-tribute-women",
+     "sourceLabel": "From Oak Ridge National Laboratory",
+     "licenseLabel": "public domain"
+    },
+    "width": 613,
+    "height": 600
+   },
+   {
     "type": "reflection",
     "promptId": "chem-m3-hypothesis",
     "prompt": "Make your best guess. What do you think you would have to change about an atom to turn it into a different element?",
