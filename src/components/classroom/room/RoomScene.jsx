@@ -84,7 +84,7 @@ function useStageSize(ref) {
 // A layer that shifts with the pointer by up to `depth` pixels.
 const shift = (depth) => ({ transform: `translate3d(calc(var(--px, 0) * ${depth}px), calc(var(--py, 0) * ${depth * 0.6}px), 0)` })
 
-export default function RoomScene({ theme, children }) {
+export default function RoomScene({ theme, className = 'h-[clamp(360px,64vh,760px)]', children }) {
   const sceneRef = useRef(null)
   const still = usePrefersReducedMotion()
   const { w, h } = useStageSize(sceneRef)
@@ -103,8 +103,8 @@ export default function RoomScene({ theme, children }) {
   }
 
   return (
-    <section ref={sceneRef} onPointerMove={onPointerMove} onPointerLeave={onPointerLeave} className="relative h-[clamp(360px,64vh,760px)] overflow-hidden bg-[#04050c]">
-      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2" style={{ width: w, height: h, transform: 'translate(-50%, -52%)' }}>
+    <section ref={sceneRef} onPointerMove={onPointerMove} onPointerLeave={onPointerLeave} className={`relative overflow-hidden bg-[#04050c] ${className}`}>
+      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2" style={{ width: w, height: h, transform: 'translate(calc(-50% + var(--sx, 0) * 0.35px), -52%)' }}>
         {/* 1. the render's sky */}
         <img src={sky.src} alt="" className="absolute top-0 object-fill" style={{ left: `${sky.left}%`, width: `${sky.width}%`, height: `${sky.height}%`, ...shift(-10) }} />
 
@@ -277,7 +277,7 @@ export default function RoomScene({ theme, children }) {
 
       {/* soft edges, and a fade at the bottom into the wall below */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 85% 90% at 50% 45%, transparent 60%, rgba(4,5,12,0.75) 100%)' }} />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[22%]" style={{ background: 'linear-gradient(to bottom, transparent, #1c120b)' }} />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[16%]" style={{ background: 'linear-gradient(to bottom, transparent, rgba(12,8,5,0.85))' }} />
 
       {children}
     </section>
