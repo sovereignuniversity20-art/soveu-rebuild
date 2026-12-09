@@ -96,4 +96,11 @@ export const BOOK_SUMMARIES = {
       learn: ['Career paths in STEM and beyond', 'Which skills they’re already building', 'Steps to take now, like clubs, job shadowing and career fairs'],
     },
   },
+  // Chemistry books reuse each module's meta block, like Human Body.
+  'systems-of-change': {
+    1: {
+      identity: 'In this module you think like a **conservation scientist**: someone who studies old objects to find out what they are made of and how people made them.',
+      question: "How can objects that are thousands of years old prove what the people who made them knew?",
+    },
+  },
 }

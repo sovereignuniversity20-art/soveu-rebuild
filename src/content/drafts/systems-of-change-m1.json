@@ -1,5 +1,5 @@
 {
- "_status": "DRAFT 2026-12-08, awaiting Hero approval. Evidence Lab images: Hero downloads from the Met links in each credit.",
+ "_status": "LIVE 2026-12-08 (Hero: \"push mod 1\"). Images from The Met (public domain) and NASA.",
  "classSlug": "systems-of-change",
  "moduleOrder": 1,
  "title": "Kemistry: Ancient Roots of Chemical Knowledge",
@@ -250,10 +250,40 @@
     "text": "Egyptian blue was made by **heating sand, lime, a copper compound and natron** in a furnace. The heat made them react and form a new blue solid called **calcium copper silicate**. Lumps like the one in the tomb were then ground into powder for paint. If your hypothesis said heat, mixing or a recipe, you were thinking like a chemist."
    },
    {
+    "type": "image",
+    "src": "/media/chemistry/m1/head-of-amun-egyptian-blue.webp",
+    "alt": "A small blue-green head of the god Amun with a flat-topped crown and inlaid eyes, on a wooden stand.",
+    "caption": "A head of the god Amun made of Egyptian blue itself, about 945 to 721 BCE. Besides paint, Egyptian blue was shaped into small objects like this one and scarabs.",
+    "credit": {
+     "text": "The Metropolitan Museum of Art, Bequest of Nanette B. Kelekian, 2020 (2021.41.93)",
+     "sourceUrl": "https://www.metmuseum.org/art/collection/search/329871",
+     "sourceLabel": "From The Metropolitan Museum of Art",
+     "licenseLabel": "public domain"
+    },
+    "width": 700,
+    "height": 933,
+    "narrow": true
+   },
+   {
     "type": "callout",
     "variant": "remember",
     "title": "Where the word \"chemistry\" may come from",
     "text": "**Sources disagree here.** Our word *chemistry* comes from *alchemy*, from the Arabic *al-kīmiyāʾ*. Before that, the trail is uncertain. Some scholars trace it to **Kemet**, the ancient name for Egypt, which means \"Black Land\" for the dark, rich soil along the Nile. Others trace it to a Greek word meaning \"to pour\" or \"cast together,\" as in melting metals. No one has proved either answer. What is certain is that Egypt was a center of early chemical knowledge."
+   },
+   {
+    "type": "image",
+    "src": "/media/chemistry/m1/nile-from-space-modis.webp",
+    "alt": "A satellite photo of tan desert with a thin dark green line of farmland running along the Nile, and a large dark lake at the bottom.",
+    "caption": "Southern Egypt from space. The thin green strip is the farmland along the Nile, the dark, rich earth that may have given Kemet its name. The large dark lake is Lake Nasser, a modern lake that formed behind the Aswan dam.",
+    "credit": {
+     "text": "Jacques Descloitres, MODIS Land Rapid Response Team, NASA/GSFC, March 8, 2002",
+     "sourceUrl": "https://visibleearth.nasa.gov/images/57923/lake-nasser-and-toshka-lakes-egypt",
+     "sourceLabel": "From NASA Visible Earth",
+     "licenseLabel": "public domain"
+    },
+    "width": 900,
+    "height": 1045,
+    "narrow": true
    },
    {
     "type": "callout",
@@ -440,6 +470,14 @@
      {
       "label": "Curtin University, Egyptian blue as a fingerprint dusting powder",
       "url": "https://www.curtin.edu.au/news/?p=18598"
+     },
+     {
+      "label": "The Metropolitan Museum of Art, Head of Amun with inlaid eyes (2021.41.93)",
+      "url": "https://www.metmuseum.org/art/collection/search/329871"
+     },
+     {
+      "label": "NASA Visible Earth, Lake Nasser and Toshka Lakes, Egypt",
+      "url": "https://visibleearth.nasa.gov/images/57923/lake-nasser-and-toshka-lakes-egypt"
      }
     ]
    }
