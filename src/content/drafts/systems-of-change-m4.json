@@ -1,0 +1,334 @@
+{
+ "_status": "DRAFT 2026-12-09, awaiting Hero approval.",
+ "classSlug": "systems-of-change",
+ "moduleOrder": 4,
+ "title": "Speed, Power & Mystery",
+ "whiteboard": null,
+ "coverArt": null,
+ "body": {
+  "blocks": [
+   {
+    "type": "meta",
+    "identity": "In this module you think like a **food chemist**: someone who studies how food changes, and finds safe ways to slow spoiling down or speed cooking up.",
+    "minutes": "About 45 minutes. Explorer adds 15 minutes.",
+    "realWorld": "Why do some changes happen in a flash, some take years, and some never start at all?",
+    "softSkills": [
+     "Careful observation",
+     "Sorting and classifying",
+     "Asking why"
+    ],
+    "career": "Food chemist"
+   },
+   {
+    "type": "phase",
+    "phase": "engage",
+    "title": "Speed, power and mystery",
+    "minutes": "15 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "People have been watching chemical change for thousands of years, from the workshops of **Ancient Kemet (modern-day Egypt)** to the laboratories of today.\n\nSome changes happen in an instant. Others take time. And some do not happen at all... until something shifts.\n\nLet's start by **observing**. Watch four short clips and sort each change by its speed."
+   },
+   {
+    "type": "speedsort",
+    "title": "Speed Sort",
+    "hint": "Tap a clip to play it, then choose the word that fits best.",
+    "promptId": "chem-m4-speed-sort",
+    "options": [
+     "Fast",
+     "Slow",
+     "Doesn't happen"
+    ],
+    "scenes": [
+     {
+      "id": "rocket",
+      "label": "Rocket launch",
+      "prompt": "What best describes what you just saw?",
+      "youtube": {
+       "id": "C3iHAgwIYtI",
+       "start": 30,
+       "end": 49
+      }
+     },
+     {
+      "id": "rust",
+      "label": "Rust forming",
+      "prompt": "What best describes this change?",
+      "youtube": {
+       "id": "w77zPAtVTuI",
+       "start": 30
+      }
+     },
+     {
+      "id": "cooking",
+      "label": "Food cooking",
+      "prompt": "What best describes this change?",
+      "youtube": {
+       "id": "H83M7VF1Rh4",
+       "start": 6
+      }
+     },
+     {
+      "id": "balloon",
+      "label": "Hydrogen balloon",
+      "prompt": "What best describes what you saw?",
+      "youtube": {
+       "id": "biOG4jRfWxw",
+       "start": 6,
+       "end": 14
+      }
+     }
+    ],
+    "pattern": {
+     "title": "Look at your sort",
+     "text": "You just saw different kinds of change.\nSome were fast. Some were slow. Some needed a **trigger**.\nThe question now is **why**.",
+     "button": "Continue"
+    },
+    "pivot": {
+     "lead": "Not all reactions that can happen...",
+     "punch": "do.",
+     "button": "What controls change?"
+    },
+    "poll": {
+     "prompt": "What do you think controls outcomes more?",
+     "options": [
+      "Energy",
+      "Timing",
+      "Position",
+      "Access"
+     ],
+     "after": "There is more than one answer. Let's explore how change really works.",
+     "bridge": "Remember: a **chemical change** makes new substances. A **physical change** only changes the form."
+    },
+    "labels": {
+     "scene": "Clip",
+     "of": "of",
+     "play": "Tap to play",
+     "playNote": "The clip plays from YouTube, muted. Tap the sound icon to hear it.",
+     "noRight": "There is no right answer. Choose what feels accurate.",
+     "save": "Save to my Portfolio",
+     "saved": "Saved",
+     "error": "That could not be saved.",
+     "again": "Start over"
+    }
+   },
+   {
+    "type": "reflection",
+    "promptId": "chem-m4-blocked",
+    "prompt": "Where have you seen something **possible**, but blocked? It can be in chemistry, in nature or in your own life.",
+    "hint": "This is just your perspective. There is no wrong response.",
+    "placeholder": "I saw something possible but blocked when..."
+   },
+   {
+    "type": "phase",
+    "phase": "explore",
+    "title": "What was really happening",
+    "minutes": "10 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "All four clips showed **chemical changes**: new substances were made. But they ran at very different speeds.\n\n**Rocket launch.** Fuel and oxygen react in a roaring rush, releasing a huge amount of energy in seconds.\n**Rust.** Iron slowly combines with oxygen and water to make rust. Depending on the weather, it can take days or years.\n**Cooking.** Heat speeds up changes in food. Bread browns and eggs set in minutes instead of never.\n**Hydrogen balloon.** Hydrogen and the oxygen in the air can sit side by side and nothing happens. Then a flame touches it, and it reacts in a flash.\n\nScientists call the speed of a chemical change its **reaction rate**."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Safety first",
+    "text": "Never try to light a balloon or mix chemicals to see what happens. The scientists in these clips planned every step and used protective gear."
+   },
+   {
+    "type": "phase",
+    "phase": "explain",
+    "title": "Possible is not the same as happening",
+    "minutes": "15 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "In Module 2 you learned that everything is made of tiny particles that are always moving. For a reaction to happen, particles have to **bump into each other**. And not every bump counts. The particles must hit **hard enough**, with enough energy, to break apart and rearrange.\n\nThat is why the hydrogen balloon just floated there. The hydrogen and oxygen particles were bumping into each other all the time, but too gently. The flame gave a few of them enough energy to react. Those reactions released more energy, which set off more reactions, faster and faster.\n\nSo a reaction can be **possible** and still not happen. Something has to give it a push. In the next modules you will find out exactly what can speed a reaction up or slow it down."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "The big idea",
+    "text": "A reaction that **can** happen will only happen when particles collide with enough energy. Change the conditions, and you can change the speed."
+   },
+   {
+    "type": "vocab",
+    "terms": [
+     {
+      "term": "Chemical change",
+      "meaning": "A change that makes one or more new substances."
+     },
+     {
+      "term": "Physical change",
+      "meaning": "A change in form, like melting or tearing, that makes no new substance."
+     },
+     {
+      "term": "Reaction rate",
+      "meaning": "How fast a chemical change happens."
+     },
+     {
+      "term": "Reactant",
+      "meaning": "A substance you start with in a chemical change."
+     },
+     {
+      "term": "Product",
+      "meaning": "A new substance made by a chemical change."
+     },
+     {
+      "term": "Trigger",
+      "meaning": "Something, like a spark or flame, that gives a reaction the push it needs to start."
+     }
+    ]
+   },
+   {
+    "type": "callout",
+    "variant": "deeper",
+    "layer": "explorer",
+    "title": "Go deeper: the energy hill",
+    "text": "Chemists picture a reaction as a trip over a hill. The reactants sit on one side, and the products sit on the other. Even if the products are lower down, the particles first have to get over the hill. The height of that hill is called the **activation energy**. A spark or flame gives particles enough energy to make it over. You will meet this idea again when the course names the science."
+   },
+   {
+    "type": "phase",
+    "phase": "express",
+    "title": "Speed detective at home",
+    "minutes": "10 min"
+   },
+   {
+    "type": "reflection",
+    "promptId": "chem-m4-express",
+    "prompt": "**Speed detective.** Find three changes around your home or neighborhood: one **fast**, one **slow**, and one that seems **possible but not happening yet**. For each one, write what you saw and what you think controls its speed.",
+    "hint": "Ideas: a match, a banana browning, bread rising, a bike chain rusting, a candle that has not been lit.",
+    "placeholder": "Fast: ...\nSlow: ...\nPossible but not happening yet: ..."
+   },
+   {
+    "type": "phase",
+    "phase": "empower",
+    "title": "Controlling change",
+    "minutes": "5 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "Knowing what controls the speed of change is power. Food chemists slow down spoiling so food stays safe longer. Engineers speed up reactions in factories, and slow down rust on bridges. Doctors depend on medicines that react in the body at just the right speed."
+   },
+   {
+    "type": "career",
+    "role": "Food chemist",
+    "text": "A **food chemist** studies the chemistry of food: how it cooks, how it spoils, and how to keep it safe and tasty. **Lloyd Augustus Hall** (1894 to 1971) was one of the most important. Even with an excellent record from Northwestern University and the University of Chicago, he faced racism when he looked for work as a chemist. At Griffith Laboratories in Chicago he became chief chemist and earned more than 100 patents. He found ways to use **antioxidants** to slow down fats and oils going bad, and a way to clean germs off spices without ruining their flavor. In 2004 he was inducted into the National Inventors Hall of Fame. Today, most food chemists start with a college degree in chemistry or food science."
+   },
+   {
+    "type": "callout",
+    "variant": "deeper",
+    "layer": "explorer",
+    "title": "Go deeper: who invented the curing salt?",
+    "text": "Many sources say Lloyd Hall invented a famous **flash-dried curing salt** for preserving meat. Others say a chemist named Seifert patented the basic process, and Hall led the work that improved it and made it practical. Sources disagree. When you read about any inventor, check more than one source."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Sankofa: look back to go forward",
+    "text": "**Sankofa** means going back to get what you need to move forward. In Module 1 you met **natron**, the salt embalmers in Kemet used to dry bodies before wrapping them. Drying slowed down decay, a chemical change. Thousands of years ago, people were already controlling the speed of change, the same goal food chemists work on today."
+   },
+   {
+    "type": "reflection",
+    "promptId": "chem-m4-sankofa",
+    "prompt": "Where else do people speed up or slow down a change on purpose? Think of your kitchen, your family or your community.",
+    "placeholder": "People slow down... by..."
+   },
+   {
+    "type": "phase",
+    "phase": "check",
+    "title": "Check your thinking"
+   },
+   {
+    "type": "quiz",
+    "title": "Quick check",
+    "promptId": "chem-m4-quick-check",
+    "questions": [
+     {
+      "q": "What is a reaction rate?",
+      "options": [
+       "How hot a reaction gets",
+       "How fast a chemical change happens",
+       "How many products there are",
+       "How big the particles are"
+      ],
+      "answer": 1,
+      "explain": "Reaction rate means the speed of a chemical change."
+     },
+     {
+      "q": "Hydrogen and oxygen can sit together without reacting. Why?",
+      "options": [
+       "They are not chemicals",
+       "Their particles never touch",
+       "Their particles collide, but not hard enough to react",
+       "Hydrogen cannot react with oxygen"
+      ],
+      "answer": 2,
+      "explain": "They collide all the time, but most collisions do not have enough energy. A flame gives them the push."
+     },
+     {
+      "q": "Which of these is a physical change?",
+      "options": [
+       "Iron rusting",
+       "Bread toasting",
+       "Ice melting",
+       "Wood burning"
+      ],
+      "answer": 2,
+      "explain": "Melting ice is still water. No new substance is made."
+     },
+     {
+      "q": "Which of these changes is usually slow?",
+      "options": [
+       "A rocket fuel burning",
+       "Iron rusting",
+       "A match lighting",
+       "A hydrogen balloon in a flame"
+      ],
+      "answer": 1,
+      "explain": "Rust can take days or years to form."
+     }
+    ]
+   },
+   {
+    "type": "reflection",
+    "promptId": "chem-m4-exit",
+    "prompt": "**Exit ticket.** In one or two sentences, explain why a reaction that is possible might still not happen.",
+    "placeholder": "A reaction might not happen because..."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Remember this",
+    "text": "Every chemical change has a speed. A reaction only happens when particles collide with enough energy, so changing the conditions can change the outcome."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Up next",
+    "text": "In Module 5 you get the controls. You will run a **Reaction Rate Simulator** and see how small changes can completely transform outcomes."
+   },
+   {
+    "type": "sources",
+    "items": [
+     {
+      "label": "National Inventors Hall of Fame, Lloyd Augustus Hall",
+      "url": "https://invent.org/inductees/lloyd-augustus-hall"
+     },
+     {
+      "label": "Lemelson-MIT, Lloyd Hall",
+      "url": "https://lemelson.mit.edu/resources/lloyd-hall"
+     },
+     {
+      "label": "JSTOR Daily, The Reason You Don’t Have to Grocery Shop Every Day",
+      "url": "https://daily.jstor.org/the-reason-you-dont-have-to-grocery-shop-every-day"
+     },
+     {
+      "label": "Wikipedia, Lloyd Hall (curing salt history)",
+      "url": "https://en.wikipedia.org/wiki/Lloyd_Hall"
+     }
+    ]
+   }
+  ]
+ }
+}

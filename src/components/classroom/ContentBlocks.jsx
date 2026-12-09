@@ -26,6 +26,7 @@ import PeriodicTable from './chem/PeriodicTable'
 import LightGrid from './chem/LightGrid'
 import MatterZoom from './chem/MatterZoom'
 import ThenNow from './chem/ThenNow'
+import SpeedSort from './chem/SpeedSort'
 import SkinLab from './SkinLab'
 import MuscleLab from './MuscleLab'
 import MuscleTypes from './MuscleTypes'
@@ -768,6 +769,8 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <PeriodicTable key={key} block={block} Inline={Inline} />
           case 'buildatom':
             return <BuildAtom key={key} block={block} />
+          case 'speedsort':
+            return <SpeedSort key={key} block={block} Inline={Inline} where={where} />
           case 'alchemylab':
             return <AlchemyLab key={key} block={block} Inline={Inline} where={where} />
           case 'matterzoom':
