@@ -234,6 +234,8 @@ function Bookcase({ modules, palette, progress, freeOrder, onOpen }) {
     return () => ro.disconnect()
   }, [])
   const bookSize = { height: bookH, width: bookH * 0.75 }
+  // Two shelves, read like a page: left to right along the top shelf, then
+  // the bottom (Hero, 2026-12-08).
   const columns = Math.ceil(modules.length / 2)
   const cells = [...modules, ...Array.from({ length: columns * 2 - modules.length }, () => null)]
   return (
@@ -254,7 +256,7 @@ function Bookcase({ modules, palette, progress, freeOrder, onOpen }) {
             boxShadow: 'inset 0 18px 40px rgba(0,0,0,0.85), inset 0 -6px 20px rgba(0,0,0,0.5), 0 0 0 6px #3a2415, 0 0 0 7px rgba(255,200,140,0.12)',
           }}
         >
-          <ul ref={shelvesRef} className="grid h-full" style={{ gridTemplateRows: 'repeat(2, minmax(0, 1fr))', gridAutoFlow: 'column', gridAutoColumns: 'max-content' }}>
+          <ul ref={shelvesRef} className="grid h-full" style={{ gridTemplateRows: 'repeat(2, minmax(0, 1fr))', gridTemplateColumns: `repeat(${columns}, max-content)`, gridAutoFlow: 'row' }}>
             {cells.map((mod, i) => {
               const p = mod && progress.get(mod.order_index)
               const status = p?.finished ? 'finished' : p ? 'started' : 'new'
