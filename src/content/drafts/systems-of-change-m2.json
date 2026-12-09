@@ -415,10 +415,18 @@
    },
    {
     "type": "image",
-    "src": "/media/chemistry/m2/placeholder-deffufa.svg",
-    "alt": "Placeholder for a photo of the Western Deffufa, a huge mud-brick temple at Kerma, Sudan.",
+    "src": "/media/chemistry/m2/western-deffufa-kerma.webp",
+    "alt": "The ruins of the Western Deffufa, a towering mud-brick temple at Kerma, Sudan, under a blue sky, with low excavated walls in the sand in front of it.",
     "caption": "The Western Deffufa, the great mud-brick temple at the heart of Kerma. The bronze workshop stood within the walls of this religious center.",
-    "narrow": true
+    "width": 1100,
+    "height": 733,
+    "credit": {
+     "text": "Photo by Walter Callens, via World History Encyclopedia",
+     "sourceUrl": "https://www.worldhistory.org/image/1111/western-deffufa-temple-kerma/",
+     "sourceLabel": "From World History Encyclopedia",
+     "licenseLabel": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
    },
    {
     "type": "callout",
