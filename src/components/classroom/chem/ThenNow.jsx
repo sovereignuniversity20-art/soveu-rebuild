@@ -47,7 +47,13 @@ export default function ThenNow({ block, Inline }) {
         <Inline text={p.caption} />
       </p>
       <p className="mt-2 text-xs text-[var(--color-titanium)]">
-        <Credit c={p.then.credit} /> · <Credit c={p.now.credit} />
+        <Credit c={p.then.credit} />
+        {p.now.credit && (
+          <>
+            {' · '}
+            <Credit c={p.now.credit} />
+          </>
+        )}
       </p>
       {pairs.length > 1 && (
         <div className="mt-3 flex gap-2">

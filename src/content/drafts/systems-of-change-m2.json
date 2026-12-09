@@ -30,6 +30,13 @@
     "text": "Across West Africa, women have made **black soap** for generations. In Ghana it is often called *alata samina*. In Yoruba it is *ọṣẹ dúdú*. The recipe starts with things many people would throw away: plantain peels and cocoa pod husks.\n\nHere is how it is made. The peels and pods are **dried in the sun**. Then they are **roasted until they turn to ash**. The ash is **soaked in water and filtered**. Finally, the ash water is **stirred with shea butter and oils** for about a day, and the mixture is left to set for about two weeks.\n\nAsh and oil go in. Soap comes out. Here is the mystery: **which of those steps actually made something new?**"
    },
    {
+    "type": "image",
+    "src": "/media/chemistry/m2/placeholder-black-soap.svg",
+    "alt": "Placeholder for a photo of African black soap.",
+    "caption": "Placeholder: a photo of African black soap goes here.",
+    "narrow": true
+   },
+   {
     "type": "callout",
     "variant": "remember",
     "title": "Safety first",
@@ -387,21 +394,18 @@
      {
       "then": {
        "src": "/media/chemistry/m2/rekhmire-casting-metal.webp",
-       "alt": "An ancient Egyptian painting of workers heating metal over a fire, pumping foot bellows and lifting a crucible with rods.",
+       "alt": "An ancient Egyptian painting of metalworkers. Two men carry a bowl-shaped crucible between two bent rods over a row of molds, while others carry tongs and bring fuel.",
        "credit": {
-        "text": "Casting Metal, Tomb of Rekhmire, facsimile by Nina de Garis Davies. The Metropolitan Museum of Art (33.8.5)",
+        "text": "Casting Metal, Tomb of Rekhmire, facsimile by Nina de Garis Davies. The Metropolitan Museum of Art, Rogers Fund, 1933 (33.8.5)",
         "url": "https://www.metmuseum.org/art/collection/search/544646"
        }
       },
       "now": {
-       "src": "/media/chemistry/m2/usgs-lab-furnace.webp",
-       "alt": "A modern scientist in protective gear working at a laboratory furnace.",
-       "credit": {
-        "text": "U.S. Geological Survey, public domain",
-        "url": "https://www.usgs.gov/media/images/rapid-quenching-experimental-sample"
-       }
+       "src": "/media/chemistry/m2/placeholder-lab-furnace.svg",
+       "alt": "Placeholder for a photo of a modern lab furnace.",
+       "credit": null
       },
-      "caption": "About 3,400 years ago, metalworkers in Kemet pumped **bellows** to make a fire hot enough to melt metal, then lifted the glowing **crucible** with rods. Today scientists still heat samples in crucibles inside furnaces, wearing heat-proof gear. The tools changed. The chemistry of controlling fire did not."
+      "caption": "About 3,400 years ago, in a scene painted in the tomb of the official Rekhmire, two metalworkers carry a **crucible** of molten metal between two rods and pour it into a row of **molds**. Others bring tongs and fuel for the fire. Today scientists still melt samples in crucibles inside furnaces, wearing heat-proof gear. The tools changed. The chemistry of controlling fire did not."
      }
     ]
    },
