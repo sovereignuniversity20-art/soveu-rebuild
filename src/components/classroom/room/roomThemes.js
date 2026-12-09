@@ -76,6 +76,24 @@ export const ROOM_THEMES = {
     },
     motes: ['#f6dca8', '#f6dca8', '#c9c2ff'],
   },
+  'systems-of-change': {
+    // Hero's lab bench render, cut out and shifted toward the course's
+    // indigo and gold, with molecule diagrams lit on the walls.
+    centerpiece: { src: '/media/rooms/chem-bench.webp', height: 36, aspect: 994 / 887, grounded: true },
+    wallArt: 'molecules',
+    // Mmere Dane, "time changes": change, life's dynamics (Culturally
+    // Situated Design Tools, csdt.org).
+    symbol: '/media/rooms/adinkra-mmere-dane.svg',
+    palette: {
+      glow: '#d4a574',
+      glowSoft: 'rgba(212, 165, 116, 0.3)',
+      accent: '#f5e6d3',
+      cover: '#1e1b4b',
+      coverDeep: '#0e0c26',
+      foil: '#d4a574',
+    },
+    motes: ['#f5e6d3', '#d4a574', '#d4a574'],
+  },
 }
 
 export function roomThemeFor(slug) {

@@ -421,7 +421,11 @@ export default function ClassroomRoom({ klass, modules, slug, theme, profile, us
   }
 
   const progress = useMemo(() => classProgress(entries, slug), [entries, slug])
-  const finishedSet = useMemo(() => new Set([...progress].filter(([, p]) => p.finished).map(([o]) => o)), [progress])
+  // Only count modules that are on the shelf (saves can outlive a module).
+  const finishedSet = useMemo(() => {
+    const onShelf = new Set(modules.map((m) => m.order_index))
+    return new Set([...progress].filter(([o, p]) => p.finished && onShelf.has(o)).map(([o]) => o))
+  }, [progress, modules])
   const freeOrder = Math.min(...modules.map((m) => m.order_index))
   const palette = theme.palette
 
@@ -468,9 +472,11 @@ export default function ClassroomRoom({ klass, modules, slug, theme, profile, us
           <div className="flex h-full shrink-0 snap-center items-center">
             <ProgressSlate total={modules.length} finishedSet={finishedSet} signedIn={Boolean(user)} palette={palette} />
           </div>
-          <div className="h-full shrink-0 snap-start">
-            <Bookcase modules={modules} palette={palette} progress={progress} freeOrder={freeOrder} onOpen={openBook} />
-          </div>
+          {modules.length > 0 && (
+            <div className="h-full shrink-0 snap-start">
+              <Bookcase modules={modules} palette={palette} progress={progress} freeOrder={freeOrder} onOpen={openBook} />
+            </div>
+          )}
         </div>
       </div>
 

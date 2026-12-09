@@ -45,19 +45,28 @@ const CANIS_MAJOR = {
   ],
 }
 
+// Each chart gets its own box in stage percent, drawn in units that keep
+// its real proportions (the stage is 7:3), so stars stay round.
 function Chart({ chart, box, color, still, delay }) {
   const [x, y, w, h] = box
-  const pt = (k) => [x + chart.stars[k][0] * w, y + chart.stars[k][1] * h]
+  const W = w * 7
+  const H = h * 3
+  const pt = (k) => [chart.stars[k][0] * W, chart.stars[k][1] * H]
   return (
-    <g style={{ animation: still ? undefined : `campus-glow 7s ease-in-out ${delay}s infinite` }}>
+    <svg
+      viewBox={`-2 -2 ${W + 4} ${H + 4}`}
+      className="absolute overflow-visible"
+      style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%`, mixBlendMode: 'screen', animation: still ? undefined : `campus-glow 7s ease-in-out ${delay}s infinite` }}
+      aria-hidden="true"
+    >
       {chart.lines.map(([a, b]) => {
         const [x1, y1] = pt(a)
         const [x2, y2] = pt(b)
-        return <line key={a + b} x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth="0.09" strokeOpacity="0.55" />
+        return <line key={a + b} x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth="0.6" strokeOpacity="0.55" />
       })}
       {Object.keys(chart.stars).map((k) => {
         const [cx, cy] = pt(k)
-        const r = chart.stars[k][2] * 0.09
+        const r = chart.stars[k][2] * 0.5
         return (
           <g key={k}>
             <circle cx={cx} cy={cy} r={r * 3} fill={color} opacity="0.18" />
@@ -65,17 +74,16 @@ function Chart({ chart, box, color, still, delay }) {
           </g>
         )
       })}
-    </g>
+    </svg>
   )
 }
 
 export default function WallConstellations({ color = '#f3c46b' }) {
   const still = usePrefersReducedMotion()
-  // viewBox in stage percent, so the charts line up with the room plate
   return (
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" style={{ mixBlendMode: 'screen' }} aria-hidden="true">
+    <>
       <Chart chart={ORION} box={[18, 38, 8, 24]} color={color} still={still} delay={0} />
       <Chart chart={CANIS_MAJOR} box={[74, 38, 8, 24]} color={color} still={still} delay={-3.5} />
-    </svg>
+    </>
   )
 }

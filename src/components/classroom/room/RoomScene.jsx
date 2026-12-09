@@ -4,6 +4,7 @@ import { usePrefersReducedMotion } from '../MediaBlocks'
 import Orrery from './Orrery'
 import { ROOM } from './roomThemes'
 import WallConstellations from './WallConstellations'
+import WallMolecules from './WallMolecules'
 
 /**
  * The room itself (2026-12-08): Hero's Midjourney plate made into a place
@@ -164,9 +165,10 @@ export default function RoomScene({ theme, className = 'h-[clamp(360px,64vh,760p
         </picture>
 
         {/* 3b. a class's own wall art (the Astronomy room's star charts) */}
-        {wallArt === 'constellations' && (
+        {wallArt && (
           <div className="absolute inset-0" style={shift(4)}>
-            <WallConstellations color={palette.glow} />
+            {wallArt === 'constellations' && <WallConstellations color={palette.glow} />}
+            {wallArt === 'molecules' && <WallMolecules color={palette.glow} />}
           </div>
         )}
 
@@ -233,7 +235,7 @@ export default function RoomScene({ theme, className = 'h-[clamp(360px,64vh,760p
                     className="h-full w-full"
                     style={{
                       filter: `drop-shadow(0 0 26px ${palette.glowSoft})`,
-                      animation: still ? undefined : 'room-hover 8s ease-in-out infinite',
+                      animation: still || centerpiece.grounded ? undefined : 'room-hover 8s ease-in-out infinite',
                     }}
                   />
                 )}

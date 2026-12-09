@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100">
+  <!-- Mmere Dane, "time changes": the Adinkra symbol of change and life's
+       dynamics. Drawn by SoveU (2026-12-08) after the traditional symbol (in the
+       public domain): an hourglass with a bar across its waist and a circle
+       behind it. -->
+  <g fill="none" stroke="#000" stroke-width="7">
+    <circle r="38" />
+  </g>
+  <path fill="#000" d="M-30,-44 L30,-44 L5,-4 L5,4 L30,44 L-30,44 L-5,4 L-5,-4 Z" />
+  <rect x="-24" y="-4" width="48" height="8" fill="#000" />
+</svg>
