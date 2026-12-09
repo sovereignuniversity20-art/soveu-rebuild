@@ -11,9 +11,10 @@
  *     reach two through their System Web.
  * Repeat saves of the same prompt count once.
  *
- * A module can also be marked finished outright with an entry_type of
- * 'finished'. That is how the Almanac's "Mark as finished" button will work,
- * since those modules don't have a quick check and exit ticket.
+ * A module can also be marked finished outright: the Almanac's "Mark as
+ * finished" button saves an entry with prompt_id 'module-finished'
+ * (MarkFinished.jsx), since those modules don't have a quick check and exit
+ * ticket.
  *
  * Only scholars on paid paths can save, so for everyone else this comes
  * back empty, and every book reads as not started.
@@ -26,7 +27,7 @@ export function classProgress(entries, classSlug) {
     if (!byModule.has(order)) byModule.set(order, { quiz: false, exit: false, written: new Set(), marked: false })
     const m = byModule.get(order)
     const pid = String(e.prompt_id || '')
-    if (e.entry_type === 'finished') m.marked = true
+    if (pid === 'module-finished') m.marked = true
     else if (e.entry_type === 'quiz') m.quiz = true
     else if (e.entry_type === 'reflection' && /exit/i.test(pid)) m.exit = true
     else m.written.add(pid || e.id)

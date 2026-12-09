@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 
 import { usePrefersReducedMotion } from '../MediaBlocks'
+import Orrery from './Orrery'
 import { ROOM } from './roomThemes'
+import WallConstellations from './WallConstellations'
 
 /**
  * The room itself (2026-12-08): Hero's Midjourney plate made into a place
@@ -84,11 +86,17 @@ function useStageSize(ref) {
 // A layer that shifts with the pointer by up to `depth` pixels.
 const shift = (depth) => ({ transform: `translate3d(calc(var(--px, 0) * ${depth}px), calc(var(--py, 0) * ${depth * 0.6}px), 0)` })
 
+// The reflection draws the same centerpiece again, upside down.
+function CenterpieceImage({ centerpiece, className, style }) {
+  if (centerpiece.component === 'orrery') return <Orrery className={className} style={style} />
+  return <img src={centerpiece.src} alt="" className={className} style={style} />
+}
+
 export default function RoomScene({ theme, className = 'h-[clamp(360px,64vh,760px)]', children }) {
   const sceneRef = useRef(null)
   const still = usePrefersReducedMotion()
   const { w, h } = useStageSize(sceneRef)
-  const { palette, centerpiece, symbol, motes } = theme
+  const { palette, centerpiece, symbol, motes, wallArt } = theme
   const { oculus, sky } = ROOM
 
   const onPointerMove = (e) => {
@@ -155,6 +163,13 @@ export default function RoomScene({ theme, className = 'h-[clamp(360px,64vh,760p
           <img src={ROOM.plate} alt="" className="absolute inset-0 h-full w-full" />
         </picture>
 
+        {/* 3b. a class's own wall art (the Astronomy room's star charts) */}
+        {wallArt === 'constellations' && (
+          <div className="absolute inset-0" style={shift(4)}>
+            <WallConstellations color={palette.glow} />
+          </div>
+        )}
+
         {/* 4. lamplight breathing in the niches */}
         {ROOM.niches.map((n, i) => (
           <span
@@ -208,21 +223,25 @@ export default function RoomScene({ theme, className = 'h-[clamp(360px,64vh,760p
               style={{ left: '50%', bottom: `${100 - ROOM.floorY}%`, height: `${centerpiece.height}%`, aspectRatio: String(centerpiece.aspect || 1), transform: 'translateX(-50%)' }}
             >
               <div className="h-full w-full" style={shift(8)}>
-                <img
-                  src={centerpiece.src}
-                  alt=""
-                  className="h-full w-full"
-                  style={{
-                    filter: `drop-shadow(0 0 26px ${palette.glowSoft})`,
-                    animation: still ? undefined : 'room-hover 8s ease-in-out infinite',
-                  }}
-                />
+                {centerpiece.component === 'orrery' ? (
+                  // it stands on the floor, so no hover
+                  <Orrery className="h-full w-full" style={{ filter: `drop-shadow(0 0 18px ${palette.glowSoft})` }} />
+                ) : (
+                  <img
+                    src={centerpiece.src}
+                    alt=""
+                    className="h-full w-full"
+                    style={{
+                      filter: `drop-shadow(0 0 26px ${palette.glowSoft})`,
+                      animation: still ? undefined : 'room-hover 8s ease-in-out infinite',
+                    }}
+                  />
+                )}
               </div>
             </div>
             <div className="absolute overflow-hidden" style={{ left: '50%', top: `${ROOM.floorY - 0.6}%`, height: `${centerpiece.height * 0.55}%`, aspectRatio: '1.8', transform: 'translateX(-50%)' }}>
-              <img
-                src={centerpiece.src}
-                alt=""
+              <CenterpieceImage
+                centerpiece={centerpiece}
                 className="absolute left-1/2 top-0"
                 style={{
                   height: `${100 / 0.55}%`,

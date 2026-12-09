@@ -124,6 +124,17 @@ function ProgressSlate({ total, finishedSet, signedIn, palette }) {
 }
 
 /** One face-out book. It sizes itself to the height of its shelf. */
+// A scatter of tiny stars on the cloth, for the Astronomy room's books
+// (they echo the class's starry door).
+const STARRY_CLOTH = [
+  'radial-gradient(1px 1px at 18% 22%, rgba(255,240,210,0.8), transparent)',
+  'radial-gradient(1px 1px at 72% 14%, rgba(255,240,210,0.6), transparent)',
+  'radial-gradient(1.4px 1.4px at 84% 58%, rgba(255,240,210,0.7), transparent)',
+  'radial-gradient(1px 1px at 30% 76%, rgba(255,240,210,0.5), transparent)',
+  'radial-gradient(1px 1px at 58% 88%, rgba(200,190,255,0.6), transparent)',
+  'radial-gradient(1px 1px at 9% 52%, rgba(200,190,255,0.5), transparent)',
+].join(', ')
+
 function Book({ mod, palette, status, free, onOpen }) {
   const [artFailed, setArtFailed] = useState(false)
   const tag = mod.published === false ? 'Draft' : free ? 'Free to read' : null
@@ -136,7 +147,10 @@ function Book({ mod, palette, status, free, onOpen }) {
     >
       <span
         className="relative block h-full w-full overflow-hidden rounded-l-[2px] rounded-r-[6px] transition-transform duration-300 ease-out group-hover:-translate-y-1.5 group-focus-visible:-translate-y-1.5"
-        style={{ background: `linear-gradient(135deg, ${palette.cover} 0%, ${palette.coverDeep} 100%)`, boxShadow: '0 12px 18px -8px rgba(0,0,0,0.8), inset 0 0 0 1px rgba(0,0,0,0.4)' }}
+        style={{
+          background: `${palette.stars ? `${STARRY_CLOTH}, ` : ''}linear-gradient(135deg, ${palette.cover} 0%, ${palette.coverDeep} 100%)`,
+          boxShadow: '0 12px 18px -8px rgba(0,0,0,0.8), inset 0 0 0 1px rgba(0,0,0,0.4)',
+        }}
       >
         {/* cloth texture */}
         <span

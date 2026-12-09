@@ -6,6 +6,7 @@ import { useAuth } from '../../lib/AuthContext'
 import { useReadingTheme } from '../../lib/readingTheme'
 import { CLASSROOM_MODULES } from '../../lib/classroomModules'
 import EmbeddedActivity from './EmbeddedActivity'
+import MarkFinished from './MarkFinished'
 import ModuleNav from './ModuleNav'
 import ModuleReader from './ModuleReader'
 import ContentBlocks from './ContentBlocks'
@@ -286,6 +287,7 @@ export default function ModulePage() {
             classSlug={where.classSlug}
             moduleOrder={where.moduleOrder}
           />
+          <MarkFinished classSlug={where.classSlug} moduleOrder={where.moduleOrder} componentKey={currentModule.component_key} />
         </div>
       ) : (
         <ModuleReader body={content?.body} videoUrl={content?.video_url} where={where} empty={status === 'empty'} />

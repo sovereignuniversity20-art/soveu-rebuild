@@ -57,6 +57,25 @@ export const ROOM_THEMES = {
     },
     motes: ['#f6dca8', '#f6dca8', '#8fe9dc'],
   },
+  'ancient-astrologers-almanac': {
+    // A brass orrery, built in code from Hero's render (Orrery.jsx), with
+    // star charts of Orion and Sirius projected on the walls.
+    centerpiece: { component: 'orrery', height: 60, aspect: 400 / 440 },
+    wallArt: 'constellations',
+    // Nsoromma, "child of the heavens" (star): guardianship (National Park
+    // Service, African Burial Ground; University of Michigan DAAS).
+    symbol: '/media/rooms/adinkra-nsoromma.svg',
+    palette: {
+      glow: '#f3c46b',
+      glowSoft: 'rgba(243, 196, 107, 0.3)',
+      accent: '#9d8cff',
+      cover: '#12102a',
+      coverDeep: '#06050f',
+      foil: '#d9b46a',
+      stars: true,
+    },
+    motes: ['#f6dca8', '#f6dca8', '#c9c2ff'],
+  },
 }
 
 export function roomThemeFor(slug) {
