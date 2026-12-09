@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 
 import { fetchClassBySlug, fetchModules, isModuleLocked, splitClassTitle } from '../../lib/classroom'
 import { useBlackFade } from '../../lib/BlackFadeContext'
@@ -70,7 +70,6 @@ export default function ClassDetail() {
   const { slug } = useParams()
   const { profile, user } = useAuth()
   const navigate = useNavigate()
-  const showRoom = new URLSearchParams(useLocation().search).has('room')
   const { fadeThrough } = useBlackFade()
   // Back to the hallway of doors through a soft fade to black (Hero, 2026-12-08).
   const backToHallway = (e) => {
@@ -129,7 +128,8 @@ export default function ClassDetail() {
   // add ?room to a class's address to walk in. Classes without a room theme
   // keep the list below.
   const theme = roomThemeFor(slug)
-  if (theme && showRoom) {
+  // Every class with a room theme opens into its classroom (live 2026-12-08, Hero).
+  if (theme) {
     return (
       <ClassroomRoom
         klass={klass}
