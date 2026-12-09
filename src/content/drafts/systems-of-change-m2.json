@@ -373,17 +373,6 @@
     ]
    },
    {
-    "type": "career",
-    "role": "Cosmetic chemist",
-    "text": "A **cosmetic chemist** designs products like soap, lotion and hair care. They choose ingredients, test how they react, and check that every product is safe for skin. Many study traditional recipes like black soap to understand why they work. Most start with a college degree in chemistry or a related science."
-   },
-   {
-    "type": "callout",
-    "variant": "remember",
-    "title": "Sankofa: look back to go forward",
-    "text": "**Sankofa** means going back to get what you need to move forward. In Module 1, chemists in Kemet used natron and fire. Black soap makers use ash and oil. Both knew how to change matter on purpose, and both passed that knowledge down."
-   },
-   {
     "type": "thennow",
     "title": "Then and now",
     "labels": {
@@ -434,6 +423,17 @@
     "layer": "explorer",
     "title": "Go deeper: who used tin first?",
     "text": "**Sources disagree here.** A 2019 report on Kerma's great casting furnace said its bronze already contained tin at a time when Egypt was still using copper mixed with arsenic, which would put Kerma's metalworkers ahead. A 2022 study that tested 48 objects from Kerma found the switch to tin happened **gradually**, in a pattern much like Egypt's. Scientists are still testing. What kind of evidence would settle the question?"
+   },
+   {
+    "type": "career",
+    "role": "Cosmetic chemist",
+    "text": "A **cosmetic chemist** designs products like soap, lotion and hair care. They choose ingredients, test how they react, and check that every product is safe for skin. Many study traditional recipes like black soap to understand why they work. Most start with a college degree in chemistry or a related science."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Sankofa: look back to go forward",
+    "text": "**Sankofa** means going back to get what you need to move forward. In Module 1, chemists in Kemet used natron and fire. Black soap makers use ash and oil. Both knew how to change matter on purpose, and both passed that knowledge down."
    },
    {
     "type": "reflection",
