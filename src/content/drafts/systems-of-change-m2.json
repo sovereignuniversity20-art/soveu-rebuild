@@ -410,6 +410,24 @@
     ]
    },
    {
+    "type": "paragraph",
+    "text": "Kemet was not the only place along the Nile that mastered fire. Upstream, in the Nubian city of **Kerma** (in today's Sudan), people were working copper by about 4,000 years ago. Archaeologists found a **bronze workshop with several furnaces** built inside the walls of the city's religious center, near its great mud-brick temple, the **Western Deffufa**. Kerma's metalworkers cast bronze on a large scale. Over time they changed their recipe, from copper mixed with arsenic to copper mixed with **tin**, which makes a stronger bronze."
+   },
+   {
+    "type": "image",
+    "src": "/media/chemistry/m2/placeholder-deffufa.svg",
+    "alt": "Placeholder for a photo of the Western Deffufa, a huge mud-brick temple at Kerma, Sudan.",
+    "caption": "The Western Deffufa, the great mud-brick temple at the heart of Kerma. The bronze workshop stood within the walls of this religious center.",
+    "narrow": true
+   },
+   {
+    "type": "callout",
+    "variant": "deeper",
+    "layer": "explorer",
+    "title": "Go deeper: who used tin first?",
+    "text": "**Sources disagree here.** A 2019 report on Kerma's great casting furnace said its bronze already contained tin at a time when Egypt was still using copper mixed with arsenic, which would put Kerma's metalworkers ahead. A 2022 study that tested 48 objects from Kerma found the switch to tin happened **gradually**, in a pattern much like Egypt's. Scientists are still testing. What kind of evidence would settle the question?"
+   },
+   {
     "type": "reflection",
     "promptId": "chem-m2-sankofa",
     "prompt": "Where do you see physical or chemical changes in your daily life? Name at least one of each.",
@@ -515,6 +533,22 @@
      {
       "label": "Science Notes, Saponification: The Soap-Making Reaction Explained",
       "url": "https://sciencenotes.org/saponification-the-soap-making-reaction-explained/"
+     },
+     {
+      "label": "Rademakers, F. W. et al. (2022), Copper at ancient Kerma: a diachronic investigation of alloys and raw materials (British Museum research repository)",
+      "url": "https://britishmuseum.iro.bl.uk/concern/articles/d8f02c95-a057-4f9e-bc28-43d8a8a0c537"
+     },
+     {
+      "label": "Institute for the Study of Ancient Cultures, University of Chicago, Kerma Culture",
+      "url": "https://isac.uchicago.edu/museum-exhibits/nubia/kerma-culture"
+     },
+     {
+      "label": "La Libre Belgique (2019), Le mystère du four de Kerma (in French)",
+      "url": "https://www.lalibre.be/culture/arts/2019/09/11/le-mystere-du-four-de-kerma-2BS6AD4KJBHEJOEGPKKKM7FWUQ/"
+     },
+     {
+      "label": "Wikipedia, Kerma (copper metallurgy from about 2200 to 2000 BC)",
+      "url": "https://en.wikipedia.org/wiki/Kerma"
      }
     ]
    }
