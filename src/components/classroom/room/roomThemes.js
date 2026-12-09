@@ -94,6 +94,24 @@ export const ROOM_THEMES = {
     },
     motes: ['#f5e6d3', '#d4a574', '#d4a574'],
   },
+  'soveu-odyssey-ai-ar-vr': {
+    // Its own room: Hero's curved projection wall with learning pods
+    // (OdysseyScene.jsx), the wall showing a live star field.
+    scene: 'odyssey',
+    // Nkyinkyim, "twisting": initiative, dynamism and versatility (Culturally
+    // Situated Design Tools, csdt.org; adinkrasymbols.org).
+    symbol: '/media/rooms/adinkra-nkyinkyim.svg',
+    palette: {
+      glow: '#b69cff',
+      glowSoft: 'rgba(170, 130, 255, 0.32)',
+      accent: '#7fe3ff',
+      cover: '#1d1446',
+      coverDeep: '#0b0722',
+      foil: '#d9b46a',
+      stars: true,
+    },
+    motes: ['#c9b6ff', '#c9b6ff', '#8fe6ff'],
+  },
 }
 
 export function roomThemeFor(slug) {

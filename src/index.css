@@ -186,6 +186,43 @@ body {
     opacity: 0.9;
   }
 }
+/* Technology Odyssey classroom (2026-12-08): a slow sweep of light across
+   the projection wall, and a shooting star now and then. */
+@keyframes odyssey-sweep {
+  0%,
+  100% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes odyssey-meteor {
+  0%,
+  92% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(14deg);
+  }
+  93% {
+    opacity: 1;
+  }
+  97% {
+    opacity: 0;
+    transform: translate(900%, 260%) rotate(14deg);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 @keyframes room-mote {
   0% {
     opacity: 0;

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 import { usePrefersReducedMotion } from '../MediaBlocks'
+import OdysseyScene from './OdysseyScene'
 import Orrery from './Orrery'
 import { ROOM } from './roomThemes'
 import WallConstellations from './WallConstellations'
@@ -93,7 +94,13 @@ function CenterpieceImage({ centerpiece, className, style }) {
   return <img src={centerpiece.src} alt="" className={className} style={style} />
 }
 
-export default function RoomScene({ theme, className = 'h-[clamp(360px,64vh,760px)]', children }) {
+// Odyssey has its own room (Hero's projection-wall render); every other
+// class uses the thatched room.
+export default function RoomScene(props) {
+  return props.theme.scene === 'odyssey' ? <OdysseyScene {...props} /> : <ThatchedRoom {...props} />
+}
+
+function ThatchedRoom({ theme, className = 'h-[clamp(360px,64vh,760px)]', children }) {
   const sceneRef = useRef(null)
   const still = usePrefersReducedMotion()
   const { w, h } = useStageSize(sceneRef)
