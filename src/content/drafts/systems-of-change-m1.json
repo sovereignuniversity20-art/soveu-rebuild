@@ -1,0 +1,419 @@
+{
+ "_status": "DRAFT 2026-12-08, awaiting Hero approval. Evidence Lab images: Hero downloads from the Met links in each credit.",
+ "classSlug": "systems-of-change",
+ "moduleOrder": 1,
+ "title": "Kemistry: Ancient Roots of Chemical Knowledge",
+ "whiteboard": null,
+ "coverArt": null,
+ "body": {
+  "blocks": [
+   {
+    "type": "meta",
+    "identity": "In this module you think like a **conservation scientist**: someone who studies old objects to find out what they are made of and how people made them.",
+    "minutes": "About 50 minutes. Explorer adds 20 minutes.",
+    "realWorld": "How can objects that are thousands of years old prove what the people who made them knew?",
+    "softSkills": [
+     "Observation",
+     "Reasoning from evidence",
+     "Curiosity"
+    ],
+    "career": "Conservation scientist"
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Welcome to Systems of Change",
+    "text": "Chemistry is the study of matter and how it changes. In this course you will observe, experiment, design and reflect, and you will connect what you learn to real life. This module starts at the beginning: people in **Ancient Kemet (modern-day Egypt)** were changing matter on purpose thousands of years ago."
+   },
+   {
+    "type": "phase",
+    "phase": "engage",
+    "title": "A blue that nature did not make",
+    "minutes": "10 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "In a tomb near Thebes, archaeologists found a small lump of bright blue. It is about 3,500 years old. Ancient painters ground lumps like this into powder to make blue paint.\n\nHere is the mystery. Blue stones like lapis lazuli were rare and expensive, and most of it came from far away. Yet painters in Kemet used blue everywhere: on statues, coffins, walls and jewelry. This lump is not a stone dug out of the ground. **People made it.**"
+   },
+   {
+    "type": "reflection",
+    "promptId": "chem-m1-hypothesis",
+    "prompt": "Make your best guess. How could people make a blue color that they could not dig out of the ground?",
+    "hint": "Think about what happens to things when you heat them, mix them or soak them.",
+    "placeholder": "I think they made it by..."
+   },
+   {
+    "type": "phase",
+    "phase": "explore",
+    "title": "Evidence Lab",
+    "minutes": "15 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "Museum objects are evidence. A conservation scientist looks closely at an object and asks: what is it made of, and what did someone have to know to make it? Look at each object below, read the clue, and guess which chemical skill made it."
+   },
+   {
+    "type": "evidencelab",
+    "title": "Evidence Lab",
+    "promptId": "chem-m1-evidence-lab",
+    "intro": "Four objects, four chemical skills. Guess first, then see the chemistry.",
+    "labels": {
+     "object": "Object",
+     "of": "of",
+     "guess": "Which skill made this?",
+     "right": "You got it.",
+     "notQuite": "Not quite. Here is what happened.",
+     "next": "Next object",
+     "back": "Back",
+     "finish": "See my matches",
+     "again": "Try again",
+     "done": "You matched",
+     "save": "Save to my Portfolio",
+     "saved": "Saved",
+     "error": "That could not be saved."
+    },
+    "items": [
+     {
+      "id": "blue",
+      "name": "A lump of Egyptian blue",
+      "image": {
+       "src": "",
+       "alt": "A small, rough lump of bright blue pigment.",
+       "credit": {
+        "text": "The Metropolitan Museum of Art, Rogers Fund, 1936 (36.3.202). Public domain.",
+        "url": "https://www.metmuseum.org/art/collection/search/568012"
+       }
+      },
+      "clue": "This lump was found in a small wooden box, buried with an elderly woman at the tomb of Senenmut, an official of Queen Hatshepsut. It dates from about 1473 to 1458 BCE. It is a blue that does not come from any stone.",
+      "options": [
+       "Mixing two colors of mud",
+       "Heating sand, lime, copper and natron in a very hot fire",
+       "Drying flower petals in the sun"
+      ],
+      "answer": 1,
+      "reveal": "Artists in Kemet heated **sand, lime, a copper compound and natron** in a furnace far hotter than a kitchen oven. The heat made the ingredients react and form a brand new blue solid. Making a new substance on purpose is called **synthesis**. Egyptian blue is thought to be the first pigment people ever synthesized. **Sources disagree on when it was first made**: some date it to about 4,500 years ago, others to more than 5,000 years ago.",
+      "today": "Today scientists shine light on old statues and film them with special cameras. Egyptian blue glows in infrared light that our eyes cannot see, so even tiny leftover specks show up."
+     },
+     {
+      "id": "kohl",
+      "name": "A kohl tube",
+      "image": {
+       "src": "",
+       "alt": "A small blue tube with gold bands at the top and bottom and a thin stick for applying eye paint.",
+       "credit": {
+        "text": "The Metropolitan Museum of Art, Theodore M. Davis Collection (object 30.8.150). Public domain.",
+        "url": "https://www.metmuseum.org/art/collection/search/554687"
+       }
+      },
+      "clue": "Men and women in Kemet lined their eyes with a dark powder called **kohl**. Scientists tested makeup still inside ancient containers and found two lead compounds that are very rare in nature.",
+      "options": [
+       "They found them in a cave",
+       "The makeup changed color over time by itself",
+       "They made them by reacting ingredients in water"
+      ],
+      "answer": 2,
+      "reveal": "Makers of kohl produced these compounds by letting ingredients react in **water**. Using reactions in water to make a new substance is called **wet chemistry**. Scientists call this the earliest known example of it.",
+      "today": "**Safety:** these old recipes used lead, which we now know is toxic. Never make or use lead-based makeup. Today chemists test cosmetics to make sure they are safe."
+     },
+     {
+      "id": "natron",
+      "name": "A bag of natron",
+      "image": {
+       "src": "",
+       "alt": "A small cloth bag filled with white salt.",
+       "credit": {
+        "text": "The Metropolitan Museum of Art, Gift of Joseph Veach Noble, 1988 (1988.437.2). Public domain.",
+        "url": "https://www.metmuseum.org/art/collection/search/587568"
+       }
+      },
+      "clue": "This bag of white salt was left over from preparing King Tutankhamun for burial. The salt, called **natron**, was collected from dry lake beds in the desert west of the Nile.",
+      "options": [
+       "To dry a body so it would not decay",
+       "To make bread rise",
+       "To paint the tomb walls"
+      ],
+      "answer": 0,
+      "reveal": "Embalmers covered the body in natron for about **40 days**. Natron pulls water out, and without water the things that cause decay cannot grow. Natron is mostly **sodium carbonate**, with some **sodium bicarbonate** (baking soda). It was also used to clean, to bleach linen, and to make glass and Egyptian blue.",
+      "today": "Natron is in your science book. The symbol for sodium is **Na**, from the Latin word *natrium*, which comes from natron."
+     },
+     {
+      "id": "gold",
+      "name": "A princess's gold pectoral",
+      "image": {
+       "src": "",
+       "alt": "A gold chest ornament with two falcons and a sun disk, inlaid with red, blue and turquoise stones.",
+       "credit": {
+        "text": "The Metropolitan Museum of Art, Purchase, Rogers Fund and Henry Walters Gift, 1916 (object 16.1.3). Public domain.",
+        "url": "https://www.metmuseum.org/art/collection/search/544232"
+       }
+      },
+      "clue": "This chest ornament belonged to Princess Sithathoryunet, about 1887 to 1878 BCE. Hundreds of tiny cut stones sit inside walls of gold that are joined together without melting the whole piece.",
+      "options": [
+       "Gluing the parts with tree sap",
+       "Joining the parts with a metal that melts at a lower temperature",
+       "Pressing the parts together with their hands"
+      ],
+      "answer": 1,
+      "reveal": "Goldsmiths joined gold parts with **solder**: a mix of metals made on purpose to melt at a **lower temperature** than the gold it joins. Too little heat and the joint fails. Too much and the whole piece melts. That takes careful control of fire.",
+      "today": "Jewelers and electronics makers still use solder today. The circuit boards inside phones are held together with it."
+     }
+    ]
+   },
+   {
+    "type": "phase",
+    "phase": "explain",
+    "title": "The chemical skills of Kemet",
+    "minutes": "10 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "Look at what the objects prove. People in Kemet could:"
+   },
+   {
+    "type": "list",
+    "ordered": false,
+    "items": [
+     "**Synthesize** new substances, like Egyptian blue.",
+     "**Control fire**, keeping furnaces hot enough to make pigments and joining metals with solder.",
+     "**Use a flux**: natron helped the ingredients of Egyptian blue melt and react at a lower temperature.",
+     "**Practice wet chemistry**, making new compounds for kohl by reacting ingredients in water.",
+     "**Use chemistry to preserve**, drying bodies with natron so they would last."
+    ]
+   },
+   {
+    "type": "paragraph",
+    "text": "This was chemistry in action, thousands of years before the word *chemistry* existed. The makers did not write their recipes in the way scientists do today, but their objects are the evidence. Every one of them shows matter changing on purpose."
+   },
+   {
+    "type": "vocab",
+    "terms": [
+     {
+      "term": "Chemistry",
+      "meaning": "The study of matter: what things are made of and how they change."
+     },
+     {
+      "term": "Synthesis",
+      "meaning": "Making a new substance on purpose by making other substances react."
+     },
+     {
+      "term": "Pigment",
+      "meaning": "A colored powder that gives paint its color."
+     },
+     {
+      "term": "Flux",
+      "meaning": "A substance added to help other materials melt and react at a lower temperature."
+     },
+     {
+      "term": "Wet chemistry",
+      "meaning": "Making substances react while they are mixed in water."
+     },
+     {
+      "term": "Solder",
+      "meaning": "A mix of metals that melts at a lower temperature, used to join metal parts."
+     }
+    ]
+   },
+   {
+    "type": "reveal",
+    "buttonLabel": "Show how the mystery was solved",
+    "prompt": "Look back at your hypothesis first. Then see how the blue was made.",
+    "title": "Solving the mystery",
+    "text": "Egyptian blue was made by **heating sand, lime, a copper compound and natron** in a furnace. The heat made them react and form a new blue solid called **calcium copper silicate**. Lumps like the one in the tomb were then ground into powder for paint. If your hypothesis said heat, mixing or a recipe, you were thinking like a chemist."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Where the word \"chemistry\" may come from",
+    "text": "**Sources disagree here.** Our word *chemistry* comes from *alchemy*, from the Arabic *al-kīmiyāʾ*. Before that, the trail is uncertain. Some scholars trace it to **Kemet**, the ancient name for Egypt, which means \"Black Land\" for the dark, rich soil along the Nile. Others trace it to a Greek word meaning \"to pour\" or \"cast together,\" as in melting metals. No one has proved either answer. What is certain is that Egypt was a center of early chemical knowledge."
+   },
+   {
+    "type": "callout",
+    "variant": "deeper",
+    "layer": "explorer",
+    "title": "Go deeper: an ancient blue with a future",
+    "text": "Egyptian blue has an unusual property. When visible light shines on it, it gives off strong **near-infrared light**, light just past red that our eyes cannot see. Conservation scientists use special cameras to find hidden traces of the pigment on statues and paintings. Researchers are also testing the same glow for new technology, like dusting powders that reveal fingerprints. A recipe from Kemet is still teaching scientists new things."
+   },
+   {
+    "type": "callout",
+    "variant": "deeper",
+    "layer": "explorer",
+    "title": "Go deeper: more than one recipe",
+    "text": "In 2022 scientists tested kohl from many more ancient containers. They found that recipes were more varied than anyone thought: some were based on lead, others on manganese or silicon, and many used ingredients from plants and animals. Ask yourself: why might one study of a few jars not be enough to understand a whole people?"
+   },
+   {
+    "type": "phase",
+    "phase": "express",
+    "title": "Make a museum label",
+    "minutes": "10 min"
+   },
+   {
+    "type": "choices",
+    "title": "Choose one way to show what you learned.",
+    "options": [
+     {
+      "title": "Museum label",
+      "text": "Pick one object from the Evidence Lab. Write a museum label for it: what it is, how old it is, and the chemistry that made it, in 3 to 5 sentences."
+     },
+     {
+      "title": "Recipe card",
+      "text": "Draw Egyptian blue's recipe as a flow chart: the ingredients, the fire, the new blue solid, and the paint."
+     },
+     {
+      "title": "Letter to a younger scholar",
+      "text": "Write a short letter explaining to someone younger why chemistry did not begin in a modern laboratory."
+     }
+    ]
+   },
+   {
+    "type": "reflection",
+    "promptId": "chem-m1-express",
+    "prompt": "**Share your work.** Paste or type your label, recipe or letter here. If you drew it, describe your drawing in a few sentences.",
+    "placeholder": "My museum label..."
+   },
+   {
+    "type": "phase",
+    "phase": "empower",
+    "title": "Why this matters",
+    "minutes": "5 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "Chemistry did not begin in one place. It grew in many civilizations, and **Kemet, an African civilization, was one of the earliest**. When you mix, heat or test something in this course, you are carrying on work that people in Kemet did thousands of years ago."
+   },
+   {
+    "type": "career",
+    "role": "Conservation scientist",
+    "text": "A **conservation scientist** uses chemistry to study and protect objects in museums, from ancient pigments to old photographs. They use microscopes, light and careful tests to learn what an object is made of without harming it. Most start with a college degree in chemistry or a related science, and many go on to graduate school."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Sankofa: look back to go forward",
+    "text": "**Sankofa** means going back to get what you need to move forward. The makers of Egyptian blue, kohl and natron left no lab notebooks, but their work survived in the objects they made."
+   },
+   {
+    "type": "reflection",
+    "promptId": "chem-m1-sankofa",
+    "prompt": "What surprised you most about chemistry in Ancient Kemet? How does it change the way you think about who does science?",
+    "placeholder": "What surprised me most was..."
+   },
+   {
+    "type": "phase",
+    "phase": "check",
+    "title": "Check your thinking"
+   },
+   {
+    "type": "quiz",
+    "title": "Quick check",
+    "promptId": "chem-m1-quick-check",
+    "questions": [
+     {
+      "q": "What is chemistry?",
+      "options": [
+       "The study of stars",
+       "The study of matter and how it changes",
+       "The study of ancient history",
+       "The study of plants only"
+      ],
+      "answer": 1,
+      "explain": "Chemistry is the study of matter: what things are made of and how they change."
+     },
+     {
+      "q": "Why is Egyptian blue called a synthetic pigment?",
+      "options": [
+       "It was dug out of the ground",
+       "It came from flowers",
+       "People made it by heating ingredients until they reacted",
+       "It was imported from far away"
+      ],
+      "answer": 2,
+      "explain": "Heating sand, lime, a copper compound and natron made a brand new blue solid. Making a new substance on purpose is synthesis."
+     },
+     {
+      "q": "What did natron do to a body during embalming?",
+      "options": [
+       "It added color",
+       "It pulled water out so the body would not decay",
+       "It made the body heavier",
+       "It froze the body"
+      ],
+      "answer": 1,
+      "explain": "Natron dried the body. Without water, the things that cause decay cannot grow."
+     },
+     {
+      "q": "Where does the word \"chemistry\" come from?",
+      "options": [
+       "Definitely from Kemet",
+       "Definitely from Greek",
+       "The origin is debated; Kemet and a Greek word are two possibilities",
+       "It was invented in 1900"
+      ],
+      "answer": 2,
+      "explain": "Sources disagree. Some trace it to Kemet, others to a Greek word meaning \"to pour.\""
+     }
+    ]
+   },
+   {
+    "type": "reflection",
+    "promptId": "chem-m1-exit",
+    "prompt": "**Exit ticket.** In one or two sentences, name one object from Kemet and explain the chemistry that made it.",
+    "placeholder": "One object is..."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Remember this",
+    "text": "Objects are evidence. Egyptian blue, kohl, natron and soldered gold show that people in Ancient Kemet changed matter on purpose, thousands of years ago."
+   },
+   {
+    "type": "sources",
+    "items": [
+     {
+      "label": "The Metropolitan Museum of Art, Lump of Egyptian blue (36.3.250)",
+      "url": "https://www.metmuseum.org/art/collection/search/568012"
+     },
+     {
+      "label": "Harvard Art Museums, \"Exciting Pigments\" (Egyptian blue and infrared luminescence)",
+      "url": "https://harvardartmuseums.org/article/exciting-pigments"
+     },
+     {
+      "label": "Walter, P. et al. (1999). Making make-up in Ancient Egypt. Nature 397, 483 to 484",
+      "url": "https://www.nature.com/articles/17240"
+     },
+     {
+      "label": "Recipes of Ancient Egyptian kohls more diverse than previously thought. Scientific Reports 12, 5932 (2022)",
+      "url": "https://www.nature.com/articles/s41598-022-08669-0"
+     },
+     {
+      "label": "The Metropolitan Museum of Art, Bag of Natron from Tutankhamun's Embalming Cache",
+      "url": "https://www.metmuseum.org/art/collection/search/587568"
+     },
+     {
+      "label": "Australian Museum, How were ancient Egyptians mummified?",
+      "url": "https://australian.museum/learn/cultures/international-collection/ancient-egyptian/how-were-ancient-egyptians-mummified/"
+     },
+     {
+      "label": "MFA Boston CAMEO, Natron",
+      "url": "https://cameo.mfa.org/wiki/Natron"
+     },
+     {
+      "label": "The Metropolitan Museum of Art, Gold in Ancient Egypt (essay)",
+      "url": "https://www.metmuseum.org/essays/gold-in-ancient-egypt"
+     },
+     {
+      "label": "The Metropolitan Museum of Art, Pectoral and Necklace of Sithathoryunet (16.1.3)",
+      "url": "https://www.metmuseum.org/art/collection/search/544232"
+     },
+     {
+      "label": "Science History Institute, \"Al-Kimiya: Notes on Arabic Alchemy\"",
+      "url": "https://www.sciencehistory.org/stories/magazine/al-kimiya-notes-on-arabic-alchemy/"
+     },
+     {
+      "label": "Curtin University, Egyptian blue as a fingerprint dusting powder",
+      "url": "https://www.curtin.edu.au/news/?p=18598"
+     }
+    ]
+   }
+  ]
+ }
+}

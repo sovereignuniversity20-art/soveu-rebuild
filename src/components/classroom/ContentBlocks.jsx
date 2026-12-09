@@ -15,6 +15,7 @@ import BoneSoak from './BoneSoak'
 import FuelLab from './FuelLab'
 import BalanceLab from './BalanceLab'
 import ChallengeBoard from './ChallengeBoard'
+import EvidenceLab from './EvidenceLab'
 import SkinLab from './SkinLab'
 import MuscleLab from './MuscleLab'
 import MuscleTypes from './MuscleTypes'
@@ -753,6 +754,8 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <FoodPath key={key} block={block} />
           case 'lungmodel':
             return <LungModel key={key} block={block} Inline={Inline} />
+          case 'evidencelab':
+            return <EvidenceLab key={key} block={block} Inline={Inline} where={where} />
           case 'challengeboard':
             return <ChallengeBoard key={key} block={block} Inline={Inline} />
           case 'balancelab':
