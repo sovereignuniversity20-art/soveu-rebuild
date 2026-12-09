@@ -417,6 +417,36 @@ export default function ClassroomRoom({ klass, modules, slug, theme, profile, us
     return () => el.removeEventListener('wheel', onWheel)
   }, [onScroll])
 
+  // The classroom is a place to stand in, not a page (Hero, 2026-12-09):
+  // the page itself doesn't scroll up and down while a scholar is inside.
+  // The room fills the screen below the header, and only sideways
+  // movement (room to shelf) is left.
+  const [trackH, setTrackH] = useState(null)
+  useEffect(() => {
+    const root = document.documentElement
+    const body = document.body
+    const prev = [root.style.overflow, body.style.overflow, root.style.overscrollBehavior, body.style.overscrollBehavior]
+    window.scrollTo(0, 0)
+    root.style.overflow = 'hidden'
+    body.style.overflow = 'hidden'
+    root.style.overscrollBehavior = 'none'
+    body.style.overscrollBehavior = 'none'
+    const fit = () => {
+      const el = trackRef.current
+      if (!el) return
+      const top = el.getBoundingClientRect().top + window.scrollY
+      setTrackH(Math.max(320, (window.visualViewport?.height ?? window.innerHeight) - top))
+    }
+    fit()
+    window.addEventListener('resize', fit)
+    window.visualViewport?.addEventListener('resize', fit)
+    return () => {
+      ;[root.style.overflow, body.style.overflow, root.style.overscrollBehavior, body.style.overscrollBehavior] = prev
+      window.removeEventListener('resize', fit)
+      window.visualViewport?.removeEventListener('resize', fit)
+    }
+  }, [])
+
   const walk = (dir) => {
     const el = trackRef.current
     el?.scrollBy({ left: dir * el.clientWidth * 0.85, behavior: still ? 'auto' : 'smooth' })
@@ -447,7 +477,8 @@ export default function ClassroomRoom({ klass, modules, slug, theme, profile, us
       <div
         ref={trackRef}
         onScroll={onScroll}
-        className="flex h-[calc(100svh-5rem)] min-h-[520px] snap-x snap-proximity overflow-x-auto overflow-y-hidden overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        style={trackH ? { height: trackH, touchAction: 'pan-x' } : { touchAction: 'pan-x' }}
+        className="flex h-[calc(100svh-5rem)] snap-x snap-proximity overflow-x-auto overflow-y-hidden overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {/* facing the room */}
         <div className="relative h-full w-screen shrink-0 snap-start">
