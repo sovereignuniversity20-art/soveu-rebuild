@@ -100,7 +100,11 @@ export const BOOK_SUMMARIES = {
   'systems-of-change': {
     1: {
       identity: 'In this module you think like a **conservation scientist**: someone who studies old objects to find out what they are made of and how people made them.',
-      question: "How can objects that are thousands of years old prove what the people who made them knew?",
+      question: 'How can objects that are thousands of years old prove what the people who made them knew?',
+    },
+    2: {
+      identity: 'In this module you think like a **cosmetic chemist**: someone who designs soaps, lotions and other products, and tests them to make sure they are safe.',
+      question: 'When something changes, how can you tell whether it became a brand new substance?',
     },
   },
 }
