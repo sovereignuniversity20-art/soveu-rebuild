@@ -19,6 +19,10 @@ import EvidenceLab from './EvidenceLab'
 import ParticleStates from './ParticleStates'
 import ChangeSort from './ChangeSort'
 import AtomCount from './AtomCount'
+import ChangeDemo from './chem/ChangeDemo'
+import LightGrid from './chem/LightGrid'
+import MatterZoom from './chem/MatterZoom'
+import ThenNow from './chem/ThenNow'
 import SkinLab from './SkinLab'
 import MuscleLab from './MuscleLab'
 import MuscleTypes from './MuscleTypes'
@@ -757,6 +761,14 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <FoodPath key={key} block={block} />
           case 'lungmodel':
             return <LungModel key={key} block={block} Inline={Inline} />
+          case 'matterzoom':
+            return <MatterZoom key={key} block={block} />
+          case 'changedemo':
+            return <ChangeDemo key={key} block={block} Inline={Inline} />
+          case 'lightgrid':
+            return <LightGrid key={key} block={block} Inline={Inline} />
+          case 'thennow':
+            return <ThenNow key={key} block={block} Inline={Inline} />
           case 'particlestates':
             return <ParticleStates key={key} block={block} Inline={Inline} />
           case 'changesort':

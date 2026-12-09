@@ -163,6 +163,18 @@ export default function ParticleStates({ block, Inline }) {
           <p className="mt-2 text-[var(--color-titanium)]">
             <Inline text={current?.examples || ''} />
           </p>
+          {current?.temp && (
+            // a thermometer for water: ice below 0 °C, liquid to 100 °C, steam above
+            <div className="mt-4" aria-label={current.temp}>
+              <div className="relative h-3 rounded-full" style={{ background: 'linear-gradient(90deg, #7dd3fc, #60a5fa 40%, #f59e0b 75%, #ef4444)' }}>
+                <span
+                  className="absolute -top-1 h-5 w-5 -translate-x-1/2 rounded-full border-2 border-white bg-[var(--color-onyx)] transition-[left] duration-500"
+                  style={{ left: `${{ solid: 12, liquid: 50, gas: 88 }[key]}%` }}
+                />
+              </div>
+              <p className="mt-2 text-sm text-[var(--color-paper)]/85">{current.temp}</p>
+            </div>
+          )}
         </div>
       </div>
     </section>
