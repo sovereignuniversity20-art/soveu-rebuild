@@ -106,5 +106,9 @@ export const BOOK_SUMMARIES = {
       identity: 'In this module you think like a **cosmetic chemist**: someone who designs soaps, lotions and other products, and tests them to make sure they are safe.',
       question: 'When something changes, how can you tell whether it became a brand new substance?',
     },
+    3: {
+      identity: 'In this module you think like a **nuclear chemist**: someone who studies atoms down to their centers, and sometimes helps make elements no one has ever seen.',
+      question: 'If everything is made of atoms, what makes one kind of atom different from another?',
+    },
   },
 }

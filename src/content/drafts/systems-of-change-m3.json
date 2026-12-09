@@ -1,10 +1,10 @@
 {
- "_status": "DRAFT 2026-12-09, awaiting Hero approval.",
+ "_status": "LIVE 2026-12-09",
  "classSlug": "systems-of-change",
  "moduleOrder": 3,
  "title": "Matter & Elements: What Everything Is Made Of",
  "whiteboard": null,
- "coverArt": null,
+ "coverArt": "/media/chemistry/m3/gfpc-sample-drawer.webp",
  "body": {
   "blocks": [
    {
@@ -469,6 +469,33 @@
     "type": "career",
     "role": "Nuclear chemist",
     "text": "A **nuclear chemist** studies the nucleus of the atom: how it holds together, how it breaks apart, and how to use it safely. They work on medicine, energy and new elements. Clarice Phelps began in the U.S. Navy's nuclear power program before joining Oak Ridge National Laboratory. Most nuclear chemists start with a college degree in chemistry or engineering, and many continue to graduate school."
+   },
+   {
+    "type": "gallery",
+    "items": [
+     {
+      "src": "/media/chemistry/m3/mass-spectrometer-nitrogen.webp",
+      "alt": "A lab worker in a face shield, lab coat, apron and thick blue gloves pours liquid nitrogen, which gives off a cold white fog, into a large metal instrument.",
+      "caption": "Claudia Granger, a mass spectrometry technician at the U.S. Air Force radiochemistry laboratory in Florida, fills a liquid nitrogen trap on a mass spectrometer, a machine that sorts atoms by their mass. That is how scientists count isotopes.",
+      "credit": {
+       "text": "U.S. Air Force photo (credited to Susan A. Romano and William B. Belcher), 2014.",
+       "sourceUrl": "https://www.acc.af.mil/News/Photos/igphoto/2001790483/",
+       "sourceLabel": "From the U.S. Air Force",
+       "licenseLabel": "public domain"
+      }
+     },
+     {
+      "src": "/media/chemistry/m3/gfpc-sample-drawer.webp",
+      "alt": "Gloved hands use tweezers to place a small sample disk into a drawer of a radiation counting instrument.",
+      "caption": "At the same lab, a chemist loads sample disks into an instrument that counts the alpha radiation coming from the atoms.",
+      "credit": {
+       "text": "U.S. Air Force photo by Matthew S. Jurgens, 2022 (DVIDS 7569206).",
+       "sourceUrl": "https://www.dvidshub.net/image/7569206/aftac-mission-project",
+       "sourceLabel": "From DVIDS",
+       "licenseLabel": "public domain"
+      }
+     }
+    ]
    },
    {
     "type": "callout",
