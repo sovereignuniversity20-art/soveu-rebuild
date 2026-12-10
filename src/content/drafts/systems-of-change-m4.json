@@ -1,10 +1,10 @@
 {
- "_status": "DRAFT 2026-12-09, awaiting Hero approval.",
+ "_status": "LIVE 2026-12-09",
  "classSlug": "systems-of-change",
  "moduleOrder": 4,
  "title": "Speed, Power & Mystery",
  "whiteboard": null,
- "coverArt": null,
+ "coverArt": "/media/chemistry/m4/artemis-launch.webp",
  "body": {
   "blocks": [
    {
@@ -28,6 +28,21 @@
    {
     "type": "paragraph",
     "text": "People have been watching chemical change for thousands of years, from the workshops of **Ancient Kemet (modern-day Egypt)** to the laboratories of today.\n\nSome changes happen in an instant. Others take time. And some do not happen at all... until something shifts.\n\nLet's start by **observing**. Watch four short clips and sort each change by its speed."
+   },
+   {
+    "type": "image",
+    "src": "/media/chemistry/m4/artemis-launch.webp",
+    "alt": "NASA's orange and white Space Launch System rocket on the launch pad at night, its engines lighting up in a burst of fire and steam.",
+    "caption": "Liftoff of the Artemis I rocket, Kennedy Space Center, Florida, November 16, 2022.",
+    "narrow": true,
+    "width": 1000,
+    "height": 1127,
+    "credit": {
+     "text": "NASA/Joel Kowsky.",
+     "sourceUrl": "https://www.wikipedia.org/wiki/File:Artemis_I_Launch_(NHQ202211160016).jpg",
+     "sourceLabel": "From Wikimedia Commons",
+     "licenseLabel": "public domain"
+    }
    },
    {
     "type": "speedsort",
