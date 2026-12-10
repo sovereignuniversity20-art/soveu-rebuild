@@ -7,7 +7,7 @@ import { useReadingTheme } from '../../lib/readingTheme'
 import { CLASSROOM_MODULES } from '../../lib/classroomModules'
 import EmbeddedActivity from './EmbeddedActivity'
 import MarkFinished from './MarkFinished'
-import ModuleNav from './ModuleNav'
+import ModuleNav, { neighbors } from './ModuleNav'
 import ModuleReader from './ModuleReader'
 import ContentBlocks from './ContentBlocks'
 import Whiteboard from './Whiteboard'
@@ -111,7 +111,7 @@ export default function ModulePage() {
   const currentModule = modules?.find((m) => String(m.order_index) === String(orderIndex))
   const backLink = `/classroom/${slug}`
   const embed = currentModule?.content_type === 'custom' ? CLASSROOM_MODULES[currentModule.component_key] : null
-  const where = { classSlug: slug, moduleOrder: currentModule?.order_index ?? null }
+  const where = { classSlug: slug, moduleOrder: currentModule?.order_index ?? null, nextOrder: neighbors(modules, currentModule).next?.order_index ?? null }
   // Full screen applies to lesson (standard) modules; app modules have
   // their own enlarge button in EmbeddedActivity.
   const isFull = fullscreen && !embed && status === 'ok'

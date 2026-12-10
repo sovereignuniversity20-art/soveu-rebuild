@@ -27,6 +27,11 @@ import LightGrid from './chem/LightGrid'
 import MatterZoom from './chem/MatterZoom'
 import ThenNow from './chem/ThenNow'
 import SpeedSort from './chem/SpeedSort'
+import RateSimulator from './chem/RateSimulator'
+import LabelReaction from './chem/LabelReaction'
+import ChoicePoll from './chem/ChoicePoll'
+import FireThread from './chem/FireThread'
+import NextModule from './chem/NextModule'
 import SkinLab from './SkinLab'
 import MuscleLab from './MuscleLab'
 import MuscleTypes from './MuscleTypes'
@@ -769,6 +774,16 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <PeriodicTable key={key} block={block} Inline={Inline} />
           case 'buildatom':
             return <BuildAtom key={key} block={block} />
+          case 'ratesim':
+            return <RateSimulator key={key} block={block} Inline={Inline} where={where} />
+          case 'labelreaction':
+            return <LabelReaction key={key} block={block} Inline={Inline} />
+          case 'choicepoll':
+            return <ChoicePoll key={key} block={block} Inline={Inline} where={where} />
+          case 'firethread':
+            return <FireThread key={key} block={block} Inline={Inline} />
+          case 'nextmodule':
+            return <NextModule key={key} block={block} Inline={Inline} where={where} />
           case 'speedsort':
             return <SpeedSort key={key} block={block} Inline={Inline} where={where} />
           case 'alchemylab':

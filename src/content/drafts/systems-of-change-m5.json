@@ -1,0 +1,452 @@
+{
+ "_status": "DRAFT 2026-12-10, awaiting Hero approval.",
+ "classSlug": "systems-of-change",
+ "moduleOrder": 5,
+ "title": "Reaction Rate Simulator: Play the Chemistry System",
+ "whiteboard": null,
+ "coverArt": null,
+ "body": {
+  "blocks": [
+   {
+    "type": "meta",
+    "identity": "In this module you think like a **chemical engineer**: someone who designs the conditions that turn raw materials into useful products safely, quickly and without waste.",
+    "minutes": "About 50 minutes. Explorer adds 15 minutes.",
+    "realWorld": "If you could control how fast a reaction happens, which control would you reach for first?",
+    "softSkills": [
+     "Testing one change at a time",
+     "Making trade-offs",
+     "Explaining results"
+    ],
+    "career": "Chemical engineer"
+   },
+   {
+    "type": "phase",
+    "phase": "engage",
+    "title": "Welcome to the lab",
+    "minutes": "15 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "**Welcome to the Reaction Rate Simulator.**\n\nIn this experience, you will act like a scientist who controls how fast a chemical reaction happens. Remember, things such as rust forming, food cooking, or bubbles forming in a drink count as chemical reactions.\n\nYou will change the **temperature**, the **amount of materials**, the **size of pieces**, and **special helpers (catalysts)** to see how they affect the reaction.\n\nYour job is to test different setups and watch how the reaction changes. You can run the reaction many times to see what makes it faster or slower. Pay attention to which changes make the **biggest difference**.\n\nBy the end, you will understand how scientists control reactions to make useful products safely and efficiently."
+   },
+   {
+    "type": "heading",
+    "text": "What goes in, what comes out"
+   },
+   {
+    "type": "paragraph",
+    "text": "In every chemical reaction, something goes in and something comes out.\n\nThe materials you start with are called **reactants**. The new materials that form are called **products**.\n\n**Reactants → Reaction → Products**\n\nFor example: when iron reacts with oxygen, the reactants are **iron** and **oxygen**, and the product is **rust**."
+   },
+   {
+    "type": "labelreaction",
+    "title": "Label the reaction",
+    "hint": "Tap each substance, then choose Reactant or Product.",
+    "items": [
+     {
+      "id": "iron",
+      "name": "Iron",
+      "icon": "🔩",
+      "color": "#9aa3ab",
+      "answer": "reactant"
+     },
+     {
+      "id": "oxygen",
+      "name": "Oxygen",
+      "icon": "💨",
+      "color": "#7dd3fc",
+      "answer": "reactant"
+     },
+     {
+      "id": "rust",
+      "name": "Rust",
+      "icon": "🟫",
+      "color": "#b5651d",
+      "answer": "product"
+     }
+    ],
+    "labels": {
+     "reactant": "Reactant",
+     "product": "Product",
+     "arrow": "reaction",
+     "tryAgain": "Not quite. Does it go in, or come out?",
+     "done": "**Reactants go in. Products come out.**"
+    }
+   },
+   {
+    "type": "paragraph",
+    "text": "When you change temperature, amount, or catalysts, you are changing **how** reactants turn into products.\n\nThe reaction speed changes, but the reactants and products stay the same."
+   },
+   {
+    "type": "choicepoll",
+    "title": "Think about it",
+    "prompt": "Why is it important to know what the reactants and products are?",
+    "promptId": "chem-m5-reactants-why",
+    "options": [
+     "Safety",
+     "Quality",
+     "Cost",
+     "Understanding"
+    ],
+    "responses": {
+     "Safety": "Knowing the reactants tells you what could be dangerous before you start, and knowing the products tells you what you are making, like a gas that needs fresh air.",
+     "Quality": "If you know exactly what goes in, you can make the same good product every time.",
+     "Cost": "Reactants cost money. Knowing what goes in and what comes out helps you avoid waste.",
+     "Understanding": "Reactants and products tell the story of a reaction: what changed into what."
+    },
+    "after": "Every one of these answers is right. Scientists and engineers think about all four.",
+    "writePrompt": "Want to say more? (optional)",
+    "placeholder": "It matters because...",
+    "labels": {
+     "save": "Save to my Portfolio",
+     "saved": "Saved",
+     "error": "That could not be saved."
+    }
+   },
+   {
+    "type": "reflection",
+    "promptId": "chem-m5-prediction",
+    "prompt": "**Make a prediction.** Before you touch any controls: which one do you think will make the biggest difference to the speed of a reaction? Why?",
+    "placeholder": "I predict... because..."
+   },
+   {
+    "type": "phase",
+    "phase": "explore",
+    "title": "Play the system",
+    "minutes": "20 min"
+   },
+   {
+    "type": "ratesim",
+    "title": "Reaction Rate Simulator",
+    "promptId": "chem-m5-simulator",
+    "text": {
+     "introQuestion": "What if you could **control how fast** chemistry happens?",
+     "introGo": "Let's experiment.",
+     "controls": "You can change the system by adjusting these:",
+     "inProgress": "Reaction in progress…",
+     "finishedIn": "Your reaction finished in:",
+     "experimentTitle": "Experiment mode",
+     "experiment": "Run it again. Change **one variable at a time** to see exactly what each control does, or change several at once and compare. Settings you changed are marked in gold.",
+     "changing": "Changing conditions changes outcomes.",
+     "challenge": "Can you make the reaction finish in **under 10 seconds**?",
+     "rules": [
+      "You cannot max all controls. Every change costs points, and you have **10**.",
+      "You must choose wisely."
+     ],
+     "win": "You optimized the system!",
+     "lose": "Try adjusting your strategy.",
+     "winNote": "Chemical engineers do this every day: they find the setup that is fast enough, safe enough and affordable."
+    },
+    "controls": {
+     "temp": {
+      "label": "Temperature",
+      "about": "Heat makes particles move faster, so they bump into each other **more often** and **harder**. Raising the temperature usually speeds a reaction up, and cooling it slows it down. That is why food lasts longer in the fridge.",
+      "cost": "Challenge cost: 1 point for each step above 20°C. Heating takes energy."
+     },
+     "conc": {
+      "label": "Concentration",
+      "levels": [
+       "Very low",
+       "Low",
+       "Medium",
+       "High",
+       "Very high"
+      ],
+      "about": "Concentration is how many reactant particles are packed into the same space. **More particles means more collisions**, so the reaction can go faster, like a crowded hallway where people bump into each other more.",
+      "cost": "Challenge cost: 1 point for each step up. More material costs more."
+     },
+     "surface": {
+      "label": "Surface area",
+      "off": "One chunk",
+      "on": "Powder",
+      "about": "Only the particles on the **outside** of a solid can be reached. Grinding a chunk into powder opens up much more surface, so many more particles can collide at once. A sugar cube dissolves slower than loose sugar for the same reason.",
+      "cost": "Challenge cost: 2 points for powder. Grinding takes work."
+     },
+     "catalyst": {
+      "label": "Catalyst",
+      "about": "A catalyst is a **special helper** that gives particles an easier way to react, so more collisions count. It speeds the reaction up **without being used up**, and it can be used again and again. Enzymes in your body are catalysts.",
+      "cost": "Challenge cost: 3 points. Catalysts can be expensive."
+     }
+    },
+    "labels": {
+     "enter": "Enter the Lab",
+     "run": "Run the Reaction",
+     "runLog": "Run",
+     "seeResults": "See the Results",
+     "tryAgain": "Try Again",
+     "challengeMode": "Challenge Mode",
+     "runChallenge": "Run Challenge",
+     "reflect": "Reflect",
+     "backToLab": "Back to the lab",
+     "complete": "Reaction complete",
+     "meter": "Reaction progress",
+     "countdown": "Time left:",
+     "pastTarget": "Past 10 seconds",
+     "finalTime": "Final Time:",
+     "budget": "Energy and materials budget",
+     "of": "of",
+     "points": "points",
+     "overBudget": "Over budget. Turn something down before you run.",
+     "on": "On",
+     "off": "Off",
+     "legendA": "Reactant A",
+     "legendB": "Reactant B (the solid)",
+     "legendP": "Product",
+     "legendC": "Catalyst",
+     "manyChanged": "You changed more than one thing, so it is hard to tell which change made the difference. Try changing just one.",
+     "oneFaster": "You changed only the {name}. The reaction ran {x} times faster.",
+     "oneSlower": "You changed only the {name}. The reaction ran {x} times slower.",
+     "unlock": "Run at least two experiments to unlock Challenge Mode.",
+     "challengeRun": "Challenge run",
+     "bestChallenge": "Best challenge time",
+     "save": "Save my runs to my Portfolio",
+     "saved": "Saved",
+     "error": "That could not be saved."
+    }
+   },
+   {
+    "type": "choicepoll",
+    "title": "Reflect",
+    "prompt": "What actually made the biggest difference?",
+    "promptId": "chem-m5-biggest-difference",
+    "options": [
+     "Temperature",
+     "Concentration",
+     "Surface Area",
+     "Catalyst"
+    ],
+    "responses": {
+     "Temperature": "In this simulator, going from 20°C to 100°C makes the reaction 4 times faster. Many real reactions are even more sensitive to heat.",
+     "Concentration": "In this simulator, the highest concentration runs 3 times faster than the lowest. More particles, more collisions.",
+     "Surface Area": "In this simulator, powder runs 3 times faster than one chunk, and you needed it to win the challenge.",
+     "Catalyst": "In this simulator, the catalyst makes the reaction 4 times faster all by itself, and you could not win the challenge without it."
+    },
+    "after": "Look back at your experiment log. Did your results match your prediction?",
+    "writePrompt": "Explain your thinking (optional)",
+    "placeholder": "The biggest difference was... I know because...",
+    "labels": {
+     "save": "Save to my Portfolio",
+     "saved": "Saved",
+     "error": "That could not be saved."
+    }
+   },
+   {
+    "type": "phase",
+    "phase": "explain",
+    "title": "Why each control works",
+    "minutes": "10 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "In Module 4 you learned that a reaction only happens when particles **collide with enough energy**. Every control in the lab changes those collisions:\n\n**Temperature** makes particles faster, so they collide more often and harder.\n**Concentration** packs in more particles, so collisions happen more often.\n**Surface area** exposes more particles, so more of them can collide.\n**A catalyst** makes it easier for a collision to count.\n\nWhen you changed **one thing at a time**, you ran a **fair test**: you could tell exactly which change caused the difference. Scientists call each thing you can change a **variable**."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "The big idea",
+    "text": "Reaction speed depends on how often particles collide and how many of those collisions succeed. Control the collisions, and you control the reaction."
+   },
+   {
+    "type": "vocab",
+    "terms": [
+     {
+      "term": "Reactant",
+      "meaning": "A material you start with in a chemical reaction."
+     },
+     {
+      "term": "Product",
+      "meaning": "A new material that forms in a chemical reaction."
+     },
+     {
+      "term": "Reaction rate",
+      "meaning": "How fast reactants turn into products."
+     },
+     {
+      "term": "Temperature",
+      "meaning": "How hot or cold something is. Higher temperature means faster-moving particles."
+     },
+     {
+      "term": "Concentration",
+      "meaning": "How many particles of a substance are in a given space."
+     },
+     {
+      "term": "Surface area",
+      "meaning": "How much of a solid is exposed on the outside."
+     },
+     {
+      "term": "Catalyst",
+      "meaning": "A substance that speeds up a reaction without being used up."
+     },
+     {
+      "term": "Variable",
+      "meaning": "Something in an experiment that you can change."
+     },
+     {
+      "term": "Fair test",
+      "meaning": "An experiment where you change only one variable at a time."
+     }
+    ]
+   },
+   {
+    "type": "callout",
+    "variant": "deeper",
+    "layer": "explorer",
+    "title": "Go deeper: the simulator is a model",
+    "text": "The numbers in this simulator are **teaching values**, not measurements from a real lab. In real reactions, the effect of each control depends on the chemicals involved. For many reactions, a rise of about 10°C roughly doubles the rate, so heat can matter even more than it does here. Every model leaves things out. A good scientist always asks: what does this model get right, and what does it simplify?"
+   },
+   {
+    "type": "phase",
+    "phase": "express",
+    "title": "Science in the past",
+    "minutes": "5 min"
+   },
+   {
+    "type": "firethread",
+    "title": "The Kemistry thread",
+    "left": "Ancient furnace",
+    "right": "Modern lab flame",
+    "text": "Ancient chemists in **Kemet** used heat, materials, and tools to control reactions in medicine, preservation, and building.\n\nYou have already seen it: furnace heat turned sand, copper and natron into Egyptian blue (Module 1), and natron dried bodies to slow decay (Module 4).\n\n**Science has always been experimental.**"
+   },
+   {
+    "type": "reflection",
+    "promptId": "chem-m5-express",
+    "prompt": "**Design challenge.** Pick something you want to happen faster or slower in real life: bread rising, ice melting in a cooler, a bike chain rusting. Which control from the lab would you change, and how?",
+    "placeholder": "I want... to go faster/slower. I would change... by..."
+   },
+   {
+    "type": "phase",
+    "phase": "empower",
+    "title": "Controlling reactions for the world",
+    "minutes": "5 min"
+   },
+   {
+    "type": "paragraph",
+    "text": "Controlling reaction speed keeps people safe and makes things possible. Factories use catalysts to make fertilizer and medicines. Cars use catalytic converters to clean their exhaust. Food companies use cold to slow spoiling. Every one of these depends on the controls you just tested."
+   },
+   {
+    "type": "career",
+    "role": "Chemical engineer",
+    "text": "A **chemical engineer** designs the equipment and conditions that turn raw materials into useful products, safely and at a large scale. **Norbert Rillieux** (1806 to 1894), a Louisiana Creole man of color born free in New Orleans, is widely considered one of the earliest chemical engineers. He studied and taught engineering in Paris. In his time, sugar was made by ladling boiling cane juice from one open kettle to the next, a dangerous job that enslaved people were forced to do. Rillieux's **multiple effect evaporator** boiled the juice inside sealed pans at low pressure, so it boiled at a lower temperature and reused its own heat. It was safer, cheaper and made better sugar. He received patents for it in 1843 and 1846, and his idea is still used today. Most chemical engineers start with a college degree in chemical engineering."
+   },
+   {
+    "type": "callout",
+    "variant": "deeper",
+    "layer": "explorer",
+    "title": "Go deeper: a complicated legacy",
+    "text": "Rillieux's machines were installed on Louisiana sugar plantations, including Judah Benjamin's Bellechasse Plantation, where enslaved people did the work. His invention made the work safer, and it also made plantation sugar more valuable. Inventions never exist apart from the society that uses them. What questions would you ask about who benefits from a new technology?"
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Sankofa: look back to go forward",
+    "text": "**Sankofa** means going back to get what you need to move forward. Later in life, Rillieux became deeply interested in **Egyptology and hieroglyphics**, the study of Ancient Kemet. One of the earliest chemical engineers looked back to the same ancient experimenters who started this course."
+   },
+   {
+    "type": "reflection",
+    "promptId": "chem-m5-sankofa",
+    "prompt": "Rillieux used science to make dangerous work safer. What is one job or task in your community that science could make safer?",
+    "placeholder": "One task that could be safer is..."
+   },
+   {
+    "type": "phase",
+    "phase": "check",
+    "title": "Check your thinking"
+   },
+   {
+    "type": "quiz",
+    "title": "Quick check",
+    "promptId": "chem-m5-quick-check",
+    "questions": [
+     {
+      "q": "In iron + oxygen → rust, which one is the product?",
+      "options": [
+       "Iron",
+       "Oxygen",
+       "Rust",
+       "All three"
+      ],
+      "answer": 2,
+      "explain": "Rust is the new material that forms. Iron and oxygen are the reactants."
+     },
+     {
+      "q": "Why does raising the temperature usually speed up a reaction?",
+      "options": [
+       "It adds more particles",
+       "Particles move faster and collide more often and harder",
+       "It makes the particles bigger",
+       "It turns the products back into reactants"
+      ],
+      "answer": 1,
+      "explain": "Faster particles collide more often, and more of their collisions have enough energy to react."
+     },
+     {
+      "q": "Why does a powder react faster than one chunk?",
+      "options": [
+       "Powder is hotter",
+       "Powder has more surface, so more particles can collide",
+       "Powder is a catalyst",
+       "Powder has fewer particles"
+      ],
+      "answer": 1,
+      "explain": "Grinding exposes more particles on the surface where collisions can happen."
+     },
+     {
+      "q": "What does a catalyst do?",
+      "options": [
+       "Gets used up in the reaction",
+       "Speeds up the reaction without being used up",
+       "Always makes a reaction slower",
+       "Changes the products"
+      ],
+      "answer": 1,
+      "explain": "A catalyst helps collisions count and comes out unchanged."
+     },
+     {
+      "q": "Why change only one variable at a time?",
+      "options": [
+       "It is faster",
+       "So you know which change caused the difference",
+       "Because the rules say so",
+       "It makes the reaction safer"
+      ],
+      "answer": 1,
+      "explain": "A fair test lets you tell exactly what caused the result."
+     }
+    ]
+   },
+   {
+    "type": "reflection",
+    "promptId": "chem-m5-exit",
+    "prompt": "**Exit ticket.** Describe your best challenge setup. Which control mattered most, and how do you know?",
+    "placeholder": "My best setup was... The control that mattered most was... I know because..."
+   },
+   {
+    "type": "callout",
+    "variant": "remember",
+    "title": "Remember this",
+    "text": "Temperature, concentration, surface area and catalysts all change how often particles collide and how many collisions succeed. Change one variable at a time to find out what really matters."
+   },
+   {
+    "type": "sources",
+    "items": [
+     {
+      "label": "American Chemical Society, Norbert Rillieux and the Multiple Effect Evaporator (National Historic Chemical Landmark)",
+      "url": "https://www.acs.org/education/whatischemistry/landmarks/norbertrillieux.html"
+     },
+     {
+      "label": "The Historic New Orleans Collection, Norbert Rillieux",
+      "url": "https://www.hnoc.org/node/1972"
+     },
+     {
+      "label": "Britannica Kids, Norbert Rillieux",
+      "url": "https://kids.britannica.com/students/article/Norbert-Rillieux/334622"
+     }
+    ]
+   },
+   {
+    "type": "nextmodule",
+    "text": "Now that you've explored how reactions change, let's give the science its proper names.",
+    "button": "Next Module"
+   }
+  ]
+ }
+}
