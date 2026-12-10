@@ -41,7 +41,7 @@ import CampusSky from './campus/CampusSky'
  * Hero's original spec still applies to Library and Bookstore. Arcade
  * went live 2026-11-29 (build order step 8) -- see ArcadePage.jsx.
  */
-const TILES = [
+export const TILES = [
   {
     key: 'classroom',
     label: 'Classrooms',

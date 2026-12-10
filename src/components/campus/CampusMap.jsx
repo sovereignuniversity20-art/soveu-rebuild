@@ -42,13 +42,7 @@ const TREES = [
   { kind: 'acacia', x: 21.9, y: 21.7, s: 0.75 },
   { kind: 'acacia', x: 10.6, y: 4.0, s: 0.8 },
 ]
-const LAMPS = [
-  ...circle(12, 12, 3.75, 0, 8).map(([x, y]) => [x, y]),
-  [10.6, 9.4],
-  [16.2, 10.6],
-  [10.2, 15.2],
-  [15.2, 19.1],
-]
+const LAMPS = [...circle(12, 12, 3.75, 0, 8).map(([x, y]) => [x, y]), [10.6, 9.4], [16.2, 10.6], [10.2, 15.2], [15.2, 19.1]]
 const SCHOLARS = [
   [11.1, 9.2, '#8c5a3c'],
   [15.4, 10.9, '#4b5670'],
@@ -84,10 +78,7 @@ function Orbit({ half }) {
   const rx = 640
   const ry = 160
   // Back half (upper arc) is drawn behind the campus, the front half over it.
-  const d =
-    half === 'back'
-      ? `M${cx - rx},${cy} A${rx},${ry} 0 0 1 ${cx + rx},${cy}`
-      : `M${cx + rx},${cy} A${rx},${ry} 0 0 1 ${cx - rx},${cy}`
+  const d = half === 'back' ? `M${cx - rx},${cy} A${rx},${ry} 0 0 1 ${cx + rx},${cy}` : `M${cx + rx},${cy} A${rx},${ry} 0 0 1 ${cx - rx},${cy}`
   return (
     <g transform={`rotate(-7 ${cx} ${cy})`}>
       <path d={d} fill="none" stroke={PAL.gold} strokeOpacity={half === 'back' ? 0.28 : 0.45} strokeWidth="1.2" />
@@ -116,9 +107,27 @@ function Grounds() {
         <polygon key={`${x}${y}`} points={pts(circle(x, y, 2.3, 0, 24))} fill="#232a1d" opacity="0.95" filter="url(#grain)" />
       ))}
       {/* a teaching garden: soil and crop rows */}
-      <polygon points={pts([[20.2, 11], [22.7, 11], [22.7, 14.6], [20.2, 14.6]])} fill="#2e2116" filter="url(#grain)" />
+      <polygon
+        points={pts([
+          [20.2, 11],
+          [22.7, 11],
+          [22.7, 14.6],
+          [20.2, 14.6],
+        ])}
+        fill="#2e2116"
+        filter="url(#grain)"
+      />
       {[11.4, 12.0, 12.6, 13.2, 13.8, 14.3].map((y) => (
-        <polyline key={y} points={pts([[20.45, y], [22.45, y]])} stroke="#4a6230" strokeWidth="3" strokeLinecap="round" />
+        <polyline
+          key={y}
+          points={pts([
+            [20.45, y],
+            [22.45, y],
+          ])}
+          stroke="#4a6230"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
       ))}
       {/* ring walk and paths */}
       <ellipse cx={cx} cy={cy} rx={ringRx} ry={ringRy} fill="none" stroke="#5a4f40" strokeWidth="14" />
@@ -142,9 +151,24 @@ function Grounds() {
 /** Soft shadows cast by the moon (upper left) onto the ground. */
 function Shadows() {
   const foot = [
-    [[3.1, 5.4], [8.7, 5.4], [8.7, 8.8], [3.1, 8.8]],
-    [[15.0, 4.2], [21.0, 4.2], [21.0, 9.7], [15.0, 9.7]],
-    [[2.0, 15.2], [8.8, 15.2], [8.8, 21.6], [2.0, 21.6]],
+    [
+      [3.1, 5.4],
+      [8.7, 5.4],
+      [8.7, 8.8],
+      [3.1, 8.8],
+    ],
+    [
+      [15.0, 4.2],
+      [21.0, 4.2],
+      [21.0, 9.7],
+      [15.0, 9.7],
+    ],
+    [
+      [2.0, 15.2],
+      [8.8, 15.2],
+      [8.8, 21.6],
+      [2.0, 21.6],
+    ],
   ]
   const shift = ([x, y]) => [x + 1.1, y + 0.35]
   return (
@@ -166,12 +190,10 @@ function Shadows() {
 
 function useVideoProps() {
   const reduced = usePrefersReducedMotion()
-  return reduced
-    ? { preload: 'metadata', muted: true, playsInline: true }
-    : { autoPlay: true, loop: true, muted: true, playsInline: true, preload: 'metadata' }
+  return reduced ? { preload: 'metadata', muted: true, playsInline: true } : { autoPlay: true, loop: true, muted: true, playsInline: true, preload: 'metadata' }
 }
 
-export default function CampusMap({ tiles }) {
+export default function CampusMap({ tiles, bare = false }) {
   const navigate = useNavigate()
   const { fadeThrough } = useBlackFade()
   // Entering a building eases to black first (2026-12-05).
@@ -258,9 +280,7 @@ export default function CampusMap({ tiles }) {
                   // Coming-soon buildings are dimmed with a filter, not
                   // transparency, so the paths underneath never show through.
                   style={{
-                    filter: [open ? '' : 'saturate(0.6) brightness(0.78)', hot === item.key ? 'drop-shadow(0 0 10px rgba(201,162,75,0.75))' : '']
-                      .filter(Boolean)
-                      .join(' ') || undefined,
+                    filter: [open ? '' : 'saturate(0.6) brightness(0.78)', hot === item.key ? 'drop-shadow(0 0 10px rgba(201,162,75,0.75))' : ''].filter(Boolean).join(' ') || undefined,
                   }}
                 >
                   <Draw lit={open} />
@@ -298,14 +318,11 @@ export default function CampusMap({ tiles }) {
               </span>
               <span className="flex flex-col items-start leading-none">
                 <span className="font-impact text-[10px] uppercase tracking-wide text-[var(--color-paper)] sm:text-sm md:text-lg">{tile.label}</span>
-                {tile.comingSoon && (
-                  <span className="mt-1 hidden text-[9px] uppercase tracking-[0.2em] text-[var(--color-gold)]/80 md:block">Coming soon</span>
-                )}
+                {tile.comingSoon && <span className="mt-1 hidden text-[9px] uppercase tracking-[0.2em] text-[var(--color-gold)]/80 md:block">Coming soon</span>}
               </span>
             </>
           )
-          const box =
-            `absolute flex -translate-x-1/2 ${b.below ? '' : '-translate-y-full'} items-center gap-2 whitespace-nowrap rounded-full border bg-[var(--color-onyx)]/80 px-2 py-1 backdrop-blur-sm md:gap-3 md:py-1.5 md:pl-1.5 md:pr-4`
+          const box = `absolute flex -translate-x-1/2 ${b.below ? '' : '-translate-y-full'} items-center gap-2 whitespace-nowrap rounded-full border bg-[var(--color-onyx)]/80 px-2 py-1 backdrop-blur-sm md:gap-3 md:py-1.5 md:pl-1.5 md:pr-4`
           const tone = hot === key ? 'border-[var(--color-gold)]' : 'border-[var(--color-gold)]/35'
           return tile.comingSoon || !tile.to ? (
             <div key={key} className={`${box} ${tone} opacity-80`} style={pos} onMouseEnter={() => setHot(key)} onMouseLeave={() => setHot(null)}>
@@ -332,58 +349,75 @@ export default function CampusMap({ tiles }) {
       </div>
 
       {/* The destinations as a list: the keyboard and screen-reader route on
-          every screen, and the easy tap targets on phones. */}
-      <ul className="mx-auto mt-8 grid max-w-3xl gap-3 sm:grid-cols-2">
-        {tiles.map((tile) => {
-          const row = (
-            <>
-              <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-[var(--color-gold)]/40">
-                <video src={tile.video} {...videoProps} tabIndex={-1} aria-hidden="true" className="h-full w-full object-cover" />
-              </span>
-              <span>
-                <span className="block font-impact text-lg uppercase tracking-wide text-[var(--color-paper)]">{tile.label}</span>
-                <span className="block text-sm text-[var(--color-titanium)]">{tile.description}</span>
-              </span>
-            </>
-          )
-          const base = 'flex items-center gap-4 rounded-sm border bg-[var(--color-onyx)]/90 p-3'
-          return (
-            <li key={tile.key} onMouseEnter={() => setHot(tile.key)} onMouseLeave={() => setHot(null)}>
-              {tile.comingSoon || !tile.to ? (
-                <div className={`${base} border-[var(--color-titanium)]/15 opacity-70`}>{row}</div>
-              ) : (
-                <Link to={tile.to} className={`${base} border-[var(--color-gold)]/35 hover:border-[var(--color-gold)]/80`} onFocus={() => setHot(tile.key)} onBlur={() => setHot(null)} onClick={enterLink(tile.to)}>
-                  {row}
-                </Link>
-              )}
-            </li>
-          )
-        })}
-      </ul>
+          every screen, and the easy tap targets on phones. Left out when the
+          map is only scenery (bare), as in the Arrival scene. */}
+      {!bare && (
+        <ul className="mx-auto mt-8 grid max-w-3xl gap-3 sm:grid-cols-2">
+          {tiles.map((tile) => {
+            const row = (
+              <>
+                <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-[var(--color-gold)]/40">
+                  <video src={tile.video} {...videoProps} tabIndex={-1} aria-hidden="true" className="h-full w-full object-cover" />
+                </span>
+                <span>
+                  <span className="block font-impact text-lg uppercase tracking-wide text-[var(--color-paper)]">{tile.label}</span>
+                  <span className="block text-sm text-[var(--color-titanium)]">{tile.description}</span>
+                </span>
+              </>
+            )
+            const base = 'flex items-center gap-4 rounded-sm border bg-[var(--color-onyx)]/90 p-3'
+            return (
+              <li key={tile.key} onMouseEnter={() => setHot(tile.key)} onMouseLeave={() => setHot(null)}>
+                {tile.comingSoon || !tile.to ? (
+                  <div className={`${base} border-[var(--color-titanium)]/15 opacity-70`}>{row}</div>
+                ) : (
+                  <Link
+                    to={tile.to}
+                    className={`${base} border-[var(--color-gold)]/35 hover:border-[var(--color-gold)]/80`}
+                    onFocus={() => setHot(tile.key)}
+                    onBlur={() => setHot(null)}
+                    onClick={enterLink(tile.to)}
+                  >
+                    {row}
+                  </Link>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+      )}
 
       {/* Credits for the photos the buildings are made from (required by
           their Creative Commons licenses). See docs/campus-photo-credits.md. */}
-      <p className="mx-auto mt-8 max-w-3xl text-xs leading-relaxed text-[var(--color-titanium)]/80">
-        Building photos, cut out, retouched and recolored by SoveU:{' '}
-        {PHOTO_CREDITS.map((c, i) => (
-          <span key={c.href}>
-            {c.what} by{' '}
-            <a href={c.href} target="_blank" rel="noreferrer" className="underline decoration-[var(--color-gold)]/40 underline-offset-2 hover:text-[var(--color-paper)]">
-              {c.who}
-            </a>{' '}
-            ({c.licenseHref ? (
-              <a href={c.licenseHref} target="_blank" rel="noreferrer" className="underline decoration-[var(--color-gold)]/40 underline-offset-2 hover:text-[var(--color-paper)]">
-                {c.license}
-              </a>
-            ) : (
-              c.license
-            )})
-            {i < PHOTO_CREDITS.length - 1 ? '; ' : '.'}
-          </span>
-        ))}{' '}
-        Our versions are shared under the same licenses.
-      </p>
+      {!bare && <CampusCredits />}
     </div>
+  )
+}
+
+/** Credits for the building photos, also shown under the Arrival scene. */
+export function CampusCredits() {
+  return (
+    <p className="mx-auto mt-8 max-w-3xl text-xs leading-relaxed text-[var(--color-titanium)]/80">
+      Building photos, cut out, retouched and recolored by SoveU:{' '}
+      {PHOTO_CREDITS.map((c, i) => (
+        <span key={c.href}>
+          {c.what} by{' '}
+          <a href={c.href} target="_blank" rel="noreferrer" className="underline decoration-[var(--color-gold)]/40 underline-offset-2 hover:text-[var(--color-paper)]">
+            {c.who}
+          </a>{' '}
+          (
+          {c.licenseHref ? (
+            <a href={c.licenseHref} target="_blank" rel="noreferrer" className="underline decoration-[var(--color-gold)]/40 underline-offset-2 hover:text-[var(--color-paper)]">
+              {c.license}
+            </a>
+          ) : (
+            c.license
+          )}
+          ){i < PHOTO_CREDITS.length - 1 ? '; ' : '.'}
+        </span>
+      ))}{' '}
+      Our versions are shared under the same licenses.
+    </p>
   )
 }
 

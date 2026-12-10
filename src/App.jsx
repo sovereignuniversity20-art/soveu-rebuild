@@ -21,6 +21,8 @@ import ClassDetail from './components/classroom/ClassDetail'
 import ModulePage from './components/classroom/ModulePage'
 import ArcadePage from './components/arcade/ArcadePage'
 import MyVaultPage from './components/vault/MyVaultPage'
+// Arrival (2026-12-10): parallax proof of the walk-in front page, unlisted.
+const ArrivalScene = lazy(() => import('./components/arrival/ArrivalScene'))
 
 // Dev-only draft previews (2026-11-30): Vite replaces import.meta.env.DEV
 // with `false` in production builds, so this lazy import and the drafts it
@@ -84,7 +86,7 @@ function App() {
            * covers Philosophy (Hero's explicit second ask) and everywhere
            * else without a separate import on each page. */}
           <BackToTop />
-          <div className="relative min-h-screen overflow-x-hidden">
+          <div className="relative min-h-screen overflow-x-clip">
             <StarField />
             <Grain />
             <div className="relative">
@@ -118,6 +120,14 @@ function App() {
                  * no tier gate, per Hero's call during planning. */}
                 <Route path="/arcade" element={<ArcadePage />} />
                 <Route path="/vault" element={<MyVaultPage />} />
+                <Route
+                  path="/arrival"
+                  element={
+                    <Suspense fallback={null}>
+                      <ArrivalScene />
+                    </Suspense>
+                  }
+                />
                 {ConsentPrototype && (
                   <Route
                     path="/preview-consent"
