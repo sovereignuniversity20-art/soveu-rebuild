@@ -114,5 +114,9 @@ export const BOOK_SUMMARIES = {
       identity: 'In this module you think like a **food chemist**: someone who studies how food changes, and finds safe ways to slow spoiling down or speed cooking up.',
       question: 'Why do some changes happen in a flash, some take years, and some never start at all?',
     },
+    5: {
+      identity: 'In this module you think like a **chemical engineer**: someone who designs the conditions that turn raw materials into useful products safely, quickly and without waste.',
+      question: 'If you could control how fast a reaction happens, which control would you reach for first?',
+    },
   },
 }

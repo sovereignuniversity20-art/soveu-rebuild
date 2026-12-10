@@ -32,6 +32,7 @@ import LabelReaction from './chem/LabelReaction'
 import ChoicePoll from './chem/ChoicePoll'
 import FireThread from './chem/FireThread'
 import NextModule from './chem/NextModule'
+import SourceDoc from './SourceDoc'
 import SkinLab from './SkinLab'
 import MuscleLab from './MuscleLab'
 import MuscleTypes from './MuscleTypes'
@@ -774,6 +775,8 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <PeriodicTable key={key} block={block} Inline={Inline} />
           case 'buildatom':
             return <BuildAtom key={key} block={block} />
+          case 'sourcedoc':
+            return <SourceDoc key={key} block={block} Inline={Inline} Credit={Credit} />
           case 'ratesim':
             return <RateSimulator key={key} block={block} Inline={Inline} where={where} />
           case 'labelreaction':

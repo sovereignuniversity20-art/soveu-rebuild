@@ -1,10 +1,10 @@
 {
- "_status": "DRAFT 2026-12-10, awaiting Hero approval.",
+ "_status": "LIVE 2026-12-10",
  "classSlug": "systems-of-change",
  "moduleOrder": 5,
  "title": "Reaction Rate Simulator: Play the Chemistry System",
  "whiteboard": null,
- "coverArt": null,
+ "coverArt": "/media/chemistry/m5/rillieux-patent-model.webp",
  "body": {
   "blocks": [
    {
@@ -28,6 +28,21 @@
    {
     "type": "paragraph",
     "text": "**Welcome to the Reaction Rate Simulator.**\n\nIn this experience, you will act like a scientist who controls how fast a chemical reaction happens. Remember, things such as rust forming, food cooking, or bubbles forming in a drink count as chemical reactions.\n\nYou will change the **temperature**, the **amount of materials**, the **size of pieces**, and **special helpers (catalysts)** to see how they affect the reaction.\n\nYour job is to test different setups and watch how the reaction changes. You can run the reaction many times to see what makes it faster or slower. Pay attention to which changes make the **biggest difference**.\n\nBy the end, you will understand how scientists control reactions to make useful products safely and efficiently."
+   },
+   {
+    "type": "image",
+    "src": "/media/chemistry/m5/rillieux-patent-1843-drawing.webp",
+    "alt": "A page of 1843 patent drawings titled N. Rillieux, Vacuum Pan, showing coiled tubes, a toothed wheel, valves and cut-away views of metal chambers.",
+    "caption": "A page from Norbert Rillieux's 1843 patent for controlling how sugar juice boils. These drawings show the thermometer, valves and feeder he designed to keep the temperature just right.",
+    "narrow": true,
+    "width": 1200,
+    "height": 1763,
+    "credit": {
+     "text": "U.S. Patent No. 3,237, N. Rillieux, “Improvement in Sugar-Works,” August 26, 1843, sheet 6.",
+     "sourceUrl": "https://patents.google.com/patent/US3237A/en",
+     "sourceLabel": "From Google Patents",
+     "licenseLabel": "public domain"
+    }
    },
    {
     "type": "heading",
@@ -328,6 +343,71 @@
     "text": "A **chemical engineer** designs the equipment and conditions that turn raw materials into useful products, safely and at a large scale. **Norbert Rillieux** (1806 to 1894), a Louisiana Creole man of color born free in New Orleans, is widely considered one of the earliest chemical engineers. He studied and taught engineering in Paris. In his time, sugar was made by ladling boiling cane juice from one open kettle to the next, a dangerous job that enslaved people were forced to do. Rillieux's **multiple effect evaporator** boiled the juice inside sealed pans at low pressure, so it boiled at a lower temperature and reused its own heat. It was safer, cheaper and made better sugar. He received patents for it in 1843 and 1846, and his idea is still used today. Most chemical engineers start with a college degree in chemical engineering."
    },
    {
+    "type": "image",
+    "src": "/media/chemistry/m5/rillieux-patent-model.webp",
+    "alt": "Two tall, worn black metal cylinders joined by pipes, with a handwritten paper tag reading N. Rillieux, Sugar Works, Patented Aug. 25th 1843.",
+    "caption": "The scale model Rillieux sent to the U.S. Patent Office in 1843. The two cylinders stand for the sealed pans where the cane juice boiled.",
+    "narrow": true,
+    "width": 1000,
+    "height": 1689,
+    "credit": {
+     "text": "Patent model, Multiple Effect Vacuum Evaporator, 1843 (1994.0001.0001). Anacostia Community Museum, Smithsonian Institution.",
+     "sourceUrl": "https://www.si.edu/object/patent-model-multiple-effect-vacuum-evaporator%3Aacm_1994.0001.0001",
+     "sourceLabel": "From the Smithsonian",
+     "licenseLabel": "CC0, public domain"
+    }
+   },
+   {
+    "type": "sourcedoc",
+    "title": "Read the original patent",
+    "about": "A **patent** is a public record of an invention. Here is Rillieux's own description from 1843, page by page. Tap a page to open it full size and zoom in. Notice how often he writes about **temperature** and **pressure**: the same controls you just tested.",
+    "pages": [
+     {
+      "src": "/media/chemistry/m5/rillieux-patent-1843-p1.webp",
+      "alt": "Page 1 of the patent, printed text headed United States Patent Office, Norbert Rillieux, of New Orleans, Louisiana, Improvement in Sugar-Works.",
+      "label": "Page 1 of 5",
+      "note": "Rillieux introduces himself as an inventor from New Orleans and lists **four improvements** for boiling down sugar juice: using steam at just the right temperature, joining an open pan to a **vacuum pan**, improving a type of evaporating column, and a special thermometer that tells how thick the syrup is."
+     },
+     {
+      "src": "/media/chemistry/m5/rillieux-patent-1843-p2.webp",
+      "alt": "Page 2 of the patent, two columns of printed text.",
+      "label": "Page 2 of 5",
+      "note": "The big idea: the steam rising from the juice boiling in the **first pan** is used to boil the syrup in the **second pan**, which sits under a vacuum. The same heat gets used twice, which saves fuel."
+     },
+     {
+      "src": "/media/chemistry/m5/rillieux-patent-1843-p3.webp",
+      "alt": "Page 3 of the patent, two columns of printed text.",
+      "label": "Page 3 of 5",
+      "note": "He explains how a weighted lever and valve keep the syrup at the right thickness automatically, and how wrapping an evaporating column in an outer casing lets it work under a vacuum."
+     },
+     {
+      "src": "/media/chemistry/m5/rillieux-patent-1843-p4.webp",
+      "alt": "Page 4 of the patent, two columns of printed text.",
+      "label": "Page 4 of 5",
+      "note": "His **differential thermometer** compares the temperature of the syrup with the temperature of its vapor. The difference tells how concentrated the syrup is, even when the pressure changes. He measured to control the process."
+     },
+     {
+      "src": "/media/chemistry/m5/rillieux-patent-1843-drawing.webp",
+      "alt": "The drawing sheet titled N. Rillieux, Vacuum Pan, Patented Aug. 26, 1843.",
+      "label": "Drawings, sheet 6 of 6",
+      "note": "The drawings that go with page 4: the coiled metal thermometer, the toothed index plate that sets the temperature range, and the rotating feeder that measures out the syrup."
+     }
+    ],
+    "credit": {
+     "text": "U.S. Patent No. 3,237, N. Rillieux, “Improvement in Sugar-Works,” August 26, 1843. Text pages and drawing sheet 6.",
+     "sourceUrl": "https://patents.google.com/patent/US3237A/en",
+     "sourceLabel": "From Google Patents",
+     "licenseLabel": "public domain"
+    },
+    "labels": {
+     "page": "Page",
+     "of": "of",
+     "prev": "Previous",
+     "next": "Next",
+     "full": "Tap the page to open it full size."
+    }
+   },
+   {
     "type": "callout",
     "variant": "deeper",
     "layer": "explorer",
@@ -429,6 +509,10 @@
     "type": "sources",
     "items": [
      {
+      "label": "U.S. Patent No. 3,237, N. Rillieux, Improvement in Sugar-Works (1843)",
+      "url": "https://patents.google.com/patent/US3237A/en"
+     },
+     {
       "label": "American Chemical Society, Norbert Rillieux and the Multiple Effect Evaporator (National Historic Chemical Landmark)",
       "url": "https://www.acs.org/education/whatischemistry/landmarks/norbertrillieux.html"
      },
@@ -439,6 +523,10 @@
      {
       "label": "Britannica Kids, Norbert Rillieux",
       "url": "https://kids.britannica.com/students/article/Norbert-Rillieux/334622"
+     },
+     {
+      "label": "Smithsonian, Anacostia Community Museum, Patent Model, Multiple Effect Vacuum Evaporator",
+      "url": "https://www.si.edu/object/patent-model-multiple-effect-vacuum-evaporator%3Aacm_1994.0001.0001"
      }
     ]
    },
