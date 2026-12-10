@@ -4,6 +4,11 @@ import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../../lib/AuthContext'
 import CampusMap from '../campus/CampusMap'
 import { TILES } from '../Hub'
+import Gate from './Gate'
+import Narrative from '../Narrative'
+import ApproachesToLearning from '../ApproachesToLearning'
+import TierPreview from '../TierPreview'
+import CTABanner from '../CTABanner'
 
 import { usePrefersReducedMotion } from '../classroom/MediaBlocks'
 
@@ -12,7 +17,7 @@ import { usePrefersReducedMotion } from '../classroom/MediaBlocks'
  * structure soveu as a parallax site"). One continuous camera move instead
  * of pages: you fall from deep space past the Moon and Mars, Saturn sweeps
  * across the lens as the first threshold, the sky warms, and you come down
- * in front of the gate. Its cedar doors stay shut: the student ID card
+ * in front of the gate. Its cedar doors stay shut: the scholar ID card
  * waits outside. The campus itself is never shown here (Hero, 2026-12-10:
  * only signed-in scholars see it); showing your ID opens the doors.
  *
@@ -88,76 +93,7 @@ function Stars({ stars, y }) {
   )
 }
 
-/** One gate pylon: a battered stone tower with a cavetto cornice, after the pylons of Kemet. */
-function Pylon({ side }) {
-  const flip = side === 'right'
-  return (
-    <svg viewBox="0 0 300 640" className="h-full w-auto" style={{ transform: flip ? 'scaleX(-1)' : undefined }} aria-hidden="true">
-      <defs>
-        <linearGradient id={`stone-${side}`} x1="0" x2="1">
-          <stop offset="0" stopColor="#5a4126" />
-          <stop offset="0.55" stopColor="#a5814f" />
-          <stop offset="1" stopColor="#7c5c35" />
-        </linearGradient>
-        <linearGradient id={`cornice-${side}`} y1="0" y2="1">
-          <stop offset="0" stopColor="#3d2914" />
-          <stop offset="1" stopColor="#8a6a3e" />
-        </linearGradient>
-        <pattern id={`courses-${side}`} width="300" height="26" patternUnits="userSpaceOnUse">
-          <path d="M0 25.5 H300" stroke="#2a1c0d" strokeOpacity="0.35" strokeWidth="1" />
-          <path d="M70 0 V26 M190 13 V26" stroke="#2a1c0d" strokeOpacity="0.18" strokeWidth="1" />
-        </pattern>
-      </defs>
-      {/* battered (sloping) tower */}
-      <path d="M40 80 L300 80 L300 640 L0 640 Z" fill={`url(#stone-${side})`} />
-      <path d="M40 80 L300 80 L300 640 L0 640 Z" fill={`url(#courses-${side})`} />
-      {/* torus moulding up the outer edge and under the cornice */}
-      <path d="M40 80 L0 640" stroke="#d4a574" strokeOpacity="0.55" strokeWidth="6" />
-      <rect x="36" y="74" width="268" height="10" fill="#d4a574" fillOpacity="0.6" />
-      {/* cavetto cornice */}
-      <path d="M28 74 Q60 30 20 14 L300 14 L300 74 Z" fill={`url(#cornice-${side})`} />
-      <path d="M20 14 L300 14" stroke="#d4a574" strokeWidth="3" />
-      {/* recessed flagpole niches */}
-      <rect x="196" y="110" width="22" height="500" fill="#2a1c0d" fillOpacity="0.45" />
-      <rect x="244" y="110" width="22" height="500" fill="#2a1c0d" fillOpacity="0.45" />
-      {/* a carved gold band of chevrons */}
-      <path d="M60 300 L300 300 M56 330 L300 330" stroke="#d4a574" strokeOpacity="0.5" strokeWidth="2" />
-      <path
-        d="M60 315 l14 -10 l14 10 l14 -10 l14 10 l14 -10 l14 10 l14 -10 l14 10 l14 -10 l14 10 l14 -10 l14 10 l14 -10 l14 10 l14 -10 l14 10"
-        fill="none"
-        stroke="#d4a574"
-        strokeOpacity="0.7"
-        strokeWidth="2"
-      />
-    </svg>
-  )
-}
-
-function Door({ side }) {
-  return (
-    <svg viewBox="0 0 120 400" className="h-full w-full" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id={`cedar-${side}`} x1="0" x2="1">
-          <stop offset="0" stopColor="#3b2212" />
-          <stop offset="0.5" stopColor="#6b3e1f" />
-          <stop offset="1" stopColor="#3b2212" />
-        </linearGradient>
-      </defs>
-      <rect width="120" height="400" fill={`url(#cedar-${side})`} />
-      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-        <g key={i}>
-          <rect x="0" y={18 + i * 48} width="120" height="4" fill="#b8862f" fillOpacity="0.8" />
-          {[14, 42, 70, 98].map((x) => (
-            <circle key={x} cx={x + 4} cy={20 + i * 48} r="3.2" fill="#e8c879" />
-          ))}
-        </g>
-      ))}
-      <rect x={side === 'left' ? 112 : 0} width="8" height="400" fill="#1d1008" />
-    </svg>
-  )
-}
-
-function StudentId({ admitted = 0, member = false }) {
+function ScholarId({ admitted = 0, member = false }) {
   return (
     <div
       className="relative mx-auto w-[min(92vw,26rem)] rotate-[-1.5deg] rounded-[14px] p-[2px] shadow-[0_30px_80px_rgba(0,0,0,0.6)]"
@@ -168,7 +104,7 @@ function StudentId({ admitted = 0, member = false }) {
           <img src="/media/campus/buildings/soveu-logo.webp" alt="" className="h-11 w-11 rounded-full bg-[#1e1b4b] object-contain p-1" />
           <div>
             <p className="font-display text-lg leading-tight">Sovereign University</p>
-            <p className="text-xs uppercase tracking-[0.14em] text-[#6b4a22]">Student identification</p>
+            <p className="text-xs uppercase tracking-[0.14em] text-[#6b4a22]">Scholar identification</p>
           </div>
         </div>
         <div className="mt-4 flex gap-4">
@@ -205,7 +141,7 @@ function StudentId({ admitted = 0, member = false }) {
         {!admitted && !member && (
           <div className="mt-5 grid gap-2">
             <Link to="/login" className="rounded-sm bg-[#1e1b4b] px-4 py-3 text-center text-base font-semibold text-[#f4ecdc]">
-              Show my student ID
+              Show my scholar ID
             </Link>
             <Link to="/signup" className="rounded-sm border border-[#3d2914]/40 px-4 py-3 text-center text-base font-semibold">
               Apply for admission
@@ -234,8 +170,12 @@ export default function ArrivalScene() {
       <div className="mx-auto max-w-5xl px-4 py-16 text-center">
         <h1 className="font-display text-5xl text-[var(--color-paper)]">Sovereign University</h1>
         <div className="mt-12">
-          <StudentId />
+          <ScholarId />
         </div>
+        <Narrative />
+        <ApproachesToLearning />
+        <TierPreview />
+        <CTABanner />
       </div>
     )
   }
@@ -269,111 +209,98 @@ export default function ArrivalScene() {
   }
 
   return (
-    <div ref={ref} className="relative" style={{ height: member ? '420vh' : '640vh' }}>
-      <div className="sticky top-0 h-[100svh] overflow-hidden bg-[#05040c]">
-        {/* deep space, two star depths */}
-        <Stars stars={FAR} y={-p * 18} />
-        <Stars stars={NEAR} y={-p * 50} />
+    <div>
+      <div ref={ref} className="relative" style={{ height: member ? '420vh' : '640vh' }}>
+        <div className="sticky top-0 h-[100svh] overflow-hidden bg-[#05040c]">
+          {/* deep space, two star depths */}
+          <Stars stars={FAR} y={-p * 18} />
+          <Stars stars={NEAR} y={-p * 50} />
 
-        {/* the Moon, far and slow */}
-        <img
-          src="/media/campus/planets/moon.webp"
-          alt=""
-          aria-hidden="true"
-          className="absolute right-[8%] w-[16vmin] will-change-transform"
-          style={{ top: '12%', transform: `translate3d(0, ${-p * 60}vh, 0)` }}
-        />
-        {/* Mars, nearer and faster */}
-        <img
-          src="/media/campus/planets/mars.webp"
-          alt=""
-          aria-hidden="true"
-          className="absolute left-[10%] w-[10vmin] will-change-transform"
-          style={{ top: '58%', transform: `translate3d(0, ${-p * 140}vh, 0)` }}
-        />
-
-        {/* the title, the first thing you see */}
-        {!member && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center" style={{ opacity: title, transform: `translate3d(0, ${-p * 120}vh, 0)` }}>
-            <h1 className="font-display text-[clamp(2.6rem,9vw,6rem)] leading-none text-[var(--color-paper)]">Sovereign University</h1>
-            <p className="mt-4 text-sm uppercase tracking-[0.2em] text-[var(--color-gold)]">Scroll to arrive</p>
-            <svg viewBox="0 0 24 24" className="mt-3 h-6 w-6 animate-bounce text-[var(--color-gold)]" aria-hidden="true">
-              <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            </svg>
-          </div>
-        )}
-
-        {/* atmosphere: the sky warms as you come down to the gate */}
-        <div
-          className="absolute inset-0"
-          style={{ opacity: member ? 1 : haze, background: 'radial-gradient(ellipse at 50% 120%, rgba(212,165,116,0.35), rgba(30,27,75,0.55) 45%, transparent 75%)' }}
-          aria-hidden="true"
-        />
-
-        {/* Saturn sweeps across the lens: the first threshold */}
-        {!member && (
+          {/* the Moon, far and slow */}
           <img
-            src="/media/campus/planets/saturn.webp"
+            src="/media/campus/planets/moon.webp"
             alt=""
             aria-hidden="true"
-            className="absolute left-1/2 top-1/2 w-[40vmin] will-change-transform"
-            style={{ transform: `translate3d(-50%, ${saturnY}vh, 0) translateY(-50%) scale(${saturnScale}) rotate(-8deg)`, opacity: saturnT > 0 && saturnT < 1 ? 1 : 0 }}
+            className="absolute right-[8%] w-[16vmin] will-change-transform"
+            style={{ top: '12%', transform: `translate3d(0, ${-p * 60}vh, 0)` }}
           />
-        )}
+          {/* Mars, nearer and faster */}
+          <img
+            src="/media/campus/planets/mars.webp"
+            alt=""
+            aria-hidden="true"
+            className="absolute left-[10%] w-[10vmin] will-change-transform"
+            style={{ top: '58%', transform: `translate3d(0, ${-p * 140}vh, 0)` }}
+          />
 
-        {/* the gate, all its layers together, so walking through can push the camera into it */}
-        <div className="absolute inset-0 will-change-transform" style={{ opacity: gateO, transform: `scale(${push})`, transformOrigin: '50% 58%' }}>
-          {/* the gate: light through the doorway, two cedar doors, two pylons */}
-          <div className="absolute inset-0" style={{ opacity: gate }} aria-hidden="true">
-            <div
-              className="absolute left-1/2 top-[14%] h-[86%] w-[min(42vw,15rem)] -translate-x-1/2 overflow-hidden"
-              style={{ background: 'radial-gradient(ellipse at 50% 60%, #fff4d6, #e8c879 40%, #8a6a3e 100%)' }}
-            >
-              <div className="absolute inset-y-0 left-0 w-1/2 will-change-transform" style={{ transform: `translate3d(${-doors * 100}%, 0, 0)` }}>
-                <Door side="left" />
+          {/* the title, the first thing you see */}
+          {!member && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center" style={{ opacity: title, transform: `translate3d(0, ${-p * 120}vh, 0)` }}>
+              <h1 className="font-display text-[clamp(2.6rem,9vw,6rem)] leading-none text-[var(--color-paper)]">Sovereign University</h1>
+              <p className="mt-4 text-sm uppercase tracking-[0.2em] text-[var(--color-gold)]">Scroll to arrive</p>
+              <svg viewBox="0 0 24 24" className="mt-3 h-6 w-6 animate-bounce text-[var(--color-gold)]" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            </div>
+          )}
+
+          {/* atmosphere: the sky warms as you come down to the gate */}
+          <div
+            className="absolute inset-0"
+            style={{ opacity: member ? 1 : haze, background: 'radial-gradient(ellipse at 50% 120%, rgba(212,165,116,0.35), rgba(30,27,75,0.55) 45%, transparent 75%)' }}
+            aria-hidden="true"
+          />
+
+          {/* Saturn sweeps across the lens: the first threshold */}
+          {!member && (
+            <img
+              src="/media/campus/planets/saturn.webp"
+              alt=""
+              aria-hidden="true"
+              className="absolute left-1/2 top-1/2 w-[40vmin] will-change-transform"
+              style={{ transform: `translate3d(-50%, ${saturnY}vh, 0) translateY(-50%) scale(${saturnScale}) rotate(-8deg)`, opacity: saturnT > 0 && saturnT < 1 ? 1 : 0 }}
+            />
+          )}
+
+          {/* the gate: seen whole from a distance, it grows as you come down to it;
+            signed in, the doors open and the camera pushes through the doorway */}
+          <div className="pointer-events-none absolute inset-0" style={{ opacity: gate * gateO }}>
+            <Gate
+              open={doors}
+              className="absolute bottom-0 left-1/2 h-auto will-change-transform"
+              style={{ width: 'min(130svh, max(100vw, 111svh))', transform: `translateX(-50%) scale(${lerp(0.42, 1, gate) * push})`, transformOrigin: '50% 61%' }}
+            />
+          </div>
+
+          {/* signed in only: through the doors and onto campus */}
+          {member && campusO > 0 && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ opacity: campusO, pointerEvents: campusO > 0.9 ? 'auto' : 'none' }}>
+              <p className="text-sm text-[var(--color-titanium)]">Select a Destination</p>
+              <div className="w-[min(100vw,64rem)] will-change-transform" style={{ transform: `scale(${campusScale})` }}>
+                <CampusMap tiles={TILES} bare />
               </div>
-              <div className="absolute inset-y-0 right-0 w-1/2 will-change-transform" style={{ transform: `translate3d(${doors * 100}%, 0, 0)` }}>
-                <Door side="right" />
-              </div>
             </div>
-            {/* lintel with the seal */}
-            <div
-              className="absolute left-1/2 top-[7%] flex h-[9%] w-[min(54vw,20rem)] -translate-x-1/2 items-center justify-center bg-gradient-to-b from-[#3d2914] to-[#7c5c35]"
-              style={{ transform: `translate3d(-50%, ${(1 - gate) * -40}vh, 0)` }}
-            >
-              <img src="/media/campus/buildings/soveu-logo.webp" alt="" className="h-[80%] w-auto object-contain" />
-            </div>
-          </div>
-          <div className="absolute bottom-0 left-0 top-[6%] will-change-transform" style={{ transform: `translate3d(${lerp(-110, 0, gate) - doors * 30}%, 0, 0)`, right: '50%' }} aria-hidden="true">
-            <div className="absolute inset-y-0 right-[min(21vw,7.5rem)] flex justify-end">
-              <Pylon side="left" />
-            </div>
-          </div>
-          <div className="absolute bottom-0 right-0 top-[6%] will-change-transform" style={{ transform: `translate3d(${lerp(110, 0, gate) + doors * 30}%, 0, 0)`, left: '50%' }} aria-hidden="true">
-            <div className="absolute inset-y-0 left-[min(21vw,7.5rem)] flex">
-              <Pylon side="right" />
-            </div>
-          </div>
-        </div>
+          )}
 
-        {/* signed in only: through the doors and onto campus */}
-        {member && campusO > 0 && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ opacity: campusO, pointerEvents: campusO > 0.9 ? 'auto' : 'none' }}>
-            <p className="text-sm text-[var(--color-titanium)]">Select a Destination</p>
-            <div className="w-[min(100vw,64rem)] will-change-transform" style={{ transform: `scale(${campusScale})` }}>
-              <CampusMap tiles={TILES} bare />
-            </div>
+          {/* your scholar ID */}
+          <div
+            className="absolute inset-0 flex items-end justify-center px-4 pb-[6svh]"
+            style={{ opacity: card, transform: `translate3d(0, ${(1 - card) * 30}vh, 0)`, pointerEvents: card > 0.6 ? 'auto' : 'none' }}
+          >
+            <ScholarId admitted={stamp} member={member} />
           </div>
-        )}
-
-        {/* your student ID */}
-        <div
-          className="absolute inset-0 flex items-center justify-center px-4"
-          style={{ opacity: card, transform: `translate3d(0, ${(1 - card) * 30}vh, 0)`, pointerEvents: card > 0.6 ? 'auto' : 'none' }}
-        >
-          <StudentId admitted={stamp} member={member} />
         </div>
       </div>
+      {/* Signed out, the rest of the home page follows the gate unchanged:
+          the story, the approaches to learning and the recommended paths. */}
+      {!member && (
+        <div className="relative">
+          <Narrative />
+          <ApproachesToLearning />
+          <TierPreview />
+          <CTABanner />
+        </div>
+      )}
     </div>
   )
 }

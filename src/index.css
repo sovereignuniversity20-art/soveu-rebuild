@@ -274,3 +274,14 @@ body {
     transform: scale(0.94, 1.06) skewX(3deg);
   }
 }
+
+/* Arrival gate banners: a slow wave, no flashing. */
+@keyframes banner-wave {
+  0%,
+  100% {
+    transform: skewY(0deg) scaleX(1);
+  }
+  50% {
+    transform: skewY(3deg) scaleX(0.94);
+  }
+}
