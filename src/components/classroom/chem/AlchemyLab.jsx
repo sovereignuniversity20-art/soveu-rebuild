@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { useAuth } from '../../../lib/AuthContext'
 import { saveVaultEntry } from '../../../lib/vault'
@@ -35,6 +35,47 @@ export default function AlchemyLab({ block, Inline, where = {} }) {
   const [result, setResult] = useState(null) // recipe | 'none'
   const [made, setMade] = useState([])
   const [status, setStatus] = useState(null)
+  const benchRef = useRef(null)
+  const dragRef = useRef(null)
+  const [ghost, setGhost] = useState(null) // { symbol, x, y, over }
+
+  const overBench = (x, y) => {
+    const r = benchRef.current?.getBoundingClientRect()
+    return !!r && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom
+  }
+  useEffect(() => {
+    if (!ghost) return
+    const move = (e) => {
+      const d = dragRef.current
+      if (!d) return
+      if (Math.hypot(e.clientX - d.x0, e.clientY - d.y0) > 8) d.moved = true
+      if (d.moved) setGhost({ symbol: d.symbol, x: e.clientX, y: e.clientY, over: overBench(e.clientX, e.clientY) })
+    }
+    const up = (e) => {
+      const d = dragRef.current
+      if (d?.moved && overBench(e.clientX, e.clientY)) add(d.symbol)
+      setGhost(null)
+    }
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', up)
+    window.addEventListener('pointercancel', up)
+    return () => {
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', up)
+      window.removeEventListener('pointercancel', up)
+    }
+  })
+  const startDrag = (e, symbol) => {
+    dragRef.current = { symbol, x0: e.clientX, y0: e.clientY, moved: false }
+    setGhost({ symbol, x: e.clientX, y: e.clientY, over: false, hidden: true })
+  }
+  const tap = (symbol) => {
+    if (dragRef.current?.moved) {
+      dragRef.current = null
+      return
+    }
+    add(symbol)
+  }
 
   const add = (s) => {
     if (bench.length >= 6) return
@@ -85,9 +126,10 @@ export default function AlchemyLab({ block, Inline, where = {} }) {
           <button
             key={a.symbol}
             type="button"
-            onClick={() => add(a.symbol)}
+            onClick={() => tap(a.symbol)}
+            onPointerDown={(e) => startDrag(e, a.symbol)}
             aria-label={`Add ${a.name}`}
-            className="flex h-14 w-14 flex-col items-center justify-center rounded-full text-lg font-bold text-[#14110c] transition-transform active:scale-95"
+            className="flex h-14 w-14 touch-none select-none flex-col items-center justify-center rounded-full text-lg font-bold text-[#14110c] transition-transform active:scale-95"
             style={{ background: a.color, boxShadow: `0 0 10px ${a.color}66` }}
           >
             {a.symbol}
@@ -96,7 +138,11 @@ export default function AlchemyLab({ block, Inline, where = {} }) {
         ))}
       </div>
 
-      <div className="mt-4 rounded-sm border border-dashed border-[var(--color-gold)]/40 bg-[#0c0a1c] p-4" aria-live="polite">
+      <div
+        ref={benchRef}
+        className={`mt-4 rounded-sm border border-dashed bg-[#0c0a1c] p-4 transition-colors ${ghost?.over ? 'border-[var(--color-gold)]' : 'border-[var(--color-gold)]/40'}`}
+        aria-live="polite"
+      >
         <p className="text-xs uppercase tracking-[0.14em] text-[var(--color-gold)]">{L.bench}</p>
         <div className={`mt-3 flex min-h-[3.5rem] flex-wrap items-center gap-1.5 transition-all duration-500 ${hit ? 'justify-center' : ''}`}>
           {bench.length === 0 && <span className="text-sm text-[var(--color-titanium)]">{L.empty}</span>}
@@ -115,6 +161,7 @@ export default function AlchemyLab({ block, Inline, where = {} }) {
             <p className="font-display text-2xl text-[var(--color-gold)]">
               {L.made} {hit.name} ({hit.formula})
             </p>
+            {L.feedback && <p className="mt-1 text-[var(--color-gold)]/90">{L.feedback}</p>}
             <p className="mt-1">
               <Inline text={hit.about} />
             </p>
@@ -166,6 +213,15 @@ export default function AlchemyLab({ block, Inline, where = {} }) {
           </div>
         )}
       </div>
+      {ghost && !ghost.hidden && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none fixed z-50 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-base font-bold text-[#14110c]"
+          style={{ left: ghost.x, top: ghost.y, background: color[ghost.symbol], boxShadow: '0 0 18px rgba(243,196,107,0.7)' }}
+        >
+          {ghost.symbol}
+        </span>
+      )}
     </section>
   )
 }

@@ -58,6 +58,28 @@
     "minutes": "15 min"
    },
    {
+    "type": "matterzoom",
+    "title": "What is matter?",
+    "hint": "Everything you see, touch and breathe is made of matter, and matter is built from tiny building blocks called atoms. Tap an object to zoom in. Tap again to put it back.",
+    "items": [
+     {
+      "key": "gold",
+      "name": "Gold ring",
+      "caption": "Only gold atoms: an element."
+     },
+     {
+      "key": "iron",
+      "name": "Iron nail",
+      "caption": "Only iron atoms: an element."
+     },
+     {
+      "key": "salt",
+      "name": "Grain of salt",
+      "caption": "Sodium and chlorine atoms: a compound."
+     }
+    ]
+   },
+   {
     "type": "paragraph",
     "text": "In Module 2 you saw that everything is made of tiny particles. Those particles are built from **atoms**. An **element** is a substance made of only one kind of atom. Gold is made only of gold atoms. Oxygen is made only of oxygen atoms.\n\nScientists have found **118 elements**. The **periodic table** is a map of all of them. Each box is one kind of atom, and elements in the same column often behave in similar ways. Tap any element to learn about it."
    },
@@ -331,7 +353,7 @@
    {
     "type": "alchemylab",
     "title": "Alchemy Lab",
-    "hint": "Tap atoms to put them on the bench, then tap Combine. Can you make all seven?",
+    "hint": "Tap or drag atoms onto the bench, then tap Combine. Can you make all seven?",
     "promptId": "chem-m3-alchemy-lab",
     "atoms": [
      {
@@ -446,7 +468,8 @@
      "of": "of",
      "save": "Save to my Portfolio",
      "saved": "Saved",
-     "error": "That could not be saved."
+     "error": "That could not be saved.",
+     "feedback": "You created a new substance made from the same atoms."
     }
    },
    {
