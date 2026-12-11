@@ -41,7 +41,11 @@ export default function Gate({ refs = {}, className = '', style }) {
           background: 'radial-gradient(ellipse at 50% 60%, rgba(255,240,205,0.95), rgba(232,200,121,0.55) 35%, transparent 70%)',
         }}
       />
-      <img src="/media/arrival/gate.webp" alt="" className="absolute inset-0 h-full w-full" draggable="false" />
+      <picture>
+        {/* phones get a lighter copy: less to decode on the first scroll */}
+        <source media="(max-width: 700px)" srcSet="/media/arrival/gate-1800.webp" />
+        <img src="/media/arrival/gate.webp" alt="" className="absolute inset-0 h-full w-full" draggable="false" decoding="async" />
+      </picture>
       {/* cedar doors, hinged on the outer edges */}
       <img
         ref={refs.doorL}

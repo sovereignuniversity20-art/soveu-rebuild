@@ -1,10 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import Hero from './components/Hero'
-import Narrative from './components/Narrative'
-import ApproachesToLearning from './components/ApproachesToLearning'
-import TierPreview from './components/TierPreview'
-import CTABanner from './components/CTABanner'
+import ArrivalScene from './components/arrival/ArrivalScene'
 
 export default function Home() {
   // Supports Nav.jsx's "Paths" menu item being clicked from somewhere other
@@ -23,13 +19,9 @@ export default function Home() {
     }
   }, [location.state])
 
-  return (
-    <>
-      <Hero />
-      <Narrative />
-      <ApproachesToLearning />
-      <TierPreview />
-      <CTABanner />
-    </>
-  )
+  // Arrival became the home page on 2026-12-10 (Hero: "Make arrival the
+  // live homepage"). It keeps every section the old home page had (the
+  // story, Approaches to Learning, the paths and the call to action) below
+  // the gate. Hero.jsx is no longer used here but is kept in the repo.
+  return <ArrivalScene />
 }

@@ -105,6 +105,9 @@ export default function ArrivalScene() {
 
     const size = () => {
       if (!canvas) return
+      // Skip if nothing changed: phones fire resize as the toolbar hides
+      // while you scroll, and resizing a canvas wipes and reallocates it.
+      if (canvas.clientWidth === cw && Math.abs(canvas.clientHeight - ch) < 2) return
       dpr = Math.min(window.devicePixelRatio || 1, 2)
       cw = canvas.clientWidth
       ch = canvas.clientHeight
@@ -112,6 +115,13 @@ export default function ArrivalScene() {
       canvas.height = Math.round(ch * dpr)
       lastP = -1
     }
+
+    // Decode every layer image up front, so nothing stalls the first time it
+    // scrolls into view (2026-12-10, Hero: "scrolling down is still very
+    // choppy"; the first pass down was where big images were decoded).
+    box.current?.querySelectorAll('img').forEach((img) => {
+      img.decode?.().catch(() => {})
+    })
 
     const drawStars = (p) => {
       if (!ctx) return
@@ -314,7 +324,14 @@ export default function ArrivalScene() {
           )}
 
           {/* a palm frond passing close to the lens */}
-          <img ref={L.palm} src="/media/arrival/palm-frond.webp" alt="" aria-hidden="true" className="absolute bottom-0 left-0 w-[95vmax] origin-bottom-left will-change-transform" style={hidden} />
+          <img
+            ref={L.palm}
+            src="/media/arrival/palm-frond-1200.webp"
+            alt=""
+            aria-hidden="true"
+            className="absolute bottom-0 left-0 w-[95vmax] origin-bottom-left will-change-transform"
+            style={hidden}
+          />
 
           {/* signed in only: through the light and onto campus */}
           {member && (
