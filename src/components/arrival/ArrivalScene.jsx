@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { useLocation } from 'react-router-dom'
 
 import { useAuth } from '../../lib/AuthContext'
 import CampusMap from '../campus/CampusMap'
 import { TILES } from '../Hub'
-import Gate from './Gate'
+import Gate, { DOOR_ORIGIN } from './Gate'
+import ScholarId from './ScholarId'
 import Narrative from '../Narrative'
 import ApproachesToLearning from '../ApproachesToLearning'
 import TierPreview from '../TierPreview'
@@ -16,54 +17,27 @@ import { usePrefersReducedMotion } from '../classroom/MediaBlocks'
  * Arrival (2026-12-10 proof, Hero: "lets overdose on the skeuomorphism ...
  * structure soveu as a parallax site"). One continuous camera move instead
  * of pages: you fall from deep space past the Moon and Mars, Saturn sweeps
- * across the lens as the first threshold, the sky warms, and you come down
- * in front of the gate. Its cedar doors stay shut: the scholar ID card
- * waits outside. The campus itself is never shown here (Hero, 2026-12-10:
- * only signed-in scholars see it); showing your ID opens the doors.
+ * across the lens, you drop through a gold-lit cloud bank, a palm frond
+ * brushes past, and you come down in front of the gate. Its cedar doors stay
+ * shut: the scholar ID waits outside. The campus is never shown here (Hero,
+ * 2026-12-10: only signed-in scholars see it); signed in, the ID is stamped,
+ * the doors open and you walk through the light onto campus.
  *
- * Built from transparent layers that move at different speeds as the page
- * scrolls (the farther the layer, the slower it moves). Scrolling stays the
- * browser's own: the page is tall and the scene is pinned while you scroll
- * through it, so nothing hijacks speed or direction. Only transform and
- * opacity change (GPU friendly). With reduced motion, the same content is a
- * plain stacked page. All words are real text.
- *
- * Layers for the next pass come from one locked prompt and camera template
- * (docs/arrival-layer-template.md); a later version renders them from 3D
- * models.
+ * Performance (2026-12-10, Hero: "the scroll is laggy"): scroll progress is
+ * no longer React state. One requestAnimationFrame loop reads the scroll
+ * position and writes transform and opacity straight onto each layer, so
+ * nothing re-renders while you scroll. Stars are drawn on one viewport-sized
+ * canvas instead of two layers three screens tall, layers that are fully
+ * transparent are hidden so the browser skips them, and the gate is a few
+ * images instead of a vector drawing that had to be redrawn as it scaled.
+ * Scrolling stays the browser's own; nothing hijacks speed or direction.
+ * With reduced motion, the same content is a plain stacked page.
  */
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const ease = (t) => t * t * (3 - 2 * t)
 /** 0 to 1 as p moves from a to b, eased. */
 const seg = (p, a, b) => ease(clamp((p - a) / (b - a)))
 const lerp = (a, b, t) => a + (b - a) * t
-
-function useScrollProgress(ref) {
-  const [p, setP] = useState(0)
-  useEffect(() => {
-    let raf = 0
-    const read = () => {
-      raf = 0
-      const el = ref.current
-      if (!el) return
-      const r = el.getBoundingClientRect()
-      const total = r.height - window.innerHeight
-      setP(clamp(-r.top / (total || 1)))
-    }
-    const on = () => {
-      if (!raf) raf = requestAnimationFrame(read)
-    }
-    read()
-    window.addEventListener('scroll', on, { passive: true })
-    window.addEventListener('resize', on)
-    return () => {
-      window.removeEventListener('scroll', on)
-      window.removeEventListener('resize', on)
-      cancelAnimationFrame(raf)
-    }
-  }, [ref])
-  return p
-}
 
 function seeded(seed) {
   let s = seed
@@ -72,6 +46,7 @@ function seeded(seed) {
     return s / 233280
   }
 }
+// x in %, y in % of one screen (0 to 300: three screens of sky), size in px.
 const starField = (seed, n, size) => {
   const r = seeded(seed)
   return Array.from({ length: n }, () => ({ x: r() * 100, y: r() * 300, s: size[0] + r() * size[1], o: 0.35 + r() * 0.65 }))
@@ -79,163 +54,223 @@ const starField = (seed, n, size) => {
 const FAR = starField(11, 90, [0.8, 1.2])
 const NEAR = starField(29, 40, [1.4, 2.2])
 
-function Stars({ stars, y }) {
-  return (
-    <div className="absolute inset-x-0 top-0 h-[300%] will-change-transform" style={{ transform: `translate3d(0, ${y}%, 0)` }} aria-hidden="true">
-      {stars.map((s, i) => (
-        <span
-          key={i}
-          className="absolute rounded-full bg-[#f3ead8]"
-          style={{ left: `${s.x}%`, top: `${s.y / 3}%`, width: s.s, height: s.s, opacity: s.o, boxShadow: `0 0 ${s.s * 3}px rgba(243,234,216,0.6)` }}
-        />
-      ))}
-    </div>
-  )
-}
-
-function ScholarId({ admitted = 0, member = false }) {
-  return (
-    <div
-      className="relative mx-auto w-[min(92vw,26rem)] rotate-[-1.5deg] rounded-[14px] p-[2px] shadow-[0_30px_80px_rgba(0,0,0,0.6)]"
-      style={{ background: 'linear-gradient(135deg,#e8c879,#8a6a3e 45%,#e8c879)' }}
-    >
-      <div className="rounded-[12px] bg-[#f4ecdc] p-5 text-[#2a1c0d]" style={{ backgroundImage: 'repeating-linear-gradient(115deg, rgba(61,41,20,0.035) 0 2px, transparent 2px 9px)' }}>
-        <div className="flex items-center gap-3 border-b border-[#3d2914]/25 pb-3">
-          <img src="/media/campus/buildings/soveu-logo.webp" alt="" className="h-11 w-11 rounded-full bg-[#1e1b4b] object-contain p-1" />
-          <div>
-            <p className="font-display text-lg leading-tight">Sovereign University</p>
-            <p className="text-xs uppercase tracking-[0.14em] text-[#6b4a22]">Scholar identification</p>
-          </div>
-        </div>
-        <div className="mt-4 flex gap-4">
-          <div className="flex h-24 w-20 shrink-0 items-end justify-center overflow-hidden rounded-sm bg-[#d9cbb0]" aria-hidden="true">
-            <svg viewBox="0 0 80 96" className="h-full w-full">
-              <circle cx="40" cy="38" r="17" fill="#8c5a3c" />
-              <path d="M10 96 Q12 64 40 62 Q68 64 70 96 Z" fill="#3d2914" />
-            </svg>
-          </div>
-          <div className="flex-1 space-y-2 text-sm">
-            <p>
-              <span className="block text-[10px] uppercase tracking-[0.14em] text-[#6b4a22]">Scholar</span>
-              <span className="block h-4 border-b border-dashed border-[#3d2914]/40" />
-            </p>
-            <p>
-              <span className="block text-[10px] uppercase tracking-[0.14em] text-[#6b4a22]">Path</span>
-              <span className="mt-1 flex gap-1.5">
-                <span className="rounded-full bg-[#5d6a4a] px-2 py-0.5 text-[10px] font-semibold text-[#f4ecdc]">Origins</span>
-                <span className="rounded-full bg-[#8c5a3c] px-2 py-0.5 text-[10px] font-semibold text-[#f4ecdc]">Rooted</span>
-                <span className="rounded-full bg-[#1e1b4b] px-2 py-0.5 text-[10px] font-semibold text-[#f4ecdc]">Vanguard</span>
-              </span>
-            </p>
-          </div>
-          <div className="absolute right-6 top-[4.6rem] h-14 w-14 rounded-full border-2 border-[#b8862f]/70 bg-[radial-gradient(circle,#e8c879,#b8862f)] opacity-80" aria-hidden="true" />
-          {admitted > 0 && (
-            <div
-              className="pointer-events-none absolute left-1/2 top-1/2 rounded-md border-4 border-[#8a2b1d] px-4 py-1 font-impact text-3xl uppercase tracking-[0.12em] text-[#8a2b1d]"
-              style={{ opacity: admitted * 0.85, transform: `translate(-50%, -50%) rotate(-14deg) scale(${1.6 - 0.6 * admitted})` }}
-            >
-              Admitted
-            </div>
-          )}
-        </div>
-        {!admitted && !member && (
-          <div className="mt-5 grid gap-2">
-            <Link to="/login" className="rounded-sm bg-[#1e1b4b] px-4 py-3 text-center text-base font-semibold text-[#f4ecdc]">
-              Show my scholar ID
-            </Link>
-            <Link to="/signup" className="rounded-sm border border-[#3d2914]/40 px-4 py-3 text-center text-base font-semibold">
-              Apply for admission
-            </Link>
-            <Link to="/paths" className="pt-1 text-center text-sm text-[#6b4a22] underline underline-offset-4">
-              Look around first
-            </Link>
-          </div>
-        )}
-      </div>
-    </div>
-  )
+/** Sets an element's transform and opacity, and hides it when invisible. */
+function put(el, transform, opacity = 1) {
+  if (!el) return
+  const s = el.style
+  if (transform !== null) s.transform = transform
+  s.opacity = opacity
+  s.visibility = opacity <= 0.001 ? 'hidden' : 'visible'
 }
 
 export default function ArrivalScene() {
   const still = usePrefersReducedMotion()
-  const ref = useRef(null)
-  const p = useScrollProgress(ref)
   const { user } = useAuth()
   // ?as=scholar previews the signed-in walk-through without signing in (dev only).
   const asParam = new URLSearchParams(useLocation().search).get('as')
   const member = !!user || (import.meta.env.DEV && asParam === 'scholar')
+
+  const box = useRef(null)
+  const L = {
+    stars: useRef(null),
+    moon: useRef(null),
+    mars: useRef(null),
+    title: useRef(null),
+    haze: useRef(null),
+    saturn: useRef(null),
+    cloudBack: useRef(null),
+    cloudFront: useRef(null),
+    gateWrap: useRef(null),
+    gate: useRef(null),
+    doorL: useRef(null),
+    doorR: useRef(null),
+    light: useRef(null),
+    palm: useRef(null),
+    flash: useRef(null),
+    campus: useRef(null),
+    campusInner: useRef(null),
+    card: useRef(null),
+    stamp: useRef(null),
+  }
+
+  useEffect(() => {
+    if (still) return
+    let raf = 0
+    let lastP = -1
+    const canvas = L.stars.current
+    const ctx = canvas?.getContext('2d')
+    let cw = 0
+    let ch = 0
+    let dpr = 1
+
+    const size = () => {
+      if (!canvas) return
+      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      cw = canvas.clientWidth
+      ch = canvas.clientHeight
+      canvas.width = Math.round(cw * dpr)
+      canvas.height = Math.round(ch * dpr)
+      lastP = -1
+    }
+
+    const drawStars = (p) => {
+      if (!ctx) return
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      ctx.clearRect(0, 0, cw, ch)
+      ctx.fillStyle = '#f3ead8'
+      for (const [stars, speed] of [
+        [FAR, 0.54],
+        [NEAR, 1.5],
+      ]) {
+        const off = p * speed * ch
+        for (const s of stars) {
+          const y = (s.y / 100) * ch - off
+          if (y < -6 || y > ch + 6) continue
+          const x = (s.x / 100) * cw
+          ctx.globalAlpha = s.o * 0.25
+          ctx.beginPath()
+          ctx.arc(x, y, s.s * 1.8, 0, 6.2832)
+          ctx.fill()
+          ctx.globalAlpha = s.o
+          ctx.beginPath()
+          ctx.arc(x, y, s.s * 0.6, 0, 6.2832)
+          ctx.fill()
+        }
+      }
+      ctx.globalAlpha = 1
+    }
+
+    const apply = (p) => {
+      drawStars(p)
+      put(L.moon.current, `translate3d(0, ${-p * 60}vh, 0)`)
+      put(L.mars.current, `translate3d(0, ${-p * 140}vh, 0)`)
+
+      if (!member) {
+        // Signed out: the scene ends at the closed gate with the ID card.
+        const title = 1 - seg(p, 0.04, 0.14)
+        put(L.title.current, `translate3d(0, ${-p * 120}vh, 0)`, title)
+        const sat = clamp((p - 0.1) / 0.32)
+        put(L.saturn.current, `translate3d(-50%, ${lerp(70, -80, sat)}vh, 0) translateY(-50%) scale(${lerp(0.5, 5.5, ease(sat))}) rotate(-8deg)`, sat > 0 && sat < 1 ? 1 : 0)
+        put(L.haze.current, null, seg(p, 0.26, 0.4))
+        // dropping through the cloud bank
+        const c = clamp((p - 0.3) / 0.28)
+        put(L.cloudBack.current, `translate3d(-50%, ${lerp(60, -90, c)}vh, 0) scale(${lerp(1.1, 1.8, c)})`, c > 0 && c < 1 ? Math.sin(c * Math.PI) * 0.9 : 0)
+        put(L.cloudFront.current, `translate3d(-50%, ${lerp(110, -160, c)}vh, 0) scale(${lerp(2, 3.6, c)}) scaleX(-1)`, c > 0 && c < 1 ? Math.sin(c * Math.PI) : 0)
+        const gate = seg(p, 0.45, 0.8)
+        put(L.gateWrap.current, null, gate)
+        put(L.gate.current, `translateX(-50%) scale(${lerp(0.42, 1, gate)})`)
+        // a palm frond brushes past the lens as you arrive
+        const f = clamp((p - 0.52) / 0.2)
+        put(L.palm.current, `translate3d(${lerp(-40, -10, f)}vw, ${lerp(70, -110, f)}vh, 0) rotate(${lerp(-28, -6, f)}deg)`, f > 0 && f < 1 ? 1 : 0)
+        const card = seg(p, 0.84, 0.97)
+        put(L.card.current, `translate3d(0, ${(1 - card) * 30}vh, 0)`, card)
+        if (L.card.current) L.card.current.style.pointerEvents = card > 0.6 ? 'auto' : 'none'
+        return
+      }
+
+      // Signed in: the ID is stamped, the doors open, and you walk through the
+      // light onto campus (the only place the campus is ever shown).
+      const stamp = seg(p, 0.06, 0.16)
+      put(L.stamp.current, `translate(-50%, -50%) rotate(-14deg) scale(${1.6 - 0.6 * stamp})`, stamp * 0.9)
+      const card = 1 - seg(p, 0.2, 0.3)
+      put(L.card.current, `translate3d(0, ${(1 - card) * 30}vh, 0)`, card)
+      const doors = seg(p, 0.28, 0.45)
+      const swing = 1 - doors * 0.9
+      put(L.doorL.current, `scaleX(${swing})`)
+      put(L.doorR.current, `scaleX(${-swing})`)
+      put(L.light.current, null, doors)
+      const push = lerp(1, 13, seg(p, 0.45, 0.72) ** 1.6)
+      put(L.gate.current, `translateX(-50%) scale(${push})`)
+      put(L.gateWrap.current, null, 1 - seg(p, 0.66, 0.74))
+      const f = clamp((p - 0.36) / 0.2)
+      put(L.palm.current, `translate3d(${lerp(-40, -10, f)}vw, ${lerp(70, -110, f)}vh, 0) rotate(${lerp(-28, -6, f)}deg)`, f > 0 && f < 1 ? 1 : 0)
+      put(L.flash.current, null, seg(p, 0.58, 0.68) * (1 - seg(p, 0.72, 0.84)))
+      const campus = seg(p, 0.68, 0.84)
+      put(L.campus.current, null, campus)
+      if (L.campus.current) L.campus.current.style.pointerEvents = campus > 0.9 ? 'auto' : 'none'
+      put(L.campusInner.current, `scale(${lerp(1.5, 1, seg(p, 0.68, 0.94))})`)
+    }
+
+    const read = () => {
+      raf = 0
+      const el = box.current
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      const total = r.height - window.innerHeight
+      const p = clamp(-r.top / (total || 1))
+      if (Math.abs(p - lastP) < 0.0002) return
+      lastP = p
+      apply(p)
+    }
+    const on = () => {
+      if (!raf) raf = requestAnimationFrame(read)
+    }
+    const onResize = () => {
+      size()
+      on()
+    }
+    size()
+    read()
+    window.addEventListener('scroll', on, { passive: true })
+    window.addEventListener('resize', onResize)
+    return () => {
+      window.removeEventListener('scroll', on)
+      window.removeEventListener('resize', onResize)
+      cancelAnimationFrame(raf)
+    }
+    // L holds stable refs
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [still, member])
+
+  const lookAround = (e) => {
+    const story = document.getElementById('story')
+    if (!story) return
+    e.preventDefault()
+    story.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' })
+  }
 
   if (still) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-16 text-center">
         <h1 className="font-display text-5xl text-[var(--color-paper)]">Sovereign University</h1>
         <div className="mt-12">
-          <ScholarId />
+          <ScholarId member={member} onLookAround={lookAround} />
         </div>
-        <Narrative />
-        <ApproachesToLearning />
-        <TierPreview />
-        <CTABanner />
+        {!member && (
+          <>
+            <Narrative />
+            <ApproachesToLearning />
+            <TierPreview />
+            <CTABanner />
+          </>
+        )}
+        <p className="py-4 text-xs text-[var(--color-titanium)]">
+          Gate reliefs: Shrine of Taharqa, Kawa (modern-day Sudan), now in the Ashmolean Museum. Photos by Anthony Huan,{' '}
+          <a href="https://creativecommons.org/licenses/by-sa/2.0/" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">
+            CC BY-SA 2.0
+          </a>
+          .
+        </p>
       </div>
     )
   }
 
-  // The timeline: every layer reads the same scroll progress p (0 to 1).
-  const title = 1 - seg(p, 0.04, 0.14)
-  const saturnT = clamp((p - 0.1) / 0.32) // its pass across the lens
-  const saturnScale = lerp(0.5, 5.5, ease(saturnT))
-  const saturnY = lerp(70, -80, saturnT)
-  const haze = seg(p, 0.26, 0.4)
-  // Signed out: the scene ends at the closed gate with the ID card.
-  // Signed in: the ID is stamped, the doors open, and you walk through onto
-  // campus (the only place the campus is ever shown).
-  let gate = seg(p, 0.45, 0.8)
-  let doors = 0
-  let card = seg(p, 0.84, 0.97)
-  let stamp = 0
-  let push = 1
-  let gateO = 1
-  let campusO = 0
-  let campusScale = 1
-  if (member) {
-    gate = 1
-    stamp = seg(p, 0.06, 0.16)
-    card = 1 - seg(p, 0.2, 0.3)
-    doors = seg(p, 0.28, 0.45)
-    push = lerp(1, 4, seg(p, 0.45, 0.7))
-    gateO = 1 - seg(p, 0.6, 0.72)
-    campusO = seg(p, 0.62, 0.8)
-    campusScale = lerp(1.5, 1, seg(p, 0.62, 0.92))
-  }
+  const hidden = { opacity: 0, visibility: 'hidden' }
 
   return (
     <div>
-      <div ref={ref} className="relative" style={{ height: member ? '420vh' : '640vh' }}>
+      <div ref={box} className="relative" style={{ height: member ? '440vh' : '640vh' }}>
         <div className="sticky top-0 h-[100svh] overflow-hidden bg-[#05040c]">
-          {/* deep space, two star depths */}
-          <Stars stars={FAR} y={-p * 18} />
-          <Stars stars={NEAR} y={-p * 50} />
+          {/* deep space: two depths of stars drawn on one canvas */}
+          <canvas ref={L.stars} className="absolute inset-0 h-full w-full" aria-hidden="true" />
 
-          {/* the Moon, far and slow */}
-          <img
-            src="/media/campus/planets/moon.webp"
-            alt=""
-            aria-hidden="true"
-            className="absolute right-[8%] w-[16vmin] will-change-transform"
-            style={{ top: '12%', transform: `translate3d(0, ${-p * 60}vh, 0)` }}
-          />
-          {/* Mars, nearer and faster */}
-          <img
-            src="/media/campus/planets/mars.webp"
-            alt=""
-            aria-hidden="true"
-            className="absolute left-[10%] w-[10vmin] will-change-transform"
-            style={{ top: '58%', transform: `translate3d(0, ${-p * 140}vh, 0)` }}
-          />
+          {/* the Moon, far and slow; Mars, nearer and faster */}
+          <img ref={L.moon} src="/media/campus/planets/moon.webp" alt="" aria-hidden="true" className="absolute right-[8%] top-[12%] w-[16vmin] will-change-transform" />
+          <img ref={L.mars} src="/media/campus/planets/mars.webp" alt="" aria-hidden="true" className="absolute left-[10%] top-[58%] w-[10vmin] will-change-transform" />
 
           {/* the title, the first thing you see */}
           {!member && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center" style={{ opacity: title, transform: `translate3d(0, ${-p * 120}vh, 0)` }}>
+            <div ref={L.title} className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center will-change-transform">
               <h1 className="font-display text-[clamp(2.6rem,9vw,6rem)] leading-none text-[var(--color-paper)]">Sovereign University</h1>
               <p className="mt-4 text-sm uppercase tracking-[0.2em] text-[var(--color-gold)]">Scroll to arrive</p>
               <svg viewBox="0 0 24 24" className="mt-3 h-6 w-6 animate-bounce text-[var(--color-gold)]" aria-hidden="true">
@@ -246,48 +281,61 @@ export default function ArrivalScene() {
 
           {/* atmosphere: the sky warms as you come down to the gate */}
           <div
+            ref={L.haze}
             className="absolute inset-0"
-            style={{ opacity: member ? 1 : haze, background: 'radial-gradient(ellipse at 50% 120%, rgba(212,165,116,0.35), rgba(30,27,75,0.55) 45%, transparent 75%)' }}
+            style={{ ...(member ? {} : hidden), background: 'radial-gradient(ellipse at 50% 120%, rgba(212,165,116,0.35), rgba(30,27,75,0.55) 45%, transparent 75%)' }}
             aria-hidden="true"
           />
 
-          {/* Saturn sweeps across the lens: the first threshold */}
           {!member && (
-            <img
-              src="/media/campus/planets/saturn.webp"
-              alt=""
-              aria-hidden="true"
-              className="absolute left-1/2 top-1/2 w-[40vmin] will-change-transform"
-              style={{ transform: `translate3d(-50%, ${saturnY}vh, 0) translateY(-50%) scale(${saturnScale}) rotate(-8deg)`, opacity: saturnT > 0 && saturnT < 1 ? 1 : 0 }}
-            />
+            <>
+              {/* Saturn sweeps across the lens: the first threshold */}
+              <img ref={L.saturn} src="/media/campus/planets/saturn.webp" alt="" aria-hidden="true" className="absolute left-1/2 top-1/2 w-[40vmin] will-change-transform" style={hidden} />
+              {/* the gold-lit cloud bank you drop through */}
+              <img ref={L.cloudBack} src="/media/arrival/cloud-bank-alpha.webp" alt="" aria-hidden="true" className="absolute left-1/2 top-1/2 w-[110vmax] will-change-transform" style={hidden} />
+            </>
           )}
 
-          {/* the gate: seen whole from a distance, it grows as you come down to it;
-            signed in, the doors open and the camera pushes through the doorway */}
-          <div className="pointer-events-none absolute inset-0" style={{ opacity: gate * gateO }}>
+          {/* ground glow under the gate */}
+          <div className="absolute inset-x-0 bottom-0 h-[22svh]" style={{ background: 'linear-gradient(180deg, transparent, rgba(61,41,20,0.55) 55%, #120c06)' }} aria-hidden="true" />
+
+          {/* the gate: seen whole from a distance, it grows as you come down to
+              it; signed in, the doors open and the camera pushes through */}
+          <div ref={L.gateWrap} className="pointer-events-none absolute inset-0" style={member ? undefined : hidden}>
             <Gate
-              open={doors}
-              className="absolute bottom-0 left-1/2 h-auto will-change-transform"
-              style={{ width: 'min(130svh, max(100vw, 111svh))', transform: `translateX(-50%) scale(${lerp(0.42, 1, gate) * push})`, transformOrigin: '50% 61%' }}
+              refs={{ root: L.gate, doorL: L.doorL, doorR: L.doorR, light: L.light }}
+              className="absolute bottom-[3svh] left-1/2 will-change-transform"
+              style={{ width: 'max(100vw, 118svh)', transformOrigin: DOOR_ORIGIN, transform: 'translateX(-50%)' }}
             />
           </div>
 
-          {/* signed in only: through the doors and onto campus */}
-          {member && campusO > 0 && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ opacity: campusO, pointerEvents: campusO > 0.9 ? 'auto' : 'none' }}>
-              <p className="text-sm text-[var(--color-titanium)]">Select a Destination</p>
-              <div className="w-[min(100vw,64rem)] will-change-transform" style={{ transform: `scale(${campusScale})` }}>
-                <CampusMap tiles={TILES} bare />
+          {!member && (
+            <img ref={L.cloudFront} src="/media/arrival/cloud-bank-alpha.webp" alt="" aria-hidden="true" className="absolute left-1/2 top-1/2 w-[110vmax] will-change-transform" style={hidden} />
+          )}
+
+          {/* a palm frond passing close to the lens */}
+          <img ref={L.palm} src="/media/arrival/palm-frond.webp" alt="" aria-hidden="true" className="absolute bottom-0 left-0 w-[95vmax] origin-bottom-left will-change-transform" style={hidden} />
+
+          {/* signed in only: through the light and onto campus */}
+          {member && (
+            <>
+              <div ref={L.flash} className="absolute inset-0" style={{ ...hidden, background: 'radial-gradient(circle at 50% 55%, #fff6df, #e8c879 55%, #8a6a3e)' }} aria-hidden="true" />
+              <div ref={L.campus} className="absolute inset-0 flex flex-col items-center justify-center" style={{ ...hidden, pointerEvents: 'none' }}>
+                <p className="text-sm text-[var(--color-titanium)]">Select a Destination</p>
+                <div ref={L.campusInner} className="w-[min(100vw,64rem)] will-change-transform">
+                  <CampusMap tiles={TILES} bare />
+                </div>
               </div>
-            </div>
+            </>
           )}
 
           {/* your scholar ID */}
-          <div
-            className="absolute inset-0 flex items-end justify-center px-4 pb-[6svh]"
-            style={{ opacity: card, transform: `translate3d(0, ${(1 - card) * 30}vh, 0)`, pointerEvents: card > 0.6 ? 'auto' : 'none' }}
-          >
-            <ScholarId admitted={stamp} member={member} />
+          <div ref={L.card} className="absolute inset-0 flex items-end justify-center px-4 pb-[5svh] will-change-transform" style={member ? undefined : { ...hidden, pointerEvents: 'none' }}>
+            {/* a dark wash so the buttons read against the lit gate */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[38svh]" style={{ background: 'linear-gradient(180deg, transparent, rgba(5,4,12,0.88) 55%)' }} aria-hidden="true" />
+            <div className="relative w-full">
+              <ScholarId member={member} stampRef={L.stamp} onLookAround={lookAround} />
+            </div>
           </div>
         </div>
       </div>
@@ -301,6 +349,14 @@ export default function ArrivalScene() {
           <CTABanner />
         </div>
       )}
+      {/* CC BY-SA credit for the reliefs set into the gate (wording approved by Hero, 2026-12-10) */}
+      <p className="bg-[#05040c] px-4 py-4 text-center text-xs text-[var(--color-titanium)]">
+        Gate reliefs: Shrine of Taharqa, Kawa (modern-day Sudan), now in the Ashmolean Museum. Photos by Anthony Huan,{' '}
+        <a href="https://creativecommons.org/licenses/by-sa/2.0/" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">
+          CC BY-SA 2.0
+        </a>
+        .
+      </p>
     </div>
   )
 }
