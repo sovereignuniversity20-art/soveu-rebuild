@@ -95,7 +95,7 @@ add({"type": "sources", "items": [
     {"label": "MIT Black History, Oral history of Jennie R. Patrick", "url": "https://www.blackhistory.mit.edu/index.php/publications/oral-history-jennie-r-patrick-2006"}]})
 add({"type": "nextmodule", "text": "You can design change.\nNext, ask who controls it.", "button": "Next Module"})
 
-d = {"_status": "DRAFT 2026-12-11 (preview only; new copy awaiting Hero's approval)", "classSlug": "systems-of-change", "moduleOrder": 9, "title": "Design the Reaction: Engineering Change with Chemistry", "whiteboard": None, "coverArt": "/media/chemistry/m9/william-hippo.webp", "body": {"blocks": B}}
+d = {"_status": "DRAFT 2026-12-11 (preview only; copy approved by Hero 2026-12-11)", "classSlug": "systems-of-change", "moduleOrder": 9, "title": "Design the Reaction: Engineering Change with Chemistry", "whiteboard": None, "coverArt": "/media/chemistry/m9/william-hippo-cover.webp", "body": {"blocks": B}}
 s = json.dumps(d, ensure_ascii=False, indent=2)
 for bad in ["—", "–", "--"]:
     assert bad not in s, bad
