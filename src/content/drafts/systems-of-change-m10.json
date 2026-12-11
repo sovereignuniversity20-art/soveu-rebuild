@@ -1,5 +1,5 @@
 {
-  "_status": "DRAFT 2026-12-11 (preview only; new copy awaiting Hero's approval)",
+  "_status": "DRAFT 2026-12-11 (preview only; copy approved by Hero 2026-12-11)",
   "classSlug": "systems-of-change",
   "moduleOrder": 10,
   "title": "Chemistry as Power: Who Controls Change?",
@@ -28,11 +28,11 @@
       {
         "type": "image",
         "src": "/media/chemistry/m10/earth-at-night-africa.webp",
-        "alt": "A satellite view of Africa and Europe at night. City lights glow along coasts and rivers, and a bright thread of light runs north through the dark desert along the Nile.",
-        "caption": "Africa and Europe at night, made from satellite data in 2016. The lights show where electricity is used after dark. Find the bright thread running north through the desert: that is the **Nile**, glowing with the towns along its banks, the same river that fed Kemet. Dark areas can be oceans, deserts and forests, or places power lines haven't reached yet. Making, storing and moving that energy all depend on chemistry.",
+        "alt": "A globe seen from space at night, showing Africa, Europe and the Middle East. City lights glow along coasts and rivers, and a bright thread of light runs north through the dark desert along the Nile.",
+        "caption": "Africa, Europe and the Middle East at night, made from satellite data in 2012. The lights show where electricity is used after dark. Find the bright thread running north through the desert: that is the **Nile**, glowing with the towns along its banks, the same river that fed Kemet. Dark areas can be oceans, deserts and forests, or places power lines haven't reached yet. Making, storing and moving that energy all depend on chemistry.",
         "credit": {
-          "text": "Earth at Night (Black Marble) 2016. NASA Earth Observatory images by Joshua Stevens, using Suomi NPP VIIRS data from Miguel Román, NASA GSFC. Public domain.",
-          "url": "https://earthobservatory.nasa.gov/features/NightLights"
+          "text": "Black Marble: Africa, Europe, and the Middle East, 2012. NASA Earth Observatory image by Robert Simmon, using Suomi NPP VIIRS data courtesy of Chris Elvidge (NOAA National Geophysical Data Center). Public domain.",
+          "url": "https://science.nasa.gov/earth/earth-observatory/city-lights-of-africa-europe-and-the-middle-east-79793"
         }
       },
       {
@@ -446,8 +446,8 @@
         "type": "sources",
         "items": [
           {
-            "label": "NASA Earth Observatory, Night Lights 2016 (Black Marble)",
-            "url": "https://earthobservatory.nasa.gov/features/NightLights"
+            "label": "NASA Earth Observatory, City Lights of Africa, Europe, and the Middle East (2012)",
+            "url": "https://science.nasa.gov/earth/earth-observatory/city-lights-of-africa-europe-and-the-middle-east-79793"
           },
           {
             "label": "CDC, A Century of U.S. Water Chlorination and Treatment",
