@@ -276,6 +276,30 @@ body {
   }
 }
 
+@keyframes soft-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(232, 200, 121, 0);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 18px rgba(232, 200, 121, 0.45);
+  }
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+@keyframes flow-dash-x {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
 @keyframes badge-spin {
   from {
     transform: rotateY(0deg) scale(0.6);

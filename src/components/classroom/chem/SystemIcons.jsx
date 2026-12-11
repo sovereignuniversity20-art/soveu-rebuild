@@ -227,6 +227,74 @@ const P = {
       <circle cx="24" cy="24" r="13" />
     </>
   ),
+  // Module 10, Chemistry as Power (2026-12-11): the five systems, a lock for
+  // barriers, and the then-and-now pairs for the Kemistry thread.
+  food: (
+    <>
+      <path d="M24 42 V14" />
+      <path d="M24 16 C19 14 18 9 19 6 C23 7 25 11 24 16 Z" />
+      <path d="M24 16 C29 14 30 9 29 6 C25 7 23 11 24 16 Z" />
+      <path d="M24 25 C18 23 16 18 17 15 C22 16 24 20 24 25 Z" />
+      <path d="M24 25 C30 23 32 18 31 15 C26 16 24 20 24 25 Z" />
+      <path d="M24 34 C18 32 16 27 17 24 C22 25 24 29 24 34 Z" />
+      <path d="M24 34 C30 32 32 27 31 24 C26 25 24 29 24 34 Z" />
+    </>
+  ),
+  water: (
+    <>
+      <path d="M24 6 C24 6 12 20 12 29 A12 12 0 0 0 36 29 C36 20 24 6 24 6 Z" />
+      <path d="M18 30 A6 6 0 0 0 24 36" />
+    </>
+  ),
+  medicine: (
+    <g transform="rotate(-40 24 24)">
+      <rect x="8" y="17" width="32" height="14" rx="7" />
+      <path d="M24 17 V31" />
+    </g>
+  ),
+  battery: (
+    <>
+      <rect x="8" y="14" width="30" height="20" rx="3" />
+      <path d="M38 20 H41 V28 H38" />
+      <path d="M25 17 L19 25 H25 L21 32" />
+    </>
+  ),
+  chip: (
+    <>
+      <rect x="13" y="13" width="22" height="22" rx="2" />
+      <rect x="19" y="19" width="10" height="10" />
+      <path d="M18 7 V13 M24 7 V13 M30 7 V13 M18 35 V41 M24 35 V41 M30 35 V41 M7 18 H13 M7 24 H13 M7 30 H13 M35 18 H41 M35 24 H41 M35 30 H41" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="12" y="21" width="24" height="19" rx="3" />
+      <path d="M17 21 V15 A7 7 0 0 1 31 15 V21" />
+      <path d="M24 28 V33" />
+    </>
+  ),
+  people: (
+    <>
+      <circle cx="16" cy="16" r="5" />
+      <circle cx="32" cy="16" r="5" />
+      <path d="M7 38 C7 29 11 25 16 25 C21 25 25 29 25 38" />
+      <path d="M23 38 C23 29 27 25 32 25 C37 25 41 29 41 38" />
+    </>
+  ),
+  natron: (
+    <>
+      <path d="M8 38 Q24 32 40 38" />
+      <path d="M14 34 L17 26 L22 31 L25 22 L30 30 L34 25 L36 34" />
+      <path d="M19 15 L21 12 L23 15 L21 18 Z M28 12 L30 9 L32 12 L30 15 Z" />
+    </>
+  ),
+  fridge: (
+    <>
+      <rect x="13" y="5" width="22" height="38" rx="3" />
+      <path d="M13 19 H35" />
+      <path d="M17 10 V14 M17 24 V30" />
+    </>
+  ),
 }
 
 export default function SystemIcon({ name, className = 'h-10 w-10', strokeWidth = 2.4, title }) {

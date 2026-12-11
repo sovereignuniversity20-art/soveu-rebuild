@@ -46,6 +46,7 @@ import ExplainBuilder from './chem/ExplainBuilder'
 import BadgeUnlock from './chem/BadgeUnlock'
 import ReactionDesigner from './chem/ReactionDesigner'
 import SafetyShield from './chem/SafetyShield'
+import { PowerExplorer, WaterScenario, LeaderChoice, FutureCity, CommunityWeb } from './chem/PowerBlocks'
 import NextModule from './chem/NextModule'
 import SourceDoc from './SourceDoc'
 import SkinLab from './SkinLab'
@@ -822,6 +823,16 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <ExplainBuilder key={key} block={block} where={where} />
           case 'reactiondesigner':
             return <ReactionDesigner key={key} block={block} Inline={Inline} />
+          case 'powerexplorer':
+            return <PowerExplorer key={key} block={block} Inline={Inline} where={where} />
+          case 'waterscenario':
+            return <WaterScenario key={key} block={block} Inline={Inline} where={where} />
+          case 'leaderchoice':
+            return <LeaderChoice key={key} block={block} where={where} />
+          case 'futurecity':
+            return <FutureCity key={key} block={block} Inline={Inline} where={where} />
+          case 'communityweb':
+            return <CommunityWeb key={key} block={block} />
           case 'safetyshield':
             return <SafetyShield key={key} block={block} />
           case 'badgeunlock':
