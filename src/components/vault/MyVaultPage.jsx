@@ -31,7 +31,7 @@ function downloadJson(entries) {
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
-  a.download = `soveu-vault-${new Date().toISOString().slice(0, 10)}.json`
+  a.download = `soveu-portfolio-${new Date().toISOString().slice(0, 10)}.json`
   document.body.appendChild(a)
   a.click()
   a.remove()
@@ -53,16 +53,7 @@ function VaultDial({ className = 'h-14 w-14' }) {
       <circle cx="32" cy="32" r="30" fill="url(#vault-brass)" />
       <circle cx="32" cy="32" r="24" fill="none" stroke="#5a3f10" strokeOpacity="0.55" strokeWidth="1.2" />
       {spokes.map((a) => (
-        <line
-          key={a}
-          x1="32"
-          y1="10"
-          x2="32"
-          y2={a % 90 === 0 ? 15 : 13}
-          stroke="#4a330c"
-          strokeWidth={a % 90 === 0 ? 2 : 1.2}
-          transform={`rotate(${a} 32 32)`}
-        />
+        <line key={a} x1="32" y1="10" x2="32" y2={a % 90 === 0 ? 15 : 13} stroke="#4a330c" strokeWidth={a % 90 === 0 ? 2 : 1.2} transform={`rotate(${a} 32 32)`} />
       ))}
       <circle cx="32" cy="32" r="9" fill="#2a1d08" fillOpacity="0.25" stroke="#4a330c" strokeWidth="1.2" />
       <path d="M32 23v18M23 32h18" stroke="#4a330c" strokeWidth="2.4" strokeLinecap="round" />
@@ -95,7 +86,7 @@ export default function MyVaultPage() {
           .then((found) => active && setContexts(found))
           .catch(() => {})
       })
-      .catch(() => active && setError('Your vault could not be loaded. Please try again in a moment.'))
+      .catch(() => active && setError('Your Portfolio could not be loaded. Please try again in a moment.'))
     return () => {
       active = false
     }
@@ -136,9 +127,7 @@ export default function MyVaultPage() {
 
   // Hero's bronze vault wall, tinted per light so the notes stay readable.
   const wall = {
-    backgroundImage: isLight
-      ? `linear-gradient(rgba(247,243,234,0.72), rgba(239,232,216,0.82)), url(${VAULT_WALL})`
-      : `linear-gradient(rgba(9,9,13,0.66), rgba(9,9,13,0.8)), url(${VAULT_WALL})`,
+    backgroundImage: isLight ? `linear-gradient(rgba(247,243,234,0.72), rgba(239,232,216,0.82)), url(${VAULT_WALL})` : `linear-gradient(rgba(9,9,13,0.66), rgba(9,9,13,0.8)), url(${VAULT_WALL})`,
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     borderColor: isLight ? 'rgba(138,100,32,0.5)' : 'rgba(201,162,75,0.4)',
@@ -152,22 +141,14 @@ export default function MyVaultPage() {
       <div className="mx-auto max-w-lg py-16 text-center">
         <VaultDial className="mx-auto h-20 w-20" />
         <h1 className="mt-6 text-3xl text-[var(--color-paper)]" style={{ fontFamily: 'var(--font-impact)' }}>
-          My Vault
+          My Portfolio
         </h1>
-        <p className="mt-4 text-sm leading-relaxed text-[var(--color-titanium)]">
-          Your vault keeps every reflection and activity you complete at SoveU. Log in to see yours.
-        </p>
+        <p className="mt-4 text-sm leading-relaxed text-[var(--color-titanium)]">Your Portfolio keeps every reflection and activity you complete at SoveU. Log in to see yours.</p>
         <div className="mt-8 flex justify-center gap-3">
-          <Link
-            to="/login"
-            className="rounded-sm bg-[var(--color-gold)] px-5 py-3 text-sm font-medium text-[var(--color-ink-on-gold)] hover:bg-[var(--color-gold-bright)]"
-          >
+          <Link to="/login" className="rounded-sm bg-[var(--color-gold)] px-5 py-3 text-sm font-medium text-[var(--color-ink-on-gold)] hover:bg-[var(--color-gold-bright)]">
             Log in
           </Link>
-          <Link
-            to="/paths"
-            className="rounded-sm border border-[var(--color-titanium)]/30 px-5 py-3 text-sm text-[var(--color-titanium)] hover:border-[var(--color-gold)]/50"
-          >
+          <Link to="/paths" className="rounded-sm border border-[var(--color-titanium)]/30 px-5 py-3 text-sm text-[var(--color-titanium)] hover:border-[var(--color-gold)]/50">
             Compare paths
           </Link>
         </div>
@@ -180,22 +161,21 @@ export default function MyVaultPage() {
           <div className="flex items-center gap-4">
             <VaultDial />
             <h1 className="text-3xl text-[var(--color-paper)] md:text-4xl" style={{ fontFamily: 'var(--font-impact)' }}>
-              My Vault
+              My Portfolio
             </h1>
           </div>
           <ReadingThemeToggle isLight={isLight} onToggle={toggle} />
         </div>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--color-titanium)]">
-          Your account owns this archive. SoveU does not track you or sell your work. Export or delete any entry,
-          anytime.
+          Your account owns this archive. SoveU does not track you or sell your work. Export or delete any entry, anytime.
         </p>
 
         {/* Origins (free) accounts can't add entries (2026-12-02). Shown only
             once the profile has loaded, so a paid scholar never sees it flash. */}
         {profile && !canSaveToVault && (
           <p className="mt-4 max-w-2xl rounded-sm border border-[var(--color-gold)]/30 p-4 text-sm leading-relaxed text-[var(--color-titanium)]">
-            Your Origins path does not include a vault, so new work is not saved here. Anything you saved before stays
-            until you delete it. Saving to a vault comes with The Rooted Collective and The Vanguard paths.{' '}
+            Your Origins path does not include a Portfolio, so new work is not saved here. Anything you saved before stays until you delete it. Saving to a Portfolio comes with The Rooted Collective
+            and The Vanguard paths.{' '}
             <Link to="/paths" className="text-[var(--color-gold)] hover:underline">
               Compare paths
             </Link>
@@ -205,12 +185,7 @@ export default function MyVaultPage() {
         {/* The vault itself */}
         <section className="relative mt-8 rounded-[10px] border-2 px-4 pb-8 pt-5 shadow-[inset_0_2px_24px_rgba(0,0,0,0.35)] md:px-8" style={wall}>
           {RIVETS.map((pos) => (
-            <span
-              key={pos}
-              aria-hidden="true"
-              className={`absolute ${pos} h-2.5 w-2.5 rounded-full`}
-              style={{ background: 'radial-gradient(circle at 35% 30%, #f3d48a, #8a6420 70%)' }}
-            />
+            <span key={pos} aria-hidden="true" className={`absolute ${pos} h-2.5 w-2.5 rounded-full`} style={{ background: 'radial-gradient(circle at 35% 30%, #f3d48a, #8a6420 70%)' }} />
           ))}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-gold)]/25 px-3 pb-4">
             <p className="text-xs uppercase tracking-wide text-[var(--color-titanium)]">{summary ?? 'Loading your entries...'}</p>
@@ -220,7 +195,7 @@ export default function MyVaultPage() {
                 onClick={() => downloadJson(entries)}
                 className="rounded-sm border border-[var(--color-gold)]/50 px-4 py-2 text-xs text-[var(--color-gold)] hover:border-[var(--color-gold)]"
               >
-                Export my vault
+                Export my Portfolio
               </button>
             )}
           </div>
@@ -229,9 +204,7 @@ export default function MyVaultPage() {
 
           {entries && count === 0 && canSaveToVault && (
             <div className="mt-10 text-center">
-              <p className="text-sm text-[var(--color-titanium)]">
-                Nothing here yet. Reflections and activities you complete in Classrooms will be kept here.
-              </p>
+              <p className="text-sm text-[var(--color-titanium)]">Nothing here yet. Reflections and activities you complete in Classrooms will be kept here.</p>
               <Link to="/classroom" className="mt-4 inline-block text-sm text-[var(--color-gold)] hover:underline">
                 Go to Classrooms
               </Link>

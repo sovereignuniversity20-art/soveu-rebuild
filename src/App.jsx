@@ -132,6 +132,8 @@ function App() {
                 {/* Arcade (build order step 8, 2026-11-29). Fully open --
                  * no tier gate, per Hero's call during planning. */}
                 <Route path="/arcade" element={<ArcadePage />} />
+                {/* Renamed "My Portfolio" (2026-12-11, Hero); /vault still works for old links. */}
+                <Route path="/portfolio" element={<MyVaultPage />} />
                 <Route path="/vault" element={<MyVaultPage />} />
                 <Route
                   path="/arrival"

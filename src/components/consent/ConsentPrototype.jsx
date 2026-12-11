@@ -17,23 +17,13 @@ import AuthLayout from '../auth/AuthLayout'
  * Visit /preview-consent?screen=1 through 8.
  */
 
-const SCREENS = [
-  'Age check',
-  'Under 18',
-  'Parent account',
-  'Notice to parents',
-  'Permission',
-  'Add a scholar',
-  "Who's learning?",
-  'Family dashboard',
-]
+const SCREENS = ['Age check', 'Under 18', 'Parent account', 'Notice to parents', 'Permission', 'Add a scholar', "Who's learning?", 'Family dashboard']
 
 const gold = 'text-[var(--color-gold)]'
 const body = 'text-sm leading-relaxed text-[var(--color-titanium)]'
 const primaryBtn =
   'w-full rounded-sm bg-[var(--color-gold)] py-3 text-sm font-medium tracking-wide text-[var(--color-ink-on-gold)] transition-colors hover:bg-[var(--color-gold-bright)] disabled:opacity-40'
-const quietBtn =
-  'w-full rounded-sm border border-[var(--color-titanium)]/30 py-3 text-sm text-[var(--color-titanium)] hover:border-[var(--color-gold)]/50'
+const quietBtn = 'w-full rounded-sm border border-[var(--color-titanium)]/30 py-3 text-sm text-[var(--color-titanium)] hover:border-[var(--color-gold)]/50'
 
 function Label({ children }) {
   return <span className="mb-1 block text-xs uppercase tracking-wide text-[var(--color-titanium)]">{children}</span>
@@ -91,8 +81,7 @@ function AgeCheck({ go }) {
     <AuthLayout title="Create your family account" subtitle="A parent or guardian sets up SoveU for the family.">
       <div className="space-y-5">
         <p className={body}>
-          SoveU accounts belong to a parent or legal guardian. Your scholars learn under your account with their own
-          profile, so they never need an email address or password of their own.
+          SoveU accounts belong to a parent or legal guardian. Your scholars learn under your account with their own profile, so they never need an email address or password of their own.
         </p>
         <fieldset>
           <legend className="mb-1 text-xs uppercase tracking-wide text-[var(--color-titanium)]">Your date of birth</legend>
@@ -101,9 +90,7 @@ function AgeCheck({ go }) {
             <Select aria-label="Day" options={['Day', '1', '2', '3', '...']} />
             <Select aria-label="Year" options={['Year', '2026', '2025', '...', '1940']} />
           </div>
-          <p className="mt-2 text-xs text-[var(--color-titanium)]/70">
-            We use this only to check that you are 18 or older. We do not save it.
-          </p>
+          <p className="mt-2 text-xs text-[var(--color-titanium)]/70">We use this only to check that you are 18 or older. We do not save it.</p>
         </fieldset>
         <button type="button" className={primaryBtn} onClick={() => go(2)}>
           Continue
@@ -124,8 +111,7 @@ function UnderEighteen() {
     <AuthLayout title="Ask a parent or guardian">
       <div className="space-y-5">
         <p className={body}>
-          SoveU accounts are set up by a parent or guardian. Ask an adult in your family to visit SoveU and create your
-          family account. Then they can add you as a scholar, and you can start learning.
+          SoveU accounts are set up by a parent or guardian. Ask an adult in your family to visit SoveU and create your family account. Then they can add you as a scholar, and you can start learning.
         </p>
         <p className="text-xs text-[var(--color-titanium)]/70">Nothing you entered was saved.</p>
         <Link to="/" className={`${quietBtn} block text-center`}>
@@ -146,8 +132,7 @@ function ParentAccount({ go }) {
         <Input label="Confirm password" type="password" autoComplete="new-password" />
         <Select label="You are the scholar's" options={['Parent', 'Legal guardian']} />
         <Check>
-          I agree to the <span className={gold}>Terms of Use</span> and have read the{' '}
-          <span className={gold}>Privacy Policy</span>.
+          I agree to the <span className={gold}>Terms of Use</span> and have read the <span className={gold}>Privacy Policy</span>.
         </Check>
         <button type="button" className={primaryBtn} onClick={() => go(3)}>
           Continue to the notice for parents
@@ -160,7 +145,7 @@ function ParentAccount({ go }) {
 const COLLECT = [
   ['A nickname you choose', 'To show which scholar is learning', 'Every path'],
   ['Lesson progress and settings', 'To pick up where your scholar left off (kept on your device)', 'Every path'],
-  ['Written answers, quiz results, System Web, and activity results', "To save your scholar's work in their vault", 'The Rooted Collective and The Vanguard'],
+  ['Written answers, quiz results, System Web, and activity results', "To save your scholar's work in their Portfolio", 'The Rooted Collective and The Vanguard'],
   ['Uploads: photos, drawings, voice or video (coming later)', 'To save projects, only with your separate permission', 'The Rooted Collective and The Vanguard'],
   ['A sign-in token in the browser and basic security logs', 'To keep the account signed in and secure', 'Every path'],
 ]
@@ -176,9 +161,8 @@ function Notice({ go }) {
     <AuthLayout title="Before your scholar starts" subtitle="Step 2 of 3: Notice to parents">
       <div className="space-y-5">
         <p className={body}>
-          We need your permission before we collect any information from your scholar. Here is exactly what we collect,
-          why, and who helps us store it. If you don't give permission, we won't collect, use, or share anything from
-          your scholar.
+          We need your permission before we collect any information from your scholar. Here is exactly what we collect, why, and who helps us store it. If you don't give permission, we won't collect,
+          use, or share anything from your scholar.
         </p>
         <Section title="What we collect from your scholar">
           <ul className="space-y-3">
@@ -199,27 +183,23 @@ function Notice({ go }) {
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-xs text-[var(--color-titanium)]/70">
-            These companies work for SoveU and may use your scholar's information only to run SoveU.
-          </p>
+          <p className="mt-2 text-xs text-[var(--color-titanium)]/70">These companies work for SoveU and may use your scholar's information only to run SoveU.</p>
         </Section>
         <Section title="What we never do">
           <p className={body}>
-            We do not sell your scholar's information, show them ads, or use their work to train AI. We do not share it
-            with anyone else. If that ever changes, we will ask for your separate permission first, and you can say no
-            and still use SoveU.
+            We do not sell your scholar's information, show them ads, or use their work to train AI. We do not share it with anyone else. If that ever changes, we will ask for your separate permission
+            first, and you can say no and still use SoveU.
           </p>
         </Section>
         <Section title="How long we keep it">
           <p className={body}>
-            We keep your scholar's saved work while your account is open. When you delete it or close your account, we
-            delete it within [30] days. Read our <span className={gold}>data retention policy</span>.
+            We keep your scholar's saved work while your account is open. When you delete it or close your account, we delete it within [30] days. Read our{' '}
+            <span className={gold}>data retention policy</span>.
           </p>
         </Section>
         <Section title="Your rights as a parent">
           <p className={body}>
-            At any time, you can review everything we have saved about your scholar, download it, ask us to delete it,
-            and stop us from collecting more. Use your Family dashboard or contact us.
+            At any time, you can review everything we have saved about your scholar, download it, ask us to delete it, and stop us from collecting more. Use your Family dashboard or contact us.
           </p>
         </Section>
         <Section title="Contact us">
@@ -234,9 +214,7 @@ function Notice({ go }) {
             <span className={gold}>Read the full Privacy Policy</span>
           </p>
         </Section>
-        <p className="text-xs text-[var(--color-titanium)]/70">
-          If you don't finish giving permission within [14] days, we will delete the information from this signup.
-        </p>
+        <p className="text-xs text-[var(--color-titanium)]/70">If you don't finish giving permission within [14] days, we will delete the information from this signup.</p>
         <button type="button" className={primaryBtn} onClick={() => go(4)}>
           Continue to permission
         </button>
@@ -250,36 +228,30 @@ function Permission({ go }) {
     <AuthLayout title="Give your permission" subtitle="Step 3 of 3">
       <div className="space-y-5">
         <Check>
-          I am this scholar's parent or legal guardian, and I give SoveU permission to collect and use my scholar's
-          information as described in the <span className={gold}>notice to parents</span>.
+          I am this scholar's parent or legal guardian, and I give SoveU permission to collect and use my scholar's information as described in the <span className={gold}>notice to parents</span>.
         </Check>
         <Section title="Separate choices (optional)">
-          <p className="mb-3 text-xs text-[var(--color-titanium)]/70">
-            These are off unless you turn them on. Saying no does not change anything else.
-          </p>
+          <p className="mb-3 text-xs text-[var(--color-titanium)]/70">These are off unless you turn them on. Saying no does not change anything else.</p>
           <div className="space-y-3">
             <Check>
-              <span className="text-[var(--color-paper)]">Uploads (coming later).</span> Let my scholar upload photos,
-              drawings, and voice or video recordings to their vault. Photos and recordings can show their face or voice.
+              <span className="text-[var(--color-paper)]">Uploads (coming later).</span> Let my scholar upload photos, drawings, and voice or video recordings to their Portfolio. Photos and recordings
+              can show their face or voice.
             </Check>
             <Check>
-              <span className="text-[var(--color-paper)]">Scholar Gallery (coming later).</span> Let SoveU show work I
-              choose to other SoveU families. I approve each piece first.
+              <span className="text-[var(--color-paper)]">Scholar Gallery (coming later).</span> Let SoveU show work I choose to other SoveU families. I approve each piece first.
             </Check>
           </div>
         </Section>
         <Section title="Confirm you're the parent">
           <p className={body}>
-            The law asks us to make sure the person giving permission is really the parent. [Verification method chosen
-            with our attorney: for example, a confirmation email plus a follow-up, or a card check through Stripe.]
+            The law asks us to make sure the person giving permission is really the parent. [Verification method chosen with our attorney: for example, a confirmation email plus a follow-up, or a card
+            check through Stripe.]
           </p>
         </Section>
         <button type="button" className={primaryBtn} onClick={() => go(5)}>
           Verify and give permission
         </button>
-        <p className="text-xs text-[var(--color-titanium)]/70">
-          You can change these choices or withdraw your permission at any time in your Family dashboard.
-        </p>
+        <p className="text-xs text-[var(--color-titanium)]/70">You can change these choices or withdraw your permission at any time in your Family dashboard.</p>
       </div>
     </AuthLayout>
   )
@@ -345,15 +317,11 @@ function WhoIsLearning({ go }) {
           </button>
         ))}
         <button type="button" onClick={() => go(7)} className="flex flex-col items-center gap-3">
-          <span className="flex h-24 w-24 items-center justify-center rounded-full border border-[var(--color-gold)]/50 text-sm text-[var(--color-gold)]">
-            Parent
-          </span>
+          <span className="flex h-24 w-24 items-center justify-center rounded-full border border-[var(--color-gold)]/50 text-sm text-[var(--color-gold)]">Parent</span>
           <span className="text-sm text-[var(--color-titanium)]">Family dashboard</span>
         </button>
       </div>
-      <p className="mt-10 max-w-xs text-center text-xs text-[var(--color-titanium)]/70">
-        Scholars only see their own work. The Family dashboard asks for your password.
-      </p>
+      <p className="mt-10 max-w-xs text-center text-xs text-[var(--color-titanium)]/70">Scholars only see their own work. The Family dashboard asks for your password.</p>
     </div>
   )
 }
@@ -390,9 +358,7 @@ function Dashboard() {
               <Check>Uploads (coming later)</Check>
               <Check>Scholar Gallery (coming later)</Check>
             </div>
-            <p className="mt-4 text-xs text-red-300/80">
-              Withdraw permission for {name}. This deletes their saved work and stops all collection.
-            </p>
+            <p className="mt-4 text-xs text-red-300/80">Withdraw permission for {name}. This deletes their saved work and stops all collection.</p>
           </div>
         ))}
       </div>

@@ -72,9 +72,7 @@ function Answers({ answers }) {
                 {a.chosen}
               </p>
             )}
-            {!a.correct && typeof a.answer === 'string' && (
-              <p className="mt-0.5 text-[11px] text-[#1f2240]/65">Right answer: {a.answer}</p>
-            )}
+            {!a.correct && typeof a.answer === 'string' && <p className="mt-0.5 text-[11px] text-[#1f2240]/65">Right answer: {a.answer}</p>}
           </div>
         </li>
       ))}
@@ -149,13 +147,7 @@ function EditNote({ entry, onCancel, onSaved }) {
   return (
     <div>
       <p className="text-sm italic text-[var(--color-paper)]/85">{entry.content?.prompt}</p>
-      <Notepad
-        id={`edit-${entry.id}`}
-        text={text}
-        onText={setText}
-        sketch={sketch}
-        placeholder="Write your thinking here..."
-      />
+      <Notepad id={`edit-${entry.id}`} text={text} onText={setText} sketch={sketch} placeholder="Write your thinking here..." />
       <EditActions status={status} onCancel={onCancel} onSave={save} disabled={!text.trim() && !sketch.strokes.length} />
     </div>
   )
@@ -245,10 +237,7 @@ export default function VaultNoteCard({ entry, where, context, canEdit, onSaved,
     <article>
       {kind === 'score' || kind === 'card' ? (
         // An index card, not a notebook page: a result, not writing.
-        <div
-          className="rounded-[3px] bg-[#fdfbf5] px-5 pb-5 pt-4 shadow-[0_14px_30px_-14px_rgba(0,0,0,0.8)]"
-          style={{ color: INK, transform: tilt ? `rotate(${tilt}deg)` : undefined }}
-        >
+        <div className="rounded-[3px] bg-[#fdfbf5] px-5 pb-5 pt-4 shadow-[0_14px_30px_-14px_rgba(0,0,0,0.8)]" style={{ color: INK, transform: tilt ? `rotate(${tilt}deg)` : undefined }}>
           <div className="border-b-2 border-[#c0504a]/45 pb-2">
             <div className="flex flex-wrap items-baseline justify-between gap-2 text-[11px] text-[#1f2240]/65">
               <span>

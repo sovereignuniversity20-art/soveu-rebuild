@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 
 import { useAuth } from '../../lib/AuthContext'
-import CampusMap from '../campus/CampusMap'
+import CampusMap, { CampusCredits } from '../campus/CampusMap'
 import { TILES } from '../Hub'
 import Gate, { DOOR_ORIGIN } from './Gate'
 import ScholarId from './ScholarId'
@@ -63,6 +63,28 @@ function put(el, transform, opacity = 1) {
   s.visibility = opacity <= 0.001 ? 'hidden' : 'visible'
 }
 
+/**
+ * Every source the Arrival scene and the campus are built from (2026-12-11,
+ * Hero: "the gate relief is the only thing mentioned ... include all of
+ * them"). The gate relief wording was approved by Hero 2026-12-10.
+ */
+function ArrivalCredits() {
+  const link = 'underline underline-offset-2 hover:text-[var(--color-paper)]'
+  return (
+    <div className="bg-[#05040c] px-4 pb-6 pt-4 text-center text-xs leading-relaxed text-[var(--color-titanium)]">
+      <p className="mx-auto max-w-3xl">
+        Gate reliefs: Shrine of Taharqa, Kawa (modern-day Sudan), now in the Ashmolean Museum. Photos by Anthony Huan,{' '}
+        <a href="https://creativecommons.org/licenses/by-sa/2.0/" className={link} target="_blank" rel="noopener noreferrer">
+          CC BY-SA 2.0
+        </a>
+        .
+      </p>
+      <p className="mx-auto mt-2 max-w-3xl">Planets: NASA photos of Saturn (Cassini), Mars (Viking 1) and the Moon (Lunar Reconnaissance Orbiter), public domain.</p>
+      <CampusCredits />
+    </div>
+  )
+}
+
 export default function ArrivalScene() {
   const still = usePrefersReducedMotion()
   const { user } = useAuth()
@@ -91,6 +113,7 @@ export default function ArrivalScene() {
     campusInner: useRef(null),
     card: useRef(null),
     stamp: useRef(null),
+    cue: useRef(null),
   }
 
   useEffect(() => {
@@ -181,6 +204,9 @@ export default function ArrivalScene() {
 
       // Signed in: the ID is stamped, the doors open, and you walk through the
       // light onto campus (the only place the campus is ever shown).
+      // scroll cue: shows at the start, fades as soon as you scroll
+      // (2026-12-11, Hero: "we need an arrow or scroll text to guide the user")
+      put(L.cue.current, `translate3d(0, ${-p * 40}vh, 0)`, 1 - seg(p, 0.004, 0.05))
       const stamp = seg(p, 0.06, 0.16)
       put(L.stamp.current, `translate(-50%, -50%) rotate(-14deg) scale(${1.6 - 0.6 * stamp})`, stamp * 0.9)
       const card = 1 - seg(p, 0.2, 0.3)
@@ -292,13 +318,7 @@ export default function ArrivalScene() {
             <CTABanner />
           </>
         )}
-        <p className="py-4 text-xs text-[var(--color-titanium)]">
-          Gate reliefs: Shrine of Taharqa, Kawa (modern-day Sudan), now in the Ashmolean Museum. Photos by Anthony Huan,{' '}
-          <a href="https://creativecommons.org/licenses/by-sa/2.0/" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">
-            CC BY-SA 2.0
-          </a>
-          .
-        </p>
+        <ArrivalCredits />
       </div>
     )
   }
@@ -384,6 +404,14 @@ export default function ArrivalScene() {
             </>
           )}
 
+          {member && (
+            <div ref={L.cue} className="pointer-events-none absolute inset-x-0 top-[12svh] flex flex-col items-center text-center will-change-transform" aria-hidden="true">
+              <p className="text-sm uppercase tracking-[0.2em] text-[var(--color-gold)] [text-shadow:0_1px_8px_rgba(0,0,0,0.8)]">Scroll to arrive</p>
+              <svg viewBox="0 0 24 24" className="mt-2 h-7 w-7 animate-bounce text-[var(--color-gold)]">
+                <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            </div>
+          )}
           {/* your scholar ID */}
           <div ref={L.card} className="absolute inset-0 flex items-end justify-center px-4 pb-[5svh] will-change-transform" style={member ? undefined : { ...hidden, pointerEvents: 'none' }}>
             {/* a dark wash so the buttons read against the lit gate */}
@@ -404,14 +432,7 @@ export default function ArrivalScene() {
           <CTABanner />
         </div>
       )}
-      {/* CC BY-SA credit for the reliefs set into the gate (wording approved by Hero, 2026-12-10) */}
-      <p className="bg-[#05040c] px-4 py-4 text-center text-xs text-[var(--color-titanium)]">
-        Gate reliefs: Shrine of Taharqa, Kawa (modern-day Sudan), now in the Ashmolean Museum. Photos by Anthony Huan,{' '}
-        <a href="https://creativecommons.org/licenses/by-sa/2.0/" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">
-          CC BY-SA 2.0
-        </a>
-        .
-      </p>
+      <ArrivalCredits />
     </div>
   )
 }

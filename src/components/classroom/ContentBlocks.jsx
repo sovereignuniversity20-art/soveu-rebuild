@@ -457,7 +457,7 @@ function ReflectionBlock({ block, where }) {
       />
       <div className="mt-3 flex items-center justify-between gap-3">
         <p aria-live="polite" className="text-xs text-[var(--color-titanium)]">
-          {status === 'saved' && 'Saved to your vault.'}
+          {status === 'saved' && 'Saved to your Portfolio.'}
           {status === 'error' && 'That could not be saved. Please try again.'}
           {status === 'toobig' && 'This sketch is too big to save. Erase a few lines and try again.'}
         </p>
@@ -467,7 +467,7 @@ function ReflectionBlock({ block, where }) {
           disabled={!canSave || status === 'saving'}
           className="shrink-0 rounded-sm bg-[var(--color-gold)] px-4 py-2 text-sm font-medium text-[var(--color-ink-on-gold)] hover:bg-[var(--color-gold-bright)] disabled:opacity-40"
         >
-          {status === 'saving' ? 'Saving...' : 'Save to my vault'}
+          {status === 'saving' ? 'Saving...' : 'Save to my Portfolio'}
         </button>
       </div>
       {(status === 'guest' || status === 'free') && <GuestNote kind={status} />}
@@ -575,7 +575,7 @@ function QuizBlock({ block, where, layer }) {
       </ol>
       {answered === total && (
         <p aria-live="polite" className="mt-5 text-sm text-[var(--color-paper)]">
-          You got {score} of {total}. {saveStatus === 'saved' && <span className="text-[var(--color-titanium)]">Saved to your vault.</span>}
+          You got {score} of {total}. {saveStatus === 'saved' && <span className="text-[var(--color-titanium)]">Saved to your Portfolio.</span>}
           {saveStatus === 'error' && <span className="text-[var(--color-titanium)]">Your score could not be saved.</span>}
         </p>
       )}

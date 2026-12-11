@@ -150,11 +150,7 @@ export default function SystemWeb({ block, where }) {
 
   return (
     <div className="rounded-sm border border-[var(--color-gold)]/35 bg-[var(--color-onyx-2)]/50 p-4 sm:p-5">
-      {status === 'loaded' && (
-        <p className="mb-3 text-sm text-[var(--color-gold)]">
-          Your System Web from earlier modules is here. Add what you learned today.
-        </p>
-      )}
+      {status === 'loaded' && <p className="mb-3 text-sm text-[var(--color-gold)]">Your System Web from earlier modules is here. Add what you learned today.</p>}
 
       <svg viewBox="0 0 340 340" className="mx-auto block w-full max-w-[340px]" role="group" aria-label="System Web">
         <defs>
@@ -165,21 +161,9 @@ export default function SystemWeb({ block, where }) {
           ))}
         </defs>
         {links.map((l) => (
-          <line
-            key={pairKey(l.a, l.b)}
-            x1={pos[l.a]?.x}
-            y1={pos[l.a]?.y}
-            x2={pos[l.b]?.x}
-            y2={pos[l.b]?.y}
-            stroke="var(--color-gold)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            opacity="0.85"
-          />
+          <line key={pairKey(l.a, l.b)} x1={pos[l.a]?.x} y1={pos[l.a]?.y} x2={pos[l.b]?.x} y2={pos[l.b]?.y} stroke="var(--color-gold)" strokeWidth="2.5" strokeLinecap="round" opacity="0.85" />
         ))}
-        {a && b && (
-          <line x1={pos[a].x} y1={pos[a].y} x2={pos[b].x} y2={pos[b].y} stroke="var(--color-gold)" strokeWidth="2" strokeDasharray="5 5" />
-        )}
+        {a && b && <line x1={pos[a].x} y1={pos[a].y} x2={pos[b].x} y2={pos[b].y} stroke="var(--color-gold)" strokeWidth="2" strokeDasharray="5 5" />}
         {nodes.map((id) => {
           const o = ORGANS[id]
           const p = pos[id]
@@ -201,32 +185,9 @@ export default function SystemWeb({ block, where }) {
               className="cursor-pointer outline-none [&:focus-visible>circle:last-of-type]:stroke-[var(--color-paper)]"
             >
               <circle cx={p.x} cy={p.y} r="31" fill={o.image ? '#0b1020' : o.color} opacity={o.image ? 1 : 0.85} />
-              {o.image && (
-                <image
-                  href={o.image}
-                  x={p.x - 31}
-                  y={p.y - 31}
-                  width="62"
-                  height="62"
-                  clipPath={`url(#sw-clip-${id})`}
-                  preserveAspectRatio="xMidYMid slice"
-                />
-              )}
-              <circle
-                cx={p.x}
-                cy={p.y}
-                r={selected ? 35 : 32}
-                fill="none"
-                stroke={selected ? 'var(--color-gold)' : o.color}
-                strokeWidth={selected ? 4 : 2.5}
-              />
-              <text
-                x={p.x}
-                y={p.y + 50}
-                textAnchor="middle"
-                className="fill-[var(--color-paper)] text-[12px]"
-                style={{ fontFamily: 'var(--font-body)' }}
-              >
+              {o.image && <image href={o.image} x={p.x - 31} y={p.y - 31} width="62" height="62" clipPath={`url(#sw-clip-${id})`} preserveAspectRatio="xMidYMid slice" />}
+              <circle cx={p.x} cy={p.y} r={selected ? 35 : 32} fill="none" stroke={selected ? 'var(--color-gold)' : o.color} strokeWidth={selected ? 4 : 2.5} />
+              <text x={p.x} y={p.y + 50} textAnchor="middle" className="fill-[var(--color-paper)] text-[12px]" style={{ fontFamily: 'var(--font-body)' }}>
                 {o.label}
               </text>
             </g>
@@ -271,9 +232,7 @@ export default function SystemWeb({ block, where }) {
           value={how}
           onChange={(e) => setHow(e.target.value)}
           maxLength={200}
-          placeholder={
-            a && b ? `How do the ${ORGANS[a].label} and ${ORGANS[b].label} help each other?` : 'How do they help each other?'
-          }
+          placeholder={a && b ? `How do the ${ORGANS[a].label} and ${ORGANS[b].label} help each other?` : 'How do they help each other?'}
           className="w-full rounded-sm border border-[var(--color-titanium)]/30 bg-[var(--color-onyx)] p-2.5 text-sm text-[var(--color-paper)] placeholder:text-[var(--color-titanium)]/60 focus:border-[var(--color-gold)] focus:outline-none"
         />
         <button
@@ -313,7 +272,7 @@ export default function SystemWeb({ block, where }) {
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <p aria-live="polite" className="text-xs text-[var(--color-titanium)]">
-          {status === 'saved' && 'Saved to your vault. Your web will be waiting in the next module.'}
+          {status === 'saved' && 'Saved to your Portfolio. Your web will be waiting in the next module.'}
           {status === 'error' && 'Your web could not be saved. Please try again.'}
           {(status === 'guest' || status === 'free') && <VaultNote kind={status} what="your web" className="" />}
           {!status && links.length > 0 && dirty && 'You have changes that are not saved yet.'}

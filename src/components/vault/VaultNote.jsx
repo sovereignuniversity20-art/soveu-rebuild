@@ -10,13 +10,10 @@ import { Link } from 'react-router-dom'
  * Hero's wording: "...The Vanguard paths. Compare paths").
  */
 export default function VaultNote({ kind, what = 'this', className = 'mt-2 text-xs text-[var(--color-titanium)]' }) {
-  const lead =
-    kind === 'free'
-      ? `Your Origins path does not include a vault, so ${what} is not kept.`
-      : `You are previewing as a guest, so ${what} is not kept.`
+  const lead = kind === 'free' ? `Your Origins path does not include a Portfolio, so ${what} is not kept.` : `You are previewing as a guest, so ${what} is not kept.`
   return (
     <span className={className}>
-      {lead} Saving to a vault comes with The Rooted Collective and The Vanguard paths.{' '}
+      {lead} Saving to a Portfolio comes with The Rooted Collective and The Vanguard paths.{' '}
       <Link to="/paths" className="text-[var(--color-gold)] hover:underline">
         Compare paths
       </Link>

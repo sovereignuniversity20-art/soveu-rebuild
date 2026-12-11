@@ -41,9 +41,7 @@ export default function EmbeddedActivity({ src, title, componentKey, classSlug, 
       }
       const entry = normalizeEntry(event.data.entry)
       if (!entry) return
-      saveVaultEntry(entry, { classSlug, moduleOrder, componentKey }).then(({ ok }) =>
-        setStatus(ok ? 'saved' : 'error')
-      )
+      saveVaultEntry(entry, { classSlug, moduleOrder, componentKey }).then(({ ok }) => setStatus(ok ? 'saved' : 'error'))
     }
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)
@@ -63,12 +61,7 @@ export default function EmbeddedActivity({ src, title, componentKey, classSlug, 
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [maximized])
 
-  const statusText =
-    status === 'saved'
-      ? 'Saved to your vault.'
-      : status === 'error'
-        ? 'That entry could not be saved. Your work in the activity is still on screen.'
-        : null
+  const statusText = status === 'saved' ? 'Saved to your Portfolio.' : status === 'error' ? 'That entry could not be saved. Your work in the activity is still on screen.' : null
 
   return (
     <div>

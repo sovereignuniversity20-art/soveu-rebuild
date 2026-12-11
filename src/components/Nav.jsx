@@ -81,32 +81,13 @@ export default function Nav() {
           onClick={() => setOpen((v) => !v)}
           className="relative z-50 flex h-9 w-9 flex-col items-center justify-center gap-[5px]"
         >
-          <span
-            className={`h-px w-6 bg-[var(--color-paper)] transition-transform duration-200 ${
-              open ? 'translate-y-[6px] rotate-45' : ''
-            }`}
-          />
-          <span
-            className={`h-px w-6 bg-[var(--color-paper)] transition-opacity duration-200 ${
-              open ? 'opacity-0' : 'opacity-100'
-            }`}
-          />
-          <span
-            className={`h-px w-6 bg-[var(--color-paper)] transition-transform duration-200 ${
-              open ? '-translate-y-[6px] -rotate-45' : ''
-            }`}
-          />
+          <span className={`h-px w-6 bg-[var(--color-paper)] transition-transform duration-200 ${open ? 'translate-y-[6px] rotate-45' : ''}`} />
+          <span className={`h-px w-6 bg-[var(--color-paper)] transition-opacity duration-200 ${open ? 'opacity-0' : 'opacity-100'}`} />
+          <span className={`h-px w-6 bg-[var(--color-paper)] transition-transform duration-200 ${open ? '-translate-y-[6px] -rotate-45' : ''}`} />
         </button>
       </div>
 
-      {open && (
-        <button
-          type="button"
-          aria-label="Close menu"
-          onClick={() => setOpen(false)}
-          className="fixed inset-0 z-40 cursor-default bg-[var(--color-onyx)]/40 backdrop-blur-sm"
-        />
-      )}
+      {open && <button type="button" aria-label="Close menu" onClick={() => setOpen(false)} className="fixed inset-0 z-40 cursor-default bg-[var(--color-onyx)]/40 backdrop-blur-sm" />}
 
       {/* Dropdown panel. Restructured 2026-11-27 per Hero's direct spec:
           "/" itself becomes the Hub once signed in (see App.jsx's
@@ -126,26 +107,14 @@ export default function Nav() {
           open ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-2 opacity-0'
         }`}
       >
-        {!loading && user && (
-          <span className="mb-1 truncate rounded-sm px-2 py-2 text-[var(--color-paper)]">
-            {profile?.display_name || user.email}
-          </span>
-        )}
+        {!loading && user && <span className="mb-1 truncate rounded-sm px-2 py-2 text-[var(--color-paper)]">{profile?.display_name || user.email}</span>}
 
         {!(!loading && user) && (
           <>
-            <Link
-              to="/philosophy"
-              onClick={() => setOpen(false)}
-              className="rounded-sm px-2 py-2 text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]"
-            >
+            <Link to="/philosophy" onClick={() => setOpen(false)} className="rounded-sm px-2 py-2 text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]">
               Philosophy
             </Link>
-            <button
-              type="button"
-              onClick={handlePathsClick}
-              className="rounded-sm px-2 py-2 text-left text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]"
-            >
+            <button type="button" onClick={handlePathsClick} className="rounded-sm px-2 py-2 text-left text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]">
               Paths
             </button>
           </>
@@ -156,11 +125,7 @@ export default function Nav() {
             thru the campus page only"). Signed in, the campus map is the way
             in. The doors stay publicly browsable (see RLS). */}
         {!loading && !user && (
-          <Link
-            to="/classroom"
-            onClick={() => setOpen(false)}
-            className="rounded-sm px-2 py-2 text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]"
-          >
+          <Link to="/classroom" onClick={() => setOpen(false)} className="rounded-sm px-2 py-2 text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]">
             Classrooms
           </Link>
         )}
@@ -176,11 +141,7 @@ export default function Nav() {
           <>
             <ComingSoonItem label="Library" />
             <ComingSoonItem label="Bookstore" />
-            <Link
-              to="/arcade"
-              onClick={() => setOpen(false)}
-              className="rounded-sm px-2 py-2 text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]"
-            >
+            <Link to="/arcade" onClick={() => setOpen(false)} className="rounded-sm px-2 py-2 text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]">
               Arcade
             </Link>
           </>
@@ -190,32 +151,20 @@ export default function Nav() {
             archive of reflections and activity entries. Signed-in only,
             since the vault is per-account. */}
         {!loading && user && (
-          <Link
-            to="/vault"
-            onClick={() => setOpen(false)}
-            className="rounded-sm px-2 py-2 text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]"
-          >
-            My Vault
+          <Link to="/portfolio" onClick={() => setOpen(false)} className="rounded-sm px-2 py-2 text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]">
+            My Portfolio
           </Link>
         )}
 
         {!loading && (
           <>
             {user ? (
-              <button
-                type="button"
-                onClick={handleSignOut}
-                className="rounded-sm px-2 py-2 text-left text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]"
-              >
+              <button type="button" onClick={handleSignOut} className="rounded-sm px-2 py-2 text-left text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]">
                 Log out
               </button>
             ) : (
               <>
-                <Link
-                  to="/login"
-                  onClick={() => setOpen(false)}
-                  className="rounded-sm px-2 py-2 text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]"
-                >
+                <Link to="/login" onClick={() => setOpen(false)} className="rounded-sm px-2 py-2 text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]">
                   Log in
                 </Link>
                 <Link
