@@ -256,7 +256,29 @@ body {
     transform: translate(var(--drift, 0px), -140px);
   }
 }
+/* Campus parallax (2026-12-11): clouds drift slowly around the floating
+   campus, and the corner palm fronds settle in once when the page opens. */
+@keyframes campus-cloud-drift {
+  from {
+    transform: translateX(-2.5%);
+  }
+  to {
+    transform: translateX(2.5%);
+  }
+}
+@keyframes palm-settle {
+  from {
+    opacity: 0;
+    transform: translate(-6%, -14%) rotate(-7deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
+  [style*='campus-cloud-drift'],
+  [style*='palm-settle'],
   [style*='campus-twinkle'],
   [style*='campus-drift'],
   [style*='campus-glow'] {

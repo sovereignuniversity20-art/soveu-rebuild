@@ -188,6 +188,37 @@ function Shadows() {
   )
 }
 
+/**
+ * Gold-lit clouds around the floating campus (2026-12-11 parallax, step 1),
+ * the same cloud bank you drop through at the Arrival gate. Back clouds sit
+ * behind the island and rise more slowly than the page; the front cloud
+ * passes over the island's lower edge and rises faster, so the campus reads
+ * as floating in deep sky. Each drifts sideways very slowly. On the campus
+ * page they move with scrolling (data-parallax, see Hub.jsx); in the
+ * Arrival scene the whole campus moves as one. Decorative.
+ */
+const CLOUDS = {
+  back: [
+    { left: '-14%', bottom: '2%', width: '62%', opacity: 0.42, py: 5, drift: 52, flip: false },
+    { left: '52%', bottom: '10%', width: '58%', opacity: 0.32, py: 3, drift: 64, flip: true },
+  ],
+  front: [{ left: '46%', bottom: '-9%', width: '64%', opacity: 0.62, py: -16, drift: 44, flip: true }],
+}
+
+function Clouds({ layer, still }) {
+  return (
+    <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+      {CLOUDS[layer].map((c, i) => (
+        <div key={i} className="absolute" style={{ left: c.left, bottom: c.bottom, width: c.width }} data-parallax="campus" data-py={c.py}>
+          <div style={{ animation: still ? undefined : `campus-cloud-drift ${c.drift}s ease-in-out ${-i * 9}s infinite alternate` }}>
+            <img src="/media/arrival/cloud-bank-alpha.webp" alt="" decoding="async" className="block h-auto w-full" style={{ opacity: c.opacity, transform: c.flip ? 'scaleX(-1)' : undefined }} />
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 function useVideoProps() {
   const reduced = usePrefersReducedMotion()
   return reduced ? { preload: 'metadata', muted: true, playsInline: true } : { autoPlay: true, loop: true, muted: true, playsInline: true, preload: 'metadata' }
@@ -204,6 +235,7 @@ export default function CampusMap({ tiles, bare = false }) {
     enter(to)
   }
   const [hot, setHot] = useState(null)
+  const still = usePrefersReducedMotion()
   const videoProps = useVideoProps()
   const byKey = Object.fromEntries(tiles.map((t) => [t.key, t]))
 
@@ -218,7 +250,8 @@ export default function CampusMap({ tiles, bare = false }) {
   return (
     <div>
       <div className="relative mx-auto w-full max-w-5xl">
-        <svg viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} className="block h-auto w-full" aria-hidden="true">
+        <Clouds layer="back" still={still} />
+        <svg viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} className="relative block h-auto w-full" aria-hidden="true">
           <defs>
             <radialGradient id="lamp-glow">
               <stop offset="0" stopColor={PAL.glow} stopOpacity="0.4" />
@@ -304,6 +337,7 @@ export default function CampusMap({ tiles, bare = false }) {
             return <line key={key} x1={ax} y1={ay + dir * 4} x2={ax} y2={ay + dir * 40} stroke={PAL.gold} strokeOpacity={hot === key ? 0.9 : 0.45} strokeWidth="1.2" />
           })}
         </svg>
+        <Clouds layer="front" still={still} />
 
         {/* Building names, pinned above each building. Links on wide screens. */}
         {Object.entries(BUILDINGS).map(([key, b]) => {

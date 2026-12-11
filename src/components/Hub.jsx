@@ -4,6 +4,8 @@ import bookstoreVideo from '../assets/hub/bookstore-hub.mp4'
 import arcadeVideo from '../assets/hub/arcade-hub.mp4'
 import CampusMap from './campus/CampusMap'
 import CampusSky from './campus/CampusSky'
+import { usePrefersReducedMotion } from './classroom/MediaBlocks'
+import { useScrollParallax } from '../lib/scrollParallax'
 
 /**
  * SoveU Campus (renamed from the Hub 2026-12-05). Draft 2026-12-05: the
@@ -76,10 +78,47 @@ export const TILES = [
   },
 ]
 
+/**
+ * Two palm fronds framing the top corners of the campus (2026-12-11
+ * parallax, step 1; the same frond that brushes past at the Arrival gate).
+ * They settle in once when the page opens, then are the nearest layer:
+ * scrolling sweeps them up and out fastest. Decorative, never clickable.
+ */
+function Palms({ still }) {
+  const fronds = [
+    { side: 'left', style: { left: '-16vw', top: '-7vh' }, rot: 22, mirror: true, px: -14 },
+    { side: 'right', style: { right: '-18vw', top: '-4vh' }, rot: -24, mirror: false, px: 14 },
+  ]
+  return (
+    <div className="pointer-events-none fixed inset-0 z-[5] overflow-hidden" aria-hidden="true">
+      {fronds.map((f, i) => (
+        <div key={f.side} className="absolute w-[clamp(240px,48vw,760px)]" style={f.style} data-parallax="campus" data-py={-48} data-px={f.px} data-rot={f.mirror ? -8 : 8}>
+          <div style={{ transform: `rotate(${f.rot}deg)` }}>
+            <div style={{ animation: still ? undefined : `palm-settle 1.8s cubic-bezier(.2,.7,.2,1) ${i * 0.15}s both` }}>
+              <img
+                src="/media/arrival/palm-frond-1200.webp"
+                alt=""
+                decoding="async"
+                className="block h-auto w-full"
+                style={{ transform: f.mirror ? 'scaleX(-1)' : undefined, filter: 'brightness(1.9) saturate(1.1) drop-shadow(0 0 10px rgba(232,200,121,0.18))' }}
+              />
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 export default function Hub() {
+  const still = usePrefersReducedMotion()
+  // Every data-parallax="campus" layer (sky, clouds, palms) moves at its own
+  // speed as the page scrolls; the campus itself scrolls normally.
+  useScrollParallax('campus', !still)
   return (
     <div className="mx-auto max-w-6xl px-4 pb-20 pt-10 md:px-6">
       <CampusSky />
+      <Palms still={still} />
       <div className="relative text-center">
         {/* Visible heading removed 2026-12-05 at Hero's request; kept for
             screen readers so the page still has a title. */}

@@ -34,15 +34,56 @@ const STARS = (() => {
   }))
 })()
 
+// How far each layer rises as the campus page scrolls one screen (vh):
+// far stars barely move, near stars and planets more (2026-12-11 parallax).
+const STAR_DEPTH = { far: -4, near: -10 }
+const PLANET_DEPTH = { ringed: -9, rust: -16, indigo: -22, moon: -13 }
+
 const PLANETS = [
   // a ringed gold planet, upper left
-  { id: 'ringed', left: '7%', top: '16%', size: 64, light: '#f1d28a', mid: '#b8862f', dark: '#3a2a10', ring: true, drift: 26, photo: '/media/campus/planets/saturn.webp', photoWidth: 'clamp(110px, 12vw, 190px)' },
+  {
+    id: 'ringed',
+    left: '7%',
+    top: '16%',
+    size: 64,
+    light: '#f1d28a',
+    mid: '#b8862f',
+    dark: '#3a2a10',
+    ring: true,
+    drift: 26,
+    photo: '/media/campus/planets/saturn.webp',
+    photoWidth: 'clamp(110px, 12vw, 190px)',
+  },
   // a small rust planet, upper right
   { id: 'rust', left: '88%', top: '11%', size: 26, light: '#e08a5a', mid: '#9a3f22', dark: '#2a0f08', drift: 31, photo: '/media/campus/planets/mars.webp', photoWidth: 'clamp(30px, 3.4vw, 50px)' },
   // an indigo planet with a lit crescent, lower right
-  { id: 'indigo', left: '86%', top: '64%', size: 44, light: '#9fa8ff', mid: '#3c3f9a', dark: '#0d0e2a', drift: 37, hideOnPhone: true, photo: '/media/campus/planets/neptune.webp', photoWidth: 'clamp(44px, 4.6vw, 70px)' },
+  {
+    id: 'indigo',
+    left: '86%',
+    top: '64%',
+    size: 44,
+    light: '#9fa8ff',
+    mid: '#3c3f9a',
+    dark: '#0d0e2a',
+    drift: 37,
+    hideOnPhone: true,
+    photo: '/media/campus/planets/neptune.webp',
+    photoWidth: 'clamp(44px, 4.6vw, 70px)',
+  },
   // a pale moon, lower left
-  { id: 'moon', left: '12%', top: '74%', size: 18, light: '#f3ead8', mid: '#a59c8c', dark: '#2a2620', drift: 23, hideOnPhone: true, photo: '/media/campus/planets/moon.webp', photoWidth: 'clamp(26px, 2.6vw, 38px)' },
+  {
+    id: 'moon',
+    left: '12%',
+    top: '74%',
+    size: 18,
+    light: '#f3ead8',
+    mid: '#a59c8c',
+    dark: '#2a2620',
+    drift: 23,
+    hideOnPhone: true,
+    photo: '/media/campus/planets/moon.webp',
+    photoWidth: 'clamp(26px, 2.6vw, 38px)',
+  },
 ]
 
 /**
@@ -105,33 +146,43 @@ function Planet({ p, still }) {
 
 export default function CampusSky() {
   const still = usePrefersReducedMotion()
+  const star = (s) => (
+    <span
+      key={s.id}
+      className="absolute"
+      style={{
+        left: `${s.x}%`,
+        top: `${s.y}%`,
+        width: s.glint ? s.size * 4 : s.size,
+        height: s.glint ? s.size * 4 : s.size,
+        transform: 'translate(-50%, -50%)',
+        opacity: still ? 0.7 : undefined,
+        animation: still ? undefined : `campus-twinkle ${s.duration}s ease-in-out ${s.delay}s infinite`,
+      }}
+    >
+      {s.glint ? (
+        <svg viewBox="-10 -10 20 20" className="h-full w-full">
+          <path d="M0,-10 L1.4,-1.4 L10,0 L1.4,1.4 L0,10 L-1.4,1.4 L-10,0 L-1.4,-1.4 Z" fill={s.color} />
+        </svg>
+      ) : (
+        <span className="block h-full w-full rounded-full" style={{ background: s.color, boxShadow: `0 0 ${s.size * 2}px ${s.color}` }} />
+      )}
+    </span>
+  )
+  // Each depth is its own layer, so scrolling the campus page moves them at
+  // different speeds (see useScrollParallax in Hub.jsx). Layers are taller
+  // than the screen so rising never shows an empty edge.
   return (
     <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
-      {STARS.map((s) => (
-        <span
-          key={s.id}
-          className="absolute"
-          style={{
-            left: `${s.x}%`,
-            top: `${s.y}%`,
-            width: s.glint ? s.size * 4 : s.size,
-            height: s.glint ? s.size * 4 : s.size,
-            transform: 'translate(-50%, -50%)',
-            opacity: still ? 0.7 : undefined,
-            animation: still ? undefined : `campus-twinkle ${s.duration}s ease-in-out ${s.delay}s infinite`,
-          }}
-        >
-          {s.glint ? (
-            <svg viewBox="-10 -10 20 20" className="h-full w-full">
-              <path d="M0,-10 L1.4,-1.4 L10,0 L1.4,1.4 L0,10 L-1.4,1.4 L-10,0 L-1.4,-1.4 Z" fill={s.color} />
-            </svg>
-          ) : (
-            <span className="block h-full w-full rounded-full" style={{ background: s.color, boxShadow: `0 0 ${s.size * 2}px ${s.color}` }} />
-          )}
-        </span>
+      {['far', 'near'].map((depth, k) => (
+        <div key={depth} className="absolute inset-x-0 top-0 h-[115%]" data-parallax="campus" data-py={STAR_DEPTH[depth]}>
+          {STARS.filter((s) => s.id % 2 === k).map(star)}
+        </div>
       ))}
       {PLANETS.map((p) => (
-        <Planet key={p.id} p={p} still={still} />
+        <div key={p.id} className="absolute inset-x-0 top-0 h-full" data-parallax="campus" data-py={PLANET_DEPTH[p.id]}>
+          <Planet p={p} still={still} />
+        </div>
       ))}
     </div>
   )
