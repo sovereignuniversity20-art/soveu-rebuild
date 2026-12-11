@@ -43,6 +43,9 @@ function BlackFadeProvider({ children }) {
   const fadeTimers = useRef([])
   const inFlight = useRef(false)
   const [clip, setClip] = useState(null)
+  const [door, setDoor] = useState(null)
+  const doorImg = useRef(null)
+  const doorGlow = useRef(null)
   const pendingGo = useRef(null)
   const clipStartTimer = useRef(null)
 
@@ -120,6 +123,7 @@ function BlackFadeProvider({ children }) {
         go()
         window.scrollTo(0, 0)
         setClip(null)
+        setDoor(null)
       }, FADE_IN_MS + 30),
       setTimeout(() => setPhase('out'), FADE_IN_MS + 30 + HOLD_MS),
       setTimeout(
@@ -132,7 +136,103 @@ function BlackFadeProvider({ children }) {
     ]
   }, [])
 
-  // For arrivals we couldn't fade out of (the browser's back button): start
+  /*
+   * thresholdThrough (2026-12-11, campus parallax step 2; Hero: "only the
+   * first time each visit, with a half-second version after that"). Entering
+   * a building from the campus map: its doorway (Hero's layer-template art)
+   * fades in, the view glides into the lit opening and the lamplight fills
+   * the screen, then the page changes under black and eases in. The first
+   * time each building is entered in a visit it plays in full (about 1.6 s);
+   * after that, a half-second version. Reduced motion: the plain fade.
+   * door = { key, src, fx, fy }  (fx, fy: the opening's center, 0 to 1)
+   */
+  const thresholdThrough = useCallback(
+    (d, go) => {
+      const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      if (reduced || !d?.src) {
+        fadeThrough(go)
+        return
+      }
+      let quick = false
+      try {
+        const k = `soveu-threshold:${d.key}`
+        quick = sessionStorage.getItem(k) === '1'
+        sessionStorage.setItem(k, '1')
+      } catch {
+        /* private mode: play it in full */
+      }
+      fadeTimers.current.forEach(clearTimeout)
+      inFlight.current = true
+      pendingGo.current = go
+      setDoor({ ...d, quick })
+      setPhase('video')
+      // safety net: never leave the scholar stuck at the door
+      fadeTimers.current = [setTimeout(() => finishDoor(), 3200)]
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [fadeThrough]
+  )
+
+  // The glide ends in darkness, so the page can change at once.
+  const finishDoor = useCallback(() => {
+    const go = pendingGo.current
+    if (!go) return
+    pendingGo.current = null
+    fadeTimers.current.forEach(clearTimeout)
+    setPhase('hold')
+    fadeTimers.current = [
+      setTimeout(() => {
+        go()
+        window.scrollTo(0, 0)
+        setDoor(null)
+      }, 40),
+      setTimeout(() => setPhase('out'), 40 + HOLD_MS),
+      setTimeout(
+        () => {
+          setPhase('idle')
+          inFlight.current = false
+        },
+        40 + HOLD_MS + FADE_OUT_MS + 50
+      ),
+    ]
+  }, [])
+
+  // Play the glide once the doorway image is ready.
+  const playDoor = useCallback(() => {
+    const img = doorImg.current
+    const glow = doorGlow.current
+    if (!img || !door || typeof img.animate !== 'function') {
+      finishDoor()
+      return
+    }
+    const T = door.quick ? 520 : 1650
+    const opts = { duration: T, fill: 'forwards' }
+    const keys = door.quick
+      ? [
+          { offset: 0, opacity: 0, transform: 'scale(2.2)' },
+          { offset: 0.2, opacity: 1, transform: 'scale(2.6)' },
+          { offset: 0.78, opacity: 1, transform: 'scale(6)', easing: 'ease-in' },
+          { offset: 1, opacity: 0, transform: 'scale(8)' },
+        ]
+      : [
+          { offset: 0, opacity: 0, transform: 'scale(1.04)' },
+          { offset: 0.2, opacity: 1, transform: 'scale(1)', easing: 'cubic-bezier(.5,0,.8,.35)' },
+          { offset: 0.84, opacity: 1, transform: 'scale(6.5)' },
+          { offset: 1, opacity: 0, transform: 'scale(8)' },
+        ]
+    const a = img.animate(keys, opts)
+    glow?.animate(
+      [
+        { offset: 0, opacity: 0 },
+        { offset: door.quick ? 0.45 : 0.6, opacity: 0 },
+        { offset: 0.86, opacity: 0.95 },
+        { offset: 1, opacity: 0 },
+      ],
+      opts
+    )
+    a.onfinish = () => finishDoor()
+  }, [door, finishDoor])
+
   // fully black before the new page paints, then ease it in.
   const fadeFromBlack = useCallback(() => {
     if (inFlight.current) return
@@ -154,7 +254,7 @@ function BlackFadeProvider({ children }) {
   }, [])
 
   return (
-    <BlackFadeContext.Provider value={{ triggerBlackFade, fadeThrough, videoThrough }}>
+    <BlackFadeContext.Provider value={{ triggerBlackFade, fadeThrough, videoThrough, thresholdThrough }}>
       <CampusReturnFade fadeFromBlack={fadeFromBlack} />
       {children}
       {visible && <div className="pointer-events-none fixed inset-0 z-[150] bg-black" aria-hidden="true" />}
@@ -181,6 +281,26 @@ function BlackFadeProvider({ children }) {
             {clip.webm && <source src={clip.webm} type="video/webm" />}
             <source src={clip.mp4} type="video/mp4" />
           </video>
+        </div>
+      )}
+      {door && (
+        <div className="fixed inset-0 z-[149] overflow-hidden bg-black" aria-hidden="true">
+          <img
+            ref={doorImg}
+            src={door.src}
+            alt=""
+            decoding="async"
+            className="pointer-events-none h-full w-full object-cover opacity-0 will-change-transform"
+            style={{ objectPosition: `${door.fx * 100}% ${door.fy * 100}%`, transformOrigin: `${door.fx * 100}% ${door.fy * 100}%` }}
+            onLoad={playDoor}
+            onError={() => finishDoor()}
+          />
+          {/* the lamplight that fills the screen as you step through */}
+          <div
+            ref={doorGlow}
+            className="pointer-events-none absolute inset-0 opacity-0"
+            style={{ background: `radial-gradient(circle at ${door.fx * 100}% ${door.fy * 100}%, #fff3d6 0%, #e8c879 30%, rgba(138,100,32,0.85) 60%, #000 100%)` }}
+          />
         </div>
       )}
       {phase !== 'idle' && phase !== 'video' && (

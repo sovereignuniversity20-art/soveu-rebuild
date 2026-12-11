@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
 import { usePrefersReducedMotion } from '../classroom/MediaBlocks'
@@ -23,6 +23,19 @@ import { U, circle, ellipseRadii, iso, pts, roundedSquare, spts, toPercent } fro
  * (on wide screens) and the list under the map (on phones) are the links.
  */
 const VB = { x: -660, y: -130, w: 1320, h: 900 }
+
+/**
+ * Each building's doorway, walked through when a scholar enters it from the
+ * campus (2026-12-11, campus parallax step 2). Hero's art from the layer
+ * template; the Djenné doorway was regraded from dusk to night to match.
+ * fx, fy: the center of the lit opening the view glides into.
+ */
+const DOORS = {
+  classroom: { src: '/media/campus/doors/classroom.webp', fx: 0.508, fy: 0.67 },
+  library: { src: '/media/campus/doors/library.webp', fx: 0.503, fy: 0.6 },
+  bookstore: { src: '/media/campus/doors/bookstore.webp', fx: 0.516, fy: 0.62 },
+  arcade: { src: '/media/campus/doors/arcade.webp', fx: 0.505, fy: 0.72 },
+}
 const CENTER = [12, 12]
 const PATHS = {
   classroom: [CENTER, [9.4, 7.1]],
@@ -226,14 +239,26 @@ function useVideoProps() {
 
 export default function CampusMap({ tiles, bare = false }) {
   const navigate = useNavigate()
-  const { fadeThrough } = useBlackFade()
-  // Entering a building eases to black first (2026-12-05).
-  const enter = (to) => fadeThrough(() => navigate(to))
-  const enterLink = (to) => (e) => {
+  const { fadeThrough, thresholdThrough } = useBlackFade()
+  // Entering a building walks through its doorway (2026-12-11), or eases to
+  // black where a building has no doorway art yet (2026-12-05).
+  const enter = (to, key) => {
+    const go = () => navigate(to)
+    if (DOORS[key]) thresholdThrough({ key, ...DOORS[key] }, go)
+    else fadeThrough(go)
+  }
+  const enterLink = (to, key) => (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
     e.preventDefault()
-    enter(to)
+    enter(to, key)
   }
+  // Load the open buildings' doorways in the background, so the walk-through
+  // starts the moment a building is tapped.
+  useEffect(() => {
+    const open = tiles.filter((t) => !t.comingSoon && t.to && DOORS[t.key])
+    const t = setTimeout(() => open.forEach((tile) => (new Image().src = DOORS[tile.key].src)), 1200)
+    return () => clearTimeout(t)
+  }, [tiles])
   const [hot, setHot] = useState(null)
   const still = usePrefersReducedMotion()
   const videoProps = useVideoProps()
@@ -308,7 +333,7 @@ export default function CampusMap({ tiles, bare = false }) {
                   key={item.key}
                   onMouseEnter={() => setHot(item.key)}
                   onMouseLeave={() => setHot(null)}
-                  onClick={open ? () => enter(tile.to) : undefined}
+                  onClick={open ? () => enter(tile.to, item.key) : undefined}
                   className={`transition-[filter,opacity] duration-300 ${open ? 'cursor-pointer' : ''}`}
                   // Coming-soon buildings are dimmed with a filter, not
                   // transparency, so the paths underneath never show through.
@@ -374,7 +399,7 @@ export default function CampusMap({ tiles, bare = false }) {
               onBlur={() => setHot(null)}
               tabIndex={-1}
               aria-hidden="true"
-              onClick={enterLink(tile.to)}
+              onClick={enterLink(tile.to, tile.key)}
             >
               {inner}
             </Link>
@@ -410,7 +435,7 @@ export default function CampusMap({ tiles, bare = false }) {
                     className={`${base} border-[var(--color-gold)]/35 hover:border-[var(--color-gold)]/80`}
                     onFocus={() => setHot(tile.key)}
                     onBlur={() => setHot(null)}
-                    onClick={enterLink(tile.to)}
+                    onClick={enterLink(tile.to, tile.key)}
                   >
                     {row}
                   </Link>
