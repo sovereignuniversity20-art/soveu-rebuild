@@ -100,7 +100,7 @@ add({"type": "sources", "items": [
     {"label": "The Metropolitan Museum of Art, Nikare as a Scribe (48.67)", "url": "https://www.metmuseum.org/art/collection/search/543900"}]})
 add({"type": "nextmodule", "text": "You have the words.\nNext, use them to build\nreal explanations.", "button": "Next Module"})
 
-d = {"_status": "DRAFT 2026-12-11 (preview only; new copy awaiting Hero's approval)", "classSlug": "systems-of-change", "moduleOrder": 7, "title": "Naming the Science: Giving Language to What You've Seen", "whiteboard": None, "coverArt": "/media/chemistry/m7/atlas-detector.webp", "body": {"blocks": B}}
+d = {"_status": "LIVE 2026-12-11 (copy approved by Hero)", "classSlug": "systems-of-change", "moduleOrder": 7, "title": "Naming the Science: Giving Language to What You've Seen", "whiteboard": None, "coverArt": "/media/chemistry/m7/atlas-detector.webp", "body": {"blocks": B}}
 s = json.dumps(d, ensure_ascii=False, indent=2)
 for bad in ["—", "–", "--"]:
     assert bad not in s, bad
