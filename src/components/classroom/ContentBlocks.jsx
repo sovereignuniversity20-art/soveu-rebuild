@@ -34,6 +34,12 @@ import FireThread from './chem/FireThread'
 import SystemsOrbit from './chem/SystemsOrbit'
 import SystemsRemix from './chem/SystemsRemix'
 import ToolMorph from './chem/ToolMorph'
+import RateParticles from './chem/RateParticles'
+import RateMeter from './chem/RateMeter'
+import CollisionLab from './chem/CollisionLab'
+import EnergyHill from './chem/EnergyHill'
+import TermMatch from './chem/TermMatch'
+import ScenarioPick from './chem/ScenarioPick'
 import NextModule from './chem/NextModule'
 import SourceDoc from './SourceDoc'
 import SkinLab from './SkinLab'
@@ -790,6 +796,18 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <SystemsOrbit key={key} block={block} />
           case 'systemsremix':
             return <SystemsRemix key={key} block={block} Inline={Inline} where={where} />
+          case 'rateparticles':
+            return <RateParticles key={key} block={block} />
+          case 'ratemeter':
+            return <RateMeter key={key} block={block} Inline={Inline} />
+          case 'collisionlab':
+            return <CollisionLab key={key} block={block} Inline={Inline} />
+          case 'energyhill':
+            return <EnergyHill key={key} block={block} />
+          case 'termmatch':
+            return <TermMatch key={key} block={block} where={where} />
+          case 'scenariopick':
+            return <ScenarioPick key={key} block={block} Inline={Inline} where={where} />
           case 'toolmorph':
             return <ToolMorph key={key} block={block} Inline={Inline} />
           case 'firethread':

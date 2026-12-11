@@ -144,6 +144,62 @@ const P = {
       <path d="M19 18 H29 M19 24 H29 M19 30 H25" />
     </>
   ),
+  // lab tools, then and now (Module 7)
+  blowpipe: (
+    <>
+      <path d="M6 14 L30 30" />
+      <path d="M28 34 C26 30 30 28 30 24 C34 28 36 31 34 35 C33 38 29 38 28 34 Z" />
+      <path d="M22 40 H44" />
+      <path d="M26 44 Q33 40 40 44" />
+    </>
+  ),
+  bunsen: (
+    <>
+      <path d="M20 42 H28 L26 22 H22 Z" />
+      <path d="M12 44 H36" />
+      <path d="M24 18 C21 14 25 11 24 6 C28 10 29 14 26 18" />
+      <path d="M28 34 H36" />
+    </>
+  ),
+  balance: (
+    <>
+      <path d="M24 8 V40 M16 42 H32" />
+      <path d="M8 14 H40" />
+      <path d="M8 14 L4 26 H12 Z M40 14 L36 26 H44 Z" />
+      <circle cx="24" cy="8" r="2" />
+    </>
+  ),
+  digital_scale: (
+    <>
+      <rect x="8" y="30" width="32" height="12" rx="2" />
+      <rect x="16" y="33" width="16" height="5" rx="1" />
+      <path d="M12 26 H36 M24 26 V30" />
+      <path d="M16 22 H32 L30 26 H18 Z" />
+    </>
+  ),
+  mortar: (
+    <>
+      <path d="M8 24 H40 Q38 40 24 40 Q10 40 8 24 Z" />
+      <path d="M18 44 H30" />
+      <path d="M28 22 L40 6" />
+      <circle cx="41" cy="5" r="2.5" />
+    </>
+  ),
+  crucible: (
+    <>
+      <path d="M14 14 H34 L30 32 H18 Z" />
+      <path d="M8 18 L14 16 M40 18 L34 16" />
+      <path d="M16 40 C14 37 18 36 17 33 M24 42 C22 39 26 38 25 35 M32 40 C30 37 34 36 33 33" />
+    </>
+  ),
+  furnace: (
+    <>
+      <rect x="8" y="8" width="32" height="34" rx="3" />
+      <rect x="15" y="16" width="18" height="14" rx="2" />
+      <path d="M20 26 C19 23 22 22 21 19 C24 21 25 23 24 26" />
+      <path d="M14 36 H22 M28 36 H34" />
+    </>
+  ),
   // closing reflection
   learner: (
     <>
