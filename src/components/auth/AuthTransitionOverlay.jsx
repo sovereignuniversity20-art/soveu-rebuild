@@ -135,7 +135,10 @@ export default function AuthTransitionOverlay() {
     advancedRef.current = true
     setBlacked(true)
     schedule(() => {
-      navigate('/hub', { replace: true })
+      // After the blast, scholars walk through the gate: ID stamped, doors
+      // open, onto campus (2026-12-11, Hero: "Login process doesnt show new
+      // parallax after explosion"). Was '/hub'.
+      navigate('/arrival', { replace: true })
       // Brief extra beat before starting the fade-out: gives the new route
       // a frame to actually paint behind the still-opaque black div, so the
       // reveal doesn't show a flash of the old page underneath.
@@ -194,10 +197,7 @@ export default function AuthTransitionOverlay() {
         onEnded={handleVideoEnd}
         className="pointer-events-none h-full w-full object-cover md:h-[85%] md:w-[85%] md:max-w-none md:object-cover"
       />
-      <div
-        className="pointer-events-none absolute inset-0 bg-black transition-opacity ease-in-out"
-        style={{ opacity: blacked ? 1 : 0, transitionDuration: `${FADE_MS}ms` }}
-      />
+      <div className="pointer-events-none absolute inset-0 bg-black transition-opacity ease-in-out" style={{ opacity: blacked ? 1 : 0, transitionDuration: `${FADE_MS}ms` }} />
     </div>
   )
 }

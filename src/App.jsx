@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
@@ -27,14 +27,10 @@ const ArrivalScene = lazy(() => import('./components/arrival/ArrivalScene'))
 // Dev-only draft previews (2026-11-30): Vite replaces import.meta.env.DEV
 // with `false` in production builds, so this lazy import and the drafts it
 // pulls in are dropped from the production bundle entirely.
-const DraftModulePreview = import.meta.env.DEV
-  ? lazy(() => import('./components/classroom/DraftModulePreview'))
-  : null
+const DraftModulePreview = import.meta.env.DEV ? lazy(() => import('./components/classroom/DraftModulePreview')) : null
 // Dev-only parental consent draft (2026-12-03), same pattern: for Hero and
 // her attorney to click through; not wired to Supabase, not in production.
-const ConsentPrototype = import.meta.env.DEV
-  ? lazy(() => import('./components/consent/ConsentPrototype'))
-  : null
+const ConsentPrototype = import.meta.env.DEV ? lazy(() => import('./components/consent/ConsentPrototype')) : null
 import { AuthProvider, useAuth } from './lib/AuthContext'
 import { BlackFadeProvider } from './lib/BlackFadeContext'
 
@@ -49,8 +45,25 @@ import { BlackFadeProvider } from './lib/BlackFadeContext'
  * signed-in user's view corrects itself a beat later once `loading`
  * resolves, same as Nav's own account-state section already does. */
 function HomeOrHub() {
-  const { user, loading } = useAuth()
-  if (!loading && user) return <Hub />
+  const { user, loading, playAuthTransition } = useAuth()
+  // Stay black while sign-in is being checked or the portal blast is about
+  // to play (2026-12-11, Hero: "fix so that explosion happens first and no
+  // peek of parallax scene"). Coming back from Google sign-in lands here, and
+  // the visitor gate used to flash for a moment before the blast started.
+  const [pending, setPending] = useState(() => typeof window !== 'undefined' && !!sessionStorage.getItem('soveu_auth_transition_pending'))
+  // Safety net: if a sign-in was started but never finished (someone backed
+  // out of Google sign-in), drop the stale marker after a few seconds so the
+  // home page doesn't stay black.
+  useEffect(() => {
+    if (!pending || user) return
+    const id = setTimeout(() => {
+      sessionStorage.removeItem('soveu_auth_transition_pending')
+      setPending(false)
+    }, 3500)
+    return () => clearTimeout(id)
+  }, [pending, user])
+  if (loading || (pending && !user) || playAuthTransition) return <div className="min-h-[100svh] bg-black" aria-busy="true" />
+  if (user) return <Hub />
   return <Home />
 }
 

@@ -70,10 +70,13 @@ function BlackFadeProvider({ children }) {
         window.scrollTo(0, 0)
       }, FADE_IN_MS + 30),
       setTimeout(() => setPhase('out'), FADE_IN_MS + 30 + HOLD_MS),
-      setTimeout(() => {
-        setPhase('idle')
-        inFlight.current = false
-      }, FADE_IN_MS + 30 + HOLD_MS + FADE_OUT_MS + 50),
+      setTimeout(
+        () => {
+          setPhase('idle')
+          inFlight.current = false
+        },
+        FADE_IN_MS + 30 + HOLD_MS + FADE_OUT_MS + 50
+      ),
     ]
   }, [])
 
@@ -119,10 +122,13 @@ function BlackFadeProvider({ children }) {
         setClip(null)
       }, FADE_IN_MS + 30),
       setTimeout(() => setPhase('out'), FADE_IN_MS + 30 + HOLD_MS),
-      setTimeout(() => {
-        setPhase('idle')
-        inFlight.current = false
-      }, FADE_IN_MS + 30 + HOLD_MS + FADE_OUT_MS + 50),
+      setTimeout(
+        () => {
+          setPhase('idle')
+          inFlight.current = false
+        },
+        FADE_IN_MS + 30 + HOLD_MS + FADE_OUT_MS + 50
+      ),
     ]
   }, [])
 
@@ -137,10 +143,13 @@ function BlackFadeProvider({ children }) {
     setPhase('hold')
     fadeTimers.current = [
       setTimeout(() => setPhase('out'), HOLD_MS + 60),
-      setTimeout(() => {
-        setPhase('idle')
-        inFlight.current = false
-      }, HOLD_MS + 60 + FADE_OUT_MS + 50),
+      setTimeout(
+        () => {
+          setPhase('idle')
+          inFlight.current = false
+        },
+        HOLD_MS + 60 + FADE_OUT_MS + 50
+      ),
     ]
   }, [])
 
@@ -148,9 +157,7 @@ function BlackFadeProvider({ children }) {
     <BlackFadeContext.Provider value={{ triggerBlackFade, fadeThrough, videoThrough }}>
       <CampusReturnFade fadeFromBlack={fadeFromBlack} />
       {children}
-      {visible && (
-        <div className="pointer-events-none fixed inset-0 z-[150] bg-black" aria-hidden="true" />
-      )}
+      {visible && <div className="pointer-events-none fixed inset-0 z-[150] bg-black" aria-hidden="true" />}
       {clip && (
         <div className="fixed inset-0 z-[149] bg-black" aria-hidden="true">
           <video
@@ -192,7 +199,7 @@ function BlackFadeProvider({ children }) {
 
 /** Paths that count as "inside a building" on the SoveU Campus. */
 export const isBuildingPath = (p) => p.startsWith('/classroom') || p.startsWith('/arcade')
-const isCampusPath = (p) => p === '/' || p === '/hub'
+const isCampusPath = (p) => p === '/' || p === '/hub' || p === '/arrival'
 /** Inside one classroom (its room or one of its modules), and the hallway of doors. */
 const isInsideClassroom = (p) => /^\/classroom\/.+/.test(p)
 const isHallwayPath = (p) => p === '/classroom' || p === '/classroom/'
