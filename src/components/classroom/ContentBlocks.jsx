@@ -31,6 +31,9 @@ import RateSimulator from './chem/RateSimulator'
 import LabelReaction from './chem/LabelReaction'
 import ChoicePoll from './chem/ChoicePoll'
 import FireThread from './chem/FireThread'
+import SystemsOrbit from './chem/SystemsOrbit'
+import SystemsRemix from './chem/SystemsRemix'
+import ToolMorph from './chem/ToolMorph'
 import NextModule from './chem/NextModule'
 import SourceDoc from './SourceDoc'
 import SkinLab from './SkinLab'
@@ -783,6 +786,12 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <LabelReaction key={key} block={block} Inline={Inline} />
           case 'choicepoll':
             return <ChoicePoll key={key} block={block} Inline={Inline} where={where} />
+          case 'systemsorbit':
+            return <SystemsOrbit key={key} block={block} />
+          case 'systemsremix':
+            return <SystemsRemix key={key} block={block} Inline={Inline} where={where} />
+          case 'toolmorph':
+            return <ToolMorph key={key} block={block} Inline={Inline} />
           case 'firethread':
             return <FireThread key={key} block={block} Inline={Inline} />
           case 'nextmodule':

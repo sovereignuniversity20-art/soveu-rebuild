@@ -118,5 +118,9 @@ export const BOOK_SUMMARIES = {
       identity: 'In this module you think like a **chemical engineer**: someone who designs the conditions that turn raw materials into useful products safely, quickly and without waste.',
       question: 'If you could control how fast a reaction happens, which control would you reach for first?',
     },
+    6: {
+      identity: 'In this module you think like a **systems thinker**: someone who spots the same patterns in very different places and asks what speeds things up, what slows them down, and who controls the tools.',
+      question: 'Where does chemistry show up in your life outside a lab?',
+    },
   },
 }

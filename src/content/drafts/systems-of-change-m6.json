@@ -1,0 +1,597 @@
+{
+  "_status": "DRAFT 2026-12-10 (preview only; copy awaiting Hero's approval)",
+  "classSlug": "systems-of-change",
+  "moduleOrder": 6,
+  "title": "Systems Remix: Chemistry Is Everywhere",
+  "whiteboard": null,
+  "coverArt": "/media/chemistry/m6/meketre-bakery-brewery.webp",
+  "body": {
+    "blocks": [
+      {
+        "type": "meta",
+        "identity": "In this module you think like a **systems thinker**: someone who spots the same patterns in very different places and asks what speeds things up, what slows them down, and who controls the tools.",
+        "minutes": "About 45 minutes. Explorer adds 10 minutes.",
+        "realWorld": "Where does chemistry show up in your life outside a lab?",
+        "softSkills": [
+          "Seeing patterns across systems",
+          "Knowing when a comparison breaks",
+          "Asking who controls the tools"
+        ],
+        "career": "Energy storage engineer"
+      },
+      {
+        "type": "phase",
+        "phase": "engage",
+        "title": "Chemistry is not just in labs",
+        "minutes": "10 min"
+      },
+      {
+        "type": "paragraph",
+        "text": "Chemistry doesn't only happen\nin laboratories.\n\nIt happens in **systems**.\n\nFood.\nTraffic.\nMusic.\nEnergy.\nSocial media."
+      },
+      {
+        "type": "systemsorbit",
+        "center": "spark",
+        "label": "Five systems connected to chemistry: cooking, traffic, social media, music streaming and energy grids.",
+        "nodes": [
+          {
+            "icon": "cooking",
+            "label": "Cooking"
+          },
+          {
+            "icon": "traffic",
+            "label": "Traffic"
+          },
+          {
+            "icon": "social",
+            "label": "Social Media"
+          },
+          {
+            "icon": "music",
+            "label": "Music Streaming"
+          },
+          {
+            "icon": "energy",
+            "label": "Energy Grids"
+          }
+        ]
+      },
+      {
+        "type": "image",
+        "src": "/media/chemistry/m6/meketre-bakery-brewery.webp",
+        "alt": "A painted wooden model of a workshop with small figures grinding grain, kneading dough, baking bread and pouring beer into tall jars.",
+        "caption": "About 4,000 years ago, this model of a bakery and brewery was placed in the tomb of Meketre, a high official in Thebes. Workers grind grain, bake bread and brew beer side by side. Yeast, heat and timing: chemistry running a whole community food system.",
+        "credit": {
+          "text": "Model Bakery and Brewery from the Tomb of Meketre, about 1981 to 1975 BCE. The Metropolitan Museum of Art, Rogers Fund and Edward S. Harkness Gift, 1920 (20.3.12). Open Access.",
+          "url": "https://www.metmuseum.org/art/collection/search/544258"
+        }
+      },
+      {
+        "type": "reflection",
+        "promptId": "chem-m6-prediction",
+        "prompt": "**Make a prediction.** In Module 5 you sped reactions up with heat, crowding and catalysts. Do you think the same ideas could explain why a song goes viral or why traffic jams? Why or why not?",
+        "placeholder": "I think... because..."
+      },
+      {
+        "type": "phase",
+        "phase": "explore",
+        "title": "Remix the system",
+        "minutes": "15 min"
+      },
+      {
+        "type": "systemsremix",
+        "title": "Systems Remix",
+        "promptId": "chem-m6-remix",
+        "text": {
+          "stepLabel": "Step",
+          "choosePrompt": "Choose one system to remix.",
+          "continue": "Continue",
+          "toolboxIntro": "These chemistry ideas appear\nin many systems:",
+          "toolboxNote": "In a lab, these four ideas are real chemistry. In a system like traffic, they become **comparisons**: a way of thinking that helps you see patterns. Watch for where a comparison works and where it breaks.",
+          "mapGo": "Map the System",
+          "back": "Back",
+          "mapHint": "Drag each chemistry idea onto the example it matches. Or tap an idea, then tap the example.",
+          "ideasLabel": "Chemistry ideas",
+          "emptySlot": "empty",
+          "check": "Check my map",
+          "tryAgain": "{n} of {total} match. Tap a wrong one to take it off, then try again.",
+          "feedback": "Systems change when\ntheir conditions change.",
+          "kindReal": "Real chemistry",
+          "kindModel": "A comparison",
+          "speedGo": "Speed It Up / Slow It Down",
+          "speedPrompt": "What speeds this system up?",
+          "slowPrompt": "What slows it down?",
+          "speedNote": "Notice the pattern: the same things that speed up a reaction (more energy, an easier path, fewer barriers) speed up systems too. And many things that slow a system down are about **who can get the tools**.",
+          "faster": "Faster",
+          "slower": "Slower",
+          "steady": "Steady",
+          "done": "Think Deeper",
+          "summaryTitle": "Your remix",
+          "savedSystem": "System",
+          "save": "Save to my Portfolio",
+          "saved": "Saved",
+          "again": "Remix another system",
+          "error": "That didn't save. Check your connection and try again."
+        },
+        "ideas": [
+          {
+            "id": "energy",
+            "name": "Energy",
+            "icon": "idea_energy",
+            "meaning": "Reactions need energy to get started, and many give energy out. Heat is the most common kind."
+          },
+          {
+            "id": "concentration",
+            "name": "Concentration",
+            "icon": "idea_concentration",
+            "meaning": "How crowded the particles are. More particles in the same space means more collisions."
+          },
+          {
+            "id": "catalyst",
+            "name": "Catalyst",
+            "icon": "idea_catalyst",
+            "meaning": "Speeds a reaction up **without being used up**. It gives the reaction an easier path."
+          },
+          {
+            "id": "barrier",
+            "name": "Barrier",
+            "icon": "idea_barrier",
+            "meaning": "The energy hill a reaction has to get over before it can start. The higher the barrier, the slower the start."
+          }
+        ],
+        "systems": [
+          {
+            "id": "cooking",
+            "name": "Cooking",
+            "icon": "cooking",
+            "kind": "real",
+            "kindNote": "Every example here is chemistry happening in a real kitchen.",
+            "note": "**Science check:** you may have heard salt called a catalyst in bread. It isn't. Salt adds flavor and strengthens the dough, and it actually **slows** the yeast down by pulling water out of the yeast cells. The catalysts are the **enzymes** the yeast makes.",
+            "slots": [
+              {
+                "idea": "energy",
+                "example": "Heat from the oven",
+                "why": "Heat gives particles more energy, so the reactions that bake bread and brown the crust go faster."
+              },
+              {
+                "idea": "concentration",
+                "example": "How much yeast is in the dough",
+                "why": "More yeast cells working in the same dough make gas faster, so the dough rises sooner."
+              },
+              {
+                "idea": "catalyst",
+                "example": "Enzymes made by the yeast",
+                "why": "Enzymes are nature's catalysts. Yeast enzymes help turn sugar into carbon dioxide gas, the bubbles that make dough rise, and they are not used up."
+              },
+              {
+                "idea": "barrier",
+                "example": "Temperature limits: too cold and the dough barely rises",
+                "why": "In the cold, fewer particles have enough energy to get over the barrier, so fermentation crawls. Too hot, and the yeast dies."
+              }
+            ]
+          },
+          {
+            "id": "traffic",
+            "name": "Traffic",
+            "icon": "traffic",
+            "kind": "model",
+            "kindNote": "Burning fuel in an engine is real chemistry (combustion), but cars are not molecules. **Where the comparison breaks:** in a reaction, more crowding means more collisions and a faster reaction. On a road, more cars can mean a jam. Every model has limits.",
+            "slots": [
+              {
+                "idea": "energy",
+                "example": "Fuel in the cars",
+                "why": "An engine burns fuel, a real chemical reaction that releases the energy that moves the car."
+              },
+              {
+                "idea": "concentration",
+                "example": "The number of cars on the road",
+                "why": "Like particles in a container, more cars in the same space means more meetings."
+              },
+              {
+                "idea": "catalyst",
+                "example": "Traffic lights timed to keep cars flowing",
+                "why": "Good timing speeds the whole system up, and the lights are not used up."
+              },
+              {
+                "idea": "barrier",
+                "example": "Construction that closes a lane",
+                "why": "It is the hill every car has to get past, so the whole flow slows down."
+              }
+            ]
+          },
+          {
+            "id": "social",
+            "name": "Social Media",
+            "icon": "social",
+            "kind": "model",
+            "kindNote": "Social media is a comparison, not chemistry. It still helps: ideas spread a bit like reactions, faster with energy and an easy path, slower with barriers.",
+            "slots": [
+              {
+                "idea": "energy",
+                "example": "A trend everyone is talking about",
+                "why": "A trend is the push that gets a post moving."
+              },
+              {
+                "idea": "concentration",
+                "example": "The size of the audience",
+                "why": "More people online at once means more chances for a post to be shared."
+              },
+              {
+                "idea": "catalyst",
+                "example": "Influencers",
+                "why": "An influencer can spread an idea faster without being used up, a bit like a catalyst."
+              },
+              {
+                "idea": "barrier",
+                "example": "Algorithms that decide who sees a post",
+                "why": "The algorithm is the hill a post has to get over before many people see it."
+              }
+            ]
+          },
+          {
+            "id": "music",
+            "name": "Music Streaming",
+            "icon": "music",
+            "kind": "model",
+            "kindNote": "Music streaming is a comparison. The chemistry is real inside the phone and its battery, but a song spreading is a pattern, not a reaction.",
+            "slots": [
+              {
+                "idea": "energy",
+                "example": "A new release from an artist",
+                "why": "A new release is the push that starts people listening."
+              },
+              {
+                "idea": "concentration",
+                "example": "How many listeners are online",
+                "why": "More listeners at once means a song can spread faster."
+              },
+              {
+                "idea": "catalyst",
+                "example": "Playlists that pass a song along",
+                "why": "A playlist speeds a song to new listeners and is not used up."
+              },
+              {
+                "idea": "barrier",
+                "example": "The cost of a subscription",
+                "why": "Cost is the hill a listener has to get over before they can press play."
+              }
+            ]
+          },
+          {
+            "id": "energy",
+            "name": "Energy Grids",
+            "icon": "energy",
+            "kind": "real",
+            "kindNote": "Mostly real chemistry: power plants burn fuel, and batteries and fuel cells run on chemical reactions. Some parts, like how many homes use power at once, are comparisons.",
+            "slots": [
+              {
+                "idea": "energy",
+                "example": "Fuel burned at a power plant, or sunlight on solar panels",
+                "why": "This is where the grid's energy comes from before it travels to homes."
+              },
+              {
+                "idea": "concentration",
+                "example": "How many homes use power at the same time",
+                "why": "When many homes switch on at once, the grid is crowded and works harder."
+              },
+              {
+                "idea": "catalyst",
+                "example": "The platinum catalyst inside a hydrogen fuel cell",
+                "why": "Real chemistry: platinum speeds up the reaction between hydrogen and oxygen that makes electricity, and it is not used up."
+              },
+              {
+                "idea": "barrier",
+                "example": "Old power lines that cannot carry more power",
+                "why": "They limit how much energy can reach people, no matter how much is made."
+              }
+            ]
+          }
+        ],
+        "speedOptions": [
+          "More energy",
+          "More access",
+          "Better tools",
+          "Fewer barriers"
+        ],
+        "slowOptions": [
+          "Cost",
+          "Policy",
+          "Distance",
+          "Time",
+          "Resources"
+        ]
+      },
+      {
+        "type": "phase",
+        "phase": "explain",
+        "title": "What the remix shows",
+        "minutes": "8 min"
+      },
+      {
+        "type": "paragraph",
+        "text": "A **system** is a set of parts that work together and change each other. A reaction is a system: particles, energy and conditions. So is a kitchen, a highway or a playlist.\n\nIn every system you remixed, four questions mattered:\n\n**Energy:** what gets it going?\n**Concentration:** how crowded is it?\n**Catalyst:** what speeds it up without being used up?\n**Barrier:** what has to be overcome before anything happens?\n\nIn cooking and energy grids, those answers are real chemistry. In traffic, social media and music, they are **comparisons**. A good comparison helps you think. A scientist also knows where it breaks."
+      },
+      {
+        "type": "callout",
+        "variant": "remember",
+        "title": "The big idea",
+        "text": "Systems change when their conditions change. Chemistry gives you four questions to ask about any system: what gives it energy, how crowded it is, what speeds it up, and what holds it back."
+      },
+      {
+        "type": "vocab",
+        "terms": [
+          {
+            "term": "System",
+            "meaning": "A set of parts that work together and affect each other."
+          },
+          {
+            "term": "Concentration",
+            "meaning": "How much of something is packed into a space."
+          },
+          {
+            "term": "Catalyst",
+            "meaning": "Something that speeds up a reaction without being used up."
+          },
+          {
+            "term": "Enzyme",
+            "meaning": "A catalyst made by a living thing, like the yeast in bread."
+          },
+          {
+            "term": "Barrier",
+            "meaning": "The energy a reaction must get over before it can start. In Module 7 you will learn its proper name."
+          },
+          {
+            "term": "Model",
+            "meaning": "A comparison or simplified picture that helps explain something real. Every model has limits."
+          }
+        ]
+      },
+      {
+        "type": "callout",
+        "variant": "deeper",
+        "layer": "explorer",
+        "title": "Go deeper: how a catalyst lowers the barrier",
+        "text": "Picture the barrier as a hill between the reactants and the products. A catalyst does not push the particles harder. It opens a **different path** with a lower hill, so more collisions make it over. The catalyst comes out unchanged at the end, ready to help again. That is why a tiny amount of platinum in a fuel cell, or the enzymes from a little yeast, can keep working for a long time."
+      },
+      {
+        "type": "phase",
+        "phase": "express",
+        "title": "Who controls the tools?",
+        "minutes": "7 min"
+      },
+      {
+        "type": "paragraph",
+        "text": "Every system is shaped\nby **who controls the tools**.\n\nAccess changes outcomes."
+      },
+      {
+        "type": "choicepoll",
+        "title": "Liberation lens",
+        "prompt": "Who controls the catalyst in this system?",
+        "promptId": "chem-m6-liberation",
+        "options": [
+          "Companies",
+          "Communities",
+          "Governments",
+          "Individuals"
+        ],
+        "responses": {
+          "Companies": "Companies often own the tools that speed a system up: the platforms, the patents, the power plants. That can make things move fast, and it means their choices shape who gets access.",
+          "Communities": "When a community controls a catalyst, like a shared kitchen, a local radio station or a neighborhood solar project, the speed-up serves the people who use it. It can be harder to grow big.",
+          "Governments": "Governments set rules, build roads and power lines, and fund research. Those choices can open access to everyone or slow things down.",
+          "Individuals": "One person with the right tool can change a system: an artist, an inventor, a scholar with a question. Your choices can be catalysts too."
+        },
+        "writePrompt": "Why did you choose that answer?",
+        "placeholder": "I chose... because..."
+      },
+      {
+        "type": "toolmorph",
+        "title": "Kemistry thread",
+        "text": "Ancient chemists in **Kemet** understood how materials, heat,\nand tools shaped daily life.\n\nScience has always been\npart of community systems.",
+        "labels": {
+          "then": "Kemet",
+          "now": "Today",
+          "pairs": "Choose a tool"
+        },
+        "pairs": [
+          {
+            "then": {
+              "icon": "bread_mould",
+              "name": "Bread moulds in the fire"
+            },
+            "now": {
+              "icon": "oven",
+              "name": "Oven"
+            },
+            "caption": "Bakers in Kemet packed dough into clay moulds and heated them in the fire, and brewed with the same grain. Heat, yeast and time are the same chemistry inside every oven today."
+          },
+          {
+            "then": {
+              "icon": "oil_lamp",
+              "name": "Oil lamp"
+            },
+            "now": {
+              "icon": "bulb",
+              "name": "Light bulb"
+            },
+            "caption": "Lamps in Kemet burned oil on a wick: a chemical reaction that turns stored energy into light and heat. A light bulb runs on electricity instead, made by burning fuel at a power plant or captured from sunlight."
+          },
+          {
+            "then": {
+              "icon": "reed_boat",
+              "name": "Boat on the Nile"
+            },
+            "now": {
+              "icon": "traffic",
+              "name": "Car"
+            },
+            "caption": "The Nile was Kemet's highway. Boats moved grain, stone and people with wind and oars. Cars move us with the chemistry of burning fuel."
+          },
+          {
+            "then": {
+              "icon": "palette",
+              "name": "Scribe's palette"
+            },
+            "now": {
+              "icon": "phone",
+              "name": "Phone"
+            },
+            "caption": "Scribes made black ink from soot (carbon) mixed with plant gum and water, and shared laws, letters and stories on papyrus. Your phone shares messages too, with chemistry in its glass, its chips and its battery."
+          },
+          {
+            "then": {
+              "icon": "harp",
+              "name": "Harp"
+            },
+            "now": {
+              "icon": "music",
+              "name": "Headphones"
+            },
+            "caption": "Musicians in Kemet played harps built from wood and strings. Headphones use metals, magnets and plastics, materials chemists learned to make."
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "phase": "empower",
+        "title": "Your perspective",
+        "minutes": "7 min"
+      },
+      {
+        "type": "career",
+        "role": "Energy storage engineer",
+        "text": "An **energy storage engineer** designs batteries and other ways to save energy for later, so homes and grids have power when the sun isn't shining. **Lonnie Johnson**, born in 1949 in Mobile, Alabama, studied engineering at Tuskegee University and worked for the U.S. Air Force and at NASA's Jet Propulsion Laboratory. The money from his best-known invention, the **Super Soaker** water blaster, which grew out of his work on a heat pump, let him start his own research company. He holds more than 100 patents, most of them about energy, and he has worked on new rechargeable batteries and on a converter that turns waste heat into electricity. Most energy storage engineers start with a college degree in chemical, materials or electrical engineering."
+      },
+      {
+        "type": "systemsorbit",
+        "center": "learner",
+        "label": "A scholar in the middle of five systems: cooking, traffic, social media, music streaming and energy grids.",
+        "nodes": [
+          {
+            "icon": "cooking",
+            "label": "Cooking"
+          },
+          {
+            "icon": "traffic",
+            "label": "Traffic"
+          },
+          {
+            "icon": "social",
+            "label": "Social Media"
+          },
+          {
+            "icon": "music",
+            "label": "Music Streaming"
+          },
+          {
+            "icon": "energy",
+            "label": "Energy Grids"
+          }
+        ]
+      },
+      {
+        "type": "reflection",
+        "promptId": "chem-m6-daily-life",
+        "prompt": "Where do you see chemistry shaping your daily life?",
+        "placeholder": "I see chemistry in..."
+      },
+      {
+        "type": "phase",
+        "phase": "check",
+        "title": "Check your thinking"
+      },
+      {
+        "type": "quiz",
+        "title": "Quick check",
+        "promptId": "chem-m6-quick-check",
+        "questions": [
+          {
+            "q": "Which of these is a catalyst in bread-making?",
+            "options": [
+              "Salt",
+              "Enzymes made by the yeast",
+              "The oven",
+              "Flour"
+            ],
+            "answer": 1,
+            "explain": "Yeast enzymes speed up the change from sugar to gas without being used up. Salt actually slows yeast down."
+          },
+          {
+            "q": "What does a barrier do to a reaction?",
+            "options": [
+              "Speeds it up",
+              "It is the energy hill particles must get over before the reaction can start",
+              "Gets used up as the reaction goes",
+              "Adds more particles"
+            ],
+            "answer": 1,
+            "explain": "A higher barrier means fewer collisions have enough energy to react, so the reaction starts more slowly."
+          },
+          {
+            "q": "Why is mapping chemistry onto traffic a comparison and not chemistry?",
+            "options": [
+              "Cars are too big to see",
+              "Cars are not particles reacting, so the comparison helps us think but has limits",
+              "Traffic has no energy",
+              "Chemistry only happens in labs"
+            ],
+            "answer": 1,
+            "explain": "A comparison helps you spot patterns. In a reaction, crowding speeds things up; on a road, too many cars can cause a jam."
+          },
+          {
+            "q": "An influencer shares a trend and it spreads faster, and the influencer isn't used up. Which chemistry idea does that match?",
+            "options": [
+              "Barrier",
+              "Concentration",
+              "Catalyst",
+              "Energy"
+            ],
+            "answer": 2,
+            "explain": "A catalyst speeds things up without being used up."
+          }
+        ]
+      },
+      {
+        "type": "reflection",
+        "promptId": "chem-m6-exit",
+        "prompt": "**Exit ticket.** Pick one system from your own life. Name one thing that speeds it up, one barrier that slows it down, and who controls that barrier.",
+        "placeholder": "My system is... It speeds up when... A barrier is... It is controlled by..."
+      },
+      {
+        "type": "callout",
+        "variant": "remember",
+        "title": "Remember this",
+        "text": "Energy, concentration, catalysts and barriers explain how reactions change speed. The same four questions help you understand the systems around you, as long as you remember where a comparison stops being chemistry."
+      },
+      {
+        "type": "sources",
+        "items": [
+          {
+            "label": "The Metropolitan Museum of Art, Model Bakery and Brewery from the Tomb of Meketre (20.3.12)",
+            "url": "https://www.metmuseum.org/art/collection/search/544258"
+          },
+          {
+            "label": "OpenStax, Chemistry 2e, 12.7 Catalysis",
+            "url": "https://openstax.org/books/chemistry-2e/pages/12-7-catalysis"
+          },
+          {
+            "label": "King Arthur Baking, Does salt kill yeast?",
+            "url": "https://www.kingarthurbaking.com/blog/2023/07/05/does-salt-kill-yeast"
+          },
+          {
+            "label": "National Inventors Hall of Fame, Lonnie Johnson",
+            "url": "https://www.invent.org/inductees/lonnie-johnson"
+          },
+          {
+            "label": "Encyclopedia of Alabama, Lonnie Johnson",
+            "url": "https://encyclopediaofalabama.org/article/lonnie-johnson/"
+          }
+        ]
+      },
+      {
+        "type": "nextmodule",
+        "text": "Now that you see chemistry\nin systems,\nlet's give the science\nits proper names.",
+        "button": "Next Module"
+      }
+    ]
+  }
+}

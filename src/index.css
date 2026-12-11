@@ -265,6 +265,12 @@ body {
 }
 
 /* Chemistry Module 5 fire thread: a gentle sway, no flashing. */
+@keyframes gear-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @keyframes flame-sway {
   0%,
   100% {
