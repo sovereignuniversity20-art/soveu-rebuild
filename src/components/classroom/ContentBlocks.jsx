@@ -40,6 +40,10 @@ import CollisionLab from './chem/CollisionLab'
 import EnergyHill from './chem/EnergyHill'
 import TermMatch from './chem/TermMatch'
 import ScenarioPick from './chem/ScenarioPick'
+import IdeaTrio from './chem/IdeaTrio'
+import CollisionSort from './chem/CollisionSort'
+import ExplainBuilder from './chem/ExplainBuilder'
+import BadgeUnlock from './chem/BadgeUnlock'
 import NextModule from './chem/NextModule'
 import SourceDoc from './SourceDoc'
 import SkinLab from './SkinLab'
@@ -808,6 +812,14 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <TermMatch key={key} block={block} where={where} />
           case 'scenariopick':
             return <ScenarioPick key={key} block={block} Inline={Inline} where={where} />
+          case 'ideatrio':
+            return <IdeaTrio key={key} block={block} />
+          case 'collisionsort':
+            return <CollisionSort key={key} block={block} Inline={Inline} where={where} />
+          case 'explainbuilder':
+            return <ExplainBuilder key={key} block={block} where={where} />
+          case 'badgeunlock':
+            return <BadgeUnlock key={key} block={block} where={where} />
           case 'toolmorph':
             return <ToolMorph key={key} block={block} Inline={Inline} />
           case 'firethread':

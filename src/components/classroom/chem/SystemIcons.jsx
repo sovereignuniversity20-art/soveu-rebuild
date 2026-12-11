@@ -65,6 +65,13 @@ const P = {
       ))}
     </>
   ),
+  idea_collision: (
+    <>
+      <circle cx="14" cy="24" r="8" />
+      <circle cx="34" cy="24" r="8" />
+      <path d="M24 10 V14 M24 34 V38 M17 13 L19 16 M31 13 L29 16 M17 35 L19 32 M31 35 L29 32" />
+    </>
+  ),
   idea_catalyst: (
     <>
       <path d="M24 6 V16 M24 32 V42 M6 24 H16 M32 24 H42 M11 11 L18 18 M30 30 L37 37 M37 11 L30 18 M18 30 L11 37" />

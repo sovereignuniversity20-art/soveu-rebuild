@@ -1,0 +1,106 @@
+import { useEffect, useRef, useState } from 'react'
+
+import { useAuth } from '../../../lib/AuthContext'
+import { getProgress, onProgress } from '../../../lib/moduleProgress'
+import { saveVaultEntry } from '../../../lib/vault'
+import VaultNote from '../../vault/VaultNote'
+import { usePrefersReducedMotion } from '../MediaBlocks'
+
+/**
+ * Badge unlock (2026-12-11), Chemistry Module 8, base44 Screen 8: "Gold
+ * badge spins with glow effect." Locked until every step in `requires` is
+ * done (for Collision Thinker: the collision sort all correct and a strong
+ * explanation, per the spec's assessment rules). On unlock it spins once
+ * (no flashing) and is pinned to the scholar's Portfolio as a badge entry.
+ *
+ * { type: 'badgeunlock', badge, progressKey, promptId, requires: [{ flag, label }],
+ *   labels: { lockedTitle, lockedIntro, unlocked, message, pinned, error } }
+ */
+export function BadgeMedal({ name, className = 'h-28 w-28' }) {
+  return (
+    <svg viewBox="0 0 120 120" className={className} role="img" aria-label={name}>
+      <defs>
+        <radialGradient id="bm-gold" cx="40%" cy="35%" r="70%">
+          <stop offset="0" stopColor="#fff1c2" />
+          <stop offset="0.45" stopColor="#e8c879" />
+          <stop offset="1" stopColor="#8a6420" />
+        </radialGradient>
+      </defs>
+      <circle cx="60" cy="60" r="56" fill="url(#bm-gold)" stroke="#5c3f10" strokeWidth="2" />
+      <circle cx="60" cy="60" r="44" fill="none" stroke="#5c3f10" strokeOpacity="0.5" strokeWidth="1.5" strokeDasharray="3 4" />
+      {/* two particles colliding */}
+      <circle cx="44" cy="60" r="11" fill="#1e1b4b" />
+      <circle cx="76" cy="60" r="11" fill="#3d2914" />
+      <path d="M60 44 L62 56 L72 50 L64 60 L72 70 L62 64 L60 76 L58 64 L48 70 L56 60 L48 50 L58 56 Z" fill="#fff6df" />
+    </svg>
+  )
+}
+
+export default function BadgeUnlock({ block, where = {} }) {
+  const still = usePrefersReducedMotion()
+  const { user, canSaveToVault } = useAuth()
+  const L = block.labels || {}
+  const req = block.requires || []
+  const [flags, setFlags] = useState(() => getProgress(block.progressKey))
+  const [status, setStatus] = useState(null)
+  const pinned = useRef(false)
+  useEffect(() => onProgress(block.progressKey, setFlags), [block.progressKey])
+  const unlocked = req.every((r) => flags[r.flag])
+
+  useEffect(() => {
+    if (!unlocked || pinned.current) return
+    pinned.current = true
+    if (!user) return setStatus('guest')
+    if (!canSaveToVault) return setStatus('free')
+    saveVaultEntry(
+      {
+        source_app: 'soveu-classroom',
+        module_id: null,
+        entry_type: 'activity',
+        prompt_id: block.promptId,
+        tags: ['badge'],
+        content: { activity: `${block.badge} badge`, badge: block.badge, prompt: L.unlocked, response: L.message },
+        vault_version: '1.0',
+        client_timestamp: new Date().toISOString(),
+      },
+      where
+    ).then(({ ok }) => setStatus(ok ? 'saved' : 'error'))
+  }, [unlocked, user, canSaveToVault, block, where, L.unlocked, L.message])
+
+  return (
+    <section aria-label={block.badge} className="my-8 overflow-hidden rounded-sm border border-[var(--color-gold)]/40 bg-[radial-gradient(ellipse_at_50%_35%,#2b2766,#0e0c2a_70%)] p-6 text-center">
+      {unlocked ? (
+        <>
+          <div className="mx-auto w-fit" style={{ perspective: 600 }}>
+            <div className="rounded-full shadow-[0_0_50px_rgba(232,200,121,0.55)]" style={still ? undefined : { animation: 'badge-spin 1.6s cubic-bezier(.2,.7,.2,1) 1' }}>
+              <BadgeMedal name={block.badge} className="h-32 w-32" />
+            </div>
+          </div>
+          <p className="mt-5 font-impact text-3xl uppercase tracking-wide text-[var(--color-gold)]">{L.unlocked}</p>
+          <p className="mt-2 whitespace-pre-line font-display text-xl text-[var(--color-paper)]">{L.message}</p>
+          {status === 'saved' && <p className="mt-3 text-sm text-[var(--color-titanium)]">{L.pinned}</p>}
+          {status === 'error' && <p className="mt-3 text-sm text-[#e0553d]">{L.error}</p>}
+          {(status === 'guest' || status === 'free') && <VaultNote kind={status} what="your badge" className="mt-3 text-sm text-[var(--color-titanium)]" />}
+        </>
+      ) : (
+        <>
+          <div className="mx-auto w-fit opacity-35 grayscale">
+            <BadgeMedal name={block.badge} className="h-28 w-28" />
+          </div>
+          <p className="mt-4 font-impact text-2xl uppercase tracking-wide text-[var(--color-paper)]">{L.lockedTitle}</p>
+          <p className="mt-2 text-base text-[var(--color-paper)]/85">{L.lockedIntro}</p>
+          <ul className="mx-auto mt-3 max-w-sm space-y-1 text-left text-base">
+            {req.map((r) => (
+              <li key={r.flag} className="flex items-start gap-2">
+                <span aria-hidden="true" className={flags[r.flag] ? 'text-[var(--color-gold)]' : 'text-[var(--color-titanium)]'}>
+                  {flags[r.flag] ? '●' : '○'}
+                </span>
+                <span className={flags[r.flag] ? 'text-[var(--color-gold)]' : 'text-[var(--color-paper)]/85'}>{r.label}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </section>
+  )
+}

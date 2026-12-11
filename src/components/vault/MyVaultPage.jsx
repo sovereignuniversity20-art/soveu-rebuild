@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { BadgeMedal } from '../classroom/chem/BadgeUnlock'
 import { Link } from 'react-router-dom'
 
 import { useAuth } from '../../lib/AuthContext'
@@ -93,6 +94,7 @@ export default function MyVaultPage() {
   }, [user])
 
   const count = entries?.length ?? 0
+  const badges = [...new Set((entries || []).filter((e) => e.tags?.includes('badge') && e.content?.badge).map((e) => e.content.badge))]
 
   // One drawer per course, the most recently used course first.
   const drawers = useMemo(() => {
@@ -180,6 +182,22 @@ export default function MyVaultPage() {
               Compare paths
             </Link>
           </p>
+        )}
+
+        {/* Badges earned in classes (2026-12-11, first: Collision Thinker in
+            Chemistry Module 8). One medal per badge, even if pinned twice. */}
+        {badges.length > 0 && (
+          <section className="mt-8" aria-label="Badges">
+            <h2 className="text-xs uppercase tracking-wide text-[var(--color-titanium)]">Badges</h2>
+            <ul className="mt-3 flex flex-wrap gap-4">
+              {badges.map((b) => (
+                <li key={b} className="flex w-28 flex-col items-center text-center">
+                  <BadgeMedal name={b} className="h-20 w-20 drop-shadow-[0_0_14px_rgba(232,200,121,0.45)]" />
+                  <span className="mt-2 text-sm font-semibold text-[var(--color-gold)]">{b}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
 
         {/* The vault itself */}

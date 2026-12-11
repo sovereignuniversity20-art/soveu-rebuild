@@ -265,6 +265,15 @@ body {
 }
 
 /* Chemistry Module 5 fire thread: a gentle sway, no flashing. */
+@keyframes badge-spin {
+  from {
+    transform: rotateY(0deg) scale(0.6);
+  }
+  to {
+    transform: rotateY(720deg) scale(1);
+  }
+}
+
 @keyframes gear-turn {
   to {
     transform: rotate(360deg);
