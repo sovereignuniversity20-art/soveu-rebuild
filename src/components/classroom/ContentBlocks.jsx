@@ -46,6 +46,7 @@ import ExplainBuilder from './chem/ExplainBuilder'
 import BadgeUnlock from './chem/BadgeUnlock'
 import ReactionDesigner from './chem/ReactionDesigner'
 import SafetyShield from './chem/SafetyShield'
+import { CapstoneStudio, RubricCheck, CourseComplete } from './chem/CapstoneBlocks'
 import { PowerExplorer, WaterScenario, LeaderChoice, FutureCity, CommunityWeb } from './chem/PowerBlocks'
 import NextModule from './chem/NextModule'
 import SourceDoc from './SourceDoc'
@@ -823,6 +824,12 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <ExplainBuilder key={key} block={block} where={where} />
           case 'reactiondesigner':
             return <ReactionDesigner key={key} block={block} Inline={Inline} />
+          case 'capstonestudio':
+            return <CapstoneStudio key={key} block={block} Inline={Inline} where={where} />
+          case 'rubriccheck':
+            return <RubricCheck key={key} block={block} where={where} />
+          case 'coursecomplete':
+            return <CourseComplete key={key} block={block} />
           case 'powerexplorer':
             return <PowerExplorer key={key} block={block} Inline={Inline} where={where} />
           case 'waterscenario':

@@ -28,7 +28,15 @@ export function BadgeMedal({ name, className = 'h-28 w-28' }) {
       </defs>
       <circle cx="60" cy="60" r="56" fill="url(#bm-gold)" stroke="#5c3f10" strokeWidth="2" />
       <circle cx="60" cy="60" r="44" fill="none" stroke="#5c3f10" strokeOpacity="0.5" strokeWidth="1.5" strokeDasharray="3 4" />
-      {name === 'Rate Architect' ? (
+      {name === 'Systems Translator' ? (
+        <>
+          {/* a globe with two arrows passing between systems (Module 11) */}
+          <circle cx="60" cy="60" r="22" fill="none" stroke="#1e1b4b" strokeWidth="5" />
+          <path d="M38 60 H82 M60 38 C50 48 50 72 60 82 M60 38 C70 48 70 72 60 82" fill="none" stroke="#1e1b4b" strokeWidth="3" />
+          <path d="M26 44 Q34 30 48 28 M44 24 L48 28 L44 33" fill="none" stroke="#3d2914" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M94 76 Q86 90 72 92 M76 96 L72 92 L76 87" fill="none" stroke="#3d2914" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+        </>
+      ) : name === 'Rate Architect' ? (
         <>
           {/* a speed gauge with a gear at its center (Module 9) */}
           <path d="M30 74 A32 32 0 0 1 90 74" fill="none" stroke="#1e1b4b" strokeWidth="8" strokeLinecap="round" />

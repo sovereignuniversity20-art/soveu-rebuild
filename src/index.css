@@ -288,6 +288,16 @@ body {
   }
 }
 
+@keyframes soft-glow {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 @keyframes flow-dash {
   to {
     stroke-dashoffset: -18;
