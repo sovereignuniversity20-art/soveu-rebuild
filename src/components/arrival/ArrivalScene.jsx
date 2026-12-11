@@ -150,8 +150,9 @@ export default function ArrivalScene() {
       ctx.globalAlpha = 1
     }
 
-    const apply = (p) => {
-      drawStars(p)
+    // `put` either writes styles directly (fallback) or, while sampling,
+    // records them as animation keyframes (see `build` below).
+    const apply = (p, put, live = true) => {
       put(L.moon.current, `translate3d(0, ${-p * 60}vh, 0)`)
       put(L.mars.current, `translate3d(0, ${-p * 140}vh, 0)`)
 
@@ -174,7 +175,7 @@ export default function ArrivalScene() {
         put(L.palm.current, `translate3d(${lerp(-40, -10, f)}vw, ${lerp(70, -110, f)}vh, 0) rotate(${lerp(-28, -6, f)}deg)`, f > 0 && f < 1 ? 1 : 0)
         const card = seg(p, 0.84, 0.97)
         put(L.card.current, `translate3d(0, ${(1 - card) * 30}vh, 0)`, card)
-        if (L.card.current) L.card.current.style.pointerEvents = card > 0.6 ? 'auto' : 'none'
+        if (live && L.card.current) L.card.current.style.pointerEvents = card > 0.6 ? 'auto' : 'none'
         return
       }
 
@@ -197,9 +198,41 @@ export default function ArrivalScene() {
       put(L.flash.current, null, seg(p, 0.58, 0.68) * (1 - seg(p, 0.72, 0.84)))
       const campus = seg(p, 0.68, 0.84)
       put(L.campus.current, null, campus)
-      if (L.campus.current) L.campus.current.style.pointerEvents = campus > 0.9 ? 'auto' : 'none'
+      if (live && L.campus.current) L.campus.current.style.pointerEvents = campus > 0.9 ? 'auto' : 'none'
       put(L.campusInner.current, `scale(${lerp(1.5, 1, seg(p, 0.68, 0.94))})`)
     }
+
+    // Every layer's whole path is handed to the browser up front as one
+    // paused animation, and scrolling only moves the playhead (2026-12-10,
+    // Hero: "scrolling up is seamless", down "still very choppy"). Safari
+    // redraws a layer each time a script makes it bigger, which only
+    // happens on the way down (the gate, Saturn and the clouds grow); with
+    // the whole animation known in advance it draws each layer once, at its
+    // largest size. Layers are never hidden, only faded, so nothing has to
+    // be drawn for the first time mid-scroll.
+    const SAMPLES = 160
+    const anims = []
+    const build = () => {
+      const frames = new Map()
+      const collect =
+        (p) =>
+        (el, transform, opacity = 1) => {
+          if (!el) return
+          const f = { offset: p, opacity }
+          if (transform !== null) f.transform = transform
+          if (!frames.has(el)) frames.set(el, [])
+          frames.get(el).push(f)
+        }
+      for (let i = 0; i <= SAMPLES; i++) apply(i / SAMPLES, collect(i / SAMPLES), false)
+      for (const [el, kf] of frames) {
+        el.style.visibility = 'visible'
+        const a = el.animate(kf, { duration: 1000, fill: 'both', easing: 'linear' })
+        a.pause()
+        anims.push(a)
+      }
+    }
+    const canAnimate = typeof Element !== 'undefined' && typeof Element.prototype.animate === 'function'
+    if (canAnimate) build()
 
     const read = () => {
       raf = 0
@@ -210,7 +243,11 @@ export default function ArrivalScene() {
       const p = clamp(-r.top / (total || 1))
       if (Math.abs(p - lastP) < 0.0002) return
       lastP = p
-      apply(p)
+      drawStars(p)
+      if (canAnimate) {
+        for (const a of anims) a.currentTime = p * 1000
+        apply(p, () => {}, true) // pointer events only
+      } else apply(p, put)
     }
     const on = () => {
       if (!raf) raf = requestAnimationFrame(read)
@@ -224,6 +261,7 @@ export default function ArrivalScene() {
     window.addEventListener('scroll', on, { passive: true })
     window.addEventListener('resize', onResize)
     return () => {
+      anims.forEach((a) => a.cancel())
       window.removeEventListener('scroll', on)
       window.removeEventListener('resize', onResize)
       cancelAnimationFrame(raf)
@@ -265,7 +303,7 @@ export default function ArrivalScene() {
     )
   }
 
-  const hidden = { opacity: 0, visibility: 'hidden' }
+  const hidden = { opacity: 0 }
 
   return (
     <div>
