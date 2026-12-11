@@ -28,10 +28,23 @@ export function BadgeMedal({ name, className = 'h-28 w-28' }) {
       </defs>
       <circle cx="60" cy="60" r="56" fill="url(#bm-gold)" stroke="#5c3f10" strokeWidth="2" />
       <circle cx="60" cy="60" r="44" fill="none" stroke="#5c3f10" strokeOpacity="0.5" strokeWidth="1.5" strokeDasharray="3 4" />
-      {/* two particles colliding */}
-      <circle cx="44" cy="60" r="11" fill="#1e1b4b" />
-      <circle cx="76" cy="60" r="11" fill="#3d2914" />
-      <path d="M60 44 L62 56 L72 50 L64 60 L72 70 L62 64 L60 76 L58 64 L48 70 L56 60 L48 50 L58 56 Z" fill="#fff6df" />
+      {name === 'Rate Architect' ? (
+        <>
+          {/* a speed gauge with a gear at its center (Module 9) */}
+          <path d="M30 74 A32 32 0 0 1 90 74" fill="none" stroke="#1e1b4b" strokeWidth="8" strokeLinecap="round" />
+          <path d="M60 70 L82 48" stroke="#3d2914" strokeWidth="5" strokeLinecap="round" />
+          <circle cx="60" cy="72" r="9" fill="#1e1b4b" />
+          <circle cx="60" cy="72" r="3.5" fill="#fff6df" />
+          <path d="M38 86 H82" stroke="#3d2914" strokeWidth="3" strokeLinecap="round" />
+        </>
+      ) : (
+        <>
+          {/* two particles colliding (Module 8) */}
+          <circle cx="44" cy="60" r="11" fill="#1e1b4b" />
+          <circle cx="76" cy="60" r="11" fill="#3d2914" />
+          <path d="M60 44 L62 56 L72 50 L64 60 L72 70 L62 64 L60 76 L58 64 L48 70 L56 60 L48 50 L58 56 Z" fill="#fff6df" />
+        </>
+      )}
     </svg>
   )
 }

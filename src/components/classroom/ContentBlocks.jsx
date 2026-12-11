@@ -44,6 +44,8 @@ import IdeaTrio from './chem/IdeaTrio'
 import CollisionSort from './chem/CollisionSort'
 import ExplainBuilder from './chem/ExplainBuilder'
 import BadgeUnlock from './chem/BadgeUnlock'
+import ReactionDesigner from './chem/ReactionDesigner'
+import SafetyShield from './chem/SafetyShield'
 import NextModule from './chem/NextModule'
 import SourceDoc from './SourceDoc'
 import SkinLab from './SkinLab'
@@ -818,6 +820,10 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <CollisionSort key={key} block={block} Inline={Inline} where={where} />
           case 'explainbuilder':
             return <ExplainBuilder key={key} block={block} where={where} />
+          case 'reactiondesigner':
+            return <ReactionDesigner key={key} block={block} Inline={Inline} />
+          case 'safetyshield':
+            return <SafetyShield key={key} block={block} />
           case 'badgeunlock':
             return <BadgeUnlock key={key} block={block} where={where} />
           case 'toolmorph':
