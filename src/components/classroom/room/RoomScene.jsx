@@ -120,7 +120,7 @@ function ThatchedRoom({ theme, className = 'h-[clamp(360px,64vh,760px)]', childr
 
   return (
     <section ref={sceneRef} onPointerMove={onPointerMove} onPointerLeave={onPointerLeave} className={`relative overflow-hidden bg-[#04050c] ${className}`}>
-      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2" style={{ width: w, height: h, transform: 'translate(calc(-50% + var(--sx, 0) * 0.35px), -52%)' }}>
+      <div data-parallax aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2" style={{ width: w, height: h, transform: 'translate(calc(-50% + var(--sx, 0) * 0.35px), -52%)' }}>
         {/* 1. the render's sky */}
         <img src={sky.src} alt="" className="absolute top-0 object-fill" style={{ left: `${sky.left}%`, width: `${sky.width}%`, height: `${sky.height}%`, ...shift(-10) }} />
 

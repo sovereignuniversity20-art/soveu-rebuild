@@ -146,7 +146,7 @@ function Book({ mod, palette, status, free, onOpen }) {
       aria-label={`Module ${mod.order_index}: ${mod.title}${status === 'finished' ? ', finished' : status === 'started' ? ', in progress' : ''}${tag ? `, ${tag.toLowerCase()}` : ''}`}
     >
       <span
-        className="relative block h-full w-full overflow-hidden rounded-l-[2px] rounded-r-[6px] transition-transform duration-300 ease-out group-hover:-translate-y-1.5 group-focus-visible:-translate-y-1.5"
+        className="relative block h-full w-full overflow-hidden rounded-l-[2px] rounded-r-[6px] [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-300 [@media(hover:hover)]:ease-out [@media(hover:hover)]:group-hover:-translate-y-1.5 group-focus-visible:-translate-y-1.5"
         style={{
           background: `${palette.stars ? `${STARRY_CLOTH}, ` : ''}linear-gradient(135deg, ${palette.cover} 0%, ${palette.coverDeep} 100%)`,
           boxShadow: '0 12px 18px -8px rgba(0,0,0,0.8), inset 0 0 0 1px rgba(0,0,0,0.4)',
@@ -175,7 +175,7 @@ function Book({ mod, palette, status, free, onOpen }) {
             style={{ aspectRatio: '1 / 1.12', borderColor: `${palette.foil}88`, boxShadow: `0 0 16px ${palette.glowSoft}` }}
           >
             {mod.cover_art && !artFailed ? (
-              <img src={mod.cover_art} alt="" loading="lazy" decoding="async" onError={() => setArtFailed(true)} className="h-full w-full object-cover" />
+              <img src={mod.cover_art} alt="" decoding="async" onError={() => setArtFailed(true)} className="h-full w-full object-cover" />
             ) : (
               <span className="flex h-full w-full items-center justify-center text-2xl" style={{ color: palette.foil, fontFamily: 'var(--font-display)' }}>
                 {mod.order_index}
@@ -204,7 +204,7 @@ function Book({ mod, palette, status, free, onOpen }) {
           <span className="absolute right-[14%] top-0 h-[10%] w-[11%]" style={{ background: `${palette.foil}aa`, clipPath: 'polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)' }} aria-hidden="true" />
         )}
         <span
-          className="pointer-events-none absolute inset-0 rounded-r-[6px] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+          className="pointer-events-none absolute inset-0 rounded-r-[6px] opacity-0 group-focus-visible:opacity-100 [@media(hover:hover)]:transition-opacity [@media(hover:hover)]:duration-300 [@media(hover:hover)]:group-hover:opacity-100"
           style={{ boxShadow: `0 0 0 2px ${palette.foil}, 0 0 24px ${palette.glowSoft}` }}
         />
       </span>
@@ -262,7 +262,7 @@ function Bookcase({ modules, palette, progress, freeOrder, onOpen }) {
               const status = p?.finished ? 'finished' : p ? 'started' : 'new'
               return (
                 <li key={mod ? mod.id : `gap-${i}`} aria-hidden={mod ? undefined : 'true'} className="relative flex min-h-0 flex-col px-2.5 pt-2 md:px-4">
-                  <div className="mt-auto pb-1" style={bookSize}>
+                  <div className="mt-auto pb-1" style={{ ...bookSize, contain: 'layout paint', isolation: 'isolate' }}>
                     {mod && bookH > 0 && <Book mod={mod} palette={palette} status={status} free={mod.order_index === freeOrder} onOpen={() => onOpen(mod)} />}
                   </div>
                   {/* this book's stretch of shelf plank; neighbors join into one shelf */}
@@ -391,10 +391,20 @@ export default function ClassroomRoom({ klass, modules, slug, theme, profile, us
   }, [user])
 
   // Track how far scholars have turned, for the parallax and the arrows.
+  const lastSx = useRef(0)
   const onScroll = useCallback(() => {
     const el = trackRef.current
     if (!el) return
-    el.style.setProperty('--sx', still ? 0 : el.scrollLeft)
+    // Only the room picture uses --sx. Writing it on the whole scrolling
+    // wall restyled every book on every swipe frame, and iPhone browsers then
+    // showed stale tiles (Module 5 and 6 books flashing Module 1 and 2's
+    // covers, Hero, 2026-12-11). Now it goes straight to the parallax layers,
+    // and stops once the room picture has scrolled out of view.
+    const sx = still ? 0 : el.scrollLeft
+    if (sx <= el.clientWidth * 1.5 || lastSx.current <= el.clientWidth * 1.5) {
+      el.querySelectorAll('[data-parallax]').forEach((n) => n.style.setProperty('--sx', sx))
+    }
+    lastSx.current = sx
     const atStart = el.scrollLeft < 8
     const atEnd = el.scrollLeft + el.clientWidth > el.scrollWidth - 8
     setEdges((e) => (e.atStart === atStart && e.atEnd === atEnd ? e : { atStart, atEnd }))

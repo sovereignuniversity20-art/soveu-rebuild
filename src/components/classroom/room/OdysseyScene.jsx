@@ -131,7 +131,7 @@ export default function OdysseyScene({ theme, className = 'h-[clamp(360px,64vh,7
 
   return (
     <section ref={sceneRef} onPointerMove={onPointerMove} onPointerLeave={onPointerLeave} className={`relative overflow-hidden bg-[#07041a] ${className}`}>
-      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2" style={{ width: w, height: h, transform: 'translate(calc(-50% + var(--sx, 0) * 0.35px), -50%)' }}>
+      <div data-parallax aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2" style={{ width: w, height: h, transform: 'translate(calc(-50% + var(--sx, 0) * 0.35px), -50%)' }}>
         {/* 1. the room */}
         <picture>
           <source media="(max-width: 767px)" srcSet={ODYSSEY.plateSmall} />

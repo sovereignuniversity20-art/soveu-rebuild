@@ -16,7 +16,7 @@ add({"type": "meta", "identity": "In this module you think like a **research che
 # ENGAGE: Screen 1
 add({"type": "phase", "phase": "engage", "title": "What does it mean to explain?", "minutes": "8 min"})
 add({"type": "collisionlab", "autoplay": "right", "caption": "Observing change is one thing.\nExplaining why it happens\nis real science."})
-add({"type": "image", "src": "/media/chemistry/m8/bubble-chamber.webp", "alt": "A black and white photo of curving and straight white particle tracks in a bubble chamber, branching out from a single point.", "caption": "A real collision, recorded in a liquid hydrogen bubble chamber. A particle called a pion hit a proton, and new particles sprayed out, each leaving a trail of tiny bubbles. Scientists explain events like this with the same ideas you will use today.", "credit": {"text": "Liquid hydrogen bubble chamber photograph. U.S. Department of Energy, public domain, via Wikimedia Commons.", "url": "https://commons.wikimedia.org/wiki/File:HD.6D.635_(12000265314).jpg"}})
+add({"type": "image", "src": "/media/chemistry/m8/bubble-chamber.webp", "alt": "A black and white bubble chamber photo full of straight, curving and spiraling white particle tracks, beside a hand drawing that traces each track and labels it with its particle's symbol.", "caption": "A real collision, recorded in a liquid hydrogen bubble chamber. A fast particle called a pion came in from the bottom and collided with a proton in the hydrogen. New particles came out, and each charged one left a trail of tiny bubbles. The drawing on the right traces and names each track. Scientists explain events like this with the same ideas you will use today.", "credit": {"text": "Liquid hydrogen bubble chamber photograph. U.S. Department of Energy, public domain, via Wikimedia Commons.", "url": "https://commons.wikimedia.org/wiki/File:HD.6D.635_(12000265314).jpg"}})
 add({"type": "reflection", "promptId": "chem-m8-prediction", "prompt": "**Before you start:** what is the difference between saying *what* happened and explaining *why* it happened?", "placeholder": "Saying what happened is... Explaining why is..."})
 # EXPLORE: Screens 2 to 5
 add({"type": "phase", "phase": "explore", "title": "Build the meaning", "minutes": "15 min"})
@@ -90,7 +90,7 @@ add({"type": "sources", "items": [
     {"label": "National Geographic, How to Make a Mummy in 70 Days or Less", "url": "https://www.nationalgeographic.com/history/history-magazine/article/egyptian-mummification-technique-process-purpose"}]})
 add({"type": "nextmodule", "text": "You can explain change.\nNext, design it.", "button": "Next Module"})
 
-d = {"_status": "DRAFT 2026-12-11 (preview only; new copy awaiting Hero's approval)", "classSlug": "systems-of-change", "moduleOrder": 8, "title": "Build the Meaning: From Observation to Explanation", "whiteboard": None, "coverArt": "/media/chemistry/m8/bubble-chamber.webp", "body": {"blocks": B}}
+d = {"_status": "LIVE 2026-12-11 (copy approved by Hero)", "classSlug": "systems-of-change", "moduleOrder": 8, "title": "Build the Meaning: From Observation to Explanation", "whiteboard": None, "coverArt": "/media/chemistry/m8/bubble-chamber-cover.webp", "body": {"blocks": B}}
 s = json.dumps(d, ensure_ascii=False, indent=2)
 for bad in ["—", "–", "--"]:
     assert bad not in s, bad
