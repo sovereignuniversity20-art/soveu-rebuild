@@ -14,7 +14,7 @@ add = B.append
 add({"type": "meta", "identity": "In this module you think like a **systems translator**: someone who reads a real system, finds the chemistry inside it, and designs a change that helps people.", "minutes": "About 60 minutes. You can work across more than one sitting.", "realWorld": "How would you use chemistry to change one real system for the better?", "softSkills": ["Mapping a system", "Designing a solution", "Explaining your thinking", "Judging your own work"], "career": "Climate scientist"})
 # ENGAGE
 add({"type": "phase", "phase": "engage", "title": "Your final challenge", "minutes": "5 min"})
-add({"type": "image", "src": "/media/chemistry/m11/nilometer.webp", "alt": "Stone steps leading down between stone walls to the Nile, with measuring marks cut into the wall beside the stairs.", "caption": "A nilometer on Elephantine Island at Aswan, at the southern edge of Kemet. Steps lead down to the Nile, and marks on the wall measured how high the yearly flood rose. Nilometers began in the time of the pharaohs; this one was rebuilt in later centuries. The flood height was used to plan farming and set taxes: one careful measurement that steered a whole system. In this capstone you'll do the same kind of thinking: read a system, then design a change.", "credit": {"text": "Nilometer on Elephantine Island, Aswan. Photo by Olaf Tausch, CC BY 3.0, via Wikimedia Commons.", "url": "https://en.wikipedia.org/wiki/Nilometer"}})
+add({"type": "image", "src": "/media/chemistry/m11/nilometer.webp", "alt": "Looking down into a deep stone well with stairs winding down its walls, arched niches, and a tall marked stone column standing in the middle.", "caption": "The nilometer on Roda Island in Cairo. The marked column in the middle measured how high the Nile's yearly flood rose. This one was built in 861 CE, long after Kemet, but nilometers go back to the time of the pharaohs. The flood height was used to plan farming and set taxes on crops: one careful measurement that steered a whole system. In this capstone you'll do the same kind of thinking: read a system, then design a change.", "credit": {"text": "Nilometer on Roda Island, Cairo. Photo by Baldiri, CC BY-SA 3.0, via Wikimedia Commons. Cropped for this page; this version shares the same license.", "url": "https://en.wikipedia.org/wiki/Nilometer"}})
 # EXPLORE: Screens 1 to 7
 add({"type": "phase", "phase": "explore", "title": "Build your project", "minutes": "35 min"})
 add({"type": "capstonestudio", "title": "Capstone Challenge", "progressKey": PK, "promptId": "chem-m11-project",
@@ -95,7 +95,7 @@ add({"type": "coursecomplete", "label": "Course complete", "logo": "/media/campu
      "text": "You explored science.\n\nYou built understanding.\n\nYou designed change.",
      "closing": "Keep learning.\nKeep questioning.\nKeep building."})
 add({"type": "sources", "items": [
-    {"label": "Wikipedia, Nilometer (Elephantine)", "url": "https://en.wikipedia.org/wiki/Nilometer"},
+    {"label": "Wikipedia, Nilometer (Roda Island)", "url": "https://en.wikipedia.org/wiki/Nilometer"},
     {"label": "Britannica, Water supply system: coagulation and flocculation", "url": "https://www.britannica.com/technology/water-supply-system/Coagulation-and-flocculation"},
     {"label": "OpenStax, Chemistry 2e, 12.2 Factors Affecting Reaction Rates", "url": "https://openstax.org/books/chemistry-2e/pages/12-2-factors-affecting-reaction-rates"},
     {"label": "OpenStax, Chemistry 2e, 12.7 Catalysis", "url": "https://openstax.org/books/chemistry-2e/pages/12-7-catalysis"},
@@ -103,7 +103,7 @@ add({"type": "sources", "items": [
     {"label": "Oregon Encyclopedia, Warren Morton Washington (1936 to 2024)", "url": "https://oregonencyclopedia.org/articles/washington-warren"},
     {"label": "Physics Today, Warren Washington", "url": "https://physicstoday.aip.org/news/warren-washington"}]})
 
-d = {"_status": "DRAFT 2026-12-11 (preview only; new copy awaiting Hero's approval)", "classSlug": "systems-of-change", "moduleOrder": 11, "title": "Systems of Change: Capstone Challenge", "whiteboard": None, "coverArt": "/media/chemistry/m11/nilometer-cover.webp", "body": {"blocks": B}}
+d = {"_status": "DRAFT 2026-12-11 (preview only; copy approved by Hero 2026-12-11)", "classSlug": "systems-of-change", "moduleOrder": 11, "title": "Systems of Change: Capstone Challenge", "whiteboard": None, "coverArt": "/media/chemistry/m11/nilometer-cover.webp", "body": {"blocks": B}}
 s = json.dumps(d, ensure_ascii=False, indent=2)
 for bad in ["—", "–", "--"]:
     assert bad not in s, bad

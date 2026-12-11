@@ -1,5 +1,5 @@
 {
-  "_status": "DRAFT 2026-12-11 (preview only; new copy awaiting Hero's approval)",
+  "_status": "DRAFT 2026-12-11 (preview only; copy approved by Hero 2026-12-11)",
   "classSlug": "systems-of-change",
   "moduleOrder": 11,
   "title": "Systems of Change: Capstone Challenge",
@@ -29,10 +29,10 @@
       {
         "type": "image",
         "src": "/media/chemistry/m11/nilometer.webp",
-        "alt": "Stone steps leading down between stone walls to the Nile, with measuring marks cut into the wall beside the stairs.",
-        "caption": "A nilometer on Elephantine Island at Aswan, at the southern edge of Kemet. Steps lead down to the Nile, and marks on the wall measured how high the yearly flood rose. Nilometers began in the time of the pharaohs; this one was rebuilt in later centuries. The flood height was used to plan farming and set taxes: one careful measurement that steered a whole system. In this capstone you'll do the same kind of thinking: read a system, then design a change.",
+        "alt": "Looking down into a deep stone well with stairs winding down its walls, arched niches, and a tall marked stone column standing in the middle.",
+        "caption": "The nilometer on Roda Island in Cairo. The marked column in the middle measured how high the Nile's yearly flood rose. This one was built in 861 CE, long after Kemet, but nilometers go back to the time of the pharaohs. The flood height was used to plan farming and set taxes on crops: one careful measurement that steered a whole system. In this capstone you'll do the same kind of thinking: read a system, then design a change.",
         "credit": {
-          "text": "Nilometer on Elephantine Island, Aswan. Photo by Olaf Tausch, CC BY 3.0, via Wikimedia Commons.",
+          "text": "Nilometer on Roda Island, Cairo. Photo by Baldiri, CC BY-SA 3.0, via Wikimedia Commons. Cropped for this page; this version shares the same license.",
           "url": "https://en.wikipedia.org/wiki/Nilometer"
         }
       },
@@ -329,7 +329,7 @@
         "type": "sources",
         "items": [
           {
-            "label": "Wikipedia, Nilometer (Elephantine)",
+            "label": "Wikipedia, Nilometer (Roda Island)",
             "url": "https://en.wikipedia.org/wiki/Nilometer"
           },
           {
