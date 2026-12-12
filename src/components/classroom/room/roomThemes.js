@@ -113,8 +113,10 @@ export const ROOM_THEMES = {
     motes: ['#c9b6ff', '#c9b6ff', '#8fe6ff'],
   },
   'roots-and-resilience': {
-    // Earth palette: deep brown, forest green, sun gold. The centerpiece
-    // waits on Hero's art. Asase Ye Duru, "the earth has weight": the
+    // Earth palette: deep brown, forest green, sun gold. Centerpiece: a
+    // baobab with open roots over a soil profile (Hero's art, 2026-12-12).
+    centerpiece: { component: 'baobab', src: '/media/rooms/roots-baobab.webp', bareSrc: '/media/rooms/roots-baobab-bare.webp', height: 56, aspect: 1833 / 2244 },
+    // Asase Ye Duru, "the earth has weight": the
     // divinity of Mother Earth (NPS African Burial Ground). SVG from
     // Wikimedia Commons (Boqino), supplied by Hero 2026-12-12.
     symbol: '/media/rooms/adinkra-asase-ye-duru.svg',

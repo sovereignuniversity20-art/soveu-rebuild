@@ -4,6 +4,8 @@ import { usePrefersReducedMotion } from '../MediaBlocks'
 import OdysseyScene from './OdysseyScene'
 import Orrery from './Orrery'
 import OrreryPanel from './OrreryPanel'
+import Baobab from './Baobab'
+import BaobabPanel from './BaobabPanel'
 import { ROOM } from './roomThemes'
 import WallConstellations from './WallConstellations'
 import WallMolecules from './WallMolecules'
@@ -233,7 +235,9 @@ function ThatchedRoom({ theme, className = 'h-[clamp(360px,64vh,760px)]', childr
               style={{ left: '50%', bottom: `${100 - ROOM.floorY}%`, height: `${centerpiece.height}%`, aspectRatio: String(centerpiece.aspect || 1), transform: 'translateX(-50%)' }}
             >
               <div className="h-full w-full" style={shift(8)}>
-                {centerpiece.component === 'orrery' ? (
+                {centerpiece.component === 'baobab' ? (
+                  <Baobab interactive src={centerpiece.src} bareSrc={centerpiece.bareSrc} className="h-full w-full" style={{ filter: `drop-shadow(0 0 26px ${palette.glowSoft})` }} />
+                ) : centerpiece.component === 'orrery' ? (
                   // it stands on the floor, so no hover
                   <Orrery interactive className="h-full w-full" style={{ filter: `drop-shadow(0 0 18px ${palette.glowSoft})` }} />
                 ) : (
@@ -309,6 +313,7 @@ function ThatchedRoom({ theme, className = 'h-[clamp(360px,64vh,760px)]', childr
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[16%]" style={{ background: 'linear-gradient(to bottom, transparent, rgba(12,8,5,0.85))' }} />
 
       {centerpiece?.component === 'orrery' && <OrreryPanel />}
+      {centerpiece?.component === 'baobab' && <BaobabPanel />}
       {children}
     </section>
   )
