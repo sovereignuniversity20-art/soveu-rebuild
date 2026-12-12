@@ -1,40 +1,47 @@
 import { useEffect, useRef } from 'react'
 
 import { usePrefersReducedMotion } from '../MediaBlocks'
+import { PLANETS, clockDays, dragBy, endDrag, longitudes, moonAngle, pick, setStill, startDrag, subscribe } from './orreryClock'
 
 /**
  * The Astronomy classroom's centerpiece (2026-12-08): a brass orrery built
- * in code from Hero's Midjourney render (its render couldn't be cut cleanly
- * from its busy backdrop). A glowing sun sits inside an armillary frame of
- * engraved brass rings; four planets travel their orbits at speeds that
- * follow Kepler's third law (a planet twice as far out takes about 2.8
- * times as long to go around), passing behind the sun on the far side of
- * each orbit. It stands on a brass column in the middle of the room.
+ * in code from Hero's Midjourney render. A glowing sun sits inside an
+ * armillary frame of engraved brass rings; Mercury, Venus, Earth (with its
+ * Moon) and Mars travel their orbits, passing behind the sun on the far side.
  *
- * Decoration only (aria-hidden). With reduced motion the planets hold still.
+ * Interactive since 2026-12-12 (Hero: a young scholar's "first instinct was
+ * to spin it"): grab it and turn it like a crank to move time. Earth follows
+ * your finger around the Sun; every planet moves at its true speed (see
+ * orreryClock.js). A flick keeps it coasting; tap a planet to learn about it.
+ * When Earth and Mars line up on the same side of the Sun, a gold line shows
+ * it. The controls and missions live in OrreryPanel.jsx (keyboard and screen
+ * reader route); this drawing stays decorative. Reduced motion: no drift and
+ * no coasting, but dragging and the buttons still move time.
  */
 
 const CX = 200
 const CY = 190
 const TILT = -14 // degrees; the plane of the orbits, seen from a little above
+const T = (TILT * Math.PI) / 180
 const RINGS = [
-  { rx: 62, r: 4.5, color: ['#d9d2c4', '#8f877a'], phase: 0.3 },
-  { rx: 96, r: 7, color: ['#fff1c9', '#c99b4a'], phase: 2.1 },
-  { rx: 132, r: 7.5, color: ['#9fd0ff', '#2f6fb5'], phase: 4.0, moon: true },
-  { rx: 170, r: 6, color: ['#ffb08a', '#b4472b'], phase: 5.2 },
+  { rx: 62, r: 4.5, color: ['#d9d2c4', '#8f877a'] },
+  { rx: 96, r: 7, color: ['#fff1c9', '#c99b4a'] },
+  { rx: 132, r: 7.5, color: ['#9fd0ff', '#2f6fb5'], moon: true },
+  { rx: 170, r: 6, color: ['#ffb08a', '#b4472b'] },
 ]
 const SQUASH = 0.3 // how flat the orbits look from this angle
-const BASE_PERIOD = 9 // seconds for the innermost planet
+const EARTH = 2
+const MARS = 3
 
+// Planets go around counterclockwise as seen from above, so the drawing
+// angle runs the opposite way to the longitude.
 function orbitPoint(rx, angle) {
   const x = rx * Math.cos(angle)
   const y = rx * SQUASH * Math.sin(angle)
-  const t = (TILT * Math.PI) / 180
-  return { x: CX + x * Math.cos(t) - y * Math.sin(t), y: CY + x * Math.sin(t) + y * Math.cos(t), front: Math.sin(angle) > 0 }
+  return { x: CX + x * Math.cos(T) - y * Math.sin(T), y: CY + x * Math.sin(T) + y * Math.cos(T), front: Math.sin(angle) > 0 }
 }
 
-// Half of a tilted orbit, traced point by point: the far half (sin < 0,
-// behind the sun) or the near half.
+// Half of a tilted orbit: the far half (behind the sun) or the near half.
 function halfOrbit(rx, far) {
   const pts = []
   for (let k = 0; k <= 48; k++) {
@@ -45,46 +52,144 @@ function halfOrbit(rx, far) {
   return `M ${pts.join(' L ')}`
 }
 
-export default function Orrery({ className = '', style }) {
+// A point in the SVG back onto the flat orbit plane, as an angle around the sun.
+function planeAngle(x, y) {
+  const dx = x - CX
+  const dy = y - CY
+  const ux = dx * Math.cos(-T) - dy * Math.sin(-T)
+  const uy = (dx * Math.sin(-T) + dy * Math.cos(-T)) / SQUASH
+  return Math.atan2(uy, ux)
+}
+
+const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a))
+
+export default function Orrery({ className = '', style, interactive = false }) {
   const still = usePrefersReducedMotion()
+  const svgRef = useRef(null)
   const backRefs = useRef([])
   const frontRefs = useRef([])
+  const moonRefs = useRef([])
+  const lineRef = useRef(null)
+  const spots = useRef([])
+  const drag = useRef(null)
 
   useEffect(() => {
-    let raf
-    const start = performance.now()
-    const place = (now) => {
-      const t = (now - start) / 1000
-      RINGS.forEach((ring, i) => {
-        const period = BASE_PERIOD * (ring.rx / RINGS[0].rx) ** 1.5
-        const angle = ring.phase + (still ? 0 : (t / period) * Math.PI * 2)
-        const p = orbitPoint(ring.rx, angle)
-        for (const [refs, show] of [
-          [backRefs, !p.front],
-          [frontRefs, p.front],
-        ]) {
-          const el = refs.current[i]
-          if (!el) continue
-          el.setAttribute('transform', `translate(${p.x} ${p.y})`)
-          el.style.opacity = show ? 1 : 0
+    if (interactive) setStill(still)
+  }, [interactive, still])
+
+  useEffect(
+    () =>
+      subscribe((s) => {
+        const days = clockDays(s)
+        const L = longitudes(days)
+        RINGS.forEach((ring, i) => {
+          const angle = -L[i]
+          const p = orbitPoint(ring.rx, angle)
+          spots.current[i] = p
+          for (const [refs, show] of [
+            [backRefs, !p.front],
+            [frontRefs, p.front],
+          ]) {
+            const el = refs.current[i]
+            if (!el) continue
+            el.setAttribute('transform', `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)})`)
+            el.style.opacity = show ? 1 : 0
+          }
+        })
+        // the Moon circles Earth, in the right phase for the date
+        const m = -moonAngle(days, L[EARTH])
+        const mx = Math.cos(m) * 13
+        const my = Math.sin(m) * 13 * SQUASH * 1.6
+        moonRefs.current.forEach((el) => el && el.setAttribute('transform', `translate(${mx.toFixed(2)} ${my.toFixed(2)})`))
+        // Earth and Mars on the same side of the Sun: a gold line through all three
+        const line = lineRef.current
+        if (line) {
+          const gap = Math.abs(wrap(L[EARTH] - L[MARS]))
+          const mars = spots.current[MARS]
+          line.setAttribute('x2', mars.x.toFixed(2))
+          line.setAttribute('y2', mars.y.toFixed(2))
+          line.style.opacity = gap < 0.09 ? String(1 - gap / 0.09) : '0'
+        }
+      }),
+    []
+  )
+
+  // Grab and turn: Earth follows the pointer around the Sun.
+  const toSvg = (e) => {
+    const pt = svgRef.current.createSVGPoint()
+    pt.x = e.clientX
+    pt.y = e.clientY
+    return pt.matrixTransform(svgRef.current.getScreenCTM().inverse())
+  }
+  const onPointerDown = (e) => {
+    if (!interactive) return
+    e.currentTarget.setPointerCapture(e.pointerId)
+    const p = toSvg(e)
+    drag.current = { a: planeAngle(p.x, p.y), x: e.clientX, y: e.clientY, moved: false, samples: [{ t: performance.now(), d: 0 }], total: 0 }
+    startDrag()
+  }
+  const onPointerMove = (e) => {
+    const d = drag.current
+    if (!d) return
+    if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6) d.moved = true
+    const p = toSvg(e)
+    const a = planeAngle(p.x, p.y)
+    const days = (-wrap(a - d.a) / (Math.PI * 2)) * 365.256
+    d.a = a
+    d.total += days
+    dragBy(days)
+    const now = performance.now()
+    d.samples.push({ t: now, d: d.total })
+    while (d.samples.length > 2 && now - d.samples[0].t > 120) d.samples.shift()
+  }
+  const onPointerUp = (e) => {
+    const d = drag.current
+    if (!d) return
+    drag.current = null
+    const first = d.samples[0]
+    const lastS = d.samples[d.samples.length - 1]
+    const dt = (lastS.t - first.t) / 1000
+    endDrag(dt > 0.01 ? (lastS.d - first.d) / dt : 0)
+    if (!d.moved) {
+      // a tap: the nearest planet, if close enough
+      const p = toSvg(e)
+      let best = -1
+      let bestD = 22
+      spots.current.forEach((s, i) => {
+        const dist = Math.hypot(s.x - p.x, s.y - p.y)
+        if (dist < bestD) {
+          bestD = dist
+          best = i
         }
       })
-      if (!still) raf = requestAnimationFrame(place)
+      if (best >= 0) pick(PLANETS[best].key)
     }
-    raf = requestAnimationFrame(place)
-    return () => cancelAnimationFrame(raf)
-  }, [still])
+  }
 
   const planet = (ring, i, refs) => (
     <g key={i} ref={(el) => (refs.current[i] = el)} style={{ opacity: 0 }}>
       <circle r={ring.r * 2.4} fill={`url(#orr-halo-${i})`} />
       <circle r={ring.r} fill={`url(#orr-planet-${i})`} />
-      {ring.moon && <circle cx={ring.r + 6} cy={-3} r={1.8} fill="#e9e4da" />}
+      {ring.moon && (
+        <g ref={(el) => (moonRefs.current[refs === backRefs ? 0 : 1] = el)}>
+          <circle r={1.9} fill="#e9e4da" />
+        </g>
+      )}
     </g>
   )
 
   return (
-    <svg viewBox="0 0 400 440" className={className} style={style} aria-hidden="true">
+    <svg
+      ref={svgRef}
+      viewBox="0 0 400 440"
+      className={className}
+      style={{ ...style, ...(interactive ? { touchAction: 'none', cursor: drag.current ? 'grabbing' : 'grab', pointerEvents: 'auto' } : null) }}
+      aria-hidden="true"
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerUp}
+      onPointerCancel={onPointerUp}
+    >
       <defs>
         <linearGradient id="orr-brass" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#fbe3a6" />
@@ -123,6 +228,9 @@ export default function Orrery({ className = '', style }) {
         ))}
       </defs>
 
+      {/* a generous invisible grip, so the whole orrery can be grabbed */}
+      {interactive && <ellipse cx={CX} cy={CY} rx={196} ry={120} fill="transparent" />}
+
       {/* the column and its foot */}
       <ellipse cx={CX} cy={420} rx={74} ry={13} fill="#1a1008" opacity="0.7" />
       <path d={`M ${CX - 58} 418 Q ${CX} 398 ${CX + 58} 418 Q ${CX} 430 ${CX - 58} 418 Z`} fill="url(#orr-brass)" />
@@ -141,6 +249,9 @@ export default function Orrery({ className = '', style }) {
         <path key={i} d={halfOrbit(ring.rx, true)} fill="none" stroke="url(#orr-brass)" strokeWidth={i === 3 ? 2.6 : 2} opacity="0.5" />
       ))}
       {RINGS.map((ring, i) => planet(ring, i, backRefs))}
+
+      {/* Earth and Mars lined up with the Sun */}
+      <line ref={lineRef} x1={CX} y1={CY} x2={CX} y2={CY} stroke="#ffd77a" strokeWidth="1.6" strokeDasharray="4 3" style={{ opacity: 0 }} />
 
       {/* the sun */}
       <circle cx={CX} cy={CY} r={70} fill="url(#orr-sunglow)" />

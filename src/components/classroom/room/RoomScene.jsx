@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { usePrefersReducedMotion } from '../MediaBlocks'
 import OdysseyScene from './OdysseyScene'
 import Orrery from './Orrery'
+import OrreryPanel from './OrreryPanel'
 import { ROOM } from './roomThemes'
 import WallConstellations from './WallConstellations'
 import WallMolecules from './WallMolecules'
@@ -234,7 +235,7 @@ function ThatchedRoom({ theme, className = 'h-[clamp(360px,64vh,760px)]', childr
               <div className="h-full w-full" style={shift(8)}>
                 {centerpiece.component === 'orrery' ? (
                   // it stands on the floor, so no hover
-                  <Orrery className="h-full w-full" style={{ filter: `drop-shadow(0 0 18px ${palette.glowSoft})` }} />
+                  <Orrery interactive className="h-full w-full" style={{ filter: `drop-shadow(0 0 18px ${palette.glowSoft})` }} />
                 ) : (
                   <img
                     src={centerpiece.src}
@@ -307,6 +308,7 @@ function ThatchedRoom({ theme, className = 'h-[clamp(360px,64vh,760px)]', childr
       <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 85% 90% at 50% 45%, transparent 60%, rgba(4,5,12,0.75) 100%)' }} />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[16%]" style={{ background: 'linear-gradient(to bottom, transparent, rgba(12,8,5,0.85))' }} />
 
+      {centerpiece?.component === 'orrery' && <OrreryPanel />}
       {children}
     </section>
   )
