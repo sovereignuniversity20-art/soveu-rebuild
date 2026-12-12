@@ -33,10 +33,10 @@ def insert_after(pred, block):
     i = next(i for i, b in enumerate(B) if pred(b)); B.insert(i + 1, block)
 chain = {"type": "image", "src": "/media/chemistry/m4/rusty-chain.webp", "alt": "Thick links of an old iron chain, covered in orange and brown rust.",
     "caption": "Rust is a slow chemical change: iron, oxygen and water make a new substance. On a chain left outside, it builds up over months and years.",
-    "credit": {"text": "Very rusty chain. W.carter, CC0, via Wikimedia Commons.", "url": "https://commons.wikimedia.org/wiki/File:Very_rusty_chain.jpg"}}
+    "credit": {"text": "Very rusty chain. W.carter, CC0.", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Very_rusty_chain.jpg", "sourceLabel": "From Wikimedia Commons"}}
 hind = {"type": "image", "src": "/media/chemistry/m4/hindenburg.webp", "alt": "Black and white photo of a huge airship bursting into flames above a landing field at night.",
     "caption": "The airship Hindenburg was filled with hydrogen. For days the hydrogen sat inside the ship, surrounded by the oxygen in the air, without reacting. On May 6, 1937, at Lakehurst, New Jersey, a spark set it off, and the ship burned in less than a minute. Thirty six people died. Most airships after it used helium, which does not burn.",
-    "credit": {"text": "Hindenburg burning, 1937. Gus Pasquerella, U.S. Navy, public domain, via Wikimedia Commons.", "url": "https://commons.wikimedia.org/wiki/File:Hindenburg_burning.jpg"}}
+    "credit": {"text": "Hindenburg burning, 1937. Gus Pasquerella, U.S. Navy, public domain.", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hindenburg_burning.jpg", "sourceLabel": "From Wikimedia Commons"}}
 if has(chain["src"]): insert_after(lambda b: b is ex, chain)
 if has(hind["src"]): insert_after(lambda b: b["type"] == "paragraph" and b["text"].startswith("In Module 2 you learned"), hind)
 
