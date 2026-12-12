@@ -215,7 +215,7 @@ function EditActions({ status, onCancel, onSave, disabled }) {
   )
 }
 
-export default function VaultNoteCard({ entry, where, context, canEdit, onSaved, onDelete, tilt = 0 }) {
+export default function VaultNoteCard({ entry, where, context, canEdit, onSaved, onDelete, tilt = 0, onPaper = false }) {
   const [editing, setEditing] = useState(false)
   const [confirming, setConfirming] = useState(false)
   const kind = entryKind(entry)
@@ -269,30 +269,62 @@ export default function VaultNoteCard({ entry, where, context, canEdit, onSaved,
         </PaperSheet>
       )}
 
-      <div className="mt-3 flex justify-end gap-4 text-xs">
-        {confirming ? (
-          <>
-            <span className="text-[var(--color-titanium)]">Delete this entry for good?</span>
-            <button type="button" onClick={() => onDelete(entry.id)} className="text-red-400 hover:underline">
-              Delete
-            </button>
-            <button type="button" onClick={() => setConfirming(false)} className="text-[var(--color-titanium)] hover:underline">
-              Keep it
-            </button>
-          </>
-        ) : (
-          <>
-            {editable && (
-              <button type="button" onClick={() => setEditing(true)} className="text-[var(--color-gold)] hover:underline">
-                Edit
+      {onPaper ? (
+        // On the Portfolio's cream pages (2026-12-12): labelled ink buttons, and Undo replaces "for good".
+        <div className="mt-3 flex flex-wrap justify-end gap-2 text-xs">
+          {confirming ? (
+            <>
+              <span className="self-center text-[#5a4026]">Delete this page?</span>
+              <button type="button" onClick={() => onDelete(entry.id)} className="rounded-full bg-[#8a2a1c] px-3 py-1 font-semibold text-white hover:bg-[#6d1f14]">
+                Delete
               </button>
-            )}
-            <button type="button" onClick={() => setConfirming(true)} className="text-[var(--color-titanium)]/70 hover:text-red-400">
-              Delete
-            </button>
-          </>
-        )}
-      </div>
+              <button type="button" onClick={() => setConfirming(false)} className="rounded-full border border-[#7a5530]/60 px-3 py-1 font-semibold text-[#3a230c] hover:bg-white/40">
+                Keep it
+              </button>
+            </>
+          ) : (
+            <>
+              {editable && (
+                <button type="button" onClick={() => setEditing(true)} className="rounded-full border border-[#7a5530]/60 px-3 py-1 font-semibold text-[#3a230c] hover:bg-white/40">
+                  Edit
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setConfirming(true)}
+                className="rounded-full border border-[#7a5530]/60 px-3 py-1 font-semibold text-[#3a230c] hover:border-[#8a2a1c] hover:text-[#8a2a1c]"
+              >
+                Delete
+              </button>
+            </>
+          )}
+        </div>
+      ) : (
+        <div className="mt-3 flex justify-end gap-4 text-xs">
+          {confirming ? (
+            <>
+              <span className="text-[var(--color-titanium)]">Delete this entry for good?</span>
+              <button type="button" onClick={() => onDelete(entry.id)} className="text-red-400 hover:underline">
+                Delete
+              </button>
+              <button type="button" onClick={() => setConfirming(false)} className="text-[var(--color-titanium)] hover:underline">
+                Keep it
+              </button>
+            </>
+          ) : (
+            <>
+              {editable && (
+                <button type="button" onClick={() => setEditing(true)} className="text-[var(--color-gold)] hover:underline">
+                  Edit
+                </button>
+              )}
+              <button type="button" onClick={() => setConfirming(true)} className="text-[var(--color-titanium)]/70 hover:text-red-400">
+                Delete
+              </button>
+            </>
+          )}
+        </div>
+      )}
     </article>
   )
 }

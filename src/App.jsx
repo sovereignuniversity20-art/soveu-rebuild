@@ -21,7 +21,7 @@ import ClassroomDoors from './components/classroom/ClassroomDoors'
 import ClassDetail from './components/classroom/ClassDetail'
 import ModulePage from './components/classroom/ModulePage'
 import ArcadePage from './components/arcade/ArcadePage'
-import MyVaultPage from './components/vault/MyVaultPage'
+import PortfolioPage from './components/portfolio/PortfolioPage'
 // Arrival (2026-12-10): parallax proof of the walk-in front page, unlisted.
 const ArrivalScene = lazy(() => import('./components/arrival/ArrivalScene'))
 
@@ -136,8 +136,8 @@ function App() {
                  * no tier gate, per Hero's call during planning. */}
                 <Route path="/arcade" element={<ArcadePage />} />
                 {/* Renamed "My Portfolio" (2026-12-11, Hero); /vault still works for old links. */}
-                <Route path="/portfolio" element={<MyVaultPage />} />
-                <Route path="/vault" element={<MyVaultPage />} />
+                <Route path="/portfolio" element={<PortfolioPage />} />
+                <Route path="/vault" element={<PortfolioPage />} />
                 <Route
                   path="/arrival"
                   element={
