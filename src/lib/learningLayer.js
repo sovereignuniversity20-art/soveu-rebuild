@@ -18,18 +18,28 @@ function readStored() {
   }
 }
 
+const EVENT = 'soveu-layer-change'
+
+/** Change the layer everywhere on the page (the lesson toggle and a course's track picker share it). */
+export function setLearningLayer(next) {
+  try {
+    localStorage.setItem(STORAGE_KEY, next)
+  } catch {
+    // Storage unavailable: the choice still works for this visit.
+  }
+  window.dispatchEvent(new CustomEvent(EVENT, { detail: next }))
+}
+
 export function useLearningLayer() {
-  const [layer, setLayer] = useState(readStored)
+  const [layer, setLayerState] = useState(readStored)
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, layer)
-    } catch {
-      // Storage unavailable: the choice still works for this visit.
-    }
-  }, [layer])
+    const onChange = (e) => setLayerState(e.detail === 'explorer' ? 'explorer' : 'foundations')
+    window.addEventListener(EVENT, onChange)
+    return () => window.removeEventListener(EVENT, onChange)
+  }, [])
 
-  return { layer, setLayer }
+  return { layer, setLayer: setLearningLayer }
 }
 
 export function blockVisibleIn(block, layer) {

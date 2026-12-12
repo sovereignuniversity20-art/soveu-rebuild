@@ -6,6 +6,8 @@ import { blockVisibleIn } from '../../lib/learningLayer'
 import { saveVaultEntry } from '../../lib/vault'
 import VaultNote from '../vault/VaultNote'
 import EmbeddedActivity from './EmbeddedActivity'
+import { Checklist, CourseProfile, CycleTap, DeepDive, FlipCards, OrderReveal, SoilParts, TapLine } from './roots/RootsBasics'
+import { GrowLab, JarTest, LivingPlot, SoilDescent, SystemsLedger } from './roots/RootsLabs'
 import { Credit, FIT_IMG, GlowFigure, HotspotsBlock, SystemsBlock, VideoBlock } from './MediaBlocks'
 import ReflexArc from './ReflexArc'
 import AirPath from './AirPath'
@@ -83,6 +85,14 @@ export const PHASES = {
   express: 'Express',
   empower: 'Empower',
   check: 'Check',
+  welcome: 'Welcome',
+  lab: 'Lab',
+  ledger: 'Ledger',
+  safety: 'Safety',
+  path: 'Your path',
+  warmup: 'Warm-up',
+  profile: 'Profile',
+  lens: 'Lens',
 }
 
 function Inline({ text }) {
@@ -849,6 +859,36 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <ToolMorph key={key} block={block} Inline={Inline} />
           case 'firethread':
             return <FireThread key={key} block={block} Inline={Inline} />
+          case 'plotpreview':
+            return (
+              <figure key={key} className="mx-auto my-6 max-w-sm">
+                <LivingPlot levels={{}} />
+              </figure>
+            )
+          case 'tapline':
+            return <TapLine key={key} block={block} />
+          case 'deepdive':
+            return <DeepDive key={key} block={block} />
+          case 'cycletap':
+            return <CycleTap key={key} block={block} />
+          case 'checklist':
+            return <Checklist key={key} block={block} />
+          case 'orderreveal':
+            return <OrderReveal key={key} block={block} />
+          case 'flipcards':
+            return <FlipCards key={key} block={block} />
+          case 'soilparts':
+            return <SoilParts key={key} block={block} />
+          case 'courseprofile':
+            return <CourseProfile key={key} block={block} />
+          case 'soildescent':
+            return <SoilDescent key={key} block={block} />
+          case 'growlab':
+            return <GrowLab key={key} block={block} where={where} />
+          case 'jartest':
+            return <JarTest key={key} block={block} />
+          case 'systemsledger':
+            return <SystemsLedger key={key} block={block} where={where} />
           case 'nextmodule':
             return <NextModule key={key} block={block} Inline={Inline} where={where} />
           case 'speedsort':

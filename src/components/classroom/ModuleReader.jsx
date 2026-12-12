@@ -20,16 +20,14 @@ export default function ModuleReader({ body, videoUrl, where, empty = false }) {
   const { isLight, toggle } = useReadingTheme()
   const { layer, setLayer } = useLearningLayer()
   const blocks = Array.isArray(body?.blocks) ? body.blocks : null
-  const hasLayers = blocks?.some(
-    (b) => b.layer || b.terms?.some((t) => t.layer) || b.questions?.some((q) => q.layer)
-  )
+  const hasLayers = body?.showLayerToggle || blocks?.some((b) => b.layer || b.terms?.some((t) => t.layer) || b.questions?.some((q) => q.layer))
 
   return (
     // Scoped light-reading mode: CSS variables only cascade to descendants,
     // so this wrapper paints its own background (see index.css).
     <div className={`-mx-6 bg-[var(--color-onyx)] px-6 pb-10 ${isLight ? 'reading-light' : ''}`}>
       <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
-        {hasLayers && <LayerToggle layer={layer} onChange={setLayer} />}
+        {hasLayers && <LayerToggle layer={layer} onChange={setLayer} labels={body?.layerLabels} />}
         <ReadingThemeToggle isLight={isLight} onToggle={toggle} />
       </div>
 
@@ -41,20 +39,14 @@ export default function ModuleReader({ body, videoUrl, where, empty = false }) {
 
       {!empty && blocks && (
         <div className="mt-6">
-          {blocks.some((b) => b.type === 'phase') ? (
-            <LessonSteps blocks={blocks} layer={layer} where={where} />
-          ) : (
-            <ContentBlocks blocks={blocks} layer={layer} where={where} />
-          )}
+          {blocks.some((b) => b.type === 'phase') ? <LessonSteps blocks={blocks} layer={layer} where={where} /> : <ContentBlocks blocks={blocks} layer={layer} where={where} />}
         </div>
       )}
 
       {!empty && !blocks && (
         <div className="mt-4 rounded-sm border border-[var(--color-titanium)]/20 bg-[var(--color-onyx-2)]/50 p-6">
           {body?.text && <p className="text-sm leading-relaxed text-[var(--color-paper)]">{body.text}</p>}
-          {videoUrl && (
-            <p className="mt-4 text-xs text-[var(--color-titanium)]">Video attached (player not built yet): {videoUrl}</p>
-          )}
+          {videoUrl && <p className="mt-4 text-xs text-[var(--color-titanium)]">Video attached (player not built yet): {videoUrl}</p>}
         </div>
       )}
     </div>

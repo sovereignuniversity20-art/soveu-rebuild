@@ -1,0 +1,203 @@
+{
+  "_status": "DRAFT 2026-12-12 (copy approved; privacy paragraph to attorney)",
+  "classSlug": "roots-and-resilience",
+  "moduleOrder": 0,
+  "title": "Welcome to Roots and Resilience",
+  "whiteboard": null,
+  "coverArt": "/media/agriculture/m1/soil-profile.webp",
+  "body": {
+    "showLayerToggle": true,
+    "layerLabels": {
+      "foundations": "Foundations",
+      "explorer": "Deep Dive",
+      "foundationsHint": "Clear language, lots of visuals",
+      "explorerHint": "More detail, more chemistry"
+    },
+    "blocks": [
+      {
+        "type": "phase",
+        "phase": "welcome",
+        "title": "Roots and Resilience"
+      },
+      {
+        "type": "paragraph",
+        "text": "**Land. Food. Health. Power.**\n\nThis course explores how soil, plants, food, health, community and climate are connected. You will dig, grow, test, cook, read the sky and design a real change for your community."
+      },
+      {
+        "type": "cycletap",
+        "title": "Why this course exists",
+        "prompt": "Tap any part of the loop.",
+        "after": "Everything is connected. When one part changes, the whole system responds.",
+        "nodes": [
+          {
+            "name": "Soil",
+            "text": "The living ground that feeds plants. Healthy soil grows healthy food."
+          },
+          {
+            "name": "Plants",
+            "text": "Plants turn sunlight, water and air into food, using what they pull from the soil."
+          },
+          {
+            "name": "Food",
+            "text": "What we eat carries the soil and the plant inside it."
+          },
+          {
+            "name": "Health",
+            "text": "Our bodies are built from the food we eat."
+          },
+          {
+            "name": "Community",
+            "text": "Who has land, water and fresh food shapes how healthy a community can be."
+          },
+          {
+            "name": "Climate",
+            "text": "Weather and climate decide what can grow, and how we farm changes the climate back."
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "phase": "safety",
+        "title": "Safety and care first"
+      },
+      {
+        "type": "checklist",
+        "title": "Tick each one, then press I understand.",
+        "button": "I understand",
+        "done": "Thank you. Stay safe and have fun.",
+        "items": [
+          "Wash your hands before and after handling soil or food.",
+          "Wear gloves when you garden, if you can.",
+          "Avoid soil you don't know. Some city soil, especially near old buildings and busy roads, can contain lead.",
+          "If you are under 18, ask an adult before any lab that uses soil, water or tools.",
+          "Never eat a plant unless an adult who knows plants says it is safe."
+        ]
+      },
+      {
+        "type": "phase",
+        "phase": "path",
+        "title": "Choose your path"
+      },
+      {
+        "type": "courseprofile",
+        "modeTitle": "How will you take part?",
+        "modePrompt": "Choose the way that works for you. You can change it anytime.",
+        "trackTitle": "How deep do you want to go?",
+        "trackPrompt": "You can change your track anytime.",
+        "tracks": [
+          {
+            "value": "foundations",
+            "label": "Foundations",
+            "line": "Clear language, lots of visuals, the core science."
+          },
+          {
+            "value": "explorer",
+            "label": "Deep Dive",
+            "line": "More detail, more chemistry, more systems analysis."
+          }
+        ],
+        "summary": "Your journey is shaped around your choices. You can change either one from any module."
+      },
+      {
+        "type": "phase",
+        "phase": "warmup",
+        "title": "Systems warm-up"
+      },
+      {
+        "type": "orderreveal",
+        "prompt": "Put these in the order you think they affect each other. Use the arrows to move them.",
+        "items": [
+          "Soil",
+          "Water",
+          "Plants",
+          "People",
+          "Climate",
+          "Power"
+        ],
+        "button": "Show me",
+        "revealTitle": "There is no single right order. This is a system.",
+        "reveal": "Each part affects the others, and the arrows go both ways. People change the soil, the soil changes the plants, the plants feed the people. All course long you will trace these connections."
+      },
+      {
+        "type": "paragraph",
+        "text": "**Where are you starting?** These questions are not graded. They show you how much you grow."
+      },
+      {
+        "type": "quiz",
+        "title": "Where are you starting?",
+        "promptId": "agri-m0-start",
+        "questions": [
+          {
+            "q": "What is soil made of?",
+            "options": [
+              "Rock pieces only",
+              "Rock pieces, living and dead things, water and air",
+              "Dirt and water"
+            ],
+            "answer": 1,
+            "explain": "You will meet all four parts of soil in Module 1."
+          },
+          {
+            "q": "What do plants need to grow?",
+            "options": [
+              "Light, water, air and nutrients",
+              "Only water",
+              "Only soil"
+            ],
+            "answer": 0,
+            "explain": "Plants need all four, and soil supplies much of the water and nutrients."
+          },
+          {
+            "q": "What is climate?",
+            "options": [
+              "Today's weather",
+              "The usual weather of a place over many years",
+              "How hot it is right now"
+            ],
+            "answer": 1,
+            "explain": "Weather is today. Climate is the pattern over many years."
+          },
+          {
+            "q": "Why does food access matter?",
+            "options": [
+              "It doesn't",
+              "It shapes a community's health",
+              "Only farmers need food"
+            ],
+            "answer": 1,
+            "explain": "Who can reach fresh food shapes how healthy a community can be."
+          }
+        ]
+      },
+      {
+        "type": "reflection",
+        "promptId": "agri-m0-system",
+        "prompt": "What does \"system\" mean to you?",
+        "placeholder": "A system is..."
+      },
+      {
+        "type": "phase",
+        "phase": "profile",
+        "title": "Your plot"
+      },
+      {
+        "type": "callout",
+        "variant": "ritual",
+        "title": "Your plot",
+        "text": "This is your plot of land. Right now it is bare. Every module you will update your **Systems Ledger**, and your plot will change with your answers: the soil, the life in it, the plants, the water and the sky. By the end of the course it becomes the starting point for your own design."
+      },
+      {
+        "type": "plotpreview"
+      },
+      {
+        "type": "paragraph",
+        "text": "**Your work and your privacy.** When you are signed in on a path with a Portfolio, your answers and progress save to your Portfolio. We never ask for your real name in a lesson, and we never sell your data."
+      },
+      {
+        "type": "nextmodule",
+        "text": "Your plot is waiting.",
+        "button": "Enter Module 1"
+      }
+    ]
+  }
+}

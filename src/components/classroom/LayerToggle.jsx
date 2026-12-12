@@ -8,10 +8,11 @@ const OPTIONS = [
   { value: 'explorer', label: 'Explorer', hint: 'Grades 6 to 8, goes deeper' },
 ]
 
-export default function LayerToggle({ layer, onChange }) {
+export default function LayerToggle({ layer, onChange, labels }) {
   return (
     <div role="radiogroup" aria-label="Lesson layer" className="inline-flex rounded-sm border border-[var(--color-titanium)]/30 p-0.5">
-      {OPTIONS.map((o) => {
+      {OPTIONS.map((base) => {
+        const o = labels?.[base.value] ? { ...base, label: labels[base.value], hint: labels[`${base.value}Hint`] || base.hint } : base
         const active = layer === o.value
         return (
           <button
@@ -22,9 +23,7 @@ export default function LayerToggle({ layer, onChange }) {
             title={o.hint}
             onClick={() => onChange(o.value)}
             className={`rounded-sm px-3 py-1.5 text-xs transition-colors ${
-              active
-                ? 'bg-[var(--color-gold)] font-medium text-[var(--color-ink-on-gold)]'
-                : 'text-[var(--color-titanium)] hover:text-[var(--color-gold)]'
+              active ? 'bg-[var(--color-gold)] font-medium text-[var(--color-ink-on-gold)]' : 'text-[var(--color-titanium)] hover:text-[var(--color-gold)]'
             }`}
           >
             {o.label}

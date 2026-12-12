@@ -112,6 +112,20 @@ export const ROOM_THEMES = {
     },
     motes: ['#c9b6ff', '#c9b6ff', '#8fe6ff'],
   },
+  'roots-and-resilience': {
+    // Earth palette: deep brown, forest green, sun gold. The centerpiece
+    // waits on Hero's art; the door symbol (Asase Ye Duru, "the earth has
+    // weight", NPS African Burial Ground) waits on a licensed SVG.
+    palette: {
+      glow: '#e0b85a',
+      glowSoft: 'rgba(224, 184, 90, 0.3)',
+      accent: '#7fbf55',
+      cover: '#2a1d12',
+      coverDeep: '#140d07',
+      foil: '#d9b46a',
+    },
+    motes: ['#f6dca8', '#f6dca8', '#a8d98a'],
+  },
 }
 
 export function roomThemeFor(slug) {
