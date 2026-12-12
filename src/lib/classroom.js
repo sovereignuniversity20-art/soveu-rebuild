@@ -5,10 +5,7 @@ import { supabase } from './supabase'
  * React 2026-11-27. Schema/RLS applied 2026-11-26/27 -- see the Claude
  * Project plan doc for the full architecture writeup.
  *
- * Preview rule (confirmed with Hero 2026-11-27): a class's first module
- * (lowest order_index) is readable without signing up at all if the class
- * itself is Origins tier, and readable by any signed-in user regardless of
- * tier if the class is Rooted/Vanguard. This lives entirely in the
+ * Preview rule: see isModuleLocked below (updated with Hero 2026-12-12). This lives entirely in the
  * `module_content` RLS policies ("module_content gated by tier or preview" /
  * "module_content preview for guests") -- the frontend doesn't re-implement
  * the rule, it just tries the read and lets Postgres say yes or no. That's
@@ -71,17 +68,29 @@ async function fetchBoardPreviewOnce(moduleId) {
 }
 
 /**
- * UI-only guess at whether a module is locked, so the module list can show
- * a lock icon before anyone clicks in (the real decision is RLS, this just
- * predicts it). `profile` is the signed-in user's profile row (or null for
- * a guest); `isFirstModule` is whether this is the class's own lowest
- * order_index module.
+ * Who can read which module (Hero, 2026-12-12). The real decision is the
+ * module_content row-level security; this mirrors it so the bookshelf and
+ * the locked message know before anyone clicks.
+ *   - Signed out: only the preview modules of the Human Body class.
+ *   - Origins (free account): the preview modules of every class.
+ *   - Rooted Collective: previews of every class, and all of Roots and
+ *     Resilience (classes.tier_required = rooted_collective).
+ *   - Vanguard and admins: everything.
+ * A class's preview modules are its intro (order 0) and Module 1.
  */
-export function isModuleLocked({ classTierRequired, isFirstModule, profile }) {
-  if (isFirstModule) return false
-  if (!profile) return true
-  if (profile.is_admin) return false
-  return TIER_RANK[profile.tier] < TIER_RANK[classTierRequired]
+export const GUEST_PREVIEW_CLASS = 'living-systems-of-the-human-body'
+export const PREVIEW_MAX_ORDER = 1
+
+export function isPreviewModule(order) {
+  return Number(order) <= PREVIEW_MAX_ORDER
+}
+
+export function isModuleLocked({ klass, order, user, profile }) {
+  if (profile?.is_admin) return false
+  const preview = isPreviewModule(order)
+  if (!user) return !(preview && klass?.slug === GUEST_PREVIEW_CLASS)
+  if (preview) return false
+  return (TIER_RANK[profile?.tier] ?? 0) < (TIER_RANK[klass?.tier_required] ?? 2)
 }
 
 /**

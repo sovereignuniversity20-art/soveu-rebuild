@@ -20,6 +20,8 @@ import SavedToPortfolio from '../../vault/SavedToPortfolio'
  *   poll: { prompt, options: [], after, bridge },
  *   labels: { scene, of, play, playNote, noRight, yourSort, again, save, saved, error } }
  */
+// Full clips (Hero, 2026-12-12: only snippets were playing). start and end
+// are still honored if a block sets them, but Module 4 no longer does.
 function clipUrl(y) {
   const p = new URLSearchParams({ autoplay: '1', mute: '1', playsinline: '1', rel: '0', modestbranding: '1' })
   if (y.start != null) p.set('start', String(y.start))
@@ -82,9 +84,10 @@ export default function SpeedSort({ block, Inline, where = {} }) {
     return () => clearTimeout(t)
   }, [step, n])
 
+  // Choosing no longer jumps ahead (Hero, 2026-12-12: the clips were one
+  // and done). Scholars move on with Next and can go Back to rewatch.
   const pick = (scene, o) => {
     setPicks((p) => ({ ...p, [scene.id]: o }))
-    setTimeout(() => setStep((s) => s + 1), 500)
   }
   const restart = () => {
     setPicks({})
@@ -150,6 +153,18 @@ export default function SpeedSort({ block, Inline, where = {} }) {
               ))}
             </div>
             <p className="mt-2 text-sm text-[var(--color-titanium)]">{L.noRight}</p>
+            <div className="mt-4 flex items-center justify-between gap-3">
+              {step > 0 ? (
+                <button type="button" onClick={() => setStep(step - 1)} className="text-sm text-[var(--color-titanium)] underline underline-offset-4">
+                  {L.back || 'Back'}
+                </button>
+              ) : (
+                <span />
+              )}
+              <button type="button" disabled={!picks[scene.id]} onClick={() => setStep(step + 1)} className={`${btn} disabled:opacity-40`}>
+                {step === n - 1 ? L.seeSort || 'See my sort' : L.next || 'Next clip'}
+              </button>
+            </div>
           </div>
         )}
 
@@ -158,9 +173,12 @@ export default function SpeedSort({ block, Inline, where = {} }) {
             <p className="font-display text-2xl text-[var(--color-gold)]">{block.pattern.title}</p>
             <ul className="mt-3 space-y-1.5">
               {scenes.map((s) => (
-                <li key={s.id} className="flex justify-between gap-3 border-b border-[var(--color-titanium)]/15 pb-1.5 text-base text-[var(--color-paper)]">
-                  <span>{s.label}</span>
+                <li key={s.id} className="flex items-center justify-between gap-3 border-b border-[var(--color-titanium)]/15 pb-1.5 text-base text-[var(--color-paper)]">
+                  <span className="min-w-0 flex-1">{s.label}</span>
                   <span className="font-semibold text-[var(--color-gold)]">{picks[s.id]}</span>
+                  <button type="button" onClick={() => setStep(scenes.indexOf(s))} className="shrink-0 text-xs text-[var(--color-titanium)] underline underline-offset-4">
+                    {L.watchAgain || 'Watch again'}
+                  </button>
                 </li>
               ))}
             </ul>

@@ -114,8 +114,10 @@ export const ROOM_THEMES = {
   },
   'roots-and-resilience': {
     // Earth palette: deep brown, forest green, sun gold. The centerpiece
-    // waits on Hero's art; the door symbol (Asase Ye Duru, "the earth has
-    // weight", NPS African Burial Ground) waits on a licensed SVG.
+    // waits on Hero's art. Asase Ye Duru, "the earth has weight": the
+    // divinity of Mother Earth (NPS African Burial Ground). SVG from
+    // Wikimedia Commons (Boqino), supplied by Hero 2026-12-12.
+    symbol: '/media/rooms/adinkra-asase-ye-duru.svg',
     palette: {
       glow: '#e0b85a',
       glowSoft: 'rgba(224, 184, 90, 0.3)',

@@ -81,6 +81,12 @@ export default function ArcadePage() {
   const [activeSlug, setActiveSlug] = useState(GAMES[0].slug)
   const [maximized, setMaximized] = useState(false)
   const [loading, setLoading] = useState(true)
+  // 2026-12-12 (Hero: "scroll not working in arcade on desktop"): a game
+  // swallows the mouse wheel, so scrolling stopped whenever the pointer was
+  // over the cabinet. On a mouse, a clear layer now covers the game until
+  // the scholar clicks to play, and comes back when the pointer leaves.
+  const [engaged, setEngaged] = useState(false)
+  const finePointer = typeof window !== 'undefined' && window.matchMedia?.('(pointer: fine)').matches
   const screenRef = useRef(null)
 
   const activeGame = GAMES.find((g) => g.slug === activeSlug) ?? GAMES[0]
@@ -91,6 +97,7 @@ export default function ArcadePage() {
   // just means "give the new iframe a beat before assuming it's up."
   useEffect(() => {
     setLoading(true)
+    setEngaged(false)
   }, [activeSlug])
 
   // Esc exits the maximized cabinet screen, same as any other full-bleed
@@ -126,6 +133,7 @@ export default function ArcadePage() {
          -- the game never remounts/reloads when toggling. */}
       <div
         ref={screenRef}
+        onMouseLeave={() => setEngaged(false)}
         className={
           maximized
             ? 'fixed inset-0 z-[100] flex flex-col bg-[var(--color-onyx)]'
@@ -171,14 +179,29 @@ export default function ArcadePage() {
                 </div>
               )}
               {canPlay ? (
-                <iframe
-                  key={activeGame.slug}
-                  src={activeGame.url}
-                  title={activeGame.title}
-                  onLoad={() => setLoading(false)}
-                  className="absolute inset-0 h-full w-full border-0"
-                  allow="fullscreen"
-                />
+<>
+                  <iframe
+                    key={activeGame.slug}
+                    src={activeGame.url}
+                    title={activeGame.title}
+                    onLoad={() => setLoading(false)}
+                    className="absolute inset-0 h-full w-full border-0"
+                    allow="fullscreen"
+                  />
+                  {finePointer && !engaged && !maximized && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEngaged(true)
+                        screenRef.current?.querySelector('iframe')?.focus()
+                      }}
+                      className="group absolute inset-0 z-[5] flex items-end justify-center pb-6"
+                      aria-label={`Play ${activeGame.title}`}
+                    >
+                      <span className="rounded-full bg-black/70 px-4 py-2 text-sm text-[var(--color-paper)] opacity-80 transition-opacity group-hover:opacity-100">Click to play</span>
+                    </button>
+                  )}
+                </>
               ) : (
                 <>
                   {/* Preview only: no clicks, no keyboard focus, no sound

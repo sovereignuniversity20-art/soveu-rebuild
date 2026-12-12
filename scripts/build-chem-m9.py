@@ -17,6 +17,8 @@ add({"type": "image", "src": "/media/chemistry/m9/william-hippo.webp", "alt": "A
 add({"type": "reflection", "promptId": "chem-m9-prediction", "prompt": "**Before you start:** if you had to make a reaction faster, what would you change first? Why?", "placeholder": "I would change... because..."})
 # EXPLORE: Screens 1 to 5
 add({"type": "phase", "phase": "explore", "title": "Design the reaction", "minutes": "15 min"})
+for _b in [{"type": "paragraph", "text": "**How to design your reaction**"}, {"type": "list", "ordered": True, "items": ["Tap **Start Designing**.", "Set the four controls: **temperature**, **concentration**, **surface area** (lumps or powder) and **catalyst** (off or on).", "Watch your **design budget**. Each step up in temperature or concentration costs 1. Powder or a catalyst costs 2. You can't go over the budget, so choose what matters most.", "Check the **safety meter**. High heat plus high concentration turns it red.", "Tap **Run Reaction** and watch the timer. Remember your time.", "Tap **What Slowed It Down?** and choose the biggest limit on your design.", "Tap **Adjust Design**. Change one control at a time, then run again."]}, {"type": "paragraph", "text": "**Your goal:** beat your first time with a reaction that stays on budget and out of the red."}]:
+    add(_b)
 add({"type": "reactiondesigner", "title": "Design panel", "progressKey": PK,
      "intro": ["You've learned how reactions work.\nNow it's time to design one.", "Engineers don't guess.\nThey test, adjust, and explain."],
      "labels": {

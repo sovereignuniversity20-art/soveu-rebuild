@@ -144,7 +144,8 @@ function BlackFadeProvider({ children }) {
    * the screen, then the page changes under black and eases in. The first
    * time each building is entered in a visit it plays in full (about 1.6 s);
    * after that, a half-second version. Reduced motion: the plain fade.
-   * door = { key, src, fx, fy }  (fx, fy: the opening's center, 0 to 1)
+   * door = { key, src, fx, fy, tint? }  (fx, fy: the opening's center, 0 to 1;
+   * tint: the light's color, used by classroom doors since 2026-12-12)
    */
   const thresholdThrough = useCallback(
     (d, go) => {
@@ -299,7 +300,7 @@ function BlackFadeProvider({ children }) {
           <div
             ref={doorGlow}
             className="pointer-events-none absolute inset-0 opacity-0"
-            style={{ background: `radial-gradient(circle at ${door.fx * 100}% ${door.fy * 100}%, #fff3d6 0%, #e8c879 30%, rgba(138,100,32,0.85) 60%, #000 100%)` }}
+            style={{ background: `radial-gradient(circle at ${door.fx * 100}% ${door.fy * 100}%, #fff3d6 0%, ${door.tint || '#e8c879'} 30%, rgba(138,100,32,0.85) 60%, #000 100%)` }}
           />
         </div>
       )}

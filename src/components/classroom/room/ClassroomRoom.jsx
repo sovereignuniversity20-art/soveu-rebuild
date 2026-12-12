@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { lockScroll } from '../../../lib/scrollLock'
 import NavArrow from '../../ui/NavArrow'
 
 import { BOOK_SUMMARIES } from '../../../content/bookSummaries'
-import { isModuleLocked, splitClassTitle } from '../../../lib/classroom'
+import { isModuleLocked, isPreviewModule, splitClassTitle } from '../../../lib/classroom'
+import LockedNotice from '../LockedNotice'
 import { classProgress } from '../../../lib/progress'
 import { fetchMyVaultEntries } from '../../../lib/vault'
 import { usePrefersReducedMotion } from '../MediaBlocks'
@@ -62,7 +64,7 @@ function TitlePlaque({ title, palette }) {
   const { subject, name } = splitClassTitle(title)
   return (
     <div className="absolute inset-x-0 bottom-5 z-10 flex justify-center px-4 md:bottom-7">
-      <div className="max-w-[min(88%,36rem)] rounded-sm border border-[#d9b46a]/70 bg-[#0b0a14]/72 p-1 shadow-[0_0_40px_rgba(0,0,0,0.6)] backdrop-blur-[2px]">
+      <div className="max-w-[min(88%,36rem)] rounded-sm border border-[#d9b46a]/70 bg-[#0b0a14]/85 p-1 shadow-[0_0_40px_rgba(0,0,0,0.6)]">
         <div className="rounded-[1px] border border-[#d9b46a]/35 px-5 py-2.5 text-center md:px-7 md:py-3">
           <h1 className="text-[var(--color-paper)]" style={{ fontFamily: 'var(--font-display)' }}>
             {subject && (
@@ -220,7 +222,7 @@ function Book({ mod, palette, status, free, onOpen }) {
  * recess with a stepped Sahelian crown and palm-wood beam ends above it,
  * like the Djenné facade.
  */
-function Bookcase({ modules, palette, progress, freeOrder, onOpen }) {
+function Bookcase({ modules, palette, progress, klass, user, profile, onOpen }) {
   // Books take their size from the height of the shelves: each shelf is half
   // the recess, less its plank, and every book keeps a 3:4 cover.
   const shelvesRef = useRef(null)
@@ -264,7 +266,7 @@ function Bookcase({ modules, palette, progress, freeOrder, onOpen }) {
               return (
                 <li key={mod ? mod.id : `gap-${i}`} aria-hidden={mod ? undefined : 'true'} className="relative flex min-h-0 flex-col px-2.5 pt-2 md:px-4">
                   <div className="mt-auto pb-1" style={{ ...bookSize, contain: 'layout paint', isolation: 'isolate' }}>
-                    {mod && bookH > 0 && <Book mod={mod} palette={palette} status={status} free={mod.order_index === freeOrder} onOpen={() => onOpen(mod)} />}
+                    {mod && bookH > 0 && <Book mod={mod} palette={palette} status={status} free={isPreviewModule(mod.order_index) && !isModuleLocked({ klass, order: mod.order_index, user, profile })} onOpen={() => onOpen(mod)} />}
                   </div>
                   {/* this book's stretch of shelf plank; neighbors join into one shelf */}
                   <span aria-hidden="true" className="relative -mx-2.5 h-3.5 shrink-0 md:-mx-4 md:h-4" style={PLANK_STYLE} />
@@ -278,17 +280,16 @@ function Bookcase({ modules, palette, progress, freeOrder, onOpen }) {
   )
 }
 
-function BookDetail({ mod, slug, classTitle, palette, summary, status, locked, onClose }) {
+function BookDetail({ mod, slug, classTitle, palette, summary, status, locked, onClose, user, klass }) {
   const closeRef = useRef(null)
   useEffect(() => {
     closeRef.current?.focus()
     const onKey = (e) => e.key === 'Escape' && onClose()
     document.addEventListener('keydown', onKey)
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    const unlock = lockScroll()
     return () => {
       document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = prev
+      unlock()
     }
   }, [onClose])
   const { subject } = splitClassTitle(classTitle)
@@ -349,15 +350,17 @@ function BookDetail({ mod, slug, classTitle, palette, summary, status, locked, o
               </>
             )}
 
-            {locked && <p className="mt-5 text-sm text-[var(--color-titanium)]">Members can read the full lesson.</p>}
+            {locked && <LockedNotice user={user} klass={klass} compact />}
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                to={`/classroom/${slug}/module/${mod.order_index}`}
-                className="rounded-sm px-5 py-2.5 text-sm font-semibold text-[#1c1206]"
-                style={{ background: `linear-gradient(180deg, #f3dc9a, ${palette.foil})` }}
-              >
-                Open the lesson
-              </Link>
+              {!locked && (
+                <Link
+                  to={`/classroom/${slug}/module/${mod.order_index}`}
+                  className="rounded-sm px-5 py-2.5 text-sm font-semibold text-[#1c1206]"
+                  style={{ background: `linear-gradient(180deg, #f3dc9a, ${palette.foil})` }}
+                >
+                  Open the lesson
+                </Link>
+              )}
               <button ref={closeRef} type="button" onClick={onClose} className="rounded-sm border px-5 py-2.5 text-sm text-[var(--color-paper)]" style={{ borderColor: `${palette.foil}66` }}>
                 Back to the shelf
               </button>
@@ -434,14 +437,8 @@ export default function ClassroomRoom({ klass, modules, slug, theme, profile, us
   // movement (room to shelf) is left.
   const [trackH, setTrackH] = useState(null)
   useEffect(() => {
-    const root = document.documentElement
-    const body = document.body
-    const prev = [root.style.overflow, body.style.overflow, root.style.overscrollBehavior, body.style.overscrollBehavior]
     window.scrollTo(0, 0)
-    root.style.overflow = 'hidden'
-    body.style.overflow = 'hidden'
-    root.style.overscrollBehavior = 'none'
-    body.style.overscrollBehavior = 'none'
+    const unlock = lockScroll({ noBounce: true })
     const fit = () => {
       const el = trackRef.current
       if (!el) return
@@ -452,7 +449,7 @@ export default function ClassroomRoom({ klass, modules, slug, theme, profile, us
     window.addEventListener('resize', fit)
     window.visualViewport?.addEventListener('resize', fit)
     return () => {
-      ;[root.style.overflow, body.style.overflow, root.style.overscrollBehavior, body.style.overscrollBehavior] = prev
+      unlock()
       window.removeEventListener('resize', fit)
       window.visualViewport?.removeEventListener('resize', fit)
     }
@@ -469,7 +466,6 @@ export default function ClassroomRoom({ klass, modules, slug, theme, profile, us
     const onShelf = new Set(modules.map((m) => m.order_index))
     return new Set([...progress].filter(([o, p]) => p.finished && onShelf.has(o)).map(([o]) => o))
   }, [progress, modules])
-  const freeOrder = Math.min(...modules.map((m) => m.order_index))
   const palette = theme.palette
 
   const openBook = (mod) => {
@@ -509,7 +505,7 @@ export default function ClassroomRoom({ klass, modules, slug, theme, profile, us
           </div>
           {modules.length > 0 && (
             <div className="h-full shrink-0 snap-start">
-              <Bookcase modules={modules} palette={palette} progress={progress} freeOrder={freeOrder} onOpen={openBook} />
+              <Bookcase modules={modules} palette={palette} progress={progress} klass={klass} user={user} profile={profile} onOpen={openBook} />
             </div>
           )}
         </div>
@@ -526,7 +522,9 @@ export default function ClassroomRoom({ klass, modules, slug, theme, profile, us
           palette={palette}
           summary={BOOK_SUMMARIES[slug]?.[open.order_index]}
           status={progress.get(open.order_index)?.finished ? 'finished' : progress.get(open.order_index) ? 'started' : 'new'}
-          locked={isModuleLocked({ classTierRequired: klass.tier_required, isFirstModule: open.order_index === freeOrder, profile })}
+          locked={isModuleLocked({ klass, order: open.order_index, user, profile })}
+          user={user}
+          klass={klass}
           onClose={closeBook}
         />
       )}

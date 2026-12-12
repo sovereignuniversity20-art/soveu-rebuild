@@ -175,22 +175,80 @@ export default function PortfolioPage() {
   }, [earned])
   const closeBadge = useCallback(() => setBadgeCard(null), [])
 
-  function openPortfolio() {
-    store.set(session, OPENED_KEY, '1')
+  // Opening the cover (2026-12-12, Hero: "swipe the portfolio open" and no
+  // flash of the bare desk). A page now waits under the cover, so the swing
+  // reveals paper, and the cover follows a finger or mouse dragged to the
+  // left; let go past a third of the way and it finishes opening.
+  const drag = useRef(null)
+  // Load the page art before the cover opens, so the pages are ready the moment it does.
+  useEffect(() => {
+    ;['page.webp', 'page-r.webp', 'paper.webp'].forEach((f) => {
+      const img = new Image()
+      img.src = `/media/portfolio/${f}`
+    })
+  }, [])
+  function swingTo(fromDeg) {
     const el = coverRef.current
+    store.set(session, OPENED_KEY, '1')
     if (still || !el?.animate) return setOpen(true)
     setOpening(true)
+    const left = Math.max(0.15, (100 + fromDeg) / 100)
     const anim = el.animate(
       [
-        { transform: 'perspective(1600px) rotateY(0deg)', opacity: 1 },
+        { transform: `perspective(1600px) rotateY(${fromDeg}deg)`, opacity: 1 + fromDeg / 125 },
         { transform: 'perspective(1600px) rotateY(-100deg)', opacity: 0.2 },
       ],
-      { duration: 900, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'forwards' }
+      { duration: 900 * left, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'forwards' }
     )
     anim.onfinish = () => {
       setOpening(false)
       setOpen(true)
     }
+  }
+  function openPortfolio() {
+    swingTo(0)
+  }
+  function onCoverDown(e) {
+    if (opening || still || e.button > 0) return
+    drag.current = { x: e.clientX, y: e.clientY, deg: 0, moved: false, w: e.currentTarget.getBoundingClientRect().width }
+  }
+  function onCoverMove(e) {
+    const d = drag.current
+    if (!d) return
+    const dx = e.clientX - d.x
+    if (!d.moved && Math.abs(dx) < 8) return
+    if (!d.moved && Math.abs(e.clientY - d.y) > Math.abs(dx)) return (drag.current = null)
+    if (!d.moved) e.currentTarget.setPointerCapture?.(e.pointerId)
+    d.moved = true
+    d.deg = Math.max(-100, Math.min(0, (dx / d.w) * 120))
+    const el = coverRef.current
+    if (el) {
+      el.style.transform = `perspective(1600px) rotateY(${d.deg}deg)`
+      el.style.opacity = String(1 + d.deg / 125)
+    }
+  }
+  function onCoverUp() {
+    const d = drag.current
+    drag.current = null
+    if (!d?.moved) return
+    suppressClick.current = true
+    const el = coverRef.current
+    if (d.deg < -33) return swingTo(d.deg)
+    if (el?.animate) {
+      el.animate([{ transform: `perspective(1600px) rotateY(${d.deg}deg)` }, { transform: 'perspective(1600px) rotateY(0deg)' }], { duration: 300, easing: 'ease-out' })
+    }
+    if (el) {
+      el.style.transform = ''
+      el.style.opacity = ''
+    }
+  }
+  const suppressClick = useRef(false)
+  function onCoverClick() {
+    if (suppressClick.current) {
+      suppressClick.current = false
+      return
+    }
+    openPortfolio()
   }
 
   function handleDelete(id) {
@@ -283,16 +341,30 @@ export default function PortfolioPage() {
           </button>
           {!open ? (
             <div className="relative flex flex-col items-center pb-6 pt-24 md:py-10">
-              <button
-                type="button"
-                onClick={openPortfolio}
-                disabled={opening || originsClosed}
-                aria-label="Open your Portfolio"
-                className="rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[var(--color-gold)] disabled:cursor-default"
-              >
-                <PortfolioCover ref={coverRef} earned={earned} tier={profile?.tier} className="w-[min(78vw,400px)]" style={{ transformOrigin: 'left center' }} />
-              </button>
+              <div className="relative">
+                {/* the first page, waiting under the cover */}
+                <div aria-hidden="true" className="absolute inset-y-[2%] left-[1%] right-[7%] overflow-hidden rounded-md shadow-[inset_0_0_30px_rgba(80,50,20,0.45)]" style={{ backgroundImage: 'url(/media/portfolio/paper.webp)', backgroundSize: '256px 256px' }}>
+                  <div className="flex h-full flex-col items-center justify-center px-6 text-center text-[#2b1d10]">
+                    <p className="font-serif text-2xl">My Portfolio</p>
+                    <p className="mt-2 text-sm">{summary}</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={onCoverClick}
+                  onPointerDown={onCoverDown}
+                  onPointerMove={onCoverMove}
+                  onPointerUp={onCoverUp}
+                  onPointerCancel={onCoverUp}
+                  disabled={opening || originsClosed}
+                  aria-label="Open your Portfolio"
+                  className="relative block rounded-md [touch-action:pan-y] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[var(--color-gold)] disabled:cursor-default"
+                >
+                  <PortfolioCover ref={coverRef} earned={earned} tier={profile?.tier} className="w-[min(78vw,400px)]" style={{ transformOrigin: 'left center' }} />
+                </button>
+              </div>
               <p className="mt-6 rounded-full bg-black/60 px-4 py-1.5 text-sm text-[var(--color-paper)]">{summary}</p>
+              {!originsClosed && !still && <p className="mt-2 rounded-full bg-black/60 px-3 py-1 text-xs text-[var(--color-paper)]">Swipe the cover to the left, or tap to open</p>}
               {!originsClosed && (
                 <button
                   type="button"

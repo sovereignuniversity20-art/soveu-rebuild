@@ -48,6 +48,27 @@
         "minutes": "15 min"
       },
       {
+        "type": "paragraph",
+        "text": "**How to design your reaction**"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "Tap **Start Designing**.",
+          "Set the four controls: **temperature**, **concentration**, **surface area** (lumps or powder) and **catalyst** (off or on).",
+          "Watch your **design budget**. Each step up in temperature or concentration costs 1. Powder or a catalyst costs 2. You can't go over the budget, so choose what matters most.",
+          "Check the **safety meter**. High heat plus high concentration turns it red.",
+          "Tap **Run Reaction** and watch the timer. Remember your time.",
+          "Tap **What Slowed It Down?** and choose the biggest limit on your design.",
+          "Tap **Adjust Design**. Change one control at a time, then run again."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "**Your goal:** beat your first time with a reaction that stays on budget and out of the red."
+      },
+      {
         "type": "reactiondesigner",
         "title": "Design panel",
         "progressKey": "chem-m9",

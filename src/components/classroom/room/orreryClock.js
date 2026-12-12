@@ -83,6 +83,9 @@ export function stepBy(days) {
 }
 export function setPlaying(playing) {
   state.playing = playing
+  // Stop or start at once (Hero 2026-12-12: pause kept drifting about 2 days
+  // while the old speed eased away).
+  if (!state.dragging) state.velocity = playing && !state.still ? IDLE_SPEED : 0
 }
 export function resetToToday() {
   state.offset = 0

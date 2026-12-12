@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { lockScroll } from '../../lib/scrollLock'
 
-import { fetchBoardPreview, fetchClassBySlug, fetchModuleContent, fetchModules, isModuleLocked } from '../../lib/classroom'
+import { fetchClassBySlug, fetchModuleContent, fetchModules, isModuleLocked } from '../../lib/classroom'
+import LockedNotice from './LockedNotice'
 import { useAuth } from '../../lib/AuthContext'
 import { useReadingTheme } from '../../lib/readingTheme'
 import { CLASSROOM_MODULES } from '../../lib/classroomModules'
@@ -44,7 +46,6 @@ export default function ModulePage() {
   const [klass, setKlass] = useState(null)
   const [modules, setModules] = useState(null)
   const [content, setContent] = useState(null)
-  const [previewBoard, setPreviewBoard] = useState(null)
   const [status, setStatus] = useState('loading') // loading | ok | denied | error | empty
   const [fullscreen, setFullscreen] = useState(readFullscreen)
   const overlayRef = useRef(null)
@@ -59,7 +60,6 @@ export default function ModulePage() {
     overlayRef.current?.scrollTo(0, 0)
     setStatus('loading')
     setContent(null)
-    setPreviewBoard(null)
 
     async function run() {
       const c = await fetchClassBySlug(slug)
@@ -80,15 +80,8 @@ export default function ModulePage() {
           // Row-level security hides a locked module's content without an
           // error, so "no row" has to be told apart from "no content yet"
           // (2026-12-03: guests were seeing "doesn't have content yet").
-          const firstOrder = Math.min(...mods.map((m) => m.order_index))
-          const locked =
-            mod.order_index !== firstOrder &&
-            (!user ||
-              (profile ? isModuleLocked({ classTierRequired: c.tier_required, isFirstModule: false, profile }) : false))
-          if (locked) {
+          if (isModuleLocked({ klass: c, order: mod.order_index, user, profile })) {
             setStatus('denied')
-            const board = await fetchBoardPreview(mod.id)
-            if (active) setPreviewBoard(board)
             return
           }
           setStatus('empty')
@@ -135,9 +128,8 @@ export default function ModulePage() {
   useEffect(() => {
     if (!isFull) return
     const root = document.documentElement
-    const prevOverflow = document.body.style.overflow
     const prevFont = root.style.fontSize
-    document.body.style.overflow = 'hidden'
+    const unlock = lockScroll()
     const scale = () => {
       root.style.fontSize = window.innerWidth >= 1600 ? '125%' : window.innerWidth >= 1024 ? '112.5%' : ''
     }
@@ -149,7 +141,7 @@ export default function ModulePage() {
     window.addEventListener('resize', scale)
     window.addEventListener('keydown', onKeyDown)
     return () => {
-      document.body.style.overflow = prevOverflow
+      unlock()
       root.style.fontSize = prevFont
       window.removeEventListener('resize', scale)
       window.removeEventListener('keydown', onKeyDown)
@@ -178,43 +170,14 @@ export default function ModulePage() {
           {currentModule?.title || 'Module'}
         </h1>
 
-        {previewBoard ? (
-          <Whiteboard board={previewBoard} />
-        ) : art ? (
+        {art && (
           <div className="mt-8 flex justify-center">
             <span className="flex h-40 w-40 items-center justify-center overflow-hidden rounded-sm border border-[var(--color-gold)]/30 bg-[radial-gradient(circle_at_30%_25%,#24244a,#121226_70%)] shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)]">
               <img src={art} alt="" className="h-full w-full object-cover" />
             </span>
           </div>
-        ) : null}
-
-        <div className="mt-8 rounded-sm border border-[var(--color-gold)]/35 bg-[var(--color-onyx-2)]/70 p-6 text-center">
-          <p className="text-xs uppercase tracking-wide text-[var(--color-gold)]/80">Locked</p>
-          <h2 className="mt-3 text-2xl text-[var(--color-paper)]">
-            {user ? 'This module needs a higher tier' : 'Sign up to keep going'}
-          </h2>
-          <p className="mt-4 text-sm text-[var(--color-titanium)]">
-            {user
-              ? `"${klass.title}" opens further modules on a higher membership tier.`
-              : `You've seen the free preview of "${klass.title}". Create a free account to unlock the rest of this class and more.`}
-          </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link
-              to="/paths"
-              className="rounded-sm bg-[var(--color-gold)] px-5 py-3 text-sm font-medium text-[var(--color-ink-on-gold)] hover:bg-[var(--color-gold-bright)]"
-            >
-              Compare paths
-            </Link>
-            {!user && (
-              <Link
-                to="/login"
-                className="rounded-sm border border-[var(--color-titanium)]/30 px-5 py-3 text-sm text-[var(--color-titanium)] hover:border-[var(--color-gold)]/50"
-              >
-                Log in
-              </Link>
-            )}
-          </div>
-        </div>
+        )}
+        <LockedNotice user={user} klass={klass} />
         <div className="text-left">
           <ModuleNav slug={slug} modules={modules} currentModule={currentModule} />
         </div>

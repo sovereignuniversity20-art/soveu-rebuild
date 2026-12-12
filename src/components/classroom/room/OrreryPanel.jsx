@@ -261,11 +261,17 @@ export default function OrreryPanel() {
       )}
       <section
         aria-label="Orrery controls"
-        className="absolute right-3 top-14 z-10 w-[14.5rem] rounded-md border border-[#d9b46a]/60 bg-[#0b0a14]/80 p-2.5 text-[var(--color-paper)] backdrop-blur-sm md:right-6 md:top-5 md:w-[15rem] md:p-3"
+        // 2026-12-12 (Hero: the whole Almanac bookcase shook): the date
+        // text changed width several times a second, and with a blur behind
+        // it iPhone browsers re-laid out and re-snapped the whole sideways
+        // track. The card is now sealed off (contain), the numbers keep a
+        // fixed width, and the blur is gone.
+        className="absolute right-3 top-14 z-10 w-[14.5rem] rounded-md border border-[#d9b46a]/60 bg-[#0b0a14]/90 p-2.5 text-[var(--color-paper)] tabular-nums md:right-6 md:top-5 md:w-[15rem] md:p-3"
+        style={{ contain: 'layout paint style' }}
       >
         <p className="text-[11px] uppercase tracking-[0.2em] text-[#f3c46b]">The orrery shows</p>
-        <p className="font-serif text-lg leading-tight md:text-xl">{dateText}</p>
-        <p className="text-xs text-[#f1dcae]/80">{from}</p>
+        <p className="h-6 overflow-hidden whitespace-nowrap font-serif text-lg leading-tight md:h-7 md:text-xl">{dateText}</p>
+        <p className="h-4 overflow-hidden whitespace-nowrap text-xs text-[#f1dcae]/80">{from}</p>
         <div className="mt-2 flex items-center justify-between gap-2">
           <NavArrow dir="left" size="sm" active={false} label="Back 30 days" onClick={() => stepBy(-30)} color="#f3c46b" />
           <button type="button" onClick={toggle} className="rounded-full border border-[#d9b46a]/60 px-2.5 py-1.5 text-xs font-semibold text-[#f1dcae] hover:border-[#d9b46a]">

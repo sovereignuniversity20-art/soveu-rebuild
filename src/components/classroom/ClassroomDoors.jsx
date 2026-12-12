@@ -6,8 +6,6 @@ import { useBlackFade } from '../../lib/BlackFadeContext'
 import { roomThemeFor } from './room/roomThemes'
 import NavArrow from '../ui/NavArrow'
 
-import enterClipMp4 from '../../assets/classroom/enter-classroom.mp4'
-import enterClipWebm from '../../assets/classroom/enter-classroom.webm'
 
 /**
  * The class hallway (rebuilt 2026-12-12, Hero: the old floating doors looked
@@ -75,7 +73,7 @@ function prefersStill() {
 
 export default function ClassroomDoors() {
   const navigate = useNavigate()
-  const { videoThrough } = useBlackFade()
+  const { thresholdThrough } = useBlackFade()
   const [classes, setClasses] = useState(null)
   const [error, setError] = useState(null)
   const [attempt, setAttempt] = useState(0)
@@ -197,7 +195,11 @@ export default function ClassroomDoors() {
 
   function handleDoorClick(klass) {
     setEnteringSlug(klass.slug)
-    videoThrough({ mp4: enterClipMp4, webm: enterClipWebm }, () => navigate(`/classroom/${klass.slug}`))
+    // 2026-12-12 (Hero): classrooms open like the campus buildings do. The
+    // view glides into the class's door and its own light fills the screen
+    // (full the first time each visit, quick after that).
+    const tint = roomThemeFor(klass.slug)?.palette?.glow
+    thresholdThrough({ key: `class-${klass.slug}`, src: '/media/hallway/door.webp', fx: 0.505, fy: 0.42, tint }, () => navigate(`/classroom/${klass.slug}`))
   }
 
   return (
@@ -370,7 +372,8 @@ function HallBay({ klass, first, entering, onEnter }) {
   const theme = roomThemeFor(klass.slug)
   const glow = theme?.palette?.glow || FALLBACK_GLOW
   const { subject, name } = splitClassTitle(klass.title)
-  const tier = klass.tier_required === 'rooted_collective' ? 'Rooted Collective' : klass.tier_required === 'vanguard' ? 'Vanguard' : null
+  // Every class now previews for everyone signed in (2026-12-12), so doors no longer carry a tier label.
+  const tier = null
 
   return (
     <>

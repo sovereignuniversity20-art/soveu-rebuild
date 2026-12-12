@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 
-import { fetchClassBySlug, fetchModules, isModuleLocked, splitClassTitle } from '../../lib/classroom'
+import { fetchClassBySlug, fetchModules, isModuleLocked, isPreviewModule, splitClassTitle } from '../../lib/classroom'
 import { useBlackFade } from '../../lib/BlackFadeContext'
 import ClassroomRoom from './room/ClassroomRoom'
 import { roomThemeFor } from './room/roomThemes'
@@ -122,7 +122,6 @@ export default function ClassDetail() {
     )
   }
 
-  const minOrder = Math.min(...modules.map((m) => m.order_index))
 
   // The classroom room (2026-12-08). On the developer preview only for now:
   // add ?room to a class's address to walk in. Classes without a room theme
@@ -174,20 +173,11 @@ export default function ClassDetail() {
       {klass.description && (
         <p className="mt-3 text-sm text-[var(--color-titanium)]">{klass.description}</p>
       )}
-      {klass.tier_required !== 'origins' && (
-        <p className="mt-2 text-xs uppercase tracking-wide text-[var(--color-gold)]/80">
-          {TIER_LABEL[klass.tier_required]}
-        </p>
-      )}
+
 
       <ul className="mt-10 space-y-3">
         {modules.map((mod) => {
-          const isFirst = mod.order_index === minOrder
-          const locked = isModuleLocked({
-            classTierRequired: klass.tier_required,
-            isFirstModule: isFirst,
-            profile,
-          })
+          const locked = isModuleLocked({ klass, order: mod.order_index, user, profile })
           return (
             <li key={mod.id}>
               <Link
@@ -209,7 +199,7 @@ export default function ClassDetail() {
                   <span className="shrink-0 text-xs uppercase tracking-wide text-[var(--color-titanium)]/50">
                     🔒 {user ? 'Upgrade' : 'Sign up'}
                   </span>
-                ) : isFirst ? (
+                ) : isPreviewModule(mod.order_index) ? (
                   <span className="shrink-0 text-xs uppercase tracking-wide text-[var(--color-gold)]">
                     Free preview
                   </span>
