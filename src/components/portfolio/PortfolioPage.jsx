@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { useAuth } from '../../lib/AuthContext'
-import { fetchClasses, splitClassTitle } from '../../lib/classroom'
+import { fetchClasses, moduleLabel, splitClassTitle } from '../../lib/classroom'
 import { classProgress } from '../../lib/progress'
 import { useReadingTheme } from '../../lib/readingTheme'
 import { deleteVaultEntry, fetchMyVaultEntries } from '../../lib/vault'
@@ -526,14 +526,14 @@ function RightPage({ entries, tab, tabEntries, byModule, titleFor, canSave, cont
         className="mb-4 inline-block rounded-[3px] border border-[#5a3f10]/70 px-3 py-1 font-display text-sm text-[#2a1d08] shadow-[0_3px_8px_rgba(0,0,0,0.35)]"
         style={{ background: 'linear-gradient(180deg, #f0cf83, #c39340 60%, #a77a2c)' }}
       >
-        {tab === 'all' ? titleFor(key) : key === -1 ? 'Other work' : `Module ${key}`}
+        {tab === 'all' ? titleFor(key) : key === -1 ? 'Other work' : moduleLabel(key)}
       </h2>
       <div className="grid gap-6 xl:grid-cols-2">
         {items.map((entry, i) => (
           <VaultNoteCard
             key={entry.id}
             entry={entry}
-            where={Number.isInteger(entry.module_order) ? `Module ${entry.module_order}` : null}
+            where={Number.isInteger(entry.module_order) ? moduleLabel(entry.module_order) : null}
             context={contexts[entry.id]}
             canEdit={canSave}
             onSaved={onSaved}

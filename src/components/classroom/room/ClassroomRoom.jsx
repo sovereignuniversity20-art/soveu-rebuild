@@ -4,7 +4,7 @@ import { lockScroll } from '../../../lib/scrollLock'
 import NavArrow from '../../ui/NavArrow'
 
 import { BOOK_SUMMARIES } from '../../../content/bookSummaries'
-import { isModuleLocked, isPreviewModule, splitClassTitle } from '../../../lib/classroom'
+import { isModuleLocked, isPreviewModule, moduleLabel, splitClassTitle } from '../../../lib/classroom'
 import LockedNotice from '../LockedNotice'
 import { classProgress } from '../../../lib/progress'
 import { fetchMyVaultEntries } from '../../../lib/vault'
@@ -146,7 +146,7 @@ function Book({ mod, palette, status, free, onOpen }) {
       type="button"
       onClick={onOpen}
       className="group relative block h-full w-full outline-none"
-      aria-label={`Module ${mod.order_index}: ${mod.title}${status === 'finished' ? ', finished' : status === 'started' ? ', in progress' : ''}${tag ? `, ${tag.toLowerCase()}` : ''}`}
+      aria-label={`${moduleLabel(mod.order_index)}: ${mod.title}${status === 'finished' ? ', finished' : status === 'started' ? ', in progress' : ''}${tag ? `, ${tag.toLowerCase()}` : ''}`}
     >
       <span
         className="relative block h-full w-full overflow-hidden rounded-l-[2px] rounded-r-[6px] [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-300 [@media(hover:hover)]:ease-out [@media(hover:hover)]:group-hover:-translate-y-1.5 group-focus-visible:-translate-y-1.5"
@@ -171,7 +171,7 @@ function Book({ mod, palette, status, free, onOpen }) {
 
         <span className="absolute inset-[11%] flex flex-col items-center text-center">
           <span className="text-[10px] uppercase tracking-[0.2em] md:text-[11px]" style={{ color: palette.foil }}>
-            Module {mod.order_index}
+            {moduleLabel(mod.order_index)}
           </span>
           <span
             className="relative mt-[7%] w-[56%] overflow-hidden rounded-t-full border"
@@ -311,7 +311,7 @@ function BookDetail({ mod, slug, classTitle, palette, summary, status, locked, o
           </div>
           <div>
             <p className="text-[11px] uppercase tracking-[0.22em]" style={{ color: palette.glow }}>
-              {subject ? `${subject}, ` : ''}Module {mod.order_index}
+              {subject ? `${subject}, ` : ''}{moduleLabel(mod.order_index)}
             </p>
             <h2 id="book-detail-title" className="mt-1 text-2xl leading-tight text-[var(--color-paper)]" style={{ fontFamily: 'var(--font-display)' }}>
               {mod.title}

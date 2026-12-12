@@ -272,7 +272,7 @@
       {
         "type": "deepdive",
         "title": "Deep Dive: the soil-forming equation",
-        "text": "In 1941 the soil scientist Hans Jenny wrote the five factors as an equation: **S = f(cl, o, r, p, t)**. Soil (S) is a function of climate, organisms, relief, parent material and time. He left room for more factors, because in some places other forces matter too, like salt near the ocean. Scientists still use his equation to map soils today."
+        "text": "The five factors you just tapped (parent material, climate, organisms, relief and time) are the five things that decide what kind of soil forms in any place. In 1941 a soil scientist named Hans Jenny wrote them as an equation, the way a scientist writes a recipe in math: **S = f(cl, o, r, p, t)**.\n\nHere is how to read it. **S** is the soil. **f** means \"depends on,\" so the equation says soil depends on everything inside the parentheses. Then come the five factors: **cl** is climate, **o** is organisms, **r** is relief, **p** is parent material and **t** is time. Change one factor and you get a different soil. The same rock in a wet climate and in a dry climate becomes two different soils.\n\nJenny also left three dots at the end of his equation, because there might be other factors. One we know today is people: farming, building and mining change soil too. Scientists still use his equation to explain and map soils."
       },
       {
         "type": "deepdive",
@@ -287,6 +287,41 @@
       {
         "type": "paragraph",
         "text": "Many African and Indigenous traditions treat soil as a living relative, worthy of respect, reciprocity and care.\n\nAmong the Akan peoples of Ghana, the Earth is **Asase Yaa**, Mother Earth. Most Akan believe the Creator made the Earth on a Thursday, so traditionally Thursday is her day of rest: no tilling the land and no burying the dead. Farmers give the Earth a day to rest, the way people rest.\n\nThe Akan symbol for this belief is **Asase Ye Duru**, \"the earth has weight\": the Earth is powerful and divine, and people must respect and nurture it. It is the symbol on this classroom's door."
+      },
+      {
+        "type": "paragraph",
+        "text": "Akan people carry symbols like Asase Ye Duru on **adinkra cloth**, a cotton cloth stamped by hand with symbols called **adinkra**. Each symbol holds an idea or a proverb, and the cloth is worn to carry that message. The oldest adinkra cloth that survives was made in 1817 and has 15 stamped symbols. Below, the black and white plate shows that cloth, and the two colored photos show adinkra cloth up close."
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/media/agriculture/m1/adinkra-cloth-1817.webp",
+            "alt": "A black and white plate showing a cloth covered in a grid of stamped symbols, with a woven border.",
+            "caption": "The oldest known adinkra cloth, collected in Kumasi in 1817.",
+            "credit": {
+              "text": "Adinkra cloth collected by Thomas Edward Bowdich, 1817. Public domain, via Wikimedia Commons.",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adinkra_cloth.JPG",
+              "sourceLabel": "Wikimedia Commons"
+            }
+          },
+          {
+            "src": "/media/agriculture/m1/adinkra-cloth-detail.webp",
+            "alt": "A close view of cloth stamped with rows of black adinkra symbols.",
+            "caption": "Close up: each stamped symbol carries its own meaning.",
+            "credit": {
+              "text": "Adinkra cloth detail. Public domain."
+            }
+          },
+          {
+            "src": "/media/agriculture/m1/adinkra-cloth-full.webp",
+            "alt": "A full length of cloth stamped with a grid of black adinkra symbols.",
+            "caption": "A full adinkra cloth, with symbols stamped in a grid.",
+            "credit": {
+              "text": "Adinkra cloth. Public domain."
+            }
+          }
+        ]
       },
       {
         "type": "reflection",
@@ -397,7 +432,16 @@
       {
         "type": "career",
         "role": "Soil scientist",
-        "text": "**Dr. Asmeret Asefaw Berhe** grew up in Eritrea and became one of the world's leading soil scientists. She studies how soil stores carbon and how fire, erosion and climate change affect it. She discovered that erosion can actually help soil store more carbon. From 2022 to 2024 she directed the U.S. Department of Energy's Office of Science, which manages billions of dollars in science research each year. Soil scientists study the ground in labs and in the field, and most start with a college degree in soil science, biology, chemistry or environmental science."
+        "text": "**Dr. Asmeret Asefaw Berhe** grew up in Eritrea and became one of the world's leading soil scientists. She studies how soil stores carbon and how fire, erosion and climate change affect it. She discovered that erosion can actually help soil store more carbon. From 2022 to 2024 she directed the U.S. Department of Energy's Office of Science, which manages billions of dollars in science research each year. Soil scientists study the ground in labs and in the field, and most start with a college degree in soil science, biology, chemistry or environmental science.",
+        "image": {
+          "src": "/media/agriculture/m1/soil-scientist-pit.webp",
+          "alt": "A dug soil pit in dry grass. The soil is piled on a blue tarp beside it, with a brass sieve, a folding ruler standing in the pit and a red marker flag.",
+          "credit": {
+            "text": "Pit for sampling soil carbon. Forest and Rangeland Ecosystem Science Center, U.S. Geological Survey, 2024. Public domain.",
+            "sourceUrl": "https://www.usgs.gov/media/images/pit-sampling-soil-carbon",
+            "sourceLabel": "USGS"
+          }
+        }
       },
       {
         "type": "reflection",

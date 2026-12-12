@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Chevron } from '../ui/NavArrow'
+import { moduleLabel } from '../../lib/classroom'
 
 /**
  * Previous / next module navigation (2026-12-01, Hero's request: "buttons
@@ -37,7 +38,7 @@ export default function ModuleNav({ slug, modules, currentModule, compact = fals
           </span>
         )}
         <span className="text-xs text-[var(--color-titanium)]">
-          Module {index + 1} of {total}
+          {currentModule.order_index === 0 ? moduleLabel(0) : `${moduleLabel(currentModule.order_index)} of ${Math.max(...modules.map((m) => m.order_index))}`}
         </span>
         {next ? (
           <Link to={href(next)} aria-label={`Next module: ${next.title}`} className={arrow}>

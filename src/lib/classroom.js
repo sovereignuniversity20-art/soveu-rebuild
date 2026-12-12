@@ -139,3 +139,11 @@ export const fetchClassBySlug = (...args) => patient(() => fetchClassBySlugOnce(
 export const fetchModules = (...args) => patient(() => fetchModulesOnce(...args))
 export const fetchModuleContent = (...args) => patient(() => fetchModuleContentOnce(...args))
 export const fetchBoardPreview = (...args) => patient(() => fetchBoardPreviewOnce(...args))
+
+/**
+ * What a module is called on screen (2026-12-12, Hero: labels said Module 1 and
+ * Module 2 for the intro and Module 1). A class's order 0 is its course
+ * intro, which is not a numbered module; every other module shows its own
+ * number, the same everywhere (bookshelf, lesson nav, Portfolio).
+ */
+export const moduleLabel = (order) => (order === 0 ? 'Introduction' : `Module ${order}`)

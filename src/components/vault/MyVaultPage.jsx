@@ -3,7 +3,7 @@ import { BadgeMedal } from '../classroom/chem/BadgeUnlock'
 import { Link } from 'react-router-dom'
 
 import { useAuth } from '../../lib/AuthContext'
-import { fetchClasses } from '../../lib/classroom'
+import { fetchClasses, moduleLabel } from '../../lib/classroom'
 import { useReadingTheme } from '../../lib/readingTheme'
 import { deleteVaultEntry, fetchMyVaultEntries } from '../../lib/vault'
 import { fetchEntryContexts } from '../../lib/vaultContext'
@@ -243,7 +243,7 @@ export default function MyVaultPage() {
                   <VaultNoteCard
                     key={entry.id}
                     entry={entry}
-                    where={Number.isInteger(entry.module_order) ? `Module ${entry.module_order}` : null}
+                    where={Number.isInteger(entry.module_order) ? moduleLabel(entry.module_order) : null}
                     context={contexts[entry.id]}
                     canEdit={canSaveToVault}
                     onSaved={handleSaved}
