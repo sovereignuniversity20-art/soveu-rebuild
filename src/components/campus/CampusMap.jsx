@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
 import { usePrefersReducedMotion } from '../classroom/MediaBlocks'
 import { useBlackFade } from '../../lib/BlackFadeContext'
 import DesignInspiration from './DesignInspiration'
-import { Acacia, BUILDINGS, Baobab, Lamp, PAL, Scholar } from './CampusBuildings'
+import { Acacia, BUILDINGS, Baobab, BulletinBoard, Lamp, PAL, Scholar } from './CampusBuildings'
+import BulletinPanel from './BulletinPanel'
 import { U, circle, ellipseRadii, iso, pts, roundedSquare, spts, toPercent } from './campusGeometry'
 
 /**
@@ -38,6 +39,8 @@ const DOORS = {
   arcade: { src: '/media/campus/doors/arcade.webp', fx: 0.505, fy: 0.72 },
 }
 const CENTER = [12, 12]
+// The bulletin board stands at the plaza's edge, facing the walk (2026-12-12).
+const BOARD = [15.9, 13.7]
 const PATHS = {
   classroom: [CENTER, [9.4, 7.1]],
   library: [CENTER, [18, 9.7]],
@@ -261,6 +264,8 @@ export default function CampusMap({ tiles, bare = false }) {
     return () => clearTimeout(t)
   }, [tiles])
   const [hot, setHot] = useState(null)
+  const [board, setBoard] = useState(false)
+  const closeBoard = useCallback(() => setBoard(false), [])
   const still = usePrefersReducedMotion()
   const videoProps = useVideoProps()
   const byKey = Object.fromEntries(tiles.map((t) => [t.key, t]))
@@ -271,6 +276,7 @@ export default function CampusMap({ tiles, bare = false }) {
     ...TREES.map((t, i) => ({ key: `tree${i}`, depth: t.x + t.y, tree: t })),
     ...LAMPS.map(([x, y], i) => ({ key: `lamp${i}`, depth: x + y, lamp: [x, y] })),
     ...SCHOLARS.map(([x, y, tone], i) => ({ key: `s${i}`, depth: x + y, scholar: [x, y, tone] })),
+    { key: 'board', depth: BOARD[0] + BOARD[1], board: true },
   ].sort((a, b) => a.depth - b.depth)
 
   return (
@@ -310,6 +316,9 @@ export default function CampusMap({ tiles, bare = false }) {
                 <feFuncG type="linear" slope="0.84" />
                 <feFuncB type="linear" slope="0.84" />
               </feComponentTransfer>
+            </filter>
+            <filter id="window-halo" x="-200%" y="-200%" width="500%" height="500%">
+              <feGaussianBlur stdDeviation="2.4" />
             </filter>
             <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
               <feGaussianBlur stdDeviation="7" />
@@ -353,6 +362,12 @@ export default function CampusMap({ tiles, bare = false }) {
                 </g>
               )
             if (item.lamp) return <Lamp key={item.key} x={item.lamp[0]} y={item.lamp[1]} />
+            if (item.board)
+              return (
+                <g key={item.key} style={{ filter: hot === 'board' ? 'drop-shadow(0 0 6px rgba(201,162,75,0.9))' : undefined }}>
+                  <BulletinBoard x={BOARD[0]} y={BOARD[1]} />
+                </g>
+              )
             return <Scholar key={item.key} x={item.scholar[0]} y={item.scholar[1]} tone={item.scholar[2]} />
           })}
           <Orbit half="front" />
@@ -364,6 +379,22 @@ export default function CampusMap({ tiles, bare = false }) {
           })}
         </svg>
         <Clouds layer="front" still={still} />
+
+        {/* The announcements board, tapped on the map. Left out when the map is only scenery. */}
+        {!bare && (
+          <button
+            type="button"
+            aria-label="Announcements"
+            onClick={() => setBoard(true)}
+            onMouseEnter={() => setHot('board')}
+            onMouseLeave={() => setHot(null)}
+            onFocus={() => setHot('board')}
+            onBlur={() => setHot(null)}
+            className="absolute h-[7%] w-[5.5%] min-h-9 min-w-9 -translate-x-1/2 -translate-y-1/2 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-gold)]"
+            style={toPercent(iso(BOARD[0], BOARD[1], 0.9), VB)}
+          />
+        )}
+        {board && <BulletinPanel onClose={closeBoard} />}
 
         {/* Building names, pinned above each building. Links on wide screens. */}
         {Object.entries(BUILDINGS).map(([key, b]) => {

@@ -16,6 +16,7 @@ import ResetPassword from './components/auth/ResetPassword'
 import AuthTransitionOverlay from './components/auth/AuthTransitionOverlay'
 import BackToTop from './components/BackToTop'
 import Hub from './components/Hub'
+import AdminAnnouncements from './components/admin/AdminAnnouncements'
 import ClassroomDoors from './components/classroom/ClassroomDoors'
 import ClassDetail from './components/classroom/ClassDetail'
 import ModulePage from './components/classroom/ModulePage'
@@ -123,6 +124,8 @@ function App() {
                 {/* Post-login hub (2026-11-27): Library/Arcade/Bookstore/
                  * Classroom tiles -- see Hub.jsx for which are real yet. */}
                 <Route path="/hub" element={<Hub />} />
+                {/* Admin: the campus Announcements board (2026-12-12). */}
+                <Route path="/admin/announcements" element={<AdminAnnouncements />} />
                 {/* Classroom (build order step 6, ported 2026-11-27 from the
                  * parked mockup artifact). Doors -> a class's module list ->
                  * a single module's reading surface. */}

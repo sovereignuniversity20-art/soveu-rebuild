@@ -31,13 +31,36 @@ export const PAL = {
 function Box({ x, y, z = 0, w, d, h, c }) {
   return (
     <g>
-      <polygon points={pts([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]])} fill={c.shade} />
-      <polygon points={pts([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]])} fill={c.lit} />
-      <polygon points={pts([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]])} fill={c.top} />
+      <polygon
+        points={pts([
+          [x + w, y, z],
+          [x + w, y + d, z],
+          [x + w, y + d, z + h],
+          [x + w, y, z + h],
+        ])}
+        fill={c.shade}
+      />
+      <polygon
+        points={pts([
+          [x, y + d, z],
+          [x + w, y + d, z],
+          [x + w, y + d, z + h],
+          [x, y + d, z + h],
+        ])}
+        fill={c.lit}
+      />
+      <polygon
+        points={pts([
+          [x, y, z + h],
+          [x + w, y, z + h],
+          [x + w, y + d, z + h],
+          [x, y + d, z + h],
+        ])}
+        fill={c.top}
+      />
     </g>
   )
 }
-
 
 /** An arched doorway on the wall facing +x (screen right) or +y (screen left). */
 function Door({ face, at, along, width, height, lit, glow = PAL.glow, fill }) {
@@ -52,16 +75,139 @@ function Door({ face, at, along, width, height, lit, glow = PAL.glow, fill }) {
   return <polygon points={spts(p)} fill={lit ? fill || glow : '#1b1410'} opacity={lit ? 0.95 : 0.9} />
 }
 
-
-
 const MEDIA = '/media/campus/buildings'
+
+/**
+ * Lamplight in a few real window openings of a face photo (2026-12-12,
+ * campus parallax step 3). Each box is [x, y, w, h] in the photo's own
+ * pixels plus a breathing period and offset in seconds: the light slowly
+ * rises and falls, never flashes. Reduced motion holds it at a steady glow.
+ */
+function WindowLight({ face, at, from, to, z1, w, h, boxes }) {
+  return (
+    <g style={{ mixBlendMode: 'screen' }}>
+      {boxes.map(([px, py, pw, ph, period, offset]) => {
+        const t0 = from + ((to - from) * px) / w
+        const t1 = from + ((to - from) * (px + pw)) / w
+        const zt = z1 * (1 - py / h)
+        const zb = z1 * (1 - (py + ph) / h)
+        const quad = pts(faceRect({ face, at, from: t0, to: t1, z0: zb, z1: zt }))
+        const style = { animationDuration: `${period}s`, animationDelay: `${-offset}s` }
+        return (
+          <g key={`${px},${py}`} className="campus-window" style={style}>
+            <polygon points={quad} fill={PAL.glow} filter="url(#window-halo)" />
+            <polygon points={quad} fill="#ffd994" />
+          </g>
+        )
+      })}
+    </g>
+  )
+}
+
+// Openings found in the photos (parapet slots in Djenné, light slots in the
+// Edfu pylon). Only some are lit, so the buildings feel lived in.
+const DJENNE_WINDOWS = [
+  [100, 82, 12, 33, 17, 3],
+  [160, 81, 10, 32, 23, 11],
+  [423, 75, 15, 32, 19, 7],
+  [491, 74, 13, 32, 26, 18],
+]
+const EDFU_WINDOWS = [
+  [122, 90, 16, 11, 21, 5],
+  [424, 74, 18, 9, 16, 13],
+  [548, 91, 14, 12, 24, 1],
+]
+
+/** The plaza's bulletin board: a wooden frame on two posts with a thatched hood and notices pinned to cork. */
+export function BulletinBoard({ x, y }) {
+  const x0 = x - 0.85
+  const x1 = x + 0.85
+  const zb = 0.55
+  const zt = 1.45
+  const at = (u, v) => [x0 + (x1 - x0) * u, y, zb + (zt - zb) * v]
+  const notes = [
+    [0.08, 0.3, 0.46, 0.86, '#efe6cf'],
+    [0.36, 0.6, 0.56, 0.9, '#e8d7ae'],
+    [0.66, 0.92, 0.36, 0.8, '#f2ead6'],
+    [0.38, 0.58, 0.12, 0.44, '#d9c79a'],
+  ]
+  const post = (px) => (
+    <polygon
+      points={pts([
+        [px - 0.07, y, 0],
+        [px + 0.07, y, 0],
+        [px + 0.07, y, zt + 0.12],
+        [px - 0.07, y, zt + 0.12],
+      ])}
+      fill={PAL.wood}
+    />
+  )
+  const [gx, gy] = iso(x, y)
+  return (
+    <g>
+      <ellipse cx={gx} cy={gy + 2} rx="22" ry="6" fill="#000" opacity="0.35" />
+      {post(x0 + 0.12)}
+      {post(x1 - 0.12)}
+      <polygon
+        points={pts([
+          [x0 - 0.07, y, zb - 0.07],
+          [x1 + 0.07, y, zb - 0.07],
+          [x1 + 0.07, y, zt + 0.07],
+          [x0 - 0.07, y, zt + 0.07],
+        ])}
+        fill="#4a301b"
+      />
+      <polygon points={pts([at(0, 0), at(1, 0), at(1, 1), at(0, 1)])} fill="#9a7650" filter="url(#grain)" />
+      {notes.map(([u0, u1, v0, v1, c], i) => {
+        const [px, py] = iso(...at((u0 + u1) / 2, v1 - 0.06))
+        return (
+          <g key={i}>
+            <polygon points={pts([at(u0, v0), at(u1, v0), at(u1, v1), at(u0, v1)])} fill={c} />
+            <circle cx={px} cy={py} r="1" fill="#c0392b" />
+          </g>
+        )
+      })}
+      {/* thatched hood */}
+      <polygon
+        points={pts([
+          [x0 - 0.24, y + 0.3, zt + 0.08],
+          [x1 + 0.24, y + 0.3, zt + 0.08],
+          [x1 + 0.12, y - 0.12, zt + 0.44],
+          [x0 - 0.12, y - 0.12, zt + 0.44],
+        ])}
+        fill="#7a5d3a"
+        filter="url(#grain)"
+      />
+      <polyline
+        points={pts([
+          [x0 - 0.24, y + 0.3, zt + 0.08],
+          [x1 + 0.24, y + 0.3, zt + 0.08],
+        ])}
+        fill="none"
+        stroke="#f1dcae"
+        strokeOpacity="0.4"
+        strokeWidth="1"
+      />
+    </g>
+  )
+}
 
 /** A low stone base under each building, like the plinth of a museum model. */
 function Plinth({ x, y, w, d, h = 0.16 }) {
   return (
     <g>
       <Box x={x} y={y} z={0} w={w} d={d} h={h} c={PLINTH} />
-      <polyline points={pts([[x, y + d, h], [x + w, y + d, h], [x + w, y, h]])} fill="none" stroke={PAL.gold} strokeOpacity="0.35" strokeWidth="1" />
+      <polyline
+        points={pts([
+          [x, y + d, h],
+          [x + w, y + d, h],
+          [x + w, y, h],
+        ])}
+        fill="none"
+        stroke={PAL.gold}
+        strokeOpacity="0.35"
+        strokeWidth="1"
+      />
     </g>
   )
 }
@@ -85,16 +231,7 @@ function RoundPlinth({ x, y, r, h = 0.18 }) {
 
 /** A photographed wall laid onto a face of the model. */
 function Face({ href, w, h, shade = false, lit = false, ...face }) {
-  return (
-    <image
-      href={href}
-      width={w}
-      height={h}
-      preserveAspectRatio="none"
-      transform={faceMatrix({ ...face, w, h })}
-      filter={shade ? 'url(#face-shade)' : lit ? 'url(#face-lit)' : undefined}
-    />
-  )
+  return <image href={href} width={w} height={h} preserveAspectRatio="none" transform={faceMatrix({ ...face, w, h })} filter={shade ? 'url(#face-shade)' : lit ? 'url(#face-lit)' : undefined} />
 }
 
 /** Moonlight catching the lit edges of a box: its front corner and top front edge. */
@@ -120,12 +257,36 @@ function ClassroomsHall({ lit }) {
     <g>
       <Plinth x={X0 - 0.3} y={Y0 - 0.3} w={X1 - X0 + 0.6} d={Y1 - Y0 + 0.6} />
       <g transform={`translate(0 ${-0.16 * U})`}>
-        <polygon points={pts([[X0, Y0, roof], [X1, Y0, roof], [X1, Y1, roof], [X0, Y1, roof]])} fill={PAL.adobe.top} filter="url(#grain)" />
-        <polygon points={pts([[X0, Y0, roof], [X1, Y0, roof], [X1, Y0, wall], [X0, Y0, wall]])} fill={PAL.adobe.shade} />
+        <polygon
+          points={pts([
+            [X0, Y0, roof],
+            [X1, Y0, roof],
+            [X1, Y1, roof],
+            [X0, Y1, roof],
+          ])}
+          fill={PAL.adobe.top}
+          filter="url(#grain)"
+        />
+        <polygon
+          points={pts([
+            [X0, Y0, roof],
+            [X1, Y0, roof],
+            [X1, Y0, wall],
+            [X0, Y0, wall],
+          ])}
+          fill={PAL.adobe.shade}
+        />
         <Face href={`${MEDIA}/djenne-side.webp`} w={260} h={320} face="x" at={X1} from={Y1} to={Y0} z1={wall} shade />
         <Face href={`${MEDIA}/djenne-front.webp`} w={600} h={391} face="y" at={Y1} from={X0} to={X1} z1={3.26} lit />
         <polygon points={pts(door)} fill={lit ? PAL.glow : '#1b1410'} opacity={lit ? 0.28 : 0.5} style={{ mixBlendMode: lit ? 'screen' : 'multiply' }} />
-        <RimLight points={[[X1, Y1, 0], [X1, Y1, wall], [X1, Y0, wall]]} />
+        <WindowLight face="y" at={Y1} from={X0} to={X1} z1={3.26} w={600} h={391} boxes={DJENNE_WINDOWS} />
+        <RimLight
+          points={[
+            [X1, Y1, 0],
+            [X1, Y1, wall],
+            [X1, Y0, wall],
+          ]}
+        />
       </g>
     </g>
   )
@@ -153,7 +314,16 @@ function LibraryHall({ lit }) {
       <g transform={`translate(0 ${-0.16 * U})`}>
         <g filter="url(#grain)">
           <Box x={16} y={4.5} w={4} d={4} h={1.3} c={c} />
-          <polygon points={pts([[20, 4.8, 0], [20, 8.1, 0], [20, 8.1, 1.05], [20, 4.8, 1.05]])} fill="#3b3123" opacity="0.75" />
+          <polygon
+            points={pts([
+              [20, 4.8, 0],
+              [20, 8.1, 0],
+              [20, 8.1, 1.05],
+              [20, 4.8, 1.05],
+            ])}
+            fill="#3b3123"
+            opacity="0.75"
+          />
           {[5.1, 5.8, 6.5, 7.2, 7.9].map((yy) => {
             const [bx, by] = iso(20.12, yy, 0)
             const [tx, ty] = iso(20.12, yy, 1.05)
@@ -164,18 +334,70 @@ function LibraryHall({ lit }) {
               </g>
             )
           })}
-          <polyline points={pts([[20, 8.5, 1.3], [20, 4.5, 1.3]])} fill="none" stroke={PAL.gold} strokeWidth="2.5" />
+          <polyline
+            points={pts([
+              [20, 8.5, 1.3],
+              [20, 4.5, 1.3],
+            ])}
+            fill="none"
+            stroke={PAL.gold}
+            strokeWidth="2.5"
+          />
           {/* tops of the two towers, the lintel between them, and the inner wall seen through the gap */}
-          <polygon points={pts([[X0, YB, H], [gapL, YB, H], [gapL, YF, H], [X0, YF, H]])} fill={c.top} />
-          <polygon points={pts([[gapR, YB, H], [X1, YB, H], [X1, YF, H], [gapR, YF, H]])} fill={c.top} />
-          <polygon points={pts([[gapL, YB, lintel], [gapR, YB, lintel], [gapR, YF, lintel], [gapL, YF, lintel]])} fill={c.top} />
-          <polygon points={pts([[gapL, YB, lintel], [gapL, YF, lintel], [gapL, YF, H], [gapL, YB, H]])} fill={c.shade} />
+          <polygon
+            points={pts([
+              [X0, YB, H],
+              [gapL, YB, H],
+              [gapL, YF, H],
+              [X0, YF, H],
+            ])}
+            fill={c.top}
+          />
+          <polygon
+            points={pts([
+              [gapR, YB, H],
+              [X1, YB, H],
+              [X1, YF, H],
+              [gapR, YF, H],
+            ])}
+            fill={c.top}
+          />
+          <polygon
+            points={pts([
+              [gapL, YB, lintel],
+              [gapR, YB, lintel],
+              [gapR, YF, lintel],
+              [gapL, YF, lintel],
+            ])}
+            fill={c.top}
+          />
+          <polygon
+            points={pts([
+              [gapL, YB, lintel],
+              [gapL, YF, lintel],
+              [gapL, YF, H],
+              [gapL, YB, H],
+            ])}
+            fill={c.shade}
+          />
         </g>
         <Face href={`${MEDIA}/edfu-side.webp`} w={150} h={387} face="x" at={X1} from={YF} to={YB} z1={H} shade />
         <Face href={`${MEDIA}/edfu-front.webp`} w={680} h={351} face="y" at={YF} from={X0} to={X1} z1={H} lit />
         {lit && <polygon points={pts(door)} fill={PAL.glow} opacity="0.5" style={{ mixBlendMode: 'screen' }} />}
-        <RimLight points={[[X1, YF, 0], [X1, YF, H], [gapR, YF, H]]} />
-        <RimLight points={[[gapL, YF, H], [X0, YF, H]]} />
+        <WindowLight face="y" at={YF} from={X0} to={X1} z1={H} w={680} h={351} boxes={EDFU_WINDOWS} />
+        <RimLight
+          points={[
+            [X1, YF, 0],
+            [X1, YF, H],
+            [gapR, YF, H],
+          ]}
+        />
+        <RimLight
+          points={[
+            [gapL, YF, H],
+            [X0, YF, H],
+          ]}
+        />
       </g>
     </g>
   )
@@ -229,7 +451,13 @@ function Bookstore({ lit }) {
         ))}
       </g>
       <g transform={`translate(0 ${-0.16 * U})`}>
-        <RimLight points={[[8.5, 20, 0], [8.5, 20, 1.7], [8.5, 15.5, 1.7]]} />
+        <RimLight
+          points={[
+            [8.5, 20, 0],
+            [8.5, 20, 1.7],
+            [8.5, 15.5, 1.7],
+          ]}
+        />
       </g>
       <RoundPlinth x={2.85} y={20.6} r={1.55} />
       <defs>
@@ -298,7 +526,7 @@ function Foliage({ cx, cy, rx, ry, n, seed, tones }) {
     const y = cy + Math.sin(a) * ry * r
     const size = 2.6 + rand() * 3.6
     // lighter clumps up and to the left, where the moonlight falls
-    const lightness = (cx - x) / rx * 0.5 + (cy - y) / ry * 0.5
+    const lightness = ((cx - x) / rx) * 0.5 + ((cy - y) / ry) * 0.5
     const tone = tones[Math.max(0, Math.min(tones.length - 1, Math.round(1 + lightness * 1.5)))]
     clumps.push({ x, y, size, tone, key: i })
   }
@@ -318,7 +546,10 @@ export function Baobab({ x, y, s = 1 }) {
         d={`M${bx - w},${by} C${bx - w * 1.25},${by - h * 0.55} ${bx - w * 0.55},${by - h * 0.85} ${bx - w * 0.6},${by - h} L${bx + w * 0.6},${by - h} C${bx + w * 0.55},${by - h * 0.85} ${bx + w * 1.25},${by - h * 0.55} ${bx + w},${by} Z`}
         fill="#7d6a5a"
       />
-      <path d={`M${bx + w * 0.05},${by} C${bx + w * 0.45},${by - h * 0.6} ${bx + w * 0.3},${by - h * 0.9} ${bx + w * 0.6},${by - h} C${bx + w * 0.55},${by - h * 0.85} ${bx + w * 1.25},${by - h * 0.55} ${bx + w},${by} Z`} fill="#4f4238" />
+      <path
+        d={`M${bx + w * 0.05},${by} C${bx + w * 0.45},${by - h * 0.6} ${bx + w * 0.3},${by - h * 0.9} ${bx + w * 0.6},${by - h} C${bx + w * 0.55},${by - h * 0.85} ${bx + w * 1.25},${by - h * 0.55} ${bx + w},${by} Z`}
+        fill="#4f4238"
+      />
       {[0.25, 0.5, 0.72].map((f) => (
         <path key={f} d={`M${bx - w * 0.9},${by - h * f} q${w * 0.9},${3 * s} ${w * 1.8},0`} fill="none" stroke="#3e342c" strokeOpacity="0.55" strokeWidth={0.9 * s} />
       ))}

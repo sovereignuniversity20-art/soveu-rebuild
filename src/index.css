@@ -367,3 +367,13 @@ body {
     transform: skewY(3deg) scaleX(0.94);
   }
 }
+
+/* Campus window lamplight (2026-12-12): slowly rises and falls, never flashes. */
+@keyframes campus-window {
+  0%, 100% { opacity: 0.14; }
+  45%, 62% { opacity: 0.9; }
+}
+.campus-window { animation: campus-window 20s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .campus-window { animation: none; opacity: 0.6; }
+}
