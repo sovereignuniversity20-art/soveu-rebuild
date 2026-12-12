@@ -12,11 +12,7 @@
         "identity": "In this module you think like a **food chemist**: someone who studies how food changes, and finds safe ways to slow spoiling down or speed cooking up.",
         "minutes": "About 45 minutes. Explorer adds 15 minutes.",
         "realWorld": "Why do some changes happen in a flash, some take years, and some never start at all?",
-        "softSkills": [
-          "Careful observation",
-          "Sorting and classifying",
-          "Asking why"
-        ],
+        "softSkills": ["Careful observation", "Sorting and classifying", "Asking why"],
         "career": "Food chemist"
       },
       {
@@ -49,11 +45,7 @@
         "title": "Speed Sort",
         "hint": "Tap a clip to play it, then choose the word that fits best.",
         "promptId": "chem-m4-speed-sort",
-        "options": [
-          "Fast",
-          "Slow",
-          "Doesn't happen"
-        ],
+        "options": ["Fast", "Slow", "Doesn't happen"],
         "scenes": [
           {
             "id": "rocket",
@@ -100,12 +92,7 @@
         },
         "poll": {
           "prompt": "What do you think controls outcomes more?",
-          "options": [
-            "Energy",
-            "Timing",
-            "Position",
-            "Access"
-          ],
+          "options": ["Energy", "Timing", "Position", "Access"],
           "after": "There is more than one answer. Let's explore how change really works.",
           "bridge": "Remember: a **chemical change** makes new substances. A **physical change** only changes the form."
         },
@@ -148,8 +135,9 @@
         "alt": "Thick links of an old iron chain, covered in orange and brown rust.",
         "caption": "Rust is a slow chemical change: iron, oxygen and water make a new substance. On a chain left outside, it builds up over months and years.",
         "credit": {
-          "text": "Very rusty chain. W.carter, CC0, via Wikimedia Commons.",
-          "url": "https://commons.wikimedia.org/wiki/File:Very_rusty_chain.jpg"
+          "text": "Very rusty chain. W.carter, CC0.",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Very_rusty_chain.jpg",
+          "sourceLabel": "From Wikimedia Commons"
         }
       },
       {
@@ -174,8 +162,9 @@
         "alt": "Black and white photo of a huge airship bursting into flames above a landing field at night.",
         "caption": "The airship Hindenburg was filled with hydrogen. For days the hydrogen sat inside the ship, surrounded by the oxygen in the air, without reacting. On May 6, 1937, at Lakehurst, New Jersey, a spark set it off, and the ship burned in less than a minute. Thirty six people died. Most airships after it used helium, which does not burn.",
         "credit": {
-          "text": "Hindenburg burning, 1937. Gus Pasquerella, U.S. Navy, public domain, via Wikimedia Commons.",
-          "url": "https://commons.wikimedia.org/wiki/File:Hindenburg_burning.jpg"
+          "text": "Hindenburg burning, 1937. Gus Pasquerella, U.S. Navy, public domain.",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hindenburg_burning.jpg",
+          "sourceLabel": "From Wikimedia Commons"
         }
       },
       {
@@ -279,45 +268,25 @@
         "questions": [
           {
             "q": "What is a reaction rate?",
-            "options": [
-              "How hot a reaction gets",
-              "How fast a chemical change happens",
-              "How many products there are",
-              "How big the particles are"
-            ],
+            "options": ["How hot a reaction gets", "How fast a chemical change happens", "How many products there are", "How big the particles are"],
             "answer": 1,
             "explain": "Reaction rate means the speed of a chemical change."
           },
           {
             "q": "Hydrogen and oxygen can sit together without reacting. Why?",
-            "options": [
-              "They are not chemicals",
-              "Their particles never touch",
-              "Their particles collide, but not hard enough to react",
-              "Hydrogen cannot react with oxygen"
-            ],
+            "options": ["They are not chemicals", "Their particles never touch", "Their particles collide, but not hard enough to react", "Hydrogen cannot react with oxygen"],
             "answer": 2,
             "explain": "They collide all the time, but most collisions do not have enough energy. A flame gives them the push."
           },
           {
             "q": "Which of these is a physical change?",
-            "options": [
-              "Iron rusting",
-              "Bread toasting",
-              "Ice melting",
-              "Wood burning"
-            ],
+            "options": ["Iron rusting", "Bread toasting", "Ice melting", "Wood burning"],
             "answer": 2,
             "explain": "Melting ice is still water. No new substance is made."
           },
           {
             "q": "Which of these changes is usually slow?",
-            "options": [
-              "A rocket fuel burning",
-              "Iron rusting",
-              "A match lighting",
-              "A hydrogen balloon in a flame"
-            ],
+            "options": ["A rocket fuel burning", "Iron rusting", "A match lighting", "A hydrogen balloon in a flame"],
             "answer": 1,
             "explain": "Rust can take days or years to form."
           }
