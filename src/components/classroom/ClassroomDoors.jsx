@@ -75,8 +75,10 @@ export default function ClassroomDoors() {
 
   const twinkles = useMemo(() => makeTwinkles(18, 11), [])
 
+  const [attempt, setAttempt] = useState(0)
   useEffect(() => {
     let active = true
+    setError(null)
     fetchClasses()
       .then((data) => {
         if (active) setClasses(data)
@@ -87,7 +89,7 @@ export default function ClassroomDoors() {
     return () => {
       active = false
     }
-  }, [])
+  }, [attempt])
 
   // Entering a classroom (2026-12-06, Hero): her clip plays full screen,
   // then the usual fade to black, then the classroom loads. This replaced
@@ -193,7 +195,18 @@ export default function ClassroomDoors() {
           <p className="mt-3 text-xs uppercase tracking-[0.2em] text-[var(--color-titanium)]/70 md:text-sm">Choose a path</p>
         </div>
 
-        {error && <p className="relative z-10 mt-10 text-center text-sm text-red-400">Couldn't load classes: {error}</p>}
+        {error && (
+          <div className="relative z-10 mt-10 text-center">
+            <p className="text-sm text-red-400">Couldn't load classes: {error}</p>
+            <button
+              type="button"
+              onClick={() => setAttempt((n) => n + 1)}
+              className="mt-4 rounded-full border border-[var(--color-gold)]/60 px-5 py-2 text-sm font-semibold text-[var(--color-gold)] hover:border-[var(--color-gold)]"
+            >
+              Try again
+            </button>
+          </div>
+        )}
 
         {!classes && !error && <p className="relative z-10 mt-10 text-center text-sm text-[var(--color-titanium)]">Loading classes...</p>}
 

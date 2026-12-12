@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 
 import { usePrefersReducedMotion } from '../classroom/MediaBlocks'
 import { useBlackFade } from '../../lib/BlackFadeContext'
+import DesignInspiration from './DesignInspiration'
 import { Acacia, BUILDINGS, Baobab, Lamp, PAL, Scholar } from './CampusBuildings'
 import { U, circle, ellipseRadii, iso, pts, roundedSquare, spts, toPercent } from './campusGeometry'
 
@@ -448,7 +449,12 @@ export default function CampusMap({ tiles, bare = false }) {
 
       {/* Credits for the photos the buildings are made from (required by
           their Creative Commons licenses). See docs/campus-photo-credits.md. */}
-      {!bare && <CampusCredits />}
+      {!bare && (
+        <DesignInspiration className="mt-8">
+          <p className="mb-2">Planets: NASA photos of Saturn (Cassini), Mars (Viking 1), Neptune (Voyager 2) and the Moon (Lunar Reconnaissance Orbiter), public domain.</p>
+          <CampusCredits />
+        </DesignInspiration>
+      )}
     </div>
   )
 }
@@ -456,7 +462,7 @@ export default function CampusMap({ tiles, bare = false }) {
 /** Credits for the building photos, also shown under the Arrival scene. */
 export function CampusCredits() {
   return (
-    <p className="mx-auto mt-8 max-w-3xl text-xs leading-relaxed text-[var(--color-titanium)]/80">
+    <p className="text-xs leading-relaxed text-[var(--color-titanium)]">
       Building photos, cut out, retouched and recolored by SoveU:{' '}
       {PHOTO_CREDITS.map((c, i) => (
         <span key={c.href}>

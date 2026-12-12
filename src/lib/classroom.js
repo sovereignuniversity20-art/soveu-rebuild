@@ -19,27 +19,20 @@ import { supabase } from './supabase'
 const TIER_RANK = { origins: 0, rooted_collective: 1, vanguard: 2 }
 
 /** All classes, publicly readable (anon included) -- powers the Doors page. */
-export async function fetchClasses() {
-  const { data, error } = await supabase
-    .from('classes')
-    .select('id, slug, title, description, tier_required, door_art, order_index')
-    .order('order_index', { ascending: true })
+async function fetchClassesOnce() {
+  const { data, error } = await supabase.from('classes').select('id, slug, title, description, tier_required, door_art, order_index').order('order_index', { ascending: true })
   if (error) throw error
   return data
 }
 
-export async function fetchClassBySlug(slug) {
-  const { data, error } = await supabase
-    .from('classes')
-    .select('id, slug, title, description, tier_required, door_art, order_index')
-    .eq('slug', slug)
-    .single()
+async function fetchClassBySlugOnce(slug) {
+  const { data, error } = await supabase.from('classes').select('id, slug, title, description, tier_required, door_art, order_index').eq('slug', slug).single()
   if (error) throw error
   return data
 }
 
 /** Modules for a class, publicly readable (metadata only, not the content). */
-export async function fetchModules(classId) {
+async function fetchModulesOnce(classId) {
   const { data, error } = await supabase
     .from('modules')
     .select('id, class_id, order_index, title, cover_art, content_type, component_key, published')
@@ -55,12 +48,8 @@ export async function fetchModules(classId) {
  * read -- callers use that to show the "sign up" / "upgrade" wall rather
  * than a generic error.
  */
-export async function fetchModuleContent(moduleId) {
-  const { data, error } = await supabase
-    .from('module_content')
-    .select('*')
-    .eq('module_id', moduleId)
-    .maybeSingle()
+async function fetchModuleContentOnce(moduleId) {
+  const { data, error } = await supabase.from('module_content').select('*').eq('module_id', moduleId).maybeSingle()
   if (error) {
     if (error.code === 'PGRST116' || error.message?.toLowerCase().includes('permission')) {
       throw new Error('access_denied')
@@ -75,7 +64,7 @@ export async function fetchModuleContent(moduleId) {
  * buy-in direction: show visitors a visual of what they'd get). The
  * module_board_preview() function returns the board only, never the lesson.
  */
-export async function fetchBoardPreview(moduleId) {
+async function fetchBoardPreviewOnce(moduleId) {
   const { data, error } = await supabase.rpc('module_board_preview', { p_module_id: moduleId })
   if (error) return null
   return data
@@ -106,3 +95,38 @@ export function splitClassTitle(title = '') {
   if (i < 0) return { subject: null, name: title }
   return { subject: title.slice(0, i), name: title.slice(i + 2) }
 }
+
+/**
+ * Every classroom request gets a time limit (2026-12-11, Hero: the classroom
+ * loading "stuck" after signing in). Right after a sign-in the Supabase
+ * client can hold a request while it finishes setting up the session, and
+ * the page waited on "Loading classes..." with no end. Now a request that
+ * hasn't answered in 6 seconds is tried once more, and if that also stalls
+ * the page shows a message with a Try again button instead of waiting
+ * forever.
+ */
+const PATIENCE_MS = 6000
+export const SLOW_MESSAGE = 'The classroom is taking too long to answer. Check your connection and try again.'
+function patient(run) {
+  const attempt = () =>
+    new Promise((resolve, reject) => {
+      const t = setTimeout(() => reject(Object.assign(new Error(SLOW_MESSAGE), { slow: true })), PATIENCE_MS)
+      run().then(
+        (v) => {
+          clearTimeout(t)
+          resolve(v)
+        },
+        (e) => {
+          clearTimeout(t)
+          reject(e)
+        }
+      )
+    })
+  return attempt().catch((e) => (e?.slow ? attempt() : Promise.reject(e)))
+}
+
+export const fetchClasses = (...args) => patient(() => fetchClassesOnce(...args))
+export const fetchClassBySlug = (...args) => patient(() => fetchClassBySlugOnce(...args))
+export const fetchModules = (...args) => patient(() => fetchModulesOnce(...args))
+export const fetchModuleContent = (...args) => patient(() => fetchModuleContentOnce(...args))
+export const fetchBoardPreview = (...args) => patient(() => fetchBoardPreviewOnce(...args))

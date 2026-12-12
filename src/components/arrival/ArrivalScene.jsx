@@ -3,6 +3,8 @@ import { useLocation } from 'react-router-dom'
 
 import { useAuth } from '../../lib/AuthContext'
 import CampusMap, { CampusCredits } from '../campus/CampusMap'
+import DesignInspiration from '../campus/DesignInspiration'
+import Nav from '../Nav'
 import { TILES } from '../Hub'
 import Gate, { DOOR_ORIGIN } from './Gate'
 import ScholarId from './ScholarId'
@@ -71,16 +73,18 @@ function put(el, transform, opacity = 1) {
 function ArrivalCredits() {
   const link = 'underline underline-offset-2 hover:text-[var(--color-paper)]'
   return (
-    <div className="bg-[#05040c] px-4 pb-6 pt-4 text-center text-xs leading-relaxed text-[var(--color-titanium)]">
-      <p className="mx-auto max-w-3xl">
-        Gate reliefs: Shrine of Taharqa, Kawa (modern-day Sudan), now in the Ashmolean Museum. Photos by Anthony Huan,{' '}
-        <a href="https://creativecommons.org/licenses/by-sa/2.0/" className={link} target="_blank" rel="noopener noreferrer">
-          CC BY-SA 2.0
-        </a>
-        .
-      </p>
-      <p className="mx-auto mt-2 max-w-3xl">Planets: NASA photos of Saturn (Cassini), Mars (Viking 1) and the Moon (Lunar Reconnaissance Orbiter), public domain.</p>
-      <CampusCredits />
+    <div className="bg-[#05040c] px-4 pb-8 pt-6">
+      <DesignInspiration>
+        <p>
+          Gate reliefs: Shrine of Taharqa, Kawa (modern-day Sudan), now in the Ashmolean Museum. Photos by Anthony Huan,{' '}
+          <a href="https://creativecommons.org/licenses/by-sa/2.0/" className={link} target="_blank" rel="noopener noreferrer">
+            CC BY-SA 2.0
+          </a>
+          .
+        </p>
+        <p className="mt-2">Planets: NASA photos of Saturn (Cassini), Mars (Viking 1) and the Moon (Lunar Reconnaissance Orbiter), public domain.</p>
+        <CampusCredits />
+      </DesignInspiration>
     </div>
   )
 }
@@ -111,6 +115,7 @@ export default function ArrivalScene() {
     flash: useRef(null),
     campus: useRef(null),
     campusInner: useRef(null),
+    header: useRef(null),
     card: useRef(null),
     stamp: useRef(null),
     cue: useRef(null),
@@ -206,11 +211,15 @@ export default function ArrivalScene() {
       // light onto campus (the only place the campus is ever shown).
       // scroll cue: shows at the start, fades as soon as you scroll
       // (2026-12-11, Hero: "we need an arrow or scroll text to guide the user")
-      put(L.cue.current, `translate3d(0, ${-p * 40}vh, 0)`, 1 - seg(p, 0.004, 0.05))
+      // The scroll cue stays put the whole way down and only fades as the
+      // campus arrives (2026-12-11, Hero: "Have it stay on screen until they
+      // get to the bottom so users aren't confused about navigation").
+      put(L.cue.current, null, 1 - seg(p, 0.72, 0.8))
       const stamp = seg(p, 0.06, 0.16)
       put(L.stamp.current, `translate(-50%, -50%) rotate(-14deg) scale(${1.6 - 0.6 * stamp})`, stamp * 0.9)
       const card = 1 - seg(p, 0.2, 0.3)
       put(L.card.current, `translate3d(0, ${(1 - card) * 30}vh, 0)`, card)
+      if (live && L.card.current) L.card.current.style.pointerEvents = card > 0.6 ? 'auto' : 'none'
       const doors = seg(p, 0.28, 0.45)
       const swing = 1 - doors * 0.9
       put(L.doorL.current, `scaleX(${swing})`)
@@ -225,6 +234,8 @@ export default function ArrivalScene() {
       const campus = seg(p, 0.68, 0.84)
       put(L.campus.current, null, campus)
       if (live && L.campus.current) L.campus.current.style.pointerEvents = campus > 0.9 ? 'auto' : 'none'
+      put(L.header.current, null, campus)
+      if (live && L.header.current) L.header.current.style.pointerEvents = campus > 0.9 ? 'auto' : 'none'
       put(L.campusInner.current, `scale(${lerp(1.5, 1, seg(p, 0.68, 0.94))})`)
     }
 
@@ -401,13 +412,20 @@ export default function ArrivalScene() {
                   <CampusMap tiles={TILES} bare />
                 </div>
               </div>
+              {/* the site header returns with the campus (2026-12-11, Hero:
+                  "theres no hamburger menu or header"); the page's own
+                  header has scrolled far above by now */}
+              <div ref={L.header} className="absolute inset-x-0 top-0 z-20" style={{ ...hidden, pointerEvents: 'none' }}>
+                <Nav />
+              </div>
             </>
           )}
 
           {member && (
-            <div ref={L.cue} className="pointer-events-none absolute inset-x-0 top-[12svh] flex flex-col items-center text-center will-change-transform" aria-hidden="true">
-              <p className="text-sm uppercase tracking-[0.2em] text-[var(--color-gold)] [text-shadow:0_1px_8px_rgba(0,0,0,0.8)]">Scroll to arrive</p>
-              <svg viewBox="0 0 24 24" className="mt-2 h-7 w-7 animate-bounce text-[var(--color-gold)]">
+            <div ref={L.cue} className="pointer-events-none absolute inset-x-0 top-[12svh] z-10 flex flex-col items-center text-center" aria-hidden="true">
+              {/* a dark pill keeps it readable over the gate and the light */}
+              <p className="rounded-full bg-[#05040c]/70 px-4 py-1.5 text-sm uppercase tracking-[0.2em] text-[var(--color-gold)] backdrop-blur-sm [text-shadow:0_1px_8px_rgba(0,0,0,0.8)]">Scroll to arrive</p>
+              <svg viewBox="0 0 24 24" className="mt-2 h-7 w-7 animate-bounce text-[var(--color-gold)] [filter:drop-shadow(0_1px_4px_rgba(0,0,0,0.9))]">
                 <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               </svg>
             </div>
