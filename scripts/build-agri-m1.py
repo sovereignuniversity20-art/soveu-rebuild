@@ -63,7 +63,7 @@ add({"type": "callout", "variant": "ritual", "title": "Your plot", "text": "This
 add({"type": "plotpreview"})
 add({"type": "paragraph", "text": "**Your work and your privacy.** When you are signed in on a path with a Portfolio, your answers and progress save to your Portfolio. We never ask for your real name in a lesson, and we never sell your data."})
 add({"type": "nextmodule", "text": "Your plot is waiting.", "button": "Enter Module 1"})  # NEW: "Your plot is waiting."
-write(0, "Welcome to Roots and Resilience", "/media/agriculture/m1/soil-profile.webp", B, "DRAFT 2026-12-12 (copy approved; privacy paragraph to attorney)")
+write(0, "Welcome to Roots and Resilience", "/media/agriculture/m1/soil-profile.webp", B, "LIVE 2026-12-12 (Hero: push the roots module)")
 
 # ---------------------------------------------------------------- Module 1
 B = []
@@ -175,4 +175,4 @@ add({"type": "sources", "items": [
     {"label": "Physics Today, Q&A: Asmeret Asefaw Berhe (May 2024)", "url": "https://physicstoday.aip.org/news/q-a-asmeret-asefaw-berhe-reflects-on-her-tenure-as-doe-office-of-science-director"},
     {"label": "U.S. EPA, Lead", "url": "https://www.epa.gov/lead"}]})
 add({"type": "nextmodule", "text": "Soil works because of the life inside it.\nNext, meet the organisms that make soil work.", "button": "Next Module"})
-write(1, "Soil Is Not Dirt", "/media/agriculture/m1/soil-profile.webp", B, "DRAFT 2026-12-12 (copy approved; NEW interactive lines need approval)")
+write(1, "Soil Is Not Dirt", "/media/agriculture/m1/soil-profile.webp", B, "LIVE 2026-12-12 (Hero: push the roots module)")
