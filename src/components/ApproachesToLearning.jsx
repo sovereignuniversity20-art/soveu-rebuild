@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import ParallaxArtifact from './ParallaxArtifact'
+import NavArrow from './ui/NavArrow'
 
 import landTreeClimb from '../assets/approaches/land-tree-climb.webp'
 // Swapped a third time 2026-11-22, per Hero's direct "change the farming
@@ -37,7 +38,7 @@ const APPROACHES = [
   {
     key: 'cultural',
     name: 'Cultural Competence',
-    body: "We approach our educational experiences as we do life, through the lens of Melanated and Indigenous peoples world-wide. In particular, exploring the areas of commonality between quantum physics and many Eastern/Indigenous spirituality practices and philosophies.",
+    body: 'We approach our educational experiences as we do life, through the lens of Melanated and Indigenous peoples world-wide. In particular, exploring the areas of commonality between quantum physics and many Eastern/Indigenous spirituality practices and philosophies.',
   },
   {
     key: 'land',
@@ -117,17 +118,10 @@ function HeroBleedSlide({ approach, image, alt, bgVideo, arrows }) {
         className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-60"
       />
 
-      <div
-        className="pointer-events-none absolute inset-0 z-[1]"
-        style={{ background: 'radial-gradient(ellipse 60% 70% at 50% 42%, rgba(201,162,77,0.16), transparent 72%)' }}
-      />
+      <div className="pointer-events-none absolute inset-0 z-[1]" style={{ background: 'radial-gradient(ellipse 60% 70% at 50% 42%, rgba(201,162,77,0.16), transparent 72%)' }} />
       <div className="pointer-events-none absolute inset-0 z-[1] bg-[var(--color-onyx)]/35" />
 
-      <img
-        src={image}
-        alt={alt}
-        className="absolute left-1/2 top-0 z-10 h-[116%] w-auto max-w-none -translate-x-1/2 object-contain drop-shadow-[0_28px_48px_rgba(0,0,0,0.55)] md:h-[122%]"
-      />
+      <img src={image} alt={alt} className="absolute left-1/2 top-0 z-10 h-[116%] w-auto max-w-none -translate-x-1/2 object-contain drop-shadow-[0_28px_48px_rgba(0,0,0,0.55)] md:h-[122%]" />
 
       {/* Anton (2026-11-22): Hero's pick from a shortlist of Google Fonts for
           this specific oversized, in-front-of-the-photo treatment — Fraunces
@@ -241,7 +235,7 @@ export default function ApproachesToLearning() {
           // stretched to the tallest sibling.
           className="flex items-start snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-        {/* Left/right arrow controls (2026-11-23, replacing the dot nav +
+          {/* Left/right arrow controls (2026-11-23, replacing the dot nav +
             below-track arrow row): semi-transparent arrows, left and right
             edges. Movement is still only via these arrows or a native
             swipe/drag on the track -- no scroll-jacking, per Hero's original
@@ -270,130 +264,128 @@ export default function ApproachesToLearning() {
             means that specific slide's own vertical center, and only one
             pair is ever on screen at a time anyway (the other slides' pairs
             scroll off with them, same as the rest of their content). */}
-        {APPROACHES.map((approach, index) => {
-          // Land Stewardship's own slide (945px on a typical phone, 112vh)
-          // keeps a `top-1/2` landing spot -- round 8's own frame-fill fix
-          // above redistributed its content so the text panel now sits
-          // right across that 42.5%-60%-of-slide-height band, which
-          // `top-1/2` falls inside. Cultural/Tech never had this problem
-          // (their own vertical center sits over empty photo, same as
-          // before), so only Land gets a different mobile-only offset --
-          // top-[26%], inside the tree-climb photo above the panel, well
-          // clear of both the title (top-[4%], roughly two line-heights at
-          // 9.5vw each) and the text panel. md:top-1/2 either way -- Hero's
-          // "leave everything else as is" on desktop, which never had this
-          // issue since the frame's fixed desktop layout doesn't move.
-          const mobileTop = approach.key === 'land' ? 'top-[26%]' : 'top-1/2'
-          const arrows = (
-            <>
-              <button
-                type="button"
-                onClick={() => goTo(index - 1)}
-                disabled={index === 0}
-                aria-label="Previous approach"
-                className={`absolute left-3 ${mobileTop} z-40 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--color-onyx)]/30 text-3xl text-[var(--color-paper)]/50 backdrop-blur-sm transition-opacity hover:text-[var(--color-paper)]/80 disabled:opacity-0 md:left-6 md:top-1/2`}
-              >
-                &#8592;
-              </button>
-              <button
-                type="button"
-                onClick={() => goTo(index + 1)}
-                disabled={index === APPROACHES.length - 1}
-                aria-label="Next approach"
-                className={`absolute right-3 ${mobileTop} z-40 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--color-onyx)]/30 text-3xl text-[var(--color-paper)]/50 backdrop-blur-sm transition-opacity hover:text-[var(--color-paper)]/80 disabled:opacity-0 md:right-6 md:top-1/2`}
-              >
-                &#8594;
-              </button>
-            </>
-          )
-
-          if (approach.key === 'cultural') {
-            return (
-              <HeroBleedSlide
-                key={approach.key}
-                approach={approach}
-                image={cultureMaskGirl}
-                alt="A young girl holding a carved, beaded African mask up to her face"
-                bgVideo={culturalBgVideo}
-                arrows={arrows}
-              />
+          {APPROACHES.map((approach, index) => {
+            // Land Stewardship's own slide (945px on a typical phone, 112vh)
+            // keeps a `top-1/2` landing spot -- round 8's own frame-fill fix
+            // above redistributed its content so the text panel now sits
+            // right across that 42.5%-60%-of-slide-height band, which
+            // `top-1/2` falls inside. Cultural/Tech never had this problem
+            // (their own vertical center sits over empty photo, same as
+            // before), so only Land gets a different mobile-only offset --
+            // top-[26%], inside the tree-climb photo above the panel, well
+            // clear of both the title (top-[4%], roughly two line-heights at
+            // 9.5vw each) and the text panel. md:top-1/2 either way -- Hero's
+            // "leave everything else as is" on desktop, which never had this
+            // issue since the frame's fixed desktop layout doesn't move.
+            const mobileTop = approach.key === 'land' ? 'top-[26%]' : 'top-1/2'
+            const arrows = (
+              <>
+                <NavArrow
+                  dir="left"
+                  size="md"
+                  label="Previous approach"
+                  onClick={() => goTo(index - 1)}
+                  disabled={index === 0}
+                  className={`absolute left-3 ${mobileTop} z-40 -translate-y-1/2 md:left-6 md:top-1/2`}
+                />
+                <NavArrow
+                  dir="right"
+                  size="md"
+                  label="Next approach"
+                  onClick={() => goTo(index + 1)}
+                  disabled={index === APPROACHES.length - 1}
+                  className={`absolute right-3 ${mobileTop} z-40 -translate-y-1/2 md:right-6 md:top-1/2`}
+                />
+              </>
             )
-          }
 
-          if (approach.key === 'tech') {
+            if (approach.key === 'cultural') {
+              return (
+                <HeroBleedSlide
+                  key={approach.key}
+                  approach={approach}
+                  image={cultureMaskGirl}
+                  alt="A young girl holding a carved, beaded African mask up to her face"
+                  bgVideo={culturalBgVideo}
+                  arrows={arrows}
+                />
+              )
+            }
+
+            if (approach.key === 'tech') {
+              return (
+                <HeroBleedSlide
+                  key={approach.key}
+                  approach={approach}
+                  image={techCadHouse}
+                  alt="A boy wearing a coat and headphones, viewed from behind, working at a computer"
+                  bgVideo={techBgVideo}
+                  arrows={arrows}
+                />
+              )
+            }
+
             return (
-              <HeroBleedSlide
+              <div
                 key={approach.key}
-                approach={approach}
-                image={techCadHouse}
-                alt="A boy wearing a coat and headphones, viewed from behind, working at a computer"
-                bgVideo={techBgVideo}
-                arrows={arrows}
-              />
-            )
-          }
-
-          return (
-            <div
-              key={approach.key}
-              // min-h scoped to md: 2026-11-27 (Hero's direct report: "On
-              // mobile the land stewardship page should go back to its last
-              // layout/proportions. When we enlarged for desktop it
-              // affected mobile too.") -- 155vh and the width-driven photo
-              // sizing below were both tuned against desktop screenshots
-              // during the 2026-11-26 "stretch edge to edge" round and
-              // never separately checked on mobile. Mobile first reverted
-              // to its pre-enlargement baseline (min-h-[100vh], per commit
-              // 29bcf91) -- but a real mobile screenshot of that exact
-              // baseline (same day, Hero's follow-up: "Too compact. Needs
-              // to be smaller so lightbox is legible") showed the baseline
-              // itself was never actually legible on a real phone: both
-              // photos' height-driven zoom overlapped the lightbox text
-              // panel almost completely. min-h raised slightly to 112vh to
-              // give the panel its own clear vertical room, and both
-              // photos below are now toned down from the baseline's own
-              // numbers rather than reverted to them -- see each photo's
-              // own comment for the specific value. Mobile unchanged since.
-              //
-              // Desktop reworked 2026-11-28 (Hero: "now too big... decrease
-              // it like it was"): the edge-to-edge 155vh stretch is gone on
-              // desktop -- md:min-h-0 plus the new centering flex below lets
-              // the frame (next comment) size itself to its own content
-              // again, same as before that stretch was ever added. This is
-              // also what closes the empty black gap Hero flagged between
-              // this section and Paths: that gap was just this slide's own
-              // [SUPERSEDED same day, round 3 -- see below]
-              // oversized height pushing past its content.
-              //
-              // Round 3 (2026-11-28, same day): Hero's direct follow-up on
-              // round 2's enlarged, uncropped frame -- "getting better" but
-              // now too TALL: "scale it down to fit the height dimension of
-              // the other 2 slides. I want the user to slide between the 3
-              // slides while keeping everything in the same screen
-              // dimension." Cultural/Tech (HeroBleedSlide above) are
-              // min-h-[100vh] on every breakpoint, so this slide now matches
-              // that exactly on desktop (md:min-h-[100vh], not md:min-h-0)
-              // instead of growing to whatever height its uncropped photos
-              // need. md:overflow-visible removed -- content is sized to
-              // actually fit within 100vh now (see the frame below), so
-              // there's nothing that needs to spill past this slide's own
-              // box anymore, same as its siblings (plain overflow-hidden,
-              // inherited from the unprefixed class already on this div).
-              //
-              // md:py-10 -> md:py-6 (round 3) -> md:py-2 (round 4, same-day
-              // follow-up): Hero asked twice, same direction both times --
-              // "enlarge the image frame just a little" (round 3), then
-              // "enlarge the bounding box on land stewardship slide to frame
-              // the images" (round 4). The slide is pinned to exactly 100vh
-              // (see above), so the only way to grow the frame further
-              // without breaking that is recovering more of the outer
-              // padding and handing it to the frame's own calc() budget
-              // below -- down to a thin 0.5rem/side margin, as far as this
-              // lever goes before the frame would touch the viewport edges.
-              className="relative flex min-h-[112vh] w-full shrink-0 snap-center flex-col overflow-hidden bg-[var(--color-onyx)] md:min-h-[100vh] md:items-center md:justify-center md:py-2"
-            >
-              {arrows}
-              {/* Desktop-only framed container (2026-11-28, Hero's request):
+                // min-h scoped to md: 2026-11-27 (Hero's direct report: "On
+                // mobile the land stewardship page should go back to its last
+                // layout/proportions. When we enlarged for desktop it
+                // affected mobile too.") -- 155vh and the width-driven photo
+                // sizing below were both tuned against desktop screenshots
+                // during the 2026-11-26 "stretch edge to edge" round and
+                // never separately checked on mobile. Mobile first reverted
+                // to its pre-enlargement baseline (min-h-[100vh], per commit
+                // 29bcf91) -- but a real mobile screenshot of that exact
+                // baseline (same day, Hero's follow-up: "Too compact. Needs
+                // to be smaller so lightbox is legible") showed the baseline
+                // itself was never actually legible on a real phone: both
+                // photos' height-driven zoom overlapped the lightbox text
+                // panel almost completely. min-h raised slightly to 112vh to
+                // give the panel its own clear vertical room, and both
+                // photos below are now toned down from the baseline's own
+                // numbers rather than reverted to them -- see each photo's
+                // own comment for the specific value. Mobile unchanged since.
+                //
+                // Desktop reworked 2026-11-28 (Hero: "now too big... decrease
+                // it like it was"): the edge-to-edge 155vh stretch is gone on
+                // desktop -- md:min-h-0 plus the new centering flex below lets
+                // the frame (next comment) size itself to its own content
+                // again, same as before that stretch was ever added. This is
+                // also what closes the empty black gap Hero flagged between
+                // this section and Paths: that gap was just this slide's own
+                // [SUPERSEDED same day, round 3 -- see below]
+                // oversized height pushing past its content.
+                //
+                // Round 3 (2026-11-28, same day): Hero's direct follow-up on
+                // round 2's enlarged, uncropped frame -- "getting better" but
+                // now too TALL: "scale it down to fit the height dimension of
+                // the other 2 slides. I want the user to slide between the 3
+                // slides while keeping everything in the same screen
+                // dimension." Cultural/Tech (HeroBleedSlide above) are
+                // min-h-[100vh] on every breakpoint, so this slide now matches
+                // that exactly on desktop (md:min-h-[100vh], not md:min-h-0)
+                // instead of growing to whatever height its uncropped photos
+                // need. md:overflow-visible removed -- content is sized to
+                // actually fit within 100vh now (see the frame below), so
+                // there's nothing that needs to spill past this slide's own
+                // box anymore, same as its siblings (plain overflow-hidden,
+                // inherited from the unprefixed class already on this div).
+                //
+                // md:py-10 -> md:py-6 (round 3) -> md:py-2 (round 4, same-day
+                // follow-up): Hero asked twice, same direction both times --
+                // "enlarge the image frame just a little" (round 3), then
+                // "enlarge the bounding box on land stewardship slide to frame
+                // the images" (round 4). The slide is pinned to exactly 100vh
+                // (see above), so the only way to grow the frame further
+                // without breaking that is recovering more of the outer
+                // padding and handing it to the frame's own calc() budget
+                // below -- down to a thin 0.5rem/side margin, as far as this
+                // lever goes before the frame would touch the viewport edges.
+                className="relative flex min-h-[112vh] w-full shrink-0 snap-center flex-col overflow-hidden bg-[var(--color-onyx)] md:min-h-[100vh] md:items-center md:justify-center md:py-2"
+              >
+                {arrows}
+                {/* Desktop-only framed container (2026-11-28, Hero's request):
                   "frame the top and bottom images, the lightbox text and
                   the burst background in a frame with a thin gold border,
                   outside the border just leave a solid black background."
@@ -406,7 +398,7 @@ export default function ApproachesToLearning() {
                   of this frame, not 80% of the viewport) is what actually
                   shrinks everything back down -- no mobile classes touched,
                   so md: is the only thing gating all of this. */}
-              {/* Round 8 (2026-11-28, same day): Hero's direct follow-up on
+                {/* Round 8 (2026-11-28, same day): Hero's direct follow-up on
                   round 7's overflow-x-visible/overflow-y-hidden axis-split --
                   "let 'land stewardship' title text extend outside the
                   border" (it had stopped doing so). The axis-split's own
@@ -433,7 +425,7 @@ export default function ApproachesToLearning() {
                   to the frame's fixed height), so clipping at that level is
                   visually identical to clipping at the frame level for the
                   photos, without ever touching the title's own overflow. */}
-              {/* md:h-[62vh] (round 1) replaced 2026-11-28 (round 2) with no
+                {/* md:h-[62vh] (round 1) replaced 2026-11-28 (round 2) with no
                   explicit height at all -- content-driven, which fixed
                   round 1's cropping but made the frame grow far past one
                   screen's height (~1500-1700px), taller than Cultural/Tech.
@@ -533,7 +525,7 @@ export default function ApproachesToLearning() {
                   has no effect on an element's scrollable-overflow area per
                   the CSS Transforms spec, so "auto" clips it exactly like
                   plain "hidden" would, with no scrollbar ever appearing. */}
-              {/* flex-1 md:flex-none added round 8: this frame div is the
+                {/* flex-1 md:flex-none added round 8: this frame div is the
                   OUTER slide's only child, and the outer slide is itself
                   `flex flex-col` -- but a flex container's default main-axis
                   (vertical, since flex-col) sizing for a child comes from
@@ -556,8 +548,8 @@ export default function ApproachesToLearning() {
                   gets an explicit md:h-[calc(100vh-1rem)] and is centered
                   within the slide via the slide's own md:items-center
                   md:justify-center, the same as before this round. */}
-              <div className="relative flex w-full flex-1 flex-col md:h-[calc(100vh-1rem)] md:w-[clamp(380px,32vw,620px)] md:mx-auto md:flex-none md:items-center md:justify-center md:rounded-sm md:border md:border-[var(--color-gold)]/35 md:shadow-[0_0_70px_rgba(0,0,0,0.55)]">
-              {/* Rebuilt 2026-11-22 per Hero's direct follow-up: both photos
+                <div className="relative flex w-full flex-1 flex-col md:h-[calc(100vh-1rem)] md:w-[clamp(380px,32vw,620px)] md:mx-auto md:flex-none md:items-center md:justify-center md:rounded-sm md:border md:border-[var(--color-gold)]/35 md:shadow-[0_0_70px_rgba(0,0,0,0.55)]">
+                  {/* Rebuilt 2026-11-22 per Hero's direct follow-up: both photos
                   full-bleed, zoomed/enlarged, rather than small floating
                   boxes — a top/bottom split (Hero's pick among the layout
                   options asked about), since two full-bleed images can't
@@ -572,21 +564,21 @@ export default function ApproachesToLearning() {
                   looping background video now sits behind the whole slide
                   (both bands and the text panel), same as the other two
                   slides, rather than one per band. */}
-              <video
-                src={landBgVideo}
-                autoPlay
-                loop
-                muted
-                playsInline
-                disablePictureInPicture
-                disableRemotePlayback
-                controlsList="nofullscreen nodownload noremoteplayback noplaybackrate"
-                tabIndex={-1}
-                className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-60"
-              />
-              <div className="pointer-events-none absolute inset-0 z-0 bg-[var(--color-onyx)]/35" />
+                  <video
+                    src={landBgVideo}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    disablePictureInPicture
+                    disableRemotePlayback
+                    controlsList="nofullscreen nodownload noremoteplayback noplaybackrate"
+                    tabIndex={-1}
+                    className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-60"
+                  />
+                  <div className="pointer-events-none absolute inset-0 z-0 bg-[var(--color-onyx)]/35" />
 
-              {/* Corrected 2026-11-26, Hero's direct follow-up: "'Land
+                  {/* Corrected 2026-11-26, Hero's direct follow-up: "'Land
                   Stewardship' should be on top of the tree girl" -- the
                   title, not the body paragraph, is what's meant to overlap
                   the photo, matching HeroBleedSlide's own title-over-photo
@@ -597,8 +589,8 @@ export default function ApproachesToLearning() {
                   Title is now absolutely positioned over the top of the
                   whole slide, in front of the tree-climb photo (z-40 vs.
                   the photo's z-30). */}
-              <div className="pointer-events-none absolute inset-x-0 top-[4%] z-40 flex flex-col items-center text-center font-impact uppercase leading-[0.86] tracking-tight text-[var(--color-paper)] drop-shadow-[0_6px_20px_rgba(0,0,0,0.65)] md:top-[3%]">
-                {/* md:text-[5.5vw] swapped for fixed sizes twice today, each
+                  <div className="pointer-events-none absolute inset-x-0 top-[4%] z-40 flex flex-col items-center text-center font-impact uppercase leading-[0.86] tracking-tight text-[var(--color-paper)] drop-shadow-[0_6px_20px_rgba(0,0,0,0.65)] md:top-[3%]">
+                    {/* md:text-[5.5vw] swapped for fixed sizes twice today, each
                     time because the frame's own width kept changing
                     independent of the viewport and a vw-relative-to-viewport
                     size kept coming out wrong for whatever the frame was at
@@ -613,14 +605,14 @@ export default function ApproachesToLearning() {
                     the frame's own width onto the plain slide background
                     exactly the way it already bleeds past the photo on
                     those two slides, instead of needing to fit inside it. */}
-                {TITLE_LINES.land.map((line) => (
-                  <span key={line} className="text-[9.5vw] md:text-[5.5vw]">
-                    {line}
-                  </span>
-                ))}
-              </div>
+                    {TITLE_LINES.land.map((line) => (
+                      <span key={line} className="text-[9.5vw] md:text-[5.5vw]">
+                        {line}
+                      </span>
+                    ))}
+                  </div>
 
-              {/* md:aspect-[675/456] added 2026-11-28 (round 2): this photo's
+                  {/* md:aspect-[675/456] added 2026-11-28 (round 2): this photo's
                   own real dimensions, so the band's height is now driven by
                   the photo's actual content (via object-contain above)
                   rather than splitting a fixed frame height in half.
@@ -637,7 +629,7 @@ export default function ApproachesToLearning() {
                   ~1.37:1) -- carried forward so the two bands keep roughly
                   the same relative proportions "scaled down" rather than an
                   arbitrary new split. */}
-              {/* md:aspect-[675/456] (round 2's fix for cropping) dropped
+                  {/* md:aspect-[675/456] (round 2's fix for cropping) dropped
                   round 5: it was the source of the frame-overflow bug (see
                   the frame's own comment above) -- the band's width was
                   being derived from this ratio against a flex-resolved
@@ -648,7 +640,7 @@ export default function ApproachesToLearning() {
                   object-contain on the image below still shows the whole
                   photo letterboxed within whatever box that resolves to --
                   no cropping, no overflow, no circular sizing. */}
-              {/* aspect-[675/456] (round 7's fix for "land stewardship not
+                  {/* aspect-[675/456] (round 7's fix for "land stewardship not
                   visible at all" -- this band collapsing to ~0 height on
                   mobile since its only child is `absolute`-positioned and
                   flex-1 alone has nothing to grow into without a definite
@@ -670,8 +662,8 @@ export default function ApproachesToLearning() {
                   height) now does the vertical parallax-drift clipping that
                   round 7 had put on the frame itself -- see the frame's own
                   round-8 comment above for why that moved down here. */}
-              <div className="relative z-30 flex-1 min-h-[260px] md:min-h-0 md:w-full md:flex-[1.37] md:overflow-hidden">
-                {/* Mobile sizing dialed back further 2026-11-27 (same day,
+                  <div className="relative z-30 flex-1 min-h-[260px] md:min-h-0 md:w-full md:flex-[1.37] md:overflow-hidden">
+                    {/* Mobile sizing dialed back further 2026-11-27 (same day,
                     follow-up round): the pre-enlargement baseline's own
                     h-[156%] (commit 29bcf91, used in an earlier pass today)
                     turned out to swallow the lightbox panel below almost
@@ -699,25 +691,25 @@ export default function ApproachesToLearning() {
                     the band's height directly, and object-contain (not
                     cover) means nothing is cut off even if a rounding
                     difference ever puts the box a hair off true aspect. */}
-                <ParallaxArtifact
-                  src={landTreeClimb}
-                  alt=""
-                  targetRef={sectionRef}
-                  depth={100}
-                  opacity={1}
-                  filter={BRIGHT_FILTER}
-                  className="left-1/2 top-0 h-[118%] w-auto max-w-none -translate-x-1/2 object-contain md:inset-0 md:h-full md:w-full md:max-w-none md:translate-x-0 md:object-contain"
-                />
-              </div>
+                    <ParallaxArtifact
+                      src={landTreeClimb}
+                      alt=""
+                      targetRef={sectionRef}
+                      depth={100}
+                      opacity={1}
+                      filter={BRIGHT_FILTER}
+                      className="left-1/2 top-0 h-[118%] w-auto max-w-none -translate-x-1/2 object-contain md:inset-0 md:h-full md:w-full md:max-w-none md:translate-x-0 md:object-contain"
+                    />
+                  </div>
 
-              {/* Nudged down 2026-11-26 per Hero's "bring the lightbox text
+                  {/* Nudged down 2026-11-26 per Hero's "bring the lightbox text
                   down just a lil, it can be behind the ladies head" -- a
                   small negative bottom margin pulls the garden-group band
                   up underneath this panel's lower edge, so the panel now
                   sits close enough to overlap the top of that photo (where
                   one of the standing figures' heads is) instead of leaving
                   clear air between the two. */}
-              {/* Mobile: the negative -mb pull (overlapping the garden photo
+                  {/* Mobile: the negative -mb pull (overlapping the garden photo
                   below) was tuned 2026-11-26 against the desktop-sized
                   slide; on mobile this is a plain positive gap instead, and
                   (same-day follow-up) that gap was widened from mt-4 to
@@ -725,29 +717,27 @@ export default function ApproachesToLearning() {
                   photo above it, not grazing its hem -- desktop keeps the
                   overlap Hero asked for ("bring the lightbox text down just
                   a lil, it can be behind the ladies head"). */}
-              {/* md:-mb-10 (a heavy overlap onto the garden photo below) eased
+                  {/* md:-mb-10 (a heavy overlap onto the garden photo below) eased
                   back to md:mb-0 2026-11-28 -- at the old 155vh edge-to-edge
                   scale a slight overlap read as intentional ("behind the
                   lady's head"), but inside the new, much smaller framed
                   container that same offset was heavy enough to cover the
                   text itself. z-20 still keeps this panel above the photo
                   band beneath it if the two ever end up close regardless. */}
-              {/* md:shrink-0 added round 3 (2026-11-28): the frame around this
+                  {/* md:shrink-0 added round 3 (2026-11-28): the frame around this
                   panel is now a fixed calc(100vh-5rem) height with the two
                   photo bands as flex-grow items absorbing all the
                   available space -- shrink-0 guarantees this panel never
                   gets squeezed to make room for them, so the lightbox text
                   stays exactly its current size, per Hero's explicit "keep
                   the lightbox text the same size." */}
-              <div className="relative z-20 mt-6 flex justify-center px-6 py-3 md:mb-0 md:mt-8 md:shrink-0">
-                <div className="max-w-xs rounded-sm bg-[var(--color-onyx)]/35 px-4 py-3 text-center backdrop-blur-[2px] md:max-w-sm">
-                  <p className="text-xs leading-relaxed text-[var(--color-paper)] drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)] md:text-sm">
-                    {approach.body}
-                  </p>
-                </div>
-              </div>
+                  <div className="relative z-20 mt-6 flex justify-center px-6 py-3 md:mb-0 md:mt-8 md:shrink-0">
+                    <div className="max-w-xs rounded-sm bg-[var(--color-onyx)]/35 px-4 py-3 text-center backdrop-blur-[2px] md:max-w-sm">
+                      <p className="text-xs leading-relaxed text-[var(--color-paper)] drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)] md:text-sm">{approach.body}</p>
+                    </div>
+                  </div>
 
-              {/* md:aspect-[1200/594] added 2026-11-28 (round 2), same
+                  {/* md:aspect-[1200/594] added 2026-11-28 (round 2), same
                   reasoning as the tree-climb band above: full photo
                   visible via its own real aspect ratio, not cropped to a
                   flex-1 share of an arbitrary frame height.
@@ -758,37 +748,37 @@ export default function ApproachesToLearning() {
                   1.37 above, i.e. roughly 1:1.37, matching their original
                   570px:779px proportions), md:w-full dropped so
                   aspect-ratio computes width from that resolved height. */}
-              {/* md:aspect-[1200/594] dropped round 5, same reasoning as the
+                  {/* md:aspect-[1200/594] dropped round 5, same reasoning as the
                   tree-climb band above -- md:w-full instead, now that the
                   frame has an explicit width. */}
-              {/* aspect-[1200/594] (round 7's zero-height fix, same reasoning
+                  {/* aspect-[1200/594] (round 7's zero-height fix, same reasoning
                   as the tree-climb band above) REPLACED round 8 with the
                   same min-height-floor-plus-flex-grow fix, same reasoning:
                   190px is this photo's own round-7-verified good size.
                   md:overflow-hidden added round 8, same reasoning as the
                   band above -- parallax clipping moved here from the frame. */}
-              <div className="relative z-10 flex-1 min-h-[190px] md:min-h-0 md:w-full md:flex-1 md:overflow-hidden">
-                {/* Same mobile-dialed-back / desktop-stretched split as the
+                  <div className="relative z-10 flex-1 min-h-[190px] md:min-h-0 md:w-full md:flex-1 md:overflow-hidden">
+                    {/* Same mobile-dialed-back / desktop-stretched split as the
                     tree photo above (h-[138%] baseline reduced to h-[108%]
                     for the same legibility reason). Desktop sizing swapped
                     to md:object-contain on a real-aspect-ratio band
                     2026-11-28 (round 2) -- round 1's object-cover fill
                     treatment was cropping the photo, which Hero flagged
                     directly ("I still want the whole scene visible"). */}
-                <ParallaxArtifact
-                  src={landGardenGroup}
-                  alt=""
-                  targetRef={sectionRef}
-                  depth={140}
-                  opacity={1}
-                  filter={BRIGHT_FILTER}
-                  className="left-1/2 bottom-0 h-[108%] w-auto max-w-none -translate-x-1/2 object-contain md:inset-0 md:h-full md:w-full md:max-w-none md:translate-x-0 md:object-contain"
-                />
+                    <ParallaxArtifact
+                      src={landGardenGroup}
+                      alt=""
+                      targetRef={sectionRef}
+                      depth={140}
+                      opacity={1}
+                      filter={BRIGHT_FILTER}
+                      className="left-1/2 bottom-0 h-[108%] w-auto max-w-none -translate-x-1/2 object-contain md:inset-0 md:h-full md:w-full md:max-w-none md:translate-x-0 md:object-contain"
+                    />
+                  </div>
+                </div>
               </div>
-              </div>
-            </div>
-          )
-        })}
+            )
+          })}
         </div>
       </div>
       <div className="pb-14" />

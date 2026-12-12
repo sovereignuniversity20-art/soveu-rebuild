@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { fetchClasses, splitClassTitle } from '../../lib/classroom'
 import { useBlackFade } from '../../lib/BlackFadeContext'
 import { roomThemeFor } from './room/roomThemes'
+import NavArrow from '../ui/NavArrow'
 
 import enterClipMp4 from '../../assets/classroom/enter-classroom.mp4'
 import enterClipWebm from '../../assets/classroom/enter-classroom.webm'
@@ -57,6 +58,17 @@ function makeStars(count, seed) {
   }))
 }
 
+// Which end of the hall the scholar is at, by the door nearest the center.
+function hallEdges(scroller) {
+  const doors = scroller.querySelectorAll('[data-door]')
+  if (!doors.length) return { atStart: true, atEnd: true }
+  const mid = scroller.scrollLeft + scroller.clientWidth / 2
+  const center = (d) => d.offsetLeft + d.offsetWidth / 2
+  const first = center(doors[0])
+  const last = center(doors[doors.length - 1])
+  return { atStart: mid <= first + 12 || scroller.scrollLeft < 8, atEnd: mid >= last - 12 || scroller.scrollLeft > scroller.scrollWidth - scroller.clientWidth - 8 }
+}
+
 function prefersStill() {
   return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 }
@@ -68,6 +80,9 @@ export default function ClassroomDoors() {
   const [error, setError] = useState(null)
   const [attempt, setAttempt] = useState(0)
   const [enteringSlug, setEnteringSlug] = useState(null)
+  // Where the walk is: arrows hide at the ends, and the swipe hint goes once the scholar has walked.
+  const [edges, setEdges] = useState({ atStart: true, atEnd: false })
+  const [walked, setWalked] = useState(false)
 
   const scrollerRef = useRef(null)
   const skyRef = useRef(null)
@@ -93,19 +108,36 @@ export default function ClassroomDoors() {
   // Parallax: the wall moves with the doors; the sky trails behind and the
   // beams run ahead, so the hall has depth as scholars walk it.
   useEffect(() => {
-    if (prefersStill()) return
+    if (prefersStill()) {
+      const scroller = scrollerRef.current
+      const onScroll = () => {
+        setEdges(hallEdges(scroller))
+        setWalked(true)
+      }
+      scroller?.addEventListener('scroll', onScroll, { passive: true })
+      return () => scroller?.removeEventListener('scroll', onScroll)
+    }
     const scroller = scrollerRef.current
     let lean = 0
     let frame = 0
     const paint = () => {
       frame = 0
+      if (scroller) {
+        setEdges(hallEdges(scroller))
+      }
       const x = scroller ? scroller.scrollLeft : 0
       if (skyRef.current) skyRef.current.style.transform = `translate3d(${-x * 0.18 + lean * 10}px,0,0)`
       if (beamsRef.current) beamsRef.current.style.backgroundPosition = `${-x * 1.45 - lean * 26}px 0`
     }
-    const queue = () => {
+    const queue = (e) => {
+      if (e?.type === 'scroll' && userMoved) setWalked(true)
       if (!frame) frame = requestAnimationFrame(paint)
     }
+    // Only a scholar's own swipe hides the hint, not the opening centering.
+    let userMoved = false
+    const mark = () => (userMoved = true)
+    scroller?.addEventListener('pointerdown', mark, { passive: true })
+    scroller?.addEventListener('wheel', mark, { passive: true })
     const onPointer = (e) => {
       if (e.pointerType !== 'mouse') return
       lean = (e.clientX / window.innerWidth - 0.5) * -2
@@ -116,6 +148,8 @@ export default function ClassroomDoors() {
     paint()
     return () => {
       scroller?.removeEventListener('scroll', queue)
+      scroller?.removeEventListener('pointerdown', mark)
+      scroller?.removeEventListener('wheel', mark)
       window.removeEventListener('pointermove', onPointer)
       if (frame) cancelAnimationFrame(frame)
     }
@@ -129,6 +163,7 @@ export default function ClassroomDoors() {
     if (first && scroller.scrollWidth > scroller.clientWidth) {
       scroller.scrollLeft = first.offsetLeft + first.offsetWidth / 2 - scroller.clientWidth / 2
     }
+    setEdges(hallEdges(scroller))
   }, [classes])
 
   // Walk one door left or right (arrow buttons and the mouse wheel).
@@ -260,8 +295,36 @@ export default function ClassroomDoors() {
 
       {classes && classes.length > 1 && (
         <>
-          <HallArrow dir={-1} onClick={() => step(-1)} />
-          <HallArrow dir={1} onClick={() => step(1)} />
+          <NavArrow
+            dir="left"
+            size="lg"
+            label="Previous door"
+            onClick={() => {
+              setWalked(true)
+              step(-1)
+            }}
+            disabled={edges.atStart}
+            className="absolute left-3 top-[60%] z-10 -translate-y-1/2 md:left-6"
+          />
+          <NavArrow
+            dir="right"
+            size="lg"
+            label="Next door"
+            onClick={() => {
+              setWalked(true)
+              step(1)
+            }}
+            disabled={edges.atEnd}
+            className="absolute right-3 top-[60%] z-10 -translate-y-1/2 md:right-6"
+          />
+          {!walked && (
+            <p className="pointer-events-none absolute inset-x-0 bottom-[6vh] z-10 text-center">
+              <span className="rounded-full bg-black/65 px-4 py-1.5 text-sm text-[var(--color-paper)] backdrop-blur-sm">
+                <span className="md:hidden">Swipe to walk the hall</span>
+                <span className="hidden md:inline">Use the arrows to walk the hall</span>
+              </span>
+            </p>
+          )}
         </>
       )}
 
@@ -286,21 +349,6 @@ export default function ClassroomDoors() {
 
       <p className="pointer-events-none absolute bottom-[1.4vh] z-10 w-full text-center text-[11px] tracking-[0.08em] text-[var(--color-titanium)]/60">Click a door to enter that classroom.</p>
     </div>
-  )
-}
-
-function HallArrow({ dir, onClick }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={dir < 0 ? 'Previous door' : 'Next door'}
-      className={`absolute top-[58%] z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--color-gold)]/50 bg-black/55 text-[var(--color-gold)] backdrop-blur-sm transition-colors hover:border-[var(--color-gold)] hover:bg-black/75 md:flex ${dir < 0 ? 'left-6' : 'right-6'}`}
-    >
-      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d={dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} />
-      </svg>
-    </button>
   )
 }
 

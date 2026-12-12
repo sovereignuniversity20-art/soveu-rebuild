@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import NavArrow from '../../ui/NavArrow'
 
 import { BOOK_SUMMARIES } from '../../../content/bookSummaries'
 import { isModuleLocked, splitClassTitle } from '../../../lib/classroom'
@@ -480,7 +481,8 @@ export default function ClassroomRoom({ klass, modules, slug, theme, profile, us
     lastBook.current?.focus?.()
   }
 
-  const arrow = 'absolute bottom-6 z-20 hidden h-12 w-12 items-center justify-center rounded-full border bg-black/45 text-xl text-[var(--color-paper)] backdrop-blur-sm transition-opacity md:flex'
+  // Scene arrows (2026-12-12, Hero: larger and more active, on phones too).
+  const arrow = 'absolute top-1/2 z-20 -translate-y-1/2'
 
   return (
     <div className="relative">
@@ -498,16 +500,6 @@ export default function ClassroomRoom({ klass, modules, slug, theme, profile, us
           </RoomScene>
           {/* the room's right edge turns into the side wall */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-[12%]" style={{ background: 'linear-gradient(90deg, transparent, rgba(42,25,15,0.55))' }} />
-          {/* a quiet nudge on phones, where there are no arrows */}
-          {edges.atStart && (
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute right-3 top-1/2 z-10 -translate-y-1/2 text-3xl text-[var(--color-paper)]/70 md:hidden"
-              style={{ animation: still ? undefined : 'room-nudge 2.4s ease-in-out infinite' }}
-            >
-              ›
-            </span>
-          )}
         </div>
 
         {/* the side wall: the progress slate, then the bookcase */}
@@ -523,24 +515,8 @@ export default function ClassroomRoom({ klass, modules, slug, theme, profile, us
         </div>
       </div>
 
-      <button
-        type="button"
-        onClick={() => walk(-1)}
-        aria-label="Back to the room"
-        className={`${arrow} left-4 ${edges.atStart ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
-        style={{ borderColor: `${palette.foil}66` }}
-      >
-        ‹
-      </button>
-      <button
-        type="button"
-        onClick={() => walk(1)}
-        aria-label="See the bookshelf"
-        className={`${arrow} right-4 ${edges.atEnd ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
-        style={{ borderColor: `${palette.foil}66` }}
-      >
-        ›
-      </button>
+      <NavArrow dir="left" size="lg" label="Back to the room" onClick={() => walk(-1)} disabled={edges.atStart} color={palette.foil} className={`${arrow} left-3 md:left-5`} />
+      <NavArrow dir="right" size="lg" label="See the bookshelf" onClick={() => walk(1)} disabled={edges.atEnd} color={palette.foil} className={`${arrow} right-3 md:right-5`} />
 
       {open && (
         <BookDetail

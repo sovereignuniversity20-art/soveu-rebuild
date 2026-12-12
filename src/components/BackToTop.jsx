@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import NavArrow from './ui/NavArrow'
 
 /**
  * Back-to-top affordance. Originally (2026-11-27) a plain arrow sitting in
@@ -46,24 +47,12 @@ export default function BackToTop() {
   }, [])
 
   return (
-    <button
-      type="button"
+    <NavArrow
+      dir="up"
+      size="md"
+      label="Back to top"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      aria-label="Back to top"
-      className={`group fixed bottom-6 right-4 z-[150] flex flex-col items-center gap-1 rounded-full border border-[var(--color-gold)]/30 bg-[var(--color-onyx)]/70 p-3 text-[var(--color-titanium)] backdrop-blur-sm transition-all duration-300 hover:border-[var(--color-gold)]/60 hover:text-[var(--color-gold)] md:bottom-8 md:right-6 ${
-        visible ? 'opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
-      }`}
-    >
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        aria-hidden="true"
-        className="transition-transform duration-200 group-hover:-translate-y-0.5"
-      >
-        <path d="M12 19V5M12 5L5 12M12 5l7 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </button>
+      className={`fixed bottom-6 right-4 z-[150] md:bottom-8 md:right-6 ${visible ? 'opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}
+    />
   )
 }

@@ -377,3 +377,20 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .campus-window { animation: none; opacity: 0.6; }
 }
+
+/* Navigation arrows (2026-12-12, NavArrow.jsx): a breathing gold glow and a
+   gentle nudge toward where the arrow leads. */
+@keyframes nav-arrow-glow {
+  0%, 100% { box-shadow: 0 0 10px 1px color-mix(in srgb, var(--nav-arrow) 45%, transparent), 0 2px 10px rgba(0, 0, 0, 0.6); }
+  50% { box-shadow: 0 0 24px 6px color-mix(in srgb, var(--nav-arrow) 70%, transparent), 0 2px 10px rgba(0, 0, 0, 0.6); }
+}
+@keyframes nav-arrow-nudge {
+  0%, 60%, 100% { transform: translate(0, 0); }
+  30% { transform: translate(var(--nudge-x), var(--nudge-y)); }
+}
+.nav-arrow { box-shadow: 0 0 10px 1px color-mix(in srgb, var(--nav-arrow) 40%, transparent), 0 2px 10px rgba(0, 0, 0, 0.6); }
+.nav-arrow-active { animation: nav-arrow-glow 2.6s ease-in-out infinite; }
+.nav-arrow-icon { display: inline-flex; animation: nav-arrow-nudge 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .nav-arrow-active, .nav-arrow-icon { animation: none; }
+}

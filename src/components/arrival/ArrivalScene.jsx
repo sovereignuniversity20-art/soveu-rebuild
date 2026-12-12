@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
+import NavArrow from '../ui/NavArrow'
 
 import { useAuth } from '../../lib/AuthContext'
 import CampusMap, { CampusCredits } from '../campus/CampusMap'
@@ -188,6 +189,10 @@ export default function ArrivalScene() {
         // Signed out: the scene ends at the closed gate with the ID card.
         const title = 1 - seg(p, 0.04, 0.14)
         put(L.title.current, `translate3d(0, ${-p * 120}vh, 0)`, title)
+        // A scroll cue takes over as the title leaves and stays until the ID
+        // card arrives (2026-12-12, Hero: visitors could get stuck "not knowing
+        // what to do before login prompt appears").
+        put(L.cue.current, null, seg(p, 0.08, 0.14) * (1 - seg(p, 0.8, 0.86)))
         const sat = clamp((p - 0.1) / 0.32)
         put(L.saturn.current, `translate3d(-50%, ${lerp(70, -80, sat)}vh, 0) translateY(-50%) scale(${lerp(0.5, 5.5, ease(sat))}) rotate(-8deg)`, sat > 0 && sat < 1 ? 1 : 0)
         put(L.haze.current, null, seg(p, 0.26, 0.4))
@@ -352,9 +357,7 @@ export default function ArrivalScene() {
             <div ref={L.title} className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center will-change-transform">
               <h1 className="font-display text-[clamp(2.6rem,9vw,6rem)] leading-none text-[var(--color-paper)]">Sovereign University</h1>
               <p className="mt-4 text-sm uppercase tracking-[0.2em] text-[var(--color-gold)]">Scroll to arrive</p>
-              <svg viewBox="0 0 24 24" className="mt-3 h-6 w-6 animate-bounce text-[var(--color-gold)]" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              </svg>
+              <NavArrow dir="down" size="md" decorative className="mt-4" />
             </div>
           )}
 
@@ -421,15 +424,15 @@ export default function ArrivalScene() {
             </>
           )}
 
-          {member && (
-            <div ref={L.cue} className="pointer-events-none absolute inset-x-0 top-[12svh] z-10 flex flex-col items-center text-center" aria-hidden="true">
+          {
+            <div ref={L.cue} className="pointer-events-none absolute inset-x-0 top-[12svh] z-10 flex flex-col items-center text-center" aria-hidden="true" style={member ? undefined : hidden}>
               {/* a dark pill keeps it readable over the gate and the light */}
-              <p className="rounded-full bg-[#05040c]/70 px-4 py-1.5 text-sm uppercase tracking-[0.2em] text-[var(--color-gold)] backdrop-blur-sm [text-shadow:0_1px_8px_rgba(0,0,0,0.8)]">Scroll to arrive</p>
-              <svg viewBox="0 0 24 24" className="mt-2 h-7 w-7 animate-bounce text-[var(--color-gold)] [filter:drop-shadow(0_1px_4px_rgba(0,0,0,0.9))]">
-                <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              </svg>
+              <p className="rounded-full bg-[#05040c]/70 px-4 py-1.5 text-sm uppercase tracking-[0.2em] text-[var(--color-gold)] backdrop-blur-sm [text-shadow:0_1px_8px_rgba(0,0,0,0.8)]">
+                {member ? 'Scroll to arrive' : 'Keep scrolling'}
+              </p>
+              <NavArrow dir="down" size="md" decorative className="mt-3" />
             </div>
-          )}
+          }
           {/* your scholar ID */}
           <div ref={L.card} className="absolute inset-0 flex items-end justify-center px-4 pb-[5svh] will-change-transform" style={member ? undefined : { ...hidden, pointerEvents: 'none' }}>
             {/* a dark wash so the buttons read against the lit gate */}
