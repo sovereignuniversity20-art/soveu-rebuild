@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useAuth } from '../../lib/AuthContext'
 import { saveVaultEntry } from '../../lib/vault'
 import VaultNote from '../vault/VaultNote'
+import SavedToPortfolio from '../vault/SavedToPortfolio'
 
 /**
  * Evidence Lab (2026-12-08), Chemistry Module 1. One museum object per
@@ -178,6 +179,7 @@ export default function EvidenceLab({ block, Inline, where = {} }) {
             <button type="button" className={primary} disabled={status === 'saving' || status === 'saved'} onClick={save}>
               {status === 'saved' ? labels.saved : labels.save}
             </button>
+            {status === 'saved' && <SavedToPortfolio className="basis-full text-sm text-[var(--color-titanium)]" />}
             {status === 'error' && <span className="text-sm text-[var(--color-titanium)]">{labels.error}</span>}
             {(status === 'guest' || status === 'free') && <VaultNote kind={status} what="your matches" className="text-sm text-[var(--color-titanium)]" />}
           </div>

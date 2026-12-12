@@ -4,6 +4,7 @@ import { useAuth } from '../../../lib/AuthContext'
 import { setProgress } from '../../../lib/moduleProgress'
 import { saveVaultEntry } from '../../../lib/vault'
 import VaultNote from '../../vault/VaultNote'
+import SavedToPortfolio from '../../vault/SavedToPortfolio'
 
 /**
  * Explanation builder (2026-12-11), Chemistry Module 8, base44 Screens 6
@@ -116,6 +117,7 @@ export default function ExplainBuilder({ block, where = {} }) {
                 >
                   {status === 'saved' ? L.saved : L.save}
                 </button>
+                {status === 'saved' && <SavedToPortfolio className="basis-full text-sm text-[var(--color-titanium)]" />}
                 {status === 'error' && <p className="mt-2 text-sm text-[#e0553d]">{L.error}</p>}
                 {(status === 'guest' || status === 'free') && <VaultNote kind={status} what="your explanation" className="mt-2 text-sm text-[var(--color-titanium)]" />}
               </>

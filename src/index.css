@@ -394,3 +394,13 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .nav-arrow-active, .nav-arrow-icon { animation: none; }
 }
+
+/* Portfolio guide button (2026-12-12): Hero's brass medallion, its lamp breathing softly. */
+@keyframes pf-medallion-glow {
+  0%, 100% { box-shadow: 0 0 10px 2px rgba(255, 186, 96, 0.4), 0 6px 14px rgba(0, 0, 0, 0.6); }
+  50% { box-shadow: 0 0 26px 8px rgba(255, 186, 96, 0.8), 0 6px 14px rgba(0, 0, 0, 0.6); }
+}
+.pf-medallion { animation: pf-medallion-glow 3s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .pf-medallion { animation: none; box-shadow: 0 0 16px 4px rgba(255, 186, 96, 0.6), 0 6px 14px rgba(0, 0, 0, 0.6); }
+}

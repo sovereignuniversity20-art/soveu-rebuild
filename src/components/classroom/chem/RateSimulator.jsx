@@ -4,6 +4,7 @@ import { useAuth } from '../../../lib/AuthContext'
 import { saveVaultEntry } from '../../../lib/vault'
 import VaultNote from '../../vault/VaultNote'
 import { usePrefersReducedMotion } from '../MediaBlocks'
+import SavedToPortfolio from '../../vault/SavedToPortfolio'
 
 /**
  * Reaction Rate Simulator (2026-12-10), Chemistry Module 5, the native
@@ -57,7 +58,9 @@ function makeParticles(s) {
   } else {
     B = Array.from({ length: n }, () => ({ x: 40 + r() * 220, y: 40 + r() * 120, a: r() * Math.PI * 2, order: r() }))
   }
-  const rank = B.map((b, i) => [b.order, i]).sort((p, q) => p[0] - q[0]).map((p) => p[1])
+  const rank = B.map((b, i) => [b.order, i])
+    .sort((p, q) => p[0] - q[0])
+    .map((p) => p[1])
   const C = s.catalyst === 'on' ? Array.from({ length: 3 }, () => ({ x: 60 + r() * 180, y: 50 + r() * 100, a: r() * Math.PI * 2 })) : []
   return { A, B, C, rank, n }
 }
@@ -93,7 +96,7 @@ function Beaker({ s, progress = 0, running = false, demo = false }) {
       const speed = demo ? 30 + 90 * (0.5 + 0.5 * Math.sin(now / 1400)) : 25 * TEMP.f[s.temp - 1]
       const move = (p) => {
         if (p.fixed) return
-        p.a += (Math.sin(now / 500 + p.x) * 0.6) * dt
+        p.a += Math.sin(now / 500 + p.x) * 0.6 * dt
         p.x += Math.cos(p.a) * speed * dt
         p.y += Math.sin(p.a) * speed * dt
         if (p.x < 34 || p.x > 266) {
@@ -152,10 +155,18 @@ function Legend({ L }) {
   const dot = (c, sq) => <span className="inline-block h-2.5 w-2.5" style={{ background: c, borderRadius: sq ? 2 : 999, transform: sq ? 'rotate(45deg)' : 'none' }} />
   return (
     <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--color-titanium)]">
-      <span className="flex items-center gap-1.5">{dot('#7dd3fc')} {L.legendA}</span>
-      <span className="flex items-center gap-1.5">{dot('#d4a574')} {L.legendB}</span>
-      <span className="flex items-center gap-1.5">{dot('#8bd3a0')} {L.legendP}</span>
-      <span className="flex items-center gap-1.5">{dot('#c4b5fd', true)} {L.legendC}</span>
+      <span className="flex items-center gap-1.5">
+        {dot('#7dd3fc')} {L.legendA}
+      </span>
+      <span className="flex items-center gap-1.5">
+        {dot('#d4a574')} {L.legendB}
+      </span>
+      <span className="flex items-center gap-1.5">
+        {dot('#8bd3a0')} {L.legendP}
+      </span>
+      <span className="flex items-center gap-1.5">
+        {dot('#c4b5fd', true)} {L.legendC}
+      </span>
     </p>
   )
 }
@@ -237,7 +248,8 @@ export default function RateSimulator({ block, Inline, where = {} }) {
   }
   const finished = progress >= 1
 
-  const describe = (x) => `${TEMP.values[x.temp - 1]}°C, ${K.conc.levels[x.conc - 1]}, ${x.surface === 'powder' ? K.surface.on : K.surface.off}, ${K.catalyst.label} ${x.catalyst === 'on' ? L.on : L.off}`
+  const describe = (x) =>
+    `${TEMP.values[x.temp - 1]}°C, ${K.conc.levels[x.conc - 1]}, ${x.surface === 'powder' ? K.surface.on : K.surface.off}, ${K.catalyst.label} ${x.catalyst === 'on' ? L.on : L.off}`
   const practice = runs.filter((r) => !r.challenge)
   const insight = (() => {
     if (practice.length < 2) return null
@@ -303,7 +315,13 @@ export default function RateSimulator({ block, Inline, where = {} }) {
         [a, la],
         [b, lb],
       ].map(([v, l]) => (
-        <button key={v} type="button" aria-pressed={s[k] === v} onClick={() => touch(k, v)} className={`rounded-sm border px-3 py-2 text-sm font-semibold ${s[k] === v ? 'border-[var(--color-gold)] bg-[var(--color-gold)] text-[var(--color-ink-on-gold)]' : 'border-[var(--color-gold)]/40 text-[var(--color-paper)]'}`}>
+        <button
+          key={v}
+          type="button"
+          aria-pressed={s[k] === v}
+          onClick={() => touch(k, v)}
+          className={`rounded-sm border px-3 py-2 text-sm font-semibold ${s[k] === v ? 'border-[var(--color-gold)] bg-[var(--color-gold)] text-[var(--color-ink-on-gold)]' : 'border-[var(--color-gold)]/40 text-[var(--color-paper)]'}`}
+        >
           {l}
         </button>
       ))}
@@ -311,7 +329,17 @@ export default function RateSimulator({ block, Inline, where = {} }) {
   )
   const slider = (k, labels) => (
     <div>
-      <input type="range" min="1" max="5" step="1" value={s[k]} onChange={(e) => touch(k, Number(e.target.value))} aria-label={K[k].label} aria-valuetext={labels[s[k] - 1]} className="w-full accent-[#d4a574]" />
+      <input
+        type="range"
+        min="1"
+        max="5"
+        step="1"
+        value={s[k]}
+        onChange={(e) => touch(k, Number(e.target.value))}
+        aria-label={K[k].label}
+        aria-valuetext={labels[s[k] - 1]}
+        className="w-full accent-[#d4a574]"
+      />
       <div className="flex justify-between text-[10px] text-[var(--color-titanium)]">
         <span>{labels[0]}</span>
         <span>{labels[4]}</span>
@@ -321,7 +349,15 @@ export default function RateSimulator({ block, Inline, where = {} }) {
 
   const controls = (
     <div className="mt-4 grid gap-3 sm:grid-cols-2">
-      {card('temp', '🌡️', `${TEMP.values[s.temp - 1]}°C`, slider('temp', TEMP.values.map((v) => `${v}°C`)))}
+      {card(
+        'temp',
+        '🌡️',
+        `${TEMP.values[s.temp - 1]}°C`,
+        slider(
+          'temp',
+          TEMP.values.map((v) => `${v}°C`)
+        )
+      )}
       {card('conc', '🧪', K.conc.levels[s.conc - 1], slider('conc', K.conc.levels))}
       {card('surface', '🧊', s.surface === 'powder' ? K.surface.on : K.surface.off, toggle('surface', 'chunk', 'powder', K.surface.off, K.surface.on))}
       {card('catalyst', '✨', s.catalyst === 'on' ? L.on : L.off, toggle('catalyst', 'off', 'on', L.off, L.on))}
@@ -405,16 +441,21 @@ export default function RateSimulator({ block, Inline, where = {} }) {
               <span>{finished ? L.complete : T.inProgress}</span>
               <span>{Math.round(progress * 100)}%</span>
             </div>
-            <div className="mt-1 h-3 w-full overflow-hidden rounded-full bg-white/10" role="progressbar" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100} aria-label={L.meter}>
+            <div
+              className="mt-1 h-3 w-full overflow-hidden rounded-full bg-white/10"
+              role="progressbar"
+              aria-valuenow={Math.round(progress * 100)}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label={L.meter}
+            >
               <div className="h-full rounded-full bg-gradient-to-r from-[#7dd3fc] via-[#d4a574] to-[#8bd3a0]" style={{ width: `${progress * 100}%` }} />
             </div>
           </div>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
             <Stopwatch t={elapsed} />
             {screen === 'crun' && (
-              <span className={`text-sm font-semibold ${elapsed < TARGET ? 'text-[#8bd3a0]' : 'text-[#f0a3a3]'}`}>
-                {elapsed < TARGET ? `${L.countdown} ${fmt(TARGET - elapsed)} s` : L.pastTarget}
-              </span>
+              <span className={`text-sm font-semibold ${elapsed < TARGET ? 'text-[#8bd3a0]' : 'text-[#f0a3a3]'}`}>{elapsed < TARGET ? `${L.countdown} ${fmt(TARGET - elapsed)} s` : L.pastTarget}</span>
             )}
           </div>
           <button type="button" onClick={finish} disabled={!finished} className={`mt-4 ${btn}`}>
@@ -445,7 +486,8 @@ export default function RateSimulator({ block, Inline, where = {} }) {
                   return (
                     <li key={i} className="flex flex-wrap justify-between gap-x-3 border-b border-[var(--color-titanium)]/15 pb-1.5 text-sm text-[var(--color-paper)]">
                       <span>
-                        {L.runLog} {i + 1}: {cell('temp', `${TEMP.values[r.temp - 1]}°C`)}, {cell('conc', K.conc.levels[r.conc - 1])}, {cell('surface', r.surface === 'powder' ? K.surface.on : K.surface.off)}, {cell('catalyst', `${K.catalyst.label} ${r.catalyst === 'on' ? L.on : L.off}`)}
+                        {L.runLog} {i + 1}: {cell('temp', `${TEMP.values[r.temp - 1]}°C`)}, {cell('conc', K.conc.levels[r.conc - 1])},{' '}
+                        {cell('surface', r.surface === 'powder' ? K.surface.on : K.surface.off)}, {cell('catalyst', `${K.catalyst.label} ${r.catalyst === 'on' ? L.on : L.off}`)}
                       </span>
                       <span className="font-semibold tabular-nums">{fmt(r.time)} s</span>
                     </li>
@@ -500,6 +542,7 @@ export default function RateSimulator({ block, Inline, where = {} }) {
             <button type="button" onClick={save} disabled={status === 'saving' || status === 'saved'} className={ghost}>
               {status === 'saved' ? L.saved : L.save}
             </button>
+            {status === 'saved' && <SavedToPortfolio className="basis-full text-sm text-[var(--color-titanium)]" />}
             <button type="button" onClick={() => sectionRef.current?.nextElementSibling?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className={btn}>
               {L.reflect}
             </button>

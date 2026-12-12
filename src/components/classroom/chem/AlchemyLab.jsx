@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '../../../lib/AuthContext'
 import { saveVaultEntry } from '../../../lib/vault'
 import VaultNote from '../../vault/VaultNote'
+import SavedToPortfolio from '../../vault/SavedToPortfolio'
 
 /**
  * Alchemy Lab (2026-12-09), Chemistry Module 3, the safe version of the
@@ -208,6 +209,7 @@ export default function AlchemyLab({ block, Inline, where = {} }) {
             >
               {status === 'saved' ? L.saved : L.save}
             </button>
+            {status === 'saved' && <SavedToPortfolio className="basis-full text-sm text-[var(--color-titanium)]" />}
             {status === 'error' && <span className="text-sm text-[var(--color-titanium)]">{L.error}</span>}
             {(status === 'guest' || status === 'free') && <VaultNote kind={status} what="your collection" className="text-sm text-[var(--color-titanium)]" />}
           </div>

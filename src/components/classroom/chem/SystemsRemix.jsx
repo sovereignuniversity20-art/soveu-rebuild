@@ -5,6 +5,7 @@ import { saveVaultEntry } from '../../../lib/vault'
 import VaultNote from '../../vault/VaultNote'
 import { usePrefersReducedMotion } from '../MediaBlocks'
 import SystemIcon from './SystemIcons'
+import SavedToPortfolio from '../../vault/SavedToPortfolio'
 
 /**
  * Systems Remix lab (2026-12-10), Chemistry Module 6, base44 Screens 2 to 5
@@ -436,6 +437,7 @@ export default function SystemsRemix({ block, Inline, where = {} }) {
             <button type="button" className={btn} onClick={save} disabled={status === 'saving' || status === 'saved'}>
               {status === 'saved' ? T.saved : T.save}
             </button>
+            {status === 'saved' && <SavedToPortfolio className="basis-full text-sm text-[var(--color-titanium)]" />}
             <button
               type="button"
               className={ghostBtn}

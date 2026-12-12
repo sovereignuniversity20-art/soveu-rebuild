@@ -4,6 +4,7 @@ import { useAuth } from '../../../lib/AuthContext'
 import { setProgress } from '../../../lib/moduleProgress'
 import { saveVaultEntry } from '../../../lib/vault'
 import VaultNote from '../../vault/VaultNote'
+import SavedToPortfolio from '../../vault/SavedToPortfolio'
 
 /**
  * Collision sort (2026-12-11), Chemistry Module 8, base44 Screen 3:
@@ -183,6 +184,7 @@ export default function CollisionSort({ block, Inline, where = {} }) {
           >
             {status === 'saved' ? L.saved : L.save}
           </button>
+          {status === 'saved' && <SavedToPortfolio className="basis-full text-sm text-[var(--color-titanium)]" />}
           {status === 'error' && <p className="mt-2 text-sm text-[#e0553d]">{L.error}</p>}
           {(status === 'guest' || status === 'free') && <VaultNote kind={status} what="your sort" className="mt-2 text-sm text-[var(--color-titanium)]" />}
         </div>

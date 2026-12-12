@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useAuth } from '../../lib/AuthContext'
 import { fetchLatestVaultEntry, saveVaultEntry } from '../../lib/vault'
 import VaultNote from '../vault/VaultNote'
+import SavedToPortfolio from '../vault/SavedToPortfolio'
 
 /**
  * The System Web (2026-12-01). The course-long progress marker from the
@@ -272,7 +273,7 @@ export default function SystemWeb({ block, where }) {
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <p aria-live="polite" className="text-xs text-[var(--color-titanium)]">
-          {status === 'saved' && 'Saved to your Portfolio. Your web will be waiting in the next module.'}
+          {status === 'saved' && <SavedToPortfolio text="Saved to your Portfolio. Your web will be waiting in the next module." className="" />}
           {status === 'error' && 'Your web could not be saved. Please try again.'}
           {(status === 'guest' || status === 'free') && <VaultNote kind={status} what="your web" className="" />}
           {!status && links.length > 0 && dirty && 'You have changes that are not saved yet.'}

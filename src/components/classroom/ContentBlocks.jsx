@@ -61,6 +61,7 @@ import Notepad from './Notepad'
 import { useSketchState } from '../sketch/SketchSurface'
 import { cleanSketch, sketchSize, MAX_SKETCH_CHARS } from '../../lib/sketch'
 import { readDraft, writeDraft } from '../../lib/drafts'
+import SavedToPortfolio from '../vault/SavedToPortfolio'
 
 /**
  * Flexible content blocks (2026-11-30, Hero's decision for the Human Body
@@ -465,7 +466,7 @@ function ReflectionBlock({ block, where }) {
       />
       <div className="mt-3 flex items-center justify-between gap-3">
         <p aria-live="polite" className="text-xs text-[var(--color-titanium)]">
-          {status === 'saved' && 'Saved to your Portfolio.'}
+          {status === 'saved' && <SavedToPortfolio className="" />}
           {status === 'error' && 'That could not be saved. Please try again.'}
           {status === 'toobig' && 'This sketch is too big to save. Erase a few lines and try again.'}
         </p>
@@ -583,7 +584,7 @@ function QuizBlock({ block, where, layer }) {
       </ol>
       {answered === total && (
         <p aria-live="polite" className="mt-5 text-sm text-[var(--color-paper)]">
-          You got {score} of {total}. {saveStatus === 'saved' && <span className="text-[var(--color-titanium)]">Saved to your Portfolio.</span>}
+          You got {score} of {total}. {saveStatus === 'saved' && <SavedToPortfolio className="text-[var(--color-titanium)]" />}
           {saveStatus === 'error' && <span className="text-[var(--color-titanium)]">Your score could not be saved.</span>}
         </p>
       )}

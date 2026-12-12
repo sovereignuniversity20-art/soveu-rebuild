@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useAuth } from '../../../lib/AuthContext'
 import { saveVaultEntry } from '../../../lib/vault'
 import VaultNote from '../../vault/VaultNote'
+import SavedToPortfolio from '../../vault/SavedToPortfolio'
 
 /**
  * Choice poll (2026-12-10), Chemistry Module 5: pick one option, see a
@@ -88,9 +89,15 @@ export default function ChoicePoll({ block, Inline, where = {} }) {
             </label>
           )}
           <div className="mt-3 flex flex-wrap items-center gap-3">
-            <button type="button" onClick={save} disabled={status === 'saving' || status === 'saved'} className="rounded-sm border border-[var(--color-gold)]/60 px-4 py-2 text-sm font-semibold text-[var(--color-paper)]">
+            <button
+              type="button"
+              onClick={save}
+              disabled={status === 'saving' || status === 'saved'}
+              className="rounded-sm border border-[var(--color-gold)]/60 px-4 py-2 text-sm font-semibold text-[var(--color-paper)]"
+            >
               {status === 'saved' ? L.saved : L.save}
             </button>
+            {status === 'saved' && <SavedToPortfolio className="basis-full text-sm text-[var(--color-titanium)]" />}
             {status === 'error' && <span className="text-sm text-[var(--color-titanium)]">{L.error}</span>}
             {(status === 'guest' || status === 'free') && <VaultNote kind={status} what="your answer" className="text-sm text-[var(--color-titanium)]" />}
           </div>

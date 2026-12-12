@@ -5,6 +5,7 @@ import { saveVaultEntry } from '../../../lib/vault'
 import VaultNote from '../../vault/VaultNote'
 import { usePrefersReducedMotion } from '../MediaBlocks'
 import SystemIcon from './SystemIcons'
+import SavedToPortfolio from '../../vault/SavedToPortfolio'
 
 /**
  * Chemistry Module 10, "Chemistry as Power: Who Controls Change?"
@@ -64,6 +65,7 @@ function SaveRow({ status, onSave, L, what }) {
       >
         {status === 'saved' ? L.saved : L.save}
       </button>
+      {status === 'saved' && <SavedToPortfolio className="basis-full text-sm text-[var(--color-titanium)]" />}
       {status === 'error' && <p className="mt-2 text-sm text-[#e0553d]">{L.error}</p>}
       {(status === 'guest' || status === 'free') && <VaultNote kind={status} what={what} className="mt-2 text-sm text-[var(--color-titanium)]" />}
     </>

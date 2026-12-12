@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useAuth } from '../../lib/AuthContext'
 import { saveVaultEntry } from '../../lib/vault'
 import VaultNote from '../vault/VaultNote'
+import SavedToPortfolio from '../vault/SavedToPortfolio'
 
 /**
  * Sort the Change (2026-12-09), Chemistry Module 2. One scenario per
@@ -144,6 +145,7 @@ export default function ChangeSort({ block, Inline, where = {} }) {
             <button type="button" className={primary} disabled={status === 'saving' || status === 'saved'} onClick={save}>
               {status === 'saved' ? L.saved : L.save}
             </button>
+            {status === 'saved' && <SavedToPortfolio className="basis-full text-sm text-[var(--color-titanium)]" />}
             {status === 'error' && <span className="text-sm text-[var(--color-titanium)]">{L.error}</span>}
             {(status === 'guest' || status === 'free') && <VaultNote kind={status} what="your sort" className="text-sm text-[var(--color-titanium)]" />}
           </div>

@@ -65,15 +65,25 @@ function downloadJson(entries) {
 
 // A page of the open portfolio: Hero's leather and tooled indigo frame, cut
 // from her art and stretched around the content (9-slice), cream paper inside.
-function Page({ side = 'left', className = '', children }) {
+function Page({ side = 'left', className = '', innerClass = '', children }) {
   const src = side === 'left' ? '/media/portfolio/page.webp' : '/media/portfolio/page-r.webp'
   const slice = side === 'left' ? '56 62 55 57' : '56 57 55 62'
   return (
     <div
       className={`relative min-w-0 [border-width:26px] md:[border-width:38px] ${className}`}
-      style={{ borderStyle: 'solid', borderImageSource: `url(${src})`, borderImageSlice: `${slice} fill`, borderImageRepeat: 'round', filter: 'drop-shadow(0 14px 18px rgba(0,0,0,0.55))' }}
+      style={{
+        borderStyle: 'solid',
+        borderImageSource: `url(${src})`,
+        borderImageSlice: slice,
+        backgroundImage: 'url(/media/portfolio/paper.webp)',
+        backgroundSize: '256px 256px',
+        backgroundClip: 'padding-box',
+        backgroundOrigin: 'padding-box',
+        borderImageRepeat: 'round',
+        filter: 'drop-shadow(0 14px 18px rgba(0,0,0,0.55))',
+      }}
     >
-      <div className="relative px-5 py-4 text-[#2b1d10] md:px-7 md:py-6">{children}</div>
+      <div className={`relative px-5 py-4 text-[#2b1d10] md:px-7 md:py-6 ${innerClass}`}>{children}</div>
     </div>
   )
 }
@@ -243,13 +253,6 @@ export default function PortfolioPage() {
             My Portfolio
           </h1>
           <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setGuide('full')}
-              className="rounded-full border border-[var(--color-gold)]/60 px-4 py-2 text-sm text-[var(--color-gold)] hover:border-[var(--color-gold)]"
-            >
-              How your Portfolio works
-            </button>
             <ReadingThemeToggle isLight={isLight} onToggle={toggle} />
           </div>
         </div>
@@ -267,8 +270,19 @@ export default function PortfolioPage() {
 
         <section className="relative mt-6 overflow-hidden rounded-xl p-3 shadow-[0_24px_60px_rgba(0,0,0,0.6)] md:p-8" style={desk} aria-label="Your desk">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_80%,rgba(255,180,90,0.12),transparent_60%)]" />
+          {/* Hero's glowing brass medallion is the guide's button (2026-12-12), like a desk lamp you switch on. */}
+          <button
+            type="button"
+            onClick={() => setGuide('full')}
+            className="group absolute right-2 top-2 z-10 flex w-24 flex-col items-center rounded-lg p-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-gold)] md:right-5 md:top-3 md:w-auto md:flex-row-reverse md:gap-3"
+          >
+            <span className="pf-medallion block h-14 w-14 rounded-full transition-transform group-hover:scale-110 md:h-20 md:w-20">
+              <img src="/media/portfolio/medallion.webp" alt="" className="h-full w-full rounded-full" draggable="false" />
+            </span>
+            <span className="mt-1.5 rounded-full bg-black/75 px-2.5 py-1 text-center text-[11px] leading-tight text-[#f1dcae] md:mt-0 md:px-3 md:py-1.5 md:text-sm">How your Portfolio works</span>
+          </button>
           {!open ? (
-            <div className="relative flex flex-col items-center py-6 md:py-10">
+            <div className="relative flex flex-col items-center pb-6 pt-24 md:py-10">
               <button
                 type="button"
                 onClick={openPortfolio}
@@ -291,9 +305,9 @@ export default function PortfolioPage() {
               )}
             </div>
           ) : (
-            <div className="relative">
+            <div className="relative pt-[104px] md:pt-[88px]">
               {/* class tabs, like leather dividers */}
-              <div role="tablist" aria-label="Classes" className="-mb-1 flex gap-1.5 overflow-x-auto px-2 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <div role="tablist" aria-label="Classes" className="-mb-1 flex gap-1.5 overflow-x-auto pb-1 pl-2 pr-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {[{ slug: 'all', title: 'All work', glow: '#e8c879', count }, ...classList].map((c) => {
                   const on = tab === c.slug
                   const { subject, name } = c.slug === 'all' ? { name: c.title } : splitClassTitle(c.title)
@@ -317,7 +331,7 @@ export default function PortfolioPage() {
 
               <div className="grid gap-0 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
                 {/* left page: badges, progress and the controls */}
-                <Page side="left">
+                <Page side="left" innerClass="lg:sticky lg:top-24">
                   <p className="text-xs uppercase tracking-[0.12em] text-[#7a5530]">{summary}</p>
                   <h2 className="mt-3 font-serif text-xl">Badges</h2>
                   <p className="mt-1 text-sm text-[#5a4026]">Tap a badge to see how to earn it.</p>

@@ -6,6 +6,7 @@ import { saveVaultEntry } from '../../../lib/vault'
 import VaultNote from '../../vault/VaultNote'
 import { usePrefersReducedMotion } from '../MediaBlocks'
 import SystemIcon from './SystemIcons'
+import SavedToPortfolio from '../../vault/SavedToPortfolio'
 
 /**
  * Chemistry Module 11, "Systems of Change: Capstone Challenge" (2026-12-11).
@@ -273,7 +274,9 @@ export function CapstoneStudio({ block, Inline, where = {} }) {
                         : 'border-dashed border-[var(--color-gold)]/40 bg-[#0e0c2a]/70 text-[var(--color-paper)]/85'
                   }`}
                 >
-                  <span className={`block pr-7 text-[11px] font-semibold uppercase tracking-[0.05em] ${on ? 'text-[var(--color-gold)]' : 'text-[var(--color-titanium)]'}`}>{on ? L.concepts[c] : '?'}</span>
+                  <span className={`block pr-7 text-[11px] font-semibold uppercase tracking-[0.05em] ${on ? 'text-[var(--color-gold)]' : 'text-[var(--color-titanium)]'}`}>
+                    {on ? L.concepts[c] : '?'}
+                  </span>
                   <span className="mt-1 block">{S.map[c]}</span>
                   {step === 'barriers' && (
                     <span className="absolute right-1.5 top-1.5 text-[var(--color-paper)]" style={{ opacity: locked ? 1 : 0, transition: still ? 'none' : 'opacity 350ms ease' }} aria-hidden="true">
@@ -437,7 +440,7 @@ export function CapstoneStudio({ block, Inline, where = {} }) {
             {status === 'saved' ? L.submitted : L.submit}
           </button>
           <div aria-live="polite">
-            {status === 'saved' && <p className="mt-2 text-base text-[var(--color-gold)]">{L.savedNote}</p>}
+            {status === 'saved' && <SavedToPortfolio as="p" text={L.savedNote || 'Your capstone is in your Portfolio.'} className="mt-2 text-base text-[var(--color-paper)]" />}
             {status === 'error' && <p className="mt-2 text-sm text-[#e0553d]">{L.error}</p>}
             {(status === 'guest' || status === 'free') && <VaultNote kind={status} what="your capstone" className="mt-2 text-sm text-[var(--color-titanium)]" />}
           </div>

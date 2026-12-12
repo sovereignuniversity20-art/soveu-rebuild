@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '../../lib/AuthContext'
 import { normalizeEntry, saveVaultEntry, VAULT_MESSAGE_TYPE } from '../../lib/vault'
 import VaultNote from '../vault/VaultNote'
+import SavedToPortfolio from '../vault/SavedToPortfolio'
 
 /**
  * One self-hosted activity app (a Lovable build under
@@ -78,7 +79,7 @@ export default function EmbeddedActivity({ src, title, componentKey, classSlug, 
           <div className="flex shrink-0 items-center gap-3">
             {maximized && statusText && (
               <span aria-hidden="true" className="hidden text-xs text-[var(--color-titanium)] sm:inline">
-                {statusText}
+                {status === 'saved' ? <SavedToPortfolio className="" /> : statusText}
               </span>
             )}
             <button
@@ -105,7 +106,7 @@ export default function EmbeddedActivity({ src, title, componentKey, classSlug, 
         </div>
       </div>
       <p aria-live="polite" className="mt-2 min-h-[1.25rem] text-xs text-[var(--color-titanium)]">
-        {statusText}
+        {status === 'saved' ? <SavedToPortfolio className="" /> : statusText}
         {(status === 'guest' || status === 'free') && <VaultNote kind={status} what="this work" className="" />}
       </p>
     </div>

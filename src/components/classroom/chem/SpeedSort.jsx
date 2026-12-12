@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { useAuth } from '../../../lib/AuthContext'
 import { saveVaultEntry } from '../../../lib/vault'
 import VaultNote from '../../vault/VaultNote'
+import SavedToPortfolio from '../../vault/SavedToPortfolio'
 
 /**
  * Speed Sort (2026-12-09), Chemistry Module 4, the native version of the
@@ -48,7 +49,10 @@ function Clip({ scene, L }) {
       onClick={() => setOn(true)}
       className="group flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-sm border border-[var(--color-gold)]/30 bg-[radial-gradient(circle_at_50%_40%,#2a2466,#0c0a1c_70%)]"
     >
-      <span className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[var(--color-gold)] text-[var(--color-gold)] transition-transform group-active:scale-95" aria-hidden="true">
+      <span
+        className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[var(--color-gold)] text-[var(--color-gold)] transition-transform group-active:scale-95"
+        aria-hidden="true"
+      >
         <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7" fill="currentColor">
           <path d="M7 5l12 7-12 7z" />
         </svg>
@@ -173,7 +177,12 @@ export default function SpeedSort({ block, Inline, where = {} }) {
           <div className="flex min-h-[16rem] flex-col items-center justify-center text-center">
             <p className="font-display text-3xl text-[var(--color-paper)]">{block.pivot.lead}</p>
             <p className="mt-3 font-display text-5xl text-[var(--color-gold)]">{block.pivot.punch}</p>
-            <button type="button" onClick={() => setStep(n + 2)} className={`mt-8 ${btn} transition-opacity duration-700 ${ready ? 'opacity-100' : 'pointer-events-none opacity-0'}`} tabIndex={ready ? 0 : -1}>
+            <button
+              type="button"
+              onClick={() => setStep(n + 2)}
+              className={`mt-8 ${btn} transition-opacity duration-700 ${ready ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+              tabIndex={ready ? 0 : -1}
+            >
               {block.pivot.button}
             </button>
           </div>
@@ -214,6 +223,7 @@ export default function SpeedSort({ block, Inline, where = {} }) {
                   >
                     {status === 'saved' ? L.saved : L.save}
                   </button>
+                  {status === 'saved' && <SavedToPortfolio className="basis-full text-sm text-[var(--color-titanium)]" />}
                   <button type="button" onClick={restart} className="text-sm text-[var(--color-titanium)] underline underline-offset-4">
                     {L.again}
                   </button>

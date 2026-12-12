@@ -5,6 +5,7 @@ import { getProgress, onProgress } from '../../../lib/moduleProgress'
 import { saveVaultEntry } from '../../../lib/vault'
 import VaultNote from '../../vault/VaultNote'
 import { usePrefersReducedMotion } from '../MediaBlocks'
+import SavedToPortfolio from '../../vault/SavedToPortfolio'
 
 /**
  * Badge unlock (2026-12-11), Chemistry Module 8, base44 Screen 8: "Gold
@@ -99,7 +100,7 @@ export default function BadgeUnlock({ block, where = {} }) {
           </div>
           <p className="mt-5 font-impact text-3xl uppercase tracking-wide text-[var(--color-gold)]">{L.unlocked}</p>
           <p className="mt-2 whitespace-pre-line font-display text-xl text-[var(--color-paper)]">{L.message}</p>
-          {status === 'saved' && <p className="mt-3 text-sm text-[var(--color-titanium)]">{L.pinned}</p>}
+          {status === 'saved' && <SavedToPortfolio as="p" text={L.pinned || 'Pinned to your Portfolio.'} className="mt-3 text-sm text-[var(--color-titanium)]" />}
           {status === 'error' && <p className="mt-3 text-sm text-[#e0553d]">{L.error}</p>}
           {(status === 'guest' || status === 'free') && <VaultNote kind={status} what="your badge" className="mt-3 text-sm text-[var(--color-titanium)]" />}
         </>

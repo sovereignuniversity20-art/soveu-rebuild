@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useAuth } from '../../../lib/AuthContext'
 import { saveVaultEntry } from '../../../lib/vault'
 import VaultNote from '../../vault/VaultNote'
+import SavedToPortfolio from '../../vault/SavedToPortfolio'
 
 /**
  * Scenario pick (2026-12-11), Chemistry Module 7, base44 Screen 7 ("Apply
@@ -93,6 +94,7 @@ export default function ScenarioPick({ block, Inline, where = {} }) {
           >
             {status === 'saved' ? L.saved : L.save}
           </button>
+          {status === 'saved' && <SavedToPortfolio className="basis-full text-sm text-[var(--color-titanium)]" />}
           {status === 'error' && <p className="mt-2 text-sm text-[#e0553d]">{L.error}</p>}
           {(status === 'guest' || status === 'free') && <VaultNote kind={status} what="your answer" className="mt-2 text-sm text-[var(--color-titanium)]" />}
         </div>
