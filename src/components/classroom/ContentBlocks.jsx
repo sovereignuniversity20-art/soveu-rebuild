@@ -9,7 +9,7 @@ import EmbeddedActivity from './EmbeddedActivity'
 import { Checklist, CourseProfile, CycleTap, DeepDive, FlipCards, OrderReveal, SoilParts, TapLine } from './roots/RootsBasics'
 import { GrowLab, JarTest, LivingPlot, SoilDescent, SystemsLedger } from './roots/RootsLabs'
 import { DecompBags, FoodWebBuilder, HabitatScene, NutrientSim, Symbiosis } from './roots/RootsLife'
-import { SeasonSim, SignMatch, SkyChoice, WeatherSort } from './roots/RootsWeather'
+import { HazeSlider, SeasonSim, SignMatch, SkyChoice, SkyScene, SkyWatch, WeatherSort } from './roots/RootsWeather'
 import { CottonCrisis, LiberationMatch, NitrogenLab, RotationPlanner, RotationWheel } from './roots/RootsCarver'
 import { EvidenceCheck, FoodMap, FoodTimeline, HerbShelf, MealBuilder, RecordTrail, SebiIdeas, WellnessWheel } from './roots/RootsFood'
 import { AphidChoice, CompostPile, CycleLoop, FarmSim, FertilityPicker, IpmCase, Irrigation, MulchLab, PestMatch, WaterWisdom } from './roots/RootsCare'
@@ -982,6 +982,12 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <NitrogenLab key={key} block={block} />
           case 'liberationmatch':
             return <LiberationMatch key={key} block={block} where={where} />
+          case 'skyscene':
+            return <SkyScene key={key} block={block} />
+          case 'skywatch':
+            return <SkyWatch key={key} block={block} where={where} />
+          case 'hazeslider':
+            return <HazeSlider key={key} block={block} />
           case 'weathersort':
             return <WeatherSort key={key} block={block} where={where} />
           case 'skychoice':

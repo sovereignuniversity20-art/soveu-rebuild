@@ -54,6 +54,15 @@ add({"type": "vocab", "terms": [
     {"term": "Frost", "meaning": "A thin coat of ice that forms on plants and the ground when the surface gets cold enough, which can damage young plants."},
     {"term": "El Niño", "meaning": "A warming of the Pacific Ocean every few years that changes the weather in many parts of the world, including the Andes."},
     {"term": "Petrichor", "meaning": "The earthy smell in the air when rain falls on dry ground."}]})
+add({"type": "paragraph", "text": "Here is a farm over one day. Slide through it and watch the sky change. Look at how the layers move: the high thin clouds drift slowly, the low heavy clouds move faster, and the plants down in the field respond to what comes."})
+add({"type": "skyscene", "title": "One day over the farm", "intro": "Slide the day forward and back.",
+     "states": [
+        {"id": "clear", "label": "Clear morning", "top": "#6fb2e0", "bottom": "#cfe6f2", "sun": 1, "cloud": 0.1, "tower": 0, "rain": 0, "plant": 0.35, "soil": "#7a5a3a", "see": "A clear, bright sky. The soil is dry on top and the young plants are small.", "do": "Water early, before the heat, and check the sky again at midday."},
+        {"id": "fair", "label": "Cumulus building", "top": "#7db7e0", "bottom": "#d8e8f0", "sun": 1, "cloud": 0.8, "tower": 0.1, "rain": 0, "plant": 0.4, "soil": "#7a5a3a", "see": "Puffy white clouds begin to rise as the ground heats up. The air feels warm and a little sticky.", "do": "Keep working, but watch which clouds keep growing upward."},
+        {"id": "tower", "label": "Tower rising", "top": "#6a8cb0", "bottom": "#b5c3d0", "sun": 0.5, "cloud": 0.8, "tower": 0.85, "rain": 0, "plant": 0.45, "soil": "#7a5a3a", "see": "One cloud has shot up into a dark tower. The wind turns cool and gusty, and swallows skim low over the field.", "do": "This is the moment to act: cover seed and tools, and check the drains."},
+        {"id": "storm", "label": "Storm and rain", "top": "#4a566b", "bottom": "#7d8aa0", "sun": 0, "cloud": 0.7, "tower": 1, "rain": 1, "plant": 0.5, "soil": "#4e3a28", "see": "Heavy rain falls hard from the tower. The soil darkens and water runs along the rows.", "do": "Stay safe and let the rain do its work. Afterward, check for washed-out rows."},
+        {"id": "after", "label": "Clearing after rain", "top": "#7fb6dc", "bottom": "#e4ecef", "sun": 0.9, "cloud": 0.4, "tower": 0.15, "rain": 0, "plant": 1, "soil": "#4e3a28", "see": "The sky clears. The soil is dark and moist, and the plants look taller and greener. Winged termites may swarm.", "do": "Now the soil is wet enough to sow. This is the signal many farmers wait for."}],
+     "done": "Notice that the farmer's choices change at each stage: work, watch, protect, wait, sow. Reading the sky is about timing."})
 add({"type": "phase", "phase": "explore", "title": "Weather or climate?", "minutes": "6 min"})
 add({"type": "paragraph", "text": "These two words are easy to mix up. A simple way to remember: **weather is your mood today, climate is your personality**. Sort each statement below."})
 add({"type": "weathersort", "promptId": "agri-m8-weather-climate", "title": "Sort it", "intro": "Is each statement about weather or about climate?",
@@ -115,6 +124,14 @@ add({"type": "image", "src": "/media/agriculture/m8/pleiades-hubble.jpg", "alt":
      "credit": {"text": "NASA, ESA, AURA/Caltech", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pleiades_large.jpg", "sourceLabel": "Wikimedia Commons", "licenseLabel": "Public domain in the United States (NASA)"}})
 add({"type": "image", "src": "/media/agriculture/m8/huamburque-andean-plots.jpg", "alt": "A steep green mountainside in the Peruvian Andes with small farming plots visible on the slopes, under a blue sky with white clouds.", "caption": "Small farming plots on a steep slope at Huamburque, southern Peru.",
      "credit": {"text": "Catherine Bravo, via EurekAlert", "sourceUrl": "https://www.eurekalert.org/multimedia/757293", "sourceLabel": "EurekAlert", "licenseLabel": "Usage restrictions: none. License listed as \"Licensed content\""}})
+add({"type": "hazeslider", "title": "Fade the stars", "intro": "Slide in thin, high cloud and watch the Pleiades dim.", "src": "/media/agriculture/m8/pleiades-hubble.jpg",
+     "alt": "The Pleiades star cluster, a group of bright blue-white stars in a blue haze, that dims and blurs as thin cloud is added.",
+     "levels": [
+        {"label": "Clear sky", "haze": 0, "read": "The stars are bright and sharp. Andean farmers who see this in June expect early, plentiful rains and a good potato harvest."},
+        {"label": "A little thin cloud", "haze": 1, "read": "The stars are a little softer. Farmers may keep watching for several mornings before deciding."},
+        {"label": "Thin cloud", "haze": 2, "read": "The smaller stars are fading. Farmers begin to expect less rain later in the season."},
+        {"label": "Hazy", "haze": 3, "read": "The stars are dim and blurred. This is the kind of June sky that scientists link to El Niño, and farmers respond by adjusting or postponing their planting."}],
+     "done": "The haze is very thin, high cirrus cloud, too thin to notice during the day. The stars reveal it."})
 add({"type": "skychoice", "promptId": "agri-m8-stars", "title": "Read the stars", "intro": "Open each card, then decide how to plan.",
      "cards": [
         {"id": "watch", "title": "What the farmers see", "text": "When the Pleiades look bright and clear in June, farmers expect early and plentiful rains and a good potato harvest. When the stars look dim and hazy, they expect less rain later in the season."},
@@ -153,6 +170,28 @@ add({"type": "skychoice", "promptId": "agri-m8-senses", "title": "Which sense no
         {"id": "sound", "label": "Sound", "best": True, "result": "Sound carries far. Thunder may be your first warning, though it only tells you a storm exists, not which way it is moving."},
         {"id": "touch", "label": "Touch", "best": True, "result": "A change in humidity or a cool gust may be the first thing you feel as the storm gets close."}],
      "done": "There is no single right sense. The best forecasters use all of them at once."})
+add({"type": "phase", "phase": "explore", "title": "Forecaster challenge", "minutes": "10 min"})
+add({"type": "paragraph", "text": "Time to be the forecaster. In each round you arrive at a different place and time. Look for clues, check at least two, then make your call. Sometimes the best call is that you are not sure yet."})
+add({"type": "skywatch", "promptId": "agri-m8-skywatch", "title": "Sky Watch Challenge", "intro": "Four places, four skies.", "minClues": 2,
+     "levels": [{"min": 0, "title": "Apprentice sky watcher"}, {"min": 4, "title": "Sky reader"}, {"min": 8, "title": "Elder forecaster"}],
+     "rounds": [
+        {"id": "r1", "place": "Round 1: A savanna farm in West Africa", "setup": "It is a hot afternoon in the rainy season.", "question": "What do you expect in the next hour?",
+         "options": [{"id": "storm", "label": "A heavy storm"}, {"id": "dry", "label": "Staying dry"}, {"id": "unsure", "label": "Not sure yet"}], "truth": "storm",
+         "clues": [{"id": "c1", "label": "Look at the clouds", "text": "One cloud has grown into a tall, dark tower with a flat top.", "lean": "rain"}, {"id": "c2", "label": "Feel the air", "text": "The air is heavy and sticky, and a cool gust has just blown across the field.", "lean": "rain"}, {"id": "c3", "label": "Watch the birds", "text": "Swallows are skimming low over the crops.", "lean": "rain"}],
+         "explain": "Three signs agreed: a cumulonimbus tower, humid air with a cool gust, and low-flying swallows. A storm is very likely, so cover the seed and check the drains."},
+        {"id": "r2", "place": "Round 2: A high Andean valley", "setup": "It is early evening. Your potato plants are up.", "question": "What do you expect tonight?",
+         "options": [{"id": "frost", "label": "Frost is likely"}, {"id": "nofrost", "label": "No frost"}, {"id": "unsure", "label": "Not sure yet"}], "truth": "frost",
+         "clues": [{"id": "c1", "label": "Look up", "text": "The sky is clear and there is not a cloud anywhere.", "lean": "dry"}, {"id": "c2", "label": "Feel the wind", "text": "The air is perfectly still.", "lean": "dry"}, {"id": "c3", "label": "Look at the land", "text": "Your plots are on the valley floor, where cold air settles at night.", "lean": "dry"}],
+         "explain": "Clear skies let the ground lose its heat, still air lets a cold layer form at the surface, and cold air settles in valleys. Together these make frost likely. Covering the plants is worth the effort."},
+        {"id": "r3", "place": "Round 3: The Zanzibar coast", "setup": "It is early March. The island has been hot for weeks.", "question": "What does the season look like?",
+         "options": [{"id": "rains", "label": "The long rains are close"}, {"id": "dryseason", "label": "A long dry season is starting"}, {"id": "unsure", "label": "Not sure yet"}], "truth": "rains",
+         "clues": [{"id": "c1", "label": "Feel the days", "text": "The days are at their hottest and most humid of the year.", "lean": "rain"}, {"id": "c2", "label": "Watch the wind", "text": "The steady north-east Kaskazi is fading and the southern Kusi is starting to take over.", "lean": "rain"}, {"id": "c3", "label": "Ask the calendar", "text": "The long rains, called Masika, usually arrive around March to May.", "lean": "rain"}],
+         "explain": "On this coast, the changeover between the two monsoon winds comes with heat, humidity and then the long rains. The wind, the weather and the calendar agree."},
+        {"id": "r4", "place": "Round 4: A highland farm", "setup": "It is a clear, dry afternoon.", "question": "Will it rain tonight?",
+         "options": [{"id": "rain", "label": "Yes, rain is coming"}, {"id": "dry", "label": "No, it stays dry"}, {"id": "unsure", "label": "Not sure yet"}], "truth": "unsure",
+         "clues": [{"id": "c1", "label": "Listen", "text": "One frog is calling from the ditch.", "lean": "rain"}, {"id": "c2", "label": "Look up", "text": "A few thin, high clouds drift across the blue.", "lean": "mixed"}, {"id": "c3", "label": "Feel the air", "text": "The air is dry and the dew this morning was light.", "lean": "dry"}],
+         "explain": "These clues disagree: one frog, thin high cloud and dry air do not add up to a forecast. A careful forecaster says not sure yet, keeps watching and decides when more signs line up."}],
+     "done": "Real forecasters, old and new, look for signs that agree, and they say so when signs do not."})
 add({"type": "phase", "phase": "lens", "title": "Plan the season", "minutes": "8 min"})
 add({"type": "image", "src": "/media/agriculture/m8/teff-harvest-ethiopia.jpg", "alt": "Men and women in headscarves and work clothes crouch in a golden field, cutting and gathering tall dry teff grass by hand, with stone piles and low hills behind them.", "caption": "Men and women harvest teff, the staple grain of Ethiopia, in a roadside field between Axum and Adwa in northern Ethiopia.",
      "credit": {"text": "A. Davey, The Teff Harvest, Northern Ethiopia", "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Teff_Harvest,_Northern_Ethiopia_(3131617016).jpg", "sourceLabel": "Wikimedia Commons", "licenseLabel": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0/", "adapted": False}})
