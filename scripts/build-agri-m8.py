@@ -154,6 +154,8 @@ add({"type": "skychoice", "promptId": "agri-m8-senses", "title": "Which sense no
         {"id": "touch", "label": "Touch", "best": True, "result": "A change in humidity or a cool gust may be the first thing you feel as the storm gets close."}],
      "done": "There is no single right sense. The best forecasters use all of them at once."})
 add({"type": "phase", "phase": "lens", "title": "Plan the season", "minutes": "8 min"})
+add({"type": "image", "src": "/media/agriculture/m8/teff-harvest-ethiopia.jpg", "alt": "Men and women in headscarves and work clothes crouch in a golden field, cutting and gathering tall dry teff grass by hand, with stone piles and low hills behind them.", "caption": "Men and women harvest teff, the staple grain of Ethiopia, in a roadside field between Axum and Adwa in northern Ethiopia.",
+     "credit": {"text": "A. Davey, The Teff Harvest, Northern Ethiopia", "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Teff_Harvest,_Northern_Ethiopia_(3131617016).jpg", "sourceLabel": "Wikimedia Commons", "licenseLabel": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0/", "adapted": False}})
 add({"type": "paragraph", "text": "Now put it together. Choose a season, a crop and a rain level, and see how well they fit. This is a simple model. It shows the idea, not exact outcomes."})
 add({"type": "seasonsim", "promptId": "agri-m8-season-sim", "title": "Seasonal planting simulator",
      "seasons": [{"id": "start", "label": "Start of the rains"}, {"id": "middle", "label": "Middle of the rains"}, {"id": "dry", "label": "Dry season"}],
