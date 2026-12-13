@@ -94,7 +94,7 @@ add({"type": "pollination", "title": "Follow the bee", "intro": "Send the bee fr
      "steps": ["Two flowers, one with pollen on it. A bee is on its way.", "The bee lands on the first flower to drink nectar. Pollen sticks to its body.", "The bee flies to the second flower. Pollen rubs off on the female part of the new flower.", "The flower has been pollinated. It can now make seeds and grow a fruit."],
      "wind": "Not every plant uses animals. Maize is pollinated by wind. Its flowers are small and make a lot of light, dusty pollen."})
 add({"type": "choicepoll", "title": "Poll", "prompt": "Why is pollination important?", "promptId": "agri-m3-pollination", "options": ["It lets flowers make seeds and fruit", "It makes flowers prettier", "It helps roots grow", "Not sure"], "responses": {
-    "It lets flowers make seeds and fruit": "Right. Nearly all seed plants need pollination, and so do almost 80 percent of the world's crop plants that need animals to move their pollen.",
+    "It lets flowers make seeds and fruit": "Right. Nearly all seed plants need pollination, and almost 80 percent of the world's crop plants depend on animals to carry their pollen.",
     "It makes flowers prettier": "Flower color and scent do help attract pollinators, but pollination itself is about making seeds and fruit.",
     "It helps roots grow": "Roots grow from the seed. Pollination is what helps the flower make the seed in the first place.",
     "Not sure": "That is a fair place to start. Think about where seeds come from, and what had to happen to the flower first."},
