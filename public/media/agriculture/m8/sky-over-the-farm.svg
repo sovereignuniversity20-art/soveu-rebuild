@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="An original drawing of a farm under a changing sky: sun on the left, clouds in the middle, a dark rain cloud on the right.">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7db8dc"/><stop offset="0.5" stop-color="#8fa9c0"/><stop offset="1" stop-color="#4c5d75"/></linearGradient></defs>
+<rect width="800" height="450" fill="url(#sky)"/>
+<circle cx="120" cy="95" r="46" fill="#f2cf72"/>
+<g stroke="#f2cf72" stroke-width="5" stroke-linecap="round"><path d="M120 28v-14M120 162v14M53 95H39M187 95h14M72 47l-10-10M168 143l10 10M168 47l10-10M72 143l-10 10"/></g>
+<g fill="#f4f1ea"><ellipse cx="360" cy="110" rx="70" ry="28"/><ellipse cx="410" cy="95" rx="55" ry="30"/><ellipse cx="320" cy="122" rx="50" ry="22"/></g>
+<g fill="#5a6577"><ellipse cx="610" cy="85" rx="95" ry="38"/><ellipse cx="680" cy="105" rx="80" ry="34"/><ellipse cx="560" cy="108" rx="70" ry="28"/></g>
+<g stroke="#a9c4dd" stroke-width="3" stroke-linecap="round"><path d="M575 140l-8 30M605 145l-8 30M635 140l-8 30M665 145l-8 30M695 140l-8 30M590 190l-8 30M650 192l-8 30M680 188l-8 30"/></g>
+<path d="M0 300 Q200 270 400 295 T800 285 V450 H0Z" fill="#6a8f3c"/>
+<path d="M0 340 Q220 318 420 338 T800 330 V450 H0Z" fill="#587a31"/>
+<path d="M0 385 Q240 368 440 384 T800 378 V450 H0Z" fill="#4a6a29"/>
+<g stroke="#3b5520" stroke-width="3" fill="none"><path d="M40 450 Q120 360 260 340M120 450 Q200 380 330 350M220 450 Q300 395 420 365M330 450 Q420 400 540 372M440 450 Q520 410 640 380"/></g>
+<g><rect x="690" y="262" width="56" height="34" fill="#a85c3c"/><path d="M682 264 L718 236 L754 264Z" fill="#7a3f2a"/><rect x="710" y="276" width="14" height="20" fill="#3d2a1e"/></g>
+<g fill="#3d2a1e"><rect x="480" y="248" width="8" height="52"/></g><circle cx="484" cy="240" r="30" fill="#2f6a35"/><circle cx="465" cy="252" r="20" fill="#3b7d40"/><circle cx="505" cy="252" r="20" fill="#3b7d40"/>
+</svg>

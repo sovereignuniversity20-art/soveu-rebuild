@@ -1,0 +1,923 @@
+{
+  "_status": "DRAFT 2026-12-13 (awaiting Hero approval)",
+  "classSlug": "roots-and-resilience",
+  "moduleOrder": 8,
+  "title": "Weather Literacy: Reading the Sky",
+  "whiteboard": null,
+  "coverArt": "/media/agriculture/m8/sky-over-the-farm.svg",
+  "body": {
+    "showLayerToggle": true,
+    "layerLabels": {
+      "foundations": "Foundations",
+      "explorer": "Deep Dive",
+      "foundationsHint": "Clear language, lots of visuals",
+      "explorerHint": "More detail, more chemistry"
+    },
+    "blocks": [
+      {
+        "type": "meta",
+        "identity": "In this module you think like a **sky reader**: someone who watches clouds, winds, animals, plants and stars to decide when to plant, protect and wait.",
+        "minutes": "About 75 minutes. The Deep Dive adds about 15 minutes.",
+        "realWorld": "How did farmers read the sky before weather apps, and how can that knowledge still protect a community today?",
+        "softSkills": [
+          "Observation",
+          "Patience",
+          "Making decisions with incomplete information"
+        ],
+        "career": "Farmer, forecaster and community planner"
+      },
+      {
+        "type": "image",
+        "src": "/media/agriculture/m8/sky-over-the-farm.svg",
+        "alt": "An original drawing of a farm under a changing sky: a sun on the left, white clouds in the middle and a dark rain cloud on the right, over green fields and a small house.",
+        "caption": "The same farm under three skies. Reading the sky means noticing which one is coming.",
+        "credit": {
+          "text": "Original illustration made for SoveU"
+        }
+      },
+      {
+        "type": "callout",
+        "variant": "ritual",
+        "title": "What you will do",
+        "text": "By the end of this module you will **sort** weather from climate, **name** the clouds that bring different kinds of rain, **read** signs in winds, animals, stars, plants and your own senses, **make** planting decisions from them, and **plan** for extreme weather."
+      },
+      {
+        "type": "phase",
+        "phase": "engage",
+        "title": "The first weather forecasters",
+        "minutes": "8 min"
+      },
+      {
+        "type": "paragraph",
+        "text": "Long before weather apps and satellites, farmers needed to know when the rains would come. A wrong guess could mean seed washed away, or seed that never sprouted. So people watched the sky, the animals, the plants and the stars, and they passed what they learned from parent to child.\n\nThis kind of knowledge is sometimes called **traditional forecasting**. It is built from careful watching over many years. Some of it has been tested by scientists and holds up well. Some of it only works in certain places. In this module you will learn the signs, and you will also practice the habit that makes them useful: checking a sign against what actually happens."
+      },
+      {
+        "type": "vocab",
+        "terms": [
+          {
+            "term": "Weather",
+            "meaning": "What the air is doing in one place over a short time: today's temperature, this week's rain, tonight's wind."
+          },
+          {
+            "term": "Climate",
+            "meaning": "The pattern of weather in a place over many years, such as its usual rainy and dry seasons."
+          },
+          {
+            "term": "Cumulonimbus",
+            "meaning": "A very tall thunderstorm cloud that can bring heavy rain, lightning and hail."
+          },
+          {
+            "term": "Nimbostratus",
+            "meaning": "A thick, dark gray cloud layer that brings steady rain or snow."
+          },
+          {
+            "term": "Monsoon",
+            "meaning": "A wind that changes direction with the seasons and brings a wet season or a dry season."
+          },
+          {
+            "term": "Frost",
+            "meaning": "A thin coat of ice that forms on plants and the ground when the surface gets cold enough, which can damage young plants."
+          },
+          {
+            "term": "El Niño",
+            "meaning": "A warming of the Pacific Ocean every few years that changes the weather in many parts of the world, including the Andes."
+          },
+          {
+            "term": "Petrichor",
+            "meaning": "The earthy smell in the air when rain falls on dry ground."
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "phase": "explore",
+        "title": "Weather or climate?",
+        "minutes": "6 min"
+      },
+      {
+        "type": "paragraph",
+        "text": "These two words are easy to mix up. A simple way to remember: **weather is your mood today, climate is your personality**. Sort each statement below."
+      },
+      {
+        "type": "weathersort",
+        "promptId": "agri-m8-weather-climate",
+        "title": "Sort it",
+        "intro": "Is each statement about weather or about climate?",
+        "items": [
+          {
+            "id": "temp",
+            "text": "Today's high temperature is 31 degrees Celsius.",
+            "answer": "weather",
+            "why": "It describes one day in one place."
+          },
+          {
+            "id": "week",
+            "text": "It rained on three days this week.",
+            "answer": "weather",
+            "why": "A week is a short stretch of time."
+          },
+          {
+            "id": "drought",
+            "text": "This region has had a drought every few years for decades.",
+            "answer": "climate",
+            "why": "A pattern over many years is climate."
+          },
+          {
+            "id": "season",
+            "text": "The rains here usually start in June and end in September.",
+            "answer": "climate",
+            "why": "A usual seasonal pattern is climate, even if one year runs early or late."
+          }
+        ],
+        "done": "Farmers need both. Weather tells you what to do this week. Climate tells you what crops and calendar to plan around."
+      },
+      {
+        "type": "phase",
+        "phase": "explore",
+        "title": "Reading the clouds",
+        "minutes": "10 min"
+      },
+      {
+        "type": "paragraph",
+        "text": "Clouds are the sky's most visible signal. Meteorologists name them by height and shape. Two matter most for rain, and they bring very different kinds of rain."
+      },
+      {
+        "type": "image",
+        "src": "/media/agriculture/m8/cumulonimbus-tower.jpg",
+        "alt": "A tall white cloud with a cauliflower-like top rising behind a low house with a tiled roof, in a blue sky.",
+        "caption": "A cumulonimbus cloud without an anvil, still building upward. Photograph by Ralph F. Kresge.",
+        "credit": {
+          "text": "Ralph F. Kresge, NOAA Photo Library",
+          "sourceUrl": "https://www.noaa.gov/noaa-collections/photo-library/wea02027jpg",
+          "sourceLabel": "NOAA Digital Collections, wea02027",
+          "licenseLabel": "NOAA photo library, U.S. government collection"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/media/agriculture/m8/ocean-rain-shower-clouds.jpg",
+        "alt": "Dark gray cloud over a dark sea, with a pale curtain of rain falling from the cloud to the horizon on the right.",
+        "caption": "Cumulonimbus clouds with an anvil top over the open sea. The pale streak on the right is rain falling from the cloud.",
+        "credit": {
+          "text": "NOAA Photo Library",
+          "sourceUrl": "https://www.noaa.gov/noaa-collections/photo-library/wea00100jpg",
+          "sourceLabel": "NOAA Digital Collections, wea00100",
+          "licenseLabel": "NOAA photo library, U.S. government collection"
+        }
+      },
+      {
+        "type": "skychoice",
+        "promptId": "agri-m8-clouds",
+        "title": "Cloud gallery",
+        "intro": "Open each cloud, then make a call.",
+        "cards": [
+          {
+            "id": "cb",
+            "title": "Cumulonimbus: the storm tower",
+            "text": "A tall cloud that can grow far up into the sky, sometimes with a flat anvil-shaped top. NOAA describes it as a thunderstorm cloud. It can bring heavy rain, lightning and hail, and it can arrive quickly. In West Africa, farmers know these towers building on hot afternoons in the rainy season."
+          },
+          {
+            "id": "ns",
+            "title": "Nimbostratus: the steady rain cloud",
+            "text": "A thick, dark gray layer that covers the whole sky and blots out the sun. It usually forms as thinner layers above it thicken and lower. It brings long, steady rain rather than a sudden burst. This kind of rain soaks into the soil gently."
+          },
+          {
+            "id": "st",
+            "title": "Stratus: the gray blanket",
+            "text": "A flat, low, gray layer. NOAA notes that stratus usually does not bring much rain, though it may give drizzle. It tells you the air is stable, so conditions may stay the same for a few hours. In the Ethiopian highlands, the main rains (Kiremt) run roughly June to September, and a lighter season (Belg) comes in spring, so a gray sky means different things in different months."
+          }
+        ],
+        "question": "A tall, dark tower of cloud is building over your field on a hot afternoon. What does it most likely mean?",
+        "options": [
+          {
+            "id": "cb",
+            "label": "A sudden heavy storm is likely",
+            "best": true,
+            "result": "Yes. Cumulonimbus clouds are thunderstorm clouds. Check your drains, protect young seedlings and bring tools and harvested grain under cover."
+          },
+          {
+            "id": "ns",
+            "label": "Gentle all day rain is coming",
+            "best": false,
+            "result": "Not quite. Steady all day rain comes from thick, wide nimbostratus layers. A tall building tower is more likely to be a short, strong storm."
+          },
+          {
+            "id": "st",
+            "label": "Nothing will happen",
+            "best": false,
+            "result": "Not likely. A growing tower is one of the clearest signs of a storm to come."
+          }
+        ],
+        "done": "Notice the difference between the clouds: one gives heavy rain quickly, the other gives steady rain over hours. A farmer plans differently for each."
+      },
+      {
+        "type": "callout",
+        "variant": "ritual",
+        "title": "Check it against the real chart",
+        "text": "NOAA, the National Weather Service and NASA publish a Sky Watcher chart that shows 27 cloud types in photographs. If you can find a copy, look at the stratus and cumulonimbus pictures next to the ones in this lesson. Scientists use the same chart to record what they see."
+      },
+      {
+        "type": "phase",
+        "phase": "explore",
+        "title": "Reading the winds",
+        "minutes": "10 min"
+      },
+      {
+        "type": "paragraph",
+        "text": "Winds carry weather. Along the East African coast, two seasonal winds have shaped farming, fishing and trade for centuries. For about a thousand years, sailors on wooden dhows used them to cross the Indian Ocean between Zanzibar, Arabia and India."
+      },
+      {
+        "type": "image",
+        "src": "/media/agriculture/m8/dhow-zanzibar-sunset.jpg",
+        "alt": "The dark shape of a wooden dhow with one large triangular sail on a calm sea at sunset, under an orange and purple sky.",
+        "caption": "A dhow at sunset off Zanzibar. These boats sailed with the seasonal monsoon winds.",
+        "credit": {
+          "text": "Free to use images, SafariTravelPlus",
+          "sourceUrl": "https://www.safaritravelplus.com/images/cities/dhow-zanzibar/",
+          "sourceLabel": "SafariTravelPlus",
+          "licenseLabel": "Listed as free to use (CC0 per the site, to be confirmed)"
+        }
+      },
+      {
+        "type": "skychoice",
+        "promptId": "agri-m8-winds",
+        "title": "Wind compass",
+        "intro": "Open each wind, then decide what a farmer does.",
+        "cards": [
+          {
+            "id": "kaskazi",
+            "title": "Kaskazi: the north-east wind",
+            "text": "Swahili for the northern wind. It blows roughly from December to March. It is gentler, and the air is hot and humid, with showers at times. Dhows rode it south to Zanzibar."
+          },
+          {
+            "id": "kusi",
+            "title": "Kusi: the southern wind",
+            "text": "Swahili for the southern wind. It blows roughly from April or June to October, from the south-east to the south-west. It is stronger and cooler, and brings the long dry season to the Zanzibar coast. Dhows rode it home toward Arabia and India. The long rains, called Masika, come in the changeover between the two, around March to May. Sources give slightly different months and directions, because the winds shift from place to place and year to year."
+          },
+          {
+            "id": "frost",
+            "title": "A still, clear night in the high Andes",
+            "text": "Not a named wind, but a sign about air. The National Weather Service explains that frost is most likely on clear nights with calm or light winds, because the ground loses its heat to the open sky and a cold layer forms at the surface. Clouds and breezes help keep it away."
+          }
+        ],
+        "question": "It is a clear, still evening high in the Andes, and your young potato plants are up. What do you do?",
+        "options": [
+          {
+            "id": "plant",
+            "label": "Plant more seed",
+            "best": false,
+            "result": "Risky. Young shoots are the part frost harms most, and new seed would be exposed too."
+          },
+          {
+            "id": "protect",
+            "label": "Protect the plants",
+            "best": true,
+            "result": "Yes. A clear, calm, cold night is the setting for frost. Covering plants with cloth or straw holds some heat in."
+          },
+          {
+            "id": "wait",
+            "label": "Wait and see",
+            "best": false,
+            "result": "Waiting costs nothing if the night turns cloudy or breezy, but if it stays clear and still you may lose plants. A sign like this is a reason to act early."
+          }
+        ],
+        "done": "Winds and the state of the sky work together: calm and clear, calm and cloudy, windy and cloudy each mean something different."
+      },
+      {
+        "type": "phase",
+        "phase": "explore",
+        "title": "Animals and insects as signs",
+        "minutes": "8 min"
+      },
+      {
+        "type": "paragraph",
+        "text": "Farmers and herders across East Africa, India and many other places watch animals, birds, insects and trees as part of how they forecast. Studies in East Africa describe indicators drawn from the sky, from living things and from the stars. Animals do notice things we miss. Changes in humidity and air pressure before a storm can change how insects and frogs behave.\n\nBut one sign by itself is weak. Match each sign below to what it may mean, and to what a careful farmer might do."
+      },
+      {
+        "type": "signmatch",
+        "promptId": "agri-m8-animal-signs",
+        "title": "Match the signs",
+        "intro": "For each sign, pick what it may mean and what to do.",
+        "midLabel": "What it may mean:",
+        "rightLabel": "What a farmer might do:",
+        "means": [
+          {
+            "id": "soon",
+            "label": "Rain is likely soon"
+          },
+          {
+            "id": "already",
+            "label": "Rain has already soaked the ground"
+          },
+          {
+            "id": "unclear",
+            "label": "Not enough to tell"
+          }
+        ],
+        "actions": [
+          {
+            "id": "cover",
+            "label": "Cover seed and tools"
+          },
+          {
+            "id": "beds",
+            "label": "Prepare beds and drains"
+          },
+          {
+            "id": "sow",
+            "label": "Sow while the soil is moist"
+          },
+          {
+            "id": "watch",
+            "label": "Keep watching for more signs"
+          }
+        ],
+        "signs": [
+          {
+            "id": "swallow",
+            "sign": "Swallows are flying very low over the field.",
+            "means": "soon",
+            "action": "cover",
+            "why": "When the air gets more humid, small flying insects tend to stay low, and the birds that hunt them follow. It is a traditional sign that rain may be near."
+          },
+          {
+            "id": "frogs",
+            "sign": "Frogs begin calling loudly in the evening after a humid day.",
+            "means": "soon",
+            "action": "beds",
+            "why": "Many frogs call and breed when the air is humid and rain is near. It is a traditional sign that the rains are close, a good time to prepare beds and clear drains."
+          },
+          {
+            "id": "termites",
+            "sign": "Winged termites swarm out of the ground the evening after a good rain.",
+            "means": "already",
+            "action": "sow",
+            "why": "Winged termites commonly leave their nests after rain has soaked the ground, which makes this a sign that the soil is wet enough. It tells you about rain that has fallen, not rain to come."
+          },
+          {
+            "id": "onefrog",
+            "sign": "One lone frog calls on a clear, dry afternoon.",
+            "means": "unclear",
+            "action": "watch",
+            "why": "A single sign on its own does not tell you much. Farmers trust a pattern: several signs agreeing, and the sky and wind agreeing too."
+          }
+        ],
+        "caution": "These are traditional and observed signs, not guarantees. They work best in the places where people learned them, and they work best together.",
+        "done": "Notice that two of the signs point to rain coming, one points to rain that has already come, and one says wait. Telling these apart is the skill."
+      },
+      {
+        "type": "phase",
+        "phase": "explore",
+        "title": "Stars as a calendar",
+        "minutes": "10 min"
+      },
+      {
+        "type": "paragraph",
+        "text": "Some cultures use the stars instead of months to time the farming year. In the Andes of Peru and Bolivia, farmers have watched a small cluster of stars called the **Pleiades** for more than 400 years. In June, just before dawn around the time of the San Juan festival, they look at how bright and clear the cluster appears."
+      },
+      {
+        "type": "image",
+        "src": "/media/agriculture/m8/pleiades-hubble.jpg",
+        "alt": "A cluster of bright blue-white stars glowing against a deep blue sky, each wrapped in a soft blue haze of dust.",
+        "caption": "The Pleiades star cluster. Andean farmers watch how clearly these stars appear in June.",
+        "credit": {
+          "text": "NASA, ESA, AURA/Caltech",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pleiades_large.jpg",
+          "sourceLabel": "Wikimedia Commons",
+          "licenseLabel": "Public domain in the United States (NASA)"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/media/agriculture/m8/huamburque-andean-plots.jpg",
+        "alt": "A steep green mountainside in the Peruvian Andes with small farming plots visible on the slopes, under a blue sky with white clouds.",
+        "caption": "Small farming plots on a steep slope at Huamburque, southern Peru.",
+        "credit": {
+          "text": "Catherine Bravo, via EurekAlert",
+          "sourceUrl": "https://www.eurekalert.org/multimedia/757293",
+          "sourceLabel": "EurekAlert",
+          "licenseLabel": "Usage restrictions: none. License listed as \"Licensed content\""
+        }
+      },
+      {
+        "type": "skychoice",
+        "promptId": "agri-m8-stars",
+        "title": "Read the stars",
+        "intro": "Open each card, then decide how to plan.",
+        "cards": [
+          {
+            "id": "watch",
+            "title": "What the farmers see",
+            "text": "When the Pleiades look bright and clear in June, farmers expect early and plentiful rains and a good potato harvest. When the stars look dim and hazy, they expect less rain later in the season."
+          },
+          {
+            "id": "why",
+            "title": "What scientists found",
+            "text": "In a 2000 study in Nature, researchers checked this practice against satellite data. They found that a dim, hazy Pleiades in June is caused by very thin, high cirrus clouds, and that these clouds are more common in El Niño years, which usually bring less rain to the Andes several months later. The farmers had been reading a real signal."
+          },
+          {
+            "id": "do",
+            "title": "What farmers do with it",
+            "text": "Notice that the farmers do not just plant less. When they expect poor rains, they adjust their planting dates, and the researchers say they postpone potato planting to reduce the damage."
+          }
+        ],
+        "question": "It is mid June. The Pleiades look dim and hazy before dawn. What do you do?",
+        "options": [
+          {
+            "id": "usual",
+            "label": "Plant on the usual date",
+            "best": false,
+            "result": "This ignores the sign. If less rain is coming, planting on the usual date risks seedlings that dry out."
+          },
+          {
+            "id": "adjust",
+            "label": "Adjust the planting date and spread the risk",
+            "best": true,
+            "result": "Yes. This is what the farmers do: they shift planting dates, and spreading plantings across different plots or dates is a way to hedge your bet."
+          },
+          {
+            "id": "double",
+            "label": "Plant extra seed to make up for it",
+            "best": false,
+            "result": "That puts more seed at risk in a dry year. A sign of less rain is a reason to adjust, not to plant more."
+          }
+        ],
+        "done": "This is a forecast used to make a decision, and a decision that lowers risk. That is the heart of reading the sky."
+      },
+      {
+        "type": "phase",
+        "phase": "explore",
+        "title": "Plants and trees as clocks",
+        "minutes": "6 min"
+      },
+      {
+        "type": "paragraph",
+        "text": "Plants also keep time. Many trees in dry regions drop their leaves in the dry season and put out new ones again as the season turns. The **baobab** of the African savanna is one of them. Researchers report that in parts of the Sahel it leafs out several months before the short rains arrive, so new leaves can signal that the season is turning, but not that rain has arrived yet. Flowering and fruiting cycles of local trees are used in a similar way."
+      },
+      {
+        "type": "skychoice",
+        "promptId": "agri-m8-plants",
+        "title": "Plant signals",
+        "intro": "A tree is a clue. Decide what to do with it.",
+        "cards": [
+          {
+            "id": "baobab",
+            "title": "Baobab leaf-out",
+            "text": "A baobab that has been bare through the dry season begins to push out new leaves. The rains have not come yet. Researchers have recorded that this can happen months before the rains."
+          },
+          {
+            "id": "flower",
+            "title": "Flowering cycles",
+            "text": "Many wild plants and trees flower at a regular point in the year, set by temperature and moisture. Farmers who know their local plants use them as markers, and compare them year to year."
+          }
+        ],
+        "question": "The baobab by your field has just pushed out new leaves, but there is still no rain. What do you do?",
+        "options": [
+          {
+            "id": "prep",
+            "label": "Prepare the soil",
+            "best": true,
+            "result": "Yes. The sign says the season is turning, so this is the time to clear weeds, repair beds and add compost. You are ready, but you do not sow until real rain arrives."
+          },
+          {
+            "id": "harvest",
+            "label": "Harvest",
+            "best": false,
+            "result": "There is nothing growing in the dry season to harvest in this picture. The sign is about what comes next, not what is finished."
+          },
+          {
+            "id": "wait",
+            "label": "Wait",
+            "best": false,
+            "result": "Waiting to sow is right, but doing nothing wastes the time. A turning season is the moment to get the soil ready."
+          }
+        ],
+        "done": "Notice the difference between getting ready and starting. Good sky readers do the first early and the second only when they are sure."
+      },
+      {
+        "type": "phase",
+        "phase": "explore",
+        "title": "Your own senses",
+        "minutes": "6 min"
+      },
+      {
+        "type": "paragraph",
+        "text": "Many farmers say they can feel rain coming. Smell, touch, sight and sound each pick up something different. Open the cards, then answer."
+      },
+      {
+        "type": "skychoice",
+        "promptId": "agri-m8-senses",
+        "title": "Which sense notices rain first?",
+        "intro": "Each sense notices something different.",
+        "noRank": true,
+        "cards": [
+          {
+            "id": "smell",
+            "title": "Smell",
+            "text": "Before a storm arrives, people often notice a sharp, clean smell. That is ozone, a gas that downdrafts can carry down to nose level. When the first raindrops hit dry ground, you smell petrichor, the earthy scent that comes from a compound called geosmin, made by soil bacteria, and from plant oils."
+          },
+          {
+            "id": "touch",
+            "title": "Touch",
+            "text": "Humid air feels heavy and sticky. A cool gust of wind often arrives just before a storm. Soil that has taken up moisture feels softer."
+          },
+          {
+            "id": "sight",
+            "title": "Sight",
+            "text": "Towering clouds, a darkening sky and a pale curtain of rain in the distance can show a storm well before it reaches you."
+          },
+          {
+            "id": "sound",
+            "title": "Sound",
+            "text": "Thunder can be heard from far away, and frogs and insects change their calls as the air gets humid."
+          }
+        ],
+        "question": "Which sense do you think will tell you first that rain may be near?",
+        "options": [
+          {
+            "id": "smell",
+            "label": "Smell",
+            "best": true,
+            "result": "Smell can come early. The ozone smell can arrive ahead of the storm, and petrichor tells you rain is hitting dry ground."
+          },
+          {
+            "id": "sight",
+            "label": "Sight",
+            "best": true,
+            "result": "For a distant storm, sight often comes first. You can see the tower and the rain curtain long before you smell or hear anything."
+          },
+          {
+            "id": "sound",
+            "label": "Sound",
+            "best": true,
+            "result": "Sound carries far. Thunder may be your first warning, though it only tells you a storm exists, not which way it is moving."
+          },
+          {
+            "id": "touch",
+            "label": "Touch",
+            "best": true,
+            "result": "A change in humidity or a cool gust may be the first thing you feel as the storm gets close."
+          }
+        ],
+        "done": "There is no single right sense. The best forecasters use all of them at once."
+      },
+      {
+        "type": "phase",
+        "phase": "lens",
+        "title": "Plan the season",
+        "minutes": "8 min"
+      },
+      {
+        "type": "paragraph",
+        "text": "Now put it together. Choose a season, a crop and a rain level, and see how well they fit. This is a simple model. It shows the idea, not exact outcomes."
+      },
+      {
+        "type": "seasonsim",
+        "promptId": "agri-m8-season-sim",
+        "title": "Seasonal planting simulator",
+        "seasons": [
+          {
+            "id": "start",
+            "label": "Start of the rains"
+          },
+          {
+            "id": "middle",
+            "label": "Middle of the rains"
+          },
+          {
+            "id": "dry",
+            "label": "Dry season"
+          }
+        ],
+        "rains": [
+          {
+            "id": "light",
+            "label": "Light rain"
+          },
+          {
+            "id": "moderate",
+            "label": "Moderate rain"
+          },
+          {
+            "id": "heavy",
+            "label": "Heavy rain"
+          }
+        ],
+        "crops": [
+          {
+            "id": "teff",
+            "label": "Teff",
+            "seasons": [
+              "start",
+              "middle"
+            ],
+            "rains": [
+              "moderate"
+            ],
+            "note": "Teff is a staple grain of the Ethiopian highlands, grown in the main rainy season."
+          },
+          {
+            "id": "sorghum",
+            "label": "Sorghum",
+            "seasons": [
+              "start"
+            ],
+            "rains": [
+              "light",
+              "moderate"
+            ],
+            "note": "Sorghum is a hardy grain that copes with drier conditions than many crops."
+          },
+          {
+            "id": "cowpea",
+            "label": "Cowpeas",
+            "seasons": [
+              "start",
+              "middle"
+            ],
+            "rains": [
+              "light",
+              "moderate"
+            ],
+            "note": "Cowpeas, which you met in Module 7, are a tough African legume that handles modest rain well."
+          },
+          {
+            "id": "potato",
+            "label": "Potatoes",
+            "seasons": [
+              "start"
+            ],
+            "rains": [
+              "moderate"
+            ],
+            "note": "Potatoes are native to the Andes. Andean farmers time planting so seed has moisture but is not left waterlogged."
+          },
+          {
+            "id": "rice",
+            "label": "Rice",
+            "seasons": [
+              "middle"
+            ],
+            "rains": [
+              "heavy"
+            ],
+            "note": "Rice grows well in flooded fields, so it likes plenty of water."
+          }
+        ],
+        "caution": "A simple teaching model. Real planting depends on soil, variety, local knowledge and much more."
+      },
+      {
+        "type": "phase",
+        "phase": "lens",
+        "title": "When the weather turns extreme",
+        "minutes": "6 min"
+      },
+      {
+        "type": "paragraph",
+        "text": "Sometimes the weather is not just a little off. A long drought, a flood, or a heat wave can threaten a whole season. Reading the sky early gives you time to respond. You met several of these tools in Modules 4 and 5."
+      },
+      {
+        "type": "skychoice",
+        "promptId": "agri-m8-extreme",
+        "title": "Extreme weather response",
+        "intro": "Open each hazard, then choose.",
+        "noRank": true,
+        "cards": [
+          {
+            "id": "drought",
+            "title": "Drought",
+            "text": "Long dry spells dry out soil and stress plants. Mulch slows evaporation, and stored water helps you through. You learned how mulch protects soil in Module 5."
+          },
+          {
+            "id": "flood",
+            "title": "Flood or heavy rain",
+            "text": "Too much water can wash away soil and seed and drown roots. Raised beds, drains and cover crops slow the water and keep soil in place."
+          },
+          {
+            "id": "heat",
+            "title": "Heat wave",
+            "text": "Very high heat stresses leaves. Shade cloth, mulch and watering at the cooler end of the day can reduce stress."
+          }
+        ],
+        "question": "A long dry spell is wearing on and you have a little water. What do you do first?",
+        "options": [
+          {
+            "id": "mulch",
+            "label": "Mulch",
+            "best": true,
+            "result": "A strong choice. A thick layer of mulch slows evaporation, so the water you do have stays in the soil longer."
+          },
+          {
+            "id": "shade",
+            "label": "Shade cloth",
+            "best": false,
+            "result": "Useful for heat, and it lowers water loss from leaves a bit. But on its own it does not hold water in the soil."
+          },
+          {
+            "id": "store",
+            "label": "Water storage",
+            "best": true,
+            "result": "A strong choice, if you can build it before the dry spell. Tanks, ponds and swales catch rain for later. It helps most when planned ahead."
+          },
+          {
+            "id": "nothing",
+            "label": "Do nothing",
+            "best": false,
+            "result": "Doing nothing leaves the soil bare and the plants on their own. Even a small step, like mulch, makes a difference."
+          }
+        ],
+        "done": "Notice that the best answers are the ones you can prepare before the weather arrives. That is why watching the sky matters."
+      },
+      {
+        "type": "deepdive",
+        "title": "Go deeper: why do signs work?",
+        "text": "Some signs work because they track real physical changes. The Pleiades sign works because thin high cirrus clouds in June are linked to El Niño. Swallows flying low and frogs calling follow humidity. Others may be local habits that were tested over generations. A scientist asks the same question about any sign: does it hold up when you compare it with records? A good sky reader keeps a notebook, writes down the sign and what happened next, and trusts the signs that keep proving right."
+      },
+      {
+        "type": "phase",
+        "phase": "ledger",
+        "title": "Your Systems Ledger",
+        "minutes": "8 min"
+      },
+      {
+        "type": "systemsledger",
+        "promptId": "agri-m8-ledger",
+        "moduleOrder": 8,
+        "noPlot": true,
+        "title": "Your Systems Ledger",
+        "intro": "Update your system. The weather, the water and the plants are all linked.",
+        "levels": [
+          {
+            "key": "environmental_risk",
+            "label": "Environmental risk",
+            "options": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          {
+            "key": "water_movement",
+            "label": "Water movement",
+            "options": [
+              "slow",
+              "medium",
+              "fast"
+            ]
+          },
+          {
+            "key": "plant_health",
+            "label": "Plant health",
+            "options": [
+              "weak",
+              "healthy",
+              "stressed"
+            ]
+          }
+        ],
+        "writes": [
+          {
+            "key": "cause",
+            "label": "Cause and effect.",
+            "hint": "Because the weather sign showed ____, farmers ____, which led to ____."
+          },
+          {
+            "key": "loop",
+            "label": "A loop I see:",
+            "hint": "Weather changes → farming decisions → food security → community stability. Write a loop of your own: ____ → ____ → ____."
+          },
+          {
+            "key": "change",
+            "label": "Where I would make a change:",
+            "hint": "The best way to prepare for weather is ____ because ____."
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "phase": "check",
+        "title": "Check your thinking"
+      },
+      {
+        "type": "quiz",
+        "title": "Knowledge check",
+        "promptId": "agri-m8-quick-check",
+        "questions": [
+          {
+            "q": "Which clouds bring a sudden, heavy storm?",
+            "options": [
+              "Cumulonimbus, the tall thunderstorm clouds",
+              "Stratus, the low gray blanket",
+              "Cirrus, the thin high wisps"
+            ],
+            "answer": 0,
+            "explain": "Cumulonimbus clouds are thunderstorm clouds. Nimbostratus gives steady rain, and stratus gives little."
+          },
+          {
+            "q": "Why do farmers watch animals as weather signs?",
+            "options": [
+              "Animals respond to humidity and air pressure, so their behavior can hint at what is coming, especially when several signs agree",
+              "Animals can control the weather",
+              "Animal signs are always right"
+            ],
+            "answer": 0,
+            "explain": "One sign alone is weak, but several signs together, and checked against what happens, make a useful forecast."
+          },
+          {
+            "q": "What does a dim, hazy Pleiades in June signal to Andean farmers?",
+            "options": [
+              "Less rain is likely, so they adjust and often delay planting",
+              "Rain is certain, so plant extra",
+              "Nothing about the weather"
+            ],
+            "answer": 0,
+            "explain": "Thin high cirrus clouds make the stars look dim, and they are linked to El Niño years with reduced rainfall."
+          },
+          {
+            "q": "Which of these is climate, not weather?",
+            "options": [
+              "The rains here usually start in June",
+              "It rained this morning",
+              "Tonight will be cool"
+            ],
+            "answer": 0,
+            "explain": "Climate is the usual pattern over many years. The others describe a short time."
+          }
+        ]
+      },
+      {
+        "type": "reflection",
+        "promptId": "agri-m8-reflection",
+        "variant": "exit_ticket",
+        "prompt": "How does traditional weather knowledge protect communities?",
+        "placeholder": "Traditional weather knowledge protects communities by..."
+      },
+      {
+        "type": "sources",
+        "items": [
+          {
+            "label": "NOAA JetStream, Ten basic clouds",
+            "url": "https://www.noaa.gov/jetstream/clouds/ten-basic-clouds"
+          },
+          {
+            "label": "NOAA JetStream, NWS cloud chart",
+            "url": "https://www.noaa.gov/jetstream/clouds/nws-cloud-chart"
+          },
+          {
+            "label": "NOAA/NWS and NASA Sky Watcher Chart",
+            "url": "https://www.weather.gov/media/arh/brochures/CloudChart.pdf"
+          },
+          {
+            "label": "National Weather Service, Cloud classification and characteristics",
+            "url": "https://www.weather.gov/lmk/cloud_classification"
+          },
+          {
+            "label": "National Weather Service, Why does frost form?",
+            "url": "https://www.weather.gov/arx/why_frost"
+          },
+          {
+            "label": "Orlove, Chiang and Cane, Nature (2000), Pleiades visibility and El Niño",
+            "url": "https://www.nature.com/articles/47456"
+          },
+          {
+            "label": "NASA Earthdata, Stars, Clouds, Crops",
+            "url": "https://www.earthdata.nasa.gov/learn/sensing-our-planet/stars-clouds-crops"
+          },
+          {
+            "label": "UC Davis, Andean farmers accurately time rains and planting by the stars",
+            "url": "https://ucdavis.edu/news/andean-farmers-accurately-time-rains-planting-stars"
+          },
+          {
+            "label": "Columbia University, Science and folklore converge in Andean weather forecasts",
+            "url": "https://www.columbia.edu/cu/pr/00/01/pleiades.html"
+          },
+          {
+            "label": "Western Indian Ocean Journal of Marine Science, Tanzanian coastal winds",
+            "url": "https://www.ajol.info/index.php/wiojms/article/view/85853"
+          },
+          {
+            "label": "Science Notes, Petrichor and geosmin",
+            "url": "https://sciencenotes.org/petrichor-and-geosmin-the-smell-of-rain/"
+          },
+          {
+            "label": "Popular Science, The science behind the smell of rain",
+            "url": "https://www.popsci.com/science/smell-of-rain-petrichor-science/"
+          },
+          {
+            "label": "PreventionWeb, Indigenous knowledge in weather forecasting in East Africa",
+            "url": "https://www.preventionweb.net/es/node/25672"
+          },
+          {
+            "label": "Oxfam America, Teff farmers and the Ethiopian rainy seasons",
+            "url": "https://www.oxfamamerica.org/explore/stories/selas-samson-biru-faces-uncertainty-with-the-seasons/"
+          }
+        ]
+      },
+      {
+        "type": "nextmodule",
+        "text": "When weather patterns shift over the long term, it becomes climate change. Next, we look at what that means for farming.",
+        "button": "Enter Module 9"
+      }
+    ]
+  }
+}

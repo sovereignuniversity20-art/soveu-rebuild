@@ -581,7 +581,7 @@ export function SystemsLedger({ block, where }) {
     <section className={`${CARD} my-8 p-5`}>
       <p className={H}>{block.title}</p>
       {block.intro && <p className={`${BODY} mt-1`}>{block.intro}</p>}
-      <div className="mt-4 grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,17rem)]">
+      <div className={`mt-4 grid gap-5 ${block.noPlot ? '' : 'md:grid-cols-[minmax(0,1fr)_minmax(0,17rem)]'}`}>
         <div className="space-y-4">
           {block.levels.map((l) => (
             <div key={l.key}>
@@ -603,10 +603,12 @@ export function SystemsLedger({ block, where }) {
             </div>
           ))}
         </div>
-        <figure>
-          <LivingPlot levels={levels} />
-          <figcaption className="mt-1 text-center text-xs text-[var(--color-titanium)]">{block.plotNote}</figcaption>
-        </figure>
+        {!block.noPlot && (
+          <figure>
+            <LivingPlot levels={levels} />
+            <figcaption className="mt-1 text-center text-xs text-[var(--color-titanium)]">{block.plotNote}</figcaption>
+          </figure>
+        )}
       </div>
       <div className="mt-5 space-y-3">
         {block.writes.map((w) => (
