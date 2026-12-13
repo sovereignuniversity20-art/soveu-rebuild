@@ -8,6 +8,7 @@ import VaultNote from '../vault/VaultNote'
 import EmbeddedActivity from './EmbeddedActivity'
 import { Checklist, CourseProfile, CycleTap, DeepDive, FlipCards, OrderReveal, SoilParts, TapLine } from './roots/RootsBasics'
 import { GrowLab, JarTest, LivingPlot, SoilDescent, SystemsLedger } from './roots/RootsLabs'
+import { DecompBags, FoodWebBuilder, HabitatScene, NutrientSim, Symbiosis } from './roots/RootsLife'
 import { Credit, FIT_IMG, GlowFigure, HotspotsBlock, SystemsBlock, VideoBlock } from './MediaBlocks'
 import ReflexArc from './ReflexArc'
 import AirPath from './AirPath'
@@ -887,6 +888,16 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <GrowLab key={key} block={block} where={where} />
           case 'jartest':
             return <JarTest key={key} block={block} />
+          case 'habitat':
+            return <HabitatScene key={key} block={block} />
+          case 'symbiosis':
+            return <Symbiosis key={key} block={block} />
+          case 'foodweb':
+            return <FoodWebBuilder key={key} block={block} where={where} />
+          case 'nutrientsim':
+            return <NutrientSim key={key} block={block} where={where} />
+          case 'decompbags':
+            return <DecompBags key={key} block={block} where={where} />
           case 'systemsledger':
             return <SystemsLedger key={key} block={block} where={where} />
           case 'nextmodule':

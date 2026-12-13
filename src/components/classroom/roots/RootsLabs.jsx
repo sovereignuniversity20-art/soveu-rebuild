@@ -14,15 +14,15 @@ import VaultNote from '../../vault/VaultNote'
  * they work before Hero's scene art exists.
  */
 
-const CARD = 'rounded-md border border-[#c9a24b]/35 bg-[#1d1610]/70'
-const H = 'font-display text-xl font-semibold text-[var(--color-paper)]'
-const BODY = 'text-base leading-relaxed text-[var(--color-titanium)]'
-const PILL_ON = 'border-[#e0b85a] bg-[#e0b85a]/15 text-[var(--color-paper)]'
-const PILL_OFF = 'border-white/15 text-[var(--color-titanium)] hover:border-[#e0b85a]/60'
-const BTN = 'rounded-full bg-[#e0b85a] px-5 py-2 text-sm font-semibold text-[#1d1610] disabled:opacity-40'
-const FIELD = 'mt-1 w-full rounded border border-white/20 bg-[#14100b] p-3 text-[var(--color-paper)] focus:border-[#e0b85a] focus:outline-none'
+export const CARD = 'rounded-md border border-[#c9a24b]/35 bg-[#1d1610]/70'
+export const H = 'font-display text-xl font-semibold text-[var(--color-paper)]'
+export const BODY = 'text-base leading-relaxed text-[var(--color-titanium)]'
+export const PILL_ON = 'border-[#e0b85a] bg-[#e0b85a]/15 text-[var(--color-paper)]'
+export const PILL_OFF = 'border-white/15 text-[var(--color-titanium)] hover:border-[#e0b85a]/60'
+export const BTN = 'rounded-full bg-[#e0b85a] px-5 py-2 text-sm font-semibold text-[#1d1610] disabled:opacity-40'
+export const FIELD = 'mt-1 w-full rounded border border-white/20 bg-[#14100b] p-3 text-[var(--color-paper)] focus:border-[#e0b85a] focus:outline-none'
 
-function useReducedMotion() {
+export function useReducedMotion() {
   const [r, setR] = useState(() => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
   useEffect(() => {
     const m = window.matchMedia?.('(prefers-reduced-motion: reduce)')
@@ -35,7 +35,7 @@ function useReducedMotion() {
 }
 
 /** Save one activity entry to the Portfolio, with guest and Origins notes. */
-function useLabSave(where) {
+export function useLabSave(where) {
   const { user, canSaveToVault } = useAuth()
   const [status, setStatus] = useState(null)
   async function save(promptId, content) {
@@ -59,7 +59,7 @@ function useLabSave(where) {
   return { status, setStatus, save, note }
 }
 
-function ModeSwitch({ only }) {
+export function ModeSwitch({ only }) {
   const [mode, setMode] = useLearnMode()
   const list = only ? MODES.filter((m) => only.includes(m.value)) : MODES
   return (
@@ -420,7 +420,7 @@ export function GrowLab({ block, where }) {
   )
 }
 
-function Steps({ items }) {
+export function Steps({ items }) {
   return (
     <ol className="mt-4 list-decimal space-y-2 pl-6">
       {items.map((s, i) => (
@@ -645,6 +645,7 @@ export function LivingPlot({ levels }) {
   const soilTop = ['#8b6a4a', '#5e4430', '#3a2a1d'][om] || '#9a7a58'
   const soilBottom = ['#a07c58', '#7a5a40', '#5a4230'][om] || '#ab8b68'
   const crumbs = om < 0 ? 0 : [6, 16, 30][om]
+  const plants = (levels.nutrients ?? -1) < 0 ? 0 : [1, 2, 4][levels.nutrients]
   const worms = life < 0 ? 0 : [0, 2, 5][life]
   const roots = life < 0 ? 0 : [0, 2, 4][life]
   const r = (n) => {
@@ -675,6 +676,16 @@ export function LivingPlot({ levels }) {
       {Array.from({ length: worms }, (_, i) => (
         <path key={i} d={`M${20 + r(i + 11) * 150} ${80 + r(i + 13) * 60} q5 -4 10 0 t10 0`} stroke="#d4908a" strokeWidth="2.6" strokeLinecap="round" fill="none" />
       ))}
+      {Array.from({ length: plants }, (_, i) => {
+        const x = 30 + (i + 0.5) * (150 / plants)
+        const h = levels.nutrients === 0 ? 10 : levels.nutrients === 1 ? 18 : 28
+        return (
+          <g key={`pl${i}`} stroke={levels.nutrients === 0 ? '#9aa35a' : '#6fb04f'} fill="none" strokeWidth="1.6" strokeLinecap="round">
+            <path d={`M${x} 60 v${-h}`} />
+            <path d={`M${x} ${60 - h * 0.55} q${-7} ${-3} ${-9} ${-8} M${x} ${60 - h * 0.8} q${7} ${-3} ${9} ${-8}`} />
+          </g>
+        )
+      })}
       {water === 0 && <ellipse cx="80" cy="60" rx="34" ry="3.5" fill="#9fd0f0" opacity="0.85" />}
       {water === 1 && [40, 90, 140, 170].map((x, i) => <ellipse key={i} cx={x} cy={78 + (i % 2) * 18} rx="1.5" ry="2.5" fill="#9fd0f0" opacity="0.8" />)}
       {water === 2 && [35, 85, 135, 175].map((x, i) => <line key={i} x1={x} y1="62" x2={x - 2} y2="150" stroke="#9fd0f0" strokeWidth="1.2" strokeDasharray="3 4" opacity="0.8" />)}
