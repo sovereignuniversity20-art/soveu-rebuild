@@ -366,6 +366,38 @@
         "done": "Winds and the state of the sky work together: calm and clear, calm and cloudy, windy and cloudy each mean something different."
       },
       {
+        "type": "paragraph",
+        "text": "The coast is also a workplace. In Paje, on the southeast coast of Zanzibar, seaweed farmers wade out into shallow water at low tide to plant and tend lines of seaweed. The tide sets their working day, and the sky is part of the job too."
+      },
+      {
+        "type": "image",
+        "src": "/media/agriculture/m8/seaweed-farmers-two-women-paje.jpg",
+        "alt": "Two women stand waist deep in shallow, pale green water, tying and tending seaweed on lines strung between wooden stakes, with a tall white cloud building in the blue sky behind them.",
+        "caption": "Two seaweed farmers tend their lines in shallow water off Paje, on the southeast coast of Zanzibar. A tall cloud is building behind them. What would you watch for before staying out another hour?",
+        "credit": {
+          "text": "Rachel Clara Reed, Wiki Loves Africa 2017",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:WomenWorking_SeaweedZanzibar_2.jpg",
+          "sourceLabel": "Wikimedia Commons",
+          "licenseLabel": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "adapted": false
+        }
+      },
+      {
+        "type": "image",
+        "src": "/media/agriculture/m8/paje-low-tide-clouds.jpg",
+        "alt": "A seaweed farmer bends over rows of wooden stakes in a pale, shallow lagoon at low tide, with palm trees, thatched roofs and a heavy gray cloud bank behind the shore.",
+        "caption": "Low tide at Paje, with a dark cloud bank over the shore. Farmers here plan their work around both the tide and the sky.",
+        "credit": {
+          "text": "Rachel Clara Reed, Wiki Loves Africa 2017",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:WomenWorking_Seaweed_Zanzibar_1.jpg",
+          "sourceLabel": "Wikimedia Commons",
+          "licenseLabel": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "adapted": false
+        }
+      },
+      {
         "type": "phase",
         "phase": "explore",
         "title": "Animals and insects as signs",
@@ -479,6 +511,20 @@
           "sourceUrl": "https://www.eurekalert.org/multimedia/757293",
           "sourceLabel": "EurekAlert",
           "licenseLabel": "Usage restrictions: none. License listed as \"Licensed content\""
+        }
+      },
+      {
+        "type": "image",
+        "src": "/media/agriculture/m8/andamarca-terrace-farmers.jpg",
+        "alt": "A man in a straw hat guides a pair of black and white oxen pulling a plow across bare soil beside tall stone terrace walls, while a woman in a pink sweater and hat walks behind carrying a white sack.",
+        "caption": "Farmers sow a terrace field in Andamarca, in the Sondondo Valley of Peru, working the soil with a team of oxen. In the Andes, choosing when to plant is the big decision, and the Pleiades are one of the signs farmers use.",
+        "credit": {
+          "text": "Uploaded to English Wikipedia by Helt (original author to be confirmed)",
+          "sourceUrl": "https://en.wikipedia.org/wiki/File:Peruvianterracefarmers.jpg",
+          "sourceLabel": "Wikipedia",
+          "licenseLabel": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "adapted": false
         }
       },
       {
@@ -605,6 +651,12 @@
           }
         ],
         "done": "Notice the difference between getting ready and starting. Good sky readers do the first early and the second only when they are sure."
+      },
+      {
+        "type": "callout",
+        "variant": "remember",
+        "title": "What farmers in Burkina Faso told researchers",
+        "text": "In 2015 and 2016, researchers in north central Burkina Faso held group interviews with more than 200 experienced farmers, all aged 45 or older, in ten localities. The farmers named signs in the sky, the trees, the birds, the insects and the stars. Heat and dark clouds in April and May point to an early start of the rains. Heavy leafing, flowering and fruiting of shea, tamarind and baobab trees before the rains point to a wet season. Heavy fruiting of the marula tree points the other way, to a dry season with long dry spells. The farmers use these signs to choose when to sow and which crop varieties to plant. They also say the signs are becoming less reliable as the climate warms and the trees grow rarer."
       },
       {
         "type": "phase",
@@ -1005,6 +1057,38 @@
         "text": "Sometimes the weather is not just a little off. A long drought, a flood, or a heat wave can threaten a whole season. Reading the sky early gives you time to respond. You met several of these tools in Modules 4 and 5."
       },
       {
+        "type": "image",
+        "src": "/media/agriculture/m8/seaweed-farmer-lifting-paje.jpg",
+        "alt": "A woman in a yellow headscarf and white shirt stands in shallow water holding up a long strand of brown seaweed, with wooden stakes and lines in the water around her.",
+        "caption": "A seaweed farmer in Paje lifts a length of seaweed. The photographer notes that about 450 seaweed farmers once worked here and only about 150 remain, a change she links to climate change.",
+        "credit": {
+          "text": "Rachel Clara Reed, Wiki Loves Africa 2017",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:WomenWorking_SeaweedZanzibar_4.jpg",
+          "sourceLabel": "Wikimedia Commons",
+          "licenseLabel": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "adapted": false
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "Communities also adapt. In Paje, farmers have learned new skills alongside the seaweed harvest."
+      },
+      {
+        "type": "image",
+        "src": "/media/agriculture/m8/seaweed-soap-paje.jpg",
+        "alt": "A hand held over a white bucket shows a pressed round cake of fine, pale powder, with more powder in the bucket below.",
+        "caption": "Seaweed farmers in Paje learned to make soap from their seaweed at the Zanzibar Seaweed Center, a business that began as an NGO, a nongovernmental organization, in 2009.",
+        "credit": {
+          "text": "Rachel Clara Reed, Wiki Loves Africa 2017",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:WomenWorking_SeaweedZanzibar_6.jpg",
+          "sourceLabel": "Wikimedia Commons",
+          "licenseLabel": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "adapted": false
+        }
+      },
+      {
         "type": "skychoice",
         "promptId": "agri-m8-extreme",
         "title": "Extreme weather response",
@@ -1059,7 +1143,7 @@
       {
         "type": "deepdive",
         "title": "Go deeper: why do signs work?",
-        "text": "Some signs work because they track real physical changes. The Pleiades sign works because thin high cirrus clouds in June are linked to El Niño. Swallows flying low and frogs calling follow humidity. Others may be local habits that were tested over generations. A scientist asks the same question about any sign: does it hold up when you compare it with records? A good sky reader keeps a notebook, writes down the sign and what happened next, and trusts the signs that keep proving right."
+        "text": "Some signs work because they track real physical changes. The Pleiades sign works because thin high cirrus clouds in June are linked to El Niño. Swallows flying low and frogs calling follow humidity. Others may be local habits that were tested over generations. A scientist asks the same question about any sign: does it hold up when you compare it with records? A good sky reader keeps a notebook, writes down the sign and what happened next, and trusts the signs that keep proving right. The Burkina Faso researchers made the same point: they call for comparing the farmers' signs with scientific weather records, because warming and the loss of old trees are changing how well some signs work."
       },
       {
         "type": "phase",
@@ -1234,6 +1318,14 @@
           {
             "label": "PreventionWeb, Indigenous knowledge in weather forecasting in East Africa",
             "url": "https://www.preventionweb.net/es/node/25672"
+          },
+          {
+            "label": "Kaboré, Zon, Bambara, Koussoubé and Ouédraogo (2024), Farmers' Perception of Indigenous Seasonal Forecast Indicators in North Central Burkina Faso, Sustainable Agriculture Research 13(1), CC BY 4.0",
+            "url": "https://doi.org/10.5539/sar.v13n1p28"
+          },
+          {
+            "label": "National Geographic, Meet the Women Transforming Zanzibar's Seaweed Industry",
+            "url": "https://www.nationalgeographic.com/travel/article/meet-the-women-transforming-zanzibars-seaweed-industry"
           },
           {
             "label": "Oxfam America, Teff farmers and the Ethiopian rainy seasons",
