@@ -13,7 +13,7 @@ const STEM = '#4f8a3c'
 const SOIL_TOP = '#5e4430'
 const ROOT = '#e8d3a8'
 
-function Shell({ block, children }) {
+export function Shell({ block, children }) {
   return (
     <section className={`${CARD} my-8 p-5`}>
       {block.title && <p className={H}>{block.title}</p>}
@@ -23,7 +23,7 @@ function Shell({ block, children }) {
   )
 }
 
-function Pill({ on, onClick, children, ...rest }) {
+export function Pill({ on, onClick, children, ...rest }) {
   return (
     <button type="button" onClick={onClick} aria-pressed={on} className={`rounded-full border px-3 py-1.5 text-sm ${on ? PILL_ON : PILL_OFF}`} {...rest}>
       {children}
