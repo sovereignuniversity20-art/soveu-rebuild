@@ -9,6 +9,7 @@ import EmbeddedActivity from './EmbeddedActivity'
 import { Checklist, CourseProfile, CycleTap, DeepDive, FlipCards, OrderReveal, SoilParts, TapLine } from './roots/RootsBasics'
 import { GrowLab, JarTest, LivingPlot, SoilDescent, SystemsLedger } from './roots/RootsLabs'
 import { DecompBags, FoodWebBuilder, HabitatScene, NutrientSim, Symbiosis } from './roots/RootsLife'
+import { AphidChoice, CompostPile, CycleLoop, FarmSim, FertilityPicker, IpmCase, Irrigation, MulchLab, PestMatch, WaterWisdom } from './roots/RootsCare'
 import { BalanceSim, CabbageLab, NpkMatch, NutrientExplorer, PhSlider, Runoff, SoilTest, Uptake } from './roots/RootsNutrients'
 import { Germination, GrowthSim, LifeCycles, PlantParts, Photosynthesis, Pollination, Transpiration, WaterRoots } from './roots/RootsPlants'
 import { Credit, FIT_IMG, GlowFigure, HotspotsBlock, SystemsBlock, VideoBlock } from './MediaBlocks'
@@ -934,6 +935,26 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <CabbageLab key={key} block={block} where={where} />
           case 'nutrientbalance':
             return <BalanceSim key={key} block={block} where={where} />
+          case 'irrigation':
+            return <Irrigation key={key} block={block} />
+          case 'waterwisdom':
+            return <WaterWisdom key={key} block={block} where={where} />
+          case 'mulchlab':
+            return <MulchLab key={key} block={block} />
+          case 'aphidchoice':
+            return <AphidChoice key={key} block={block} />
+          case 'pestmatch':
+            return <PestMatch key={key} block={block} where={where} />
+          case 'ipmcase':
+            return <IpmCase key={key} block={block} />
+          case 'compostpile':
+            return <CompostPile key={key} block={block} />
+          case 'fertilitypicker':
+            return <FertilityPicker key={key} block={block} where={where} />
+          case 'cycleloop':
+            return <CycleLoop key={key} block={block} />
+          case 'farmsim':
+            return <FarmSim key={key} block={block} where={where} />
           case 'systemsledger':
             return <SystemsLedger key={key} block={block} where={where} />
           case 'nextmodule':

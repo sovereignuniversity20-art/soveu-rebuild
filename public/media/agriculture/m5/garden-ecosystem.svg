@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="An original drawing of a garden system: sun, rain cloud, a mulched bed with growing plants, a ladybug, and a compost pile.">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb7d9"/><stop offset="1" stop-color="#d9ecf2"/></linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#sky)"/>
+  <circle cx="690" cy="80" r="46" fill="#f6d36b"/>
+  <g stroke="#f6d36b" stroke-width="6" stroke-linecap="round"><path d="M690 14v-14M690 146v14M624 80h-14M770 80h14M643 33l-10-10M737 127l10 10M737 33l10-10M643 127l-10 10"/></g>
+  <g fill="#f4f7f9"><ellipse cx="190" cy="80" rx="80" ry="34"/><ellipse cx="250" cy="66" rx="60" ry="30"/><ellipse cx="130" cy="92" rx="52" ry="24"/></g>
+  <g stroke="#5fa3d4" stroke-width="4" stroke-linecap="round"><path d="M150 130l-8 24M190 134l-8 24M230 130l-8 24M270 126l-8 24"/></g>
+  <path d="M0 250 Q200 225 400 245 T800 240 V450 H0Z" fill="#6c8f4a"/>
+  <rect y="290" width="800" height="160" fill="#5a4128"/>
+  <rect x="60" y="270" width="440" height="40" rx="18" fill="#7b5a37"/>
+  <g stroke="#d9b45a" stroke-width="5" stroke-linecap="round" opacity="0.95"><path d="M80 278l22-6M120 284l26-8M170 276l24 6M215 284l24-6M265 276l22 6M315 284l26-8M370 276l24 6M420 284l22-6M462 276l20 4"/></g>
+  <g stroke="#3f8a37" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M130 272V196M130 226q-34-4-40-36M130 214q30-6 38-34"/>
+    <path d="M250 272V176M250 212q-40-4-48-40M250 196q36-6 46-40"/>
+    <path d="M380 272V204M380 232q-32-2-38-30M380 220q28-6 34-30"/>
+  </g>
+  <g fill="#58b04a"><ellipse cx="90" cy="188" rx="22" ry="12" transform="rotate(-30 90 188)"/><ellipse cx="168" cy="176" rx="22" ry="12" transform="rotate(30 168 176)"/><ellipse cx="202" cy="168" rx="24" ry="13" transform="rotate(-30 202 168)"/><ellipse cx="296" cy="152" rx="24" ry="13" transform="rotate(30 296 152)"/><ellipse cx="342" cy="198" rx="20" ry="11" transform="rotate(-30 342 198)"/><ellipse cx="414" cy="192" rx="20" ry="11" transform="rotate(30 414 192)"/></g>
+  <g transform="translate(300 232)"><ellipse rx="16" ry="12" fill="#d33a2c"/><path d="M0-12V12" stroke="#1d1610" stroke-width="2"/><circle cx="-6" cy="-3" r="2.6" fill="#1d1610"/><circle cx="6" cy="4" r="2.6" fill="#1d1610"/><circle cx="0" cy="-14" r="5" fill="#1d1610"/></g>
+  <path d="M560 330 Q650 200 740 330Z" fill="#4a3426" stroke="#2a1d12" stroke-width="3"/>
+  <g fill="#c8a55a"><circle cx="620" cy="300" r="7"/><circle cx="660" cy="290" r="7"/><circle cx="690" cy="312" r="7"/></g>
+  <g fill="#8fbf4a"><circle cx="640" cy="316" r="7"/><circle cx="676" cy="326" r="6"/></g>
+  <g stroke="#e8e0d0" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.7"><path d="M630 260q8-16 0-30q-8-14 0-28M670 252q8-16 0-30"/></g>
+</svg>
