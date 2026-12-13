@@ -9,7 +9,7 @@ import EmbeddedActivity from './EmbeddedActivity'
 import { Checklist, CourseProfile, CycleTap, DeepDive, FlipCards, OrderReveal, SoilParts, TapLine } from './roots/RootsBasics'
 import { GrowLab, JarTest, LivingPlot, SoilDescent, SystemsLedger } from './roots/RootsLabs'
 import { DecompBags, FoodWebBuilder, HabitatScene, NutrientSim, Symbiosis } from './roots/RootsLife'
-import { BalanceSim, NpkMatch, NutrientExplorer, PhSlider, Runoff, SoilTest, Uptake } from './roots/RootsNutrients'
+import { BalanceSim, CabbageLab, NpkMatch, NutrientExplorer, PhSlider, Runoff, SoilTest, Uptake } from './roots/RootsNutrients'
 import { Germination, GrowthSim, LifeCycles, PlantParts, Photosynthesis, Pollination, Transpiration, WaterRoots } from './roots/RootsPlants'
 import { Credit, FIT_IMG, GlowFigure, HotspotsBlock, SystemsBlock, VideoBlock } from './MediaBlocks'
 import ReflexArc from './ReflexArc'
@@ -930,6 +930,8 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <SoilTest key={key} block={block} />
           case 'runoff':
             return <Runoff key={key} block={block} />
+          case 'cabbagelab':
+            return <CabbageLab key={key} block={block} where={where} />
           case 'nutrientbalance':
             return <BalanceSim key={key} block={block} where={where} />
           case 'systemsledger':

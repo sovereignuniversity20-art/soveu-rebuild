@@ -627,3 +627,121 @@ export function BalanceSim({ block, where }) {
     </Shell>
   )
 }
+
+/* ------------------------------------------------------------------ */
+/* Hands-on: red cabbage soil pH test                                   */
+
+function Cup({ color, label }) {
+  return (
+    <svg viewBox="0 0 80 90" className="h-20 w-[72px]" role="img" aria-label={label}>
+      <path d="M12 14 H68 L62 82 H18 Z" fill="#f4ead2" fillOpacity="0.12" stroke="#f4ead2" strokeOpacity="0.6" strokeWidth="2" />
+      <path d="M15 34 H65 L61 80 H19 Z" fill={color} />
+      <ellipse cx="40" cy="34" rx="25" ry="4" fill={color} opacity="0.85" />
+    </svg>
+  )
+}
+
+/**
+ * { type: 'cabbagelab', title, promptId, intro, safety, make: [], liquids: [{ id, label, color, text }], soilSteps: [], guessPrompt, guesses: [], colors: [{ id, label, hex, read }], caveat }
+ */
+export function CabbageLab({ block, where }) {
+  const [liq, setLiq] = useState(null)
+  const [guess, setGuess] = useState(null)
+  const [col, setCol] = useState(null)
+  const { status, setStatus, save, note } = useLabSave(where)
+  const cur = block.liquids.find((l) => l.id === liq)
+  const picked = block.colors.find((c) => c.id === col)
+  return (
+    <Shell block={block}>
+      <div className="mt-4 rounded border border-[#c0392b]/50 bg-[#c0392b]/10 p-4">
+        <p className="font-semibold text-[var(--color-paper)]">Safety first</p>
+        <p className={`${BODY} mt-1`}>{block.safety}</p>
+      </div>
+      <h4 className={`${H} mt-5`}>1. Make your indicator</h4>
+      <ol className="mt-2 list-decimal space-y-1 pl-5 text-[var(--color-titanium)]">
+        {block.make.map((s, i) => (
+          <li key={i}>{s}</li>
+        ))}
+      </ol>
+      <h4 className={`${H} mt-5`}>2. Try liquids with a known pH</h4>
+      <div className="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label="Liquids to test">
+        {block.liquids.map((l) => (
+          <button
+            key={l.id}
+            type="button"
+            role="radio"
+            aria-checked={liq === l.id}
+            onClick={() => setLiq(l.id)}
+            className={`rounded-full border px-3 py-1.5 text-sm ${liq === l.id ? PILL_ON : PILL_OFF}`}
+          >
+            {l.label}
+          </button>
+        ))}
+      </div>
+      <div className="mt-3 flex items-center gap-4 rounded border border-white/15 p-3" aria-live="polite">
+        {cur ? (
+          <>
+            <Cup color={cur.color} label={`A cup of cabbage indicator with ${cur.label.toLowerCase()}`} />
+            <p className={BODY}>{cur.text}</p>
+          </>
+        ) : (
+          <p className={BODY}>Pick a liquid to see the color your indicator would turn.</p>
+        )}
+      </div>
+      <h4 className={`${H} mt-5`}>3. Test your soil</h4>
+      <ol className="mt-2 list-decimal space-y-1 pl-5 text-[var(--color-titanium)]">
+        {block.soilSteps.map((s, i) => (
+          <li key={i}>{s}</li>
+        ))}
+      </ol>
+      <p className="mt-4 font-semibold text-[var(--color-paper)]">{block.guessPrompt}</p>
+      <div className="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label="Your guess">
+        {block.guesses.map((g) => (
+          <button
+            key={g}
+            type="button"
+            role="radio"
+            aria-checked={guess === g}
+            onClick={() => (setGuess(g), status === 'saved' && setStatus(null))}
+            className={`rounded-full border px-3 py-1.5 text-sm ${guess === g ? PILL_ON : PILL_OFF}`}
+          >
+            {g}
+          </button>
+        ))}
+      </div>
+      <p className="mt-4 font-semibold text-[var(--color-paper)]">What color did your soil water turn?</p>
+      <div className="mt-2 flex flex-wrap gap-3" role="radiogroup" aria-label="Color of your soil water">
+        {block.colors.map((c) => (
+          <button
+            key={c.id}
+            type="button"
+            role="radio"
+            aria-checked={col === c.id}
+            onClick={() => (setCol(c.id), status === 'saved' && setStatus(null))}
+            className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm ${col === c.id ? PILL_ON : PILL_OFF}`}
+          >
+            <span className="inline-block h-4 w-4 rounded-full border border-white/40" style={{ background: c.hex }} aria-hidden="true" />
+            {c.label}
+          </button>
+        ))}
+      </div>
+      {picked && (
+        <p className={`${BODY} mt-3`} aria-live="polite">
+          {picked.read}
+        </p>
+      )}
+      <p className="mt-3 text-sm text-[var(--color-titanium)]">{block.caveat}</p>
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          className={BTN}
+          disabled={!col || status === 'saving'}
+          onClick={() => save(block.promptId, { lab: block.title, soil_ph_guess: guess, soil_water_color: picked.label, soil_ph_reading: picked.short })}
+        >
+          {status === 'saving' ? 'Saving' : 'Save my result'}
+        </button>
+        {note}
+      </div>
+    </Shell>
+  )
+}

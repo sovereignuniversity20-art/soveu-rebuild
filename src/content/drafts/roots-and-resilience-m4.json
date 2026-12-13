@@ -17,7 +17,7 @@
       {
         "type": "meta",
         "identity": "In this module you think like a **soil chemist**: someone who studies what is dissolved in soil, what plants can reach, and how that shapes the food we eat.",
-        "minutes": "About 70 minutes. Deep Dive adds 15 minutes.",
+        "minutes": "About 70 minutes. The hands-on lab and the Deep Dive each add about 15 minutes.",
         "realWorld": "Why can the same seed grow tall and green in one field, and small and pale in another?",
         "softSkills": [
           "Reading data",
@@ -28,13 +28,13 @@
       },
       {
         "type": "image",
-        "src": "/media/agriculture/m4/IMAGE-PENDING.webp",
-        "alt": "IMAGE-PENDING",
-        "caption": "IMAGE-PENDING",
+        "src": "/media/agriculture/m4/weaver-root-systems.webp",
+        "alt": "A black and white drawing of the root systems of seven prairie plants, shown side by side below the soil line. Some roots are short and dense, and some reach more than six feet down.",
+        "caption": "Root systems of prairie plants, drawn to the same scale. The roots of one plant can reach more than six feet into the soil, exploring it for water and nutrients.",
         "credit": {
-          "text": "IMAGE-PENDING",
-          "sourceUrl": "https://example.org",
-          "sourceLabel": "IMAGE-PENDING"
+          "text": "J. E. Weaver, 1919. Public domain.",
+          "sourceUrl": "https://www.usgs.gov/media/images/weaver-1919-schematic-prairie-plant-root-system-patterns-world-underneath-ecological",
+          "sourceLabel": "USGS image page"
         }
       },
       {
@@ -580,7 +580,7 @@
         "type": "callout",
         "variant": "ritual",
         "title": "Knowing the soil without a lab",
-        "text": "Many farming traditions have relied on natural soil indicators, composting and crop diversity to keep soil fertile, long before bagged fertilizer or lab reports existed."
+        "text": "Farmers in many places have long read natural signs in the land. Many farming traditions have also used compost, manure and mixed crops to keep soil fertile, long before bagged fertilizer or lab reports existed."
       },
       {
         "type": "paragraph",
@@ -602,6 +602,106 @@
       {
         "type": "paragraph",
         "text": "Soil chemistry does not stop at the plant. What a plant can reach is what ends up in the food.\n\nSelenium is an element people need in small amounts. In Malawi, researchers measured selenium in maize grain and in the soil at 88 sites across the country. Maize supplies about half of the calories people eat there. They found that grain grown on naturally less acidic soils (pH above 6.5) held up to ten times more selenium than grain from the more acidic soils. Most of the country's soils cannot supply enough selenium for good nutrition, and the researchers concluded that low selenium intake is widespread. Solutions they suggested include selenium-enriched fertilizer.\n\nNotice two things. First, **the soil sets the limit** on what the plant can pass to us. Second, pH does not push every element the same way: here, higher pH meant more selenium for the plant, while for iron and zinc it means less. That is why nutrient density, how much goodness a food holds, depends on the whole soil system."
+      },
+      {
+        "type": "phase",
+        "phase": "explore",
+        "title": "Hands-on lab: test your soil's pH",
+        "minutes": "15 min"
+      },
+      {
+        "type": "cabbagelab",
+        "title": "Red cabbage soil test",
+        "promptId": "agri-m4-cabbage",
+        "intro": "Red cabbage has a purple pigment called anthocyanin that changes color with pH. You can turn it into a home indicator and test real soil. You will need red cabbage, hot water, a strainer, clear cups, vinegar, baking soda, a spoon of garden soil, and distilled water if you can get it.",
+        "safety": "Ask an adult to help with the chopping and the hot water. Test only the liquids on this page. Do not taste anything, and never mix cleaning products. Red cabbage juice stains clothes and counters. Wash your hands when you finish. Pour the liquids down the drain with plenty of water, and put the cabbage and soil in the compost or trash.",
+        "make": [
+          "Ask an adult to chop a few red cabbage leaves into small pieces and put them in a bowl.",
+          "Ask an adult to pour hot water over the cabbage, just enough to cover it. Let it sit until it cools, about 20 to 30 minutes. The water turns purple.",
+          "Strain out the cabbage and keep the purple liquid. This is your indicator. Pour a little into a clear cup of plain water to see its starting color."
+        ],
+        "liquids": [
+          {
+            "id": "lemon",
+            "label": "Lemon juice",
+            "color": "#d6406a",
+            "text": "Lemon juice is an acid. The indicator turns red or pink."
+          },
+          {
+            "id": "vinegar",
+            "label": "Vinegar",
+            "color": "#df5a82",
+            "text": "Vinegar is an acid too. The indicator turns pink to red."
+          },
+          {
+            "id": "water",
+            "label": "Plain water",
+            "color": "#7a5fc8",
+            "text": "Plain water is close to neutral. The indicator stays purple or blue-violet. Keep this cup as your comparison."
+          },
+          {
+            "id": "soda",
+            "label": "Baking soda in water",
+            "color": "#2f9f8f",
+            "text": "Baking soda in water is a base, also called alkaline. The indicator turns blue-green to green."
+          }
+        ],
+        "soilSteps": [
+          "Put a spoonful of garden soil in a clear cup.",
+          "Add about the same amount of distilled water, or clean rainwater if you have it. Stir and let the soil settle for about 15 minutes.",
+          "Pour a little of the clear liquid on top into a second cup, and add a spoonful of your indicator. Compare it with your cup of indicator in plain water."
+        ],
+        "guessPrompt": "Before you look, make a guess. Is your soil acidic, close to neutral, or alkaline?",
+        "guesses": [
+          "Acidic",
+          "Close to neutral",
+          "Alkaline"
+        ],
+        "colors": [
+          {
+            "id": "red",
+            "label": "Red or pink",
+            "hex": "#d6406a",
+            "short": "acidic",
+            "read": "Red or pink means acidic soil. Go back to the pH slider: at low pH phosphorus, calcium and magnesium can run short, and in very acidic soil aluminum can harm roots."
+          },
+          {
+            "id": "purple",
+            "label": "Purple",
+            "hex": "#8a4fa0",
+            "short": "a little acidic to near neutral",
+            "read": "Purple sits in the middle, from a little acidic to near neutral. Colors differ from one cabbage to another, so compare with your cup of indicator in plain water."
+          },
+          {
+            "id": "violet",
+            "label": "Blue-violet",
+            "hex": "#6a5acd",
+            "short": "near neutral",
+            "read": "Blue-violet means close to neutral. Most nutrients are within reach for many crops."
+          },
+          {
+            "id": "blue",
+            "label": "Blue",
+            "hex": "#3f6fd0",
+            "short": "a little alkaline",
+            "read": "Blue points to a little alkaline soil. Check the slider for iron, zinc and phosphorus as pH rises."
+          },
+          {
+            "id": "green",
+            "label": "Green or blue-green",
+            "hex": "#2f9f8f",
+            "short": "alkaline",
+            "read": "Green or blue-green means alkaline soil. Iron, zinc and manganese can be hard for plants to reach, and new leaves may turn yellow between the veins."
+          },
+          {
+            "id": "yellow",
+            "label": "Yellow-green",
+            "hex": "#c5cf4a",
+            "short": "strongly alkaline",
+            "read": "Yellow-green means very alkaline. Repeat the test with distilled water to be sure, and ask a soil lab if you get the same result."
+          }
+        ],
+        "caveat": "This test shows direction, acidic or alkaline, not an exact number. Tap water and different cabbages can change the colors, so a lab test is more reliable when a real crop depends on it."
       },
       {
         "type": "phase",
@@ -823,6 +923,18 @@
           {
             "label": "US EPA, The effects: dead zones and harmful algal blooms",
             "url": "https://epa.gov/nutrientpollution/effects-dead-zones-and-harmful-algal-blooms"
+          },
+          {
+            "label": "Science Buddies, Cabbage pH indicator",
+            "url": "https://www.sciencebuddies.org/stem-activities/cabbage-pH-indicator"
+          },
+          {
+            "label": "American Chemical Society, Red cabbage indicator",
+            "url": "https://acs.org/education/activities/red-cabbage-indicator.html"
+          },
+          {
+            "label": "FAO, Soil pH with red cabbage water",
+            "url": "https://www.fao.org/fileadmin/user_upload/GSP/GSDP/Field_exercises/New_format_EN/C01d-red-cabbage-EN.pdf"
           },
           {
             "label": "Kuria et al., Farmers' knowledge of soil quality indicators along a land degradation gradient in Rwanda",
