@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="t d">
+<title id="t">Photosynthesis in a plant</title>
+<desc id="d">Sunlight, carbon dioxide and water go into a leaf. Sugar and oxygen come out.</desc>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf0c8"/><stop offset="1" stop-color="#e4f3e8"/></linearGradient>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3b2a1a"/></marker></defs>
+<rect width="800" height="520" fill="url(#sky)"/>
+<rect y="390" width="800" height="130" fill="#6b4423"/>
+<path d="M0 390 Q200 375 400 390 T800 390 V400 H0z" fill="#7d5230"/>
+<circle cx="90" cy="85" r="46" fill="#f2b632"/>
+<g stroke="#f2b632" stroke-width="6" stroke-linecap="round"><path d="M90 20v-14M90 150v14M25 85H11M155 85h14M44 39l-10-10M136 131l10 10M136 39l10-10M44 131l-10 10"/></g>
+<path d="M140 120 L300 215" stroke="#3b2a1a" stroke-width="4" fill="none" marker-end="url(#a)"/>
+<text x="60" y="190" font-family="Georgia,serif" font-size="22" fill="#3b2a1a">Sunlight</text>
+<path d="M400 390 V250" stroke="#3f7d3a" stroke-width="14" stroke-linecap="round"/>
+<path d="M400 250 C330 130 480 70 560 150 C590 230 470 290 400 250z" fill="#4f9a45" stroke="#2f6b2b" stroke-width="4"/>
+<path d="M400 250 C450 210 500 175 545 155" stroke="#2f6b2b" stroke-width="3" fill="none"/>
+<path d="M400 330 C340 300 300 300 270 260 C320 250 380 270 400 330z" fill="#5aa84e" stroke="#2f6b2b" stroke-width="3"/>
+<g stroke="#8a5a2b" stroke-width="5" fill="none" stroke-linecap="round"><path d="M400 390 V470 M400 410 Q340 440 310 500 M400 410 Q460 445 500 500 M400 430 Q370 470 360 510 M400 430 Q430 475 440 512"/></g>
+<path d="M250 495 V430 Q250 415 270 410 L320 392" stroke="#3b2a1a" stroke-width="4" fill="none" marker-end="url(#a)" opacity="0"/>
+<g stroke="#2c6fa0" stroke-width="4" fill="none" stroke-linecap="round"><path d="M600 470 L440 440" opacity="0"/></g>
+<path d="M200 480 Q300 475 360 440 Q385 420 392 380 L392 300" stroke="#2c6fa0" stroke-width="5" fill="none" marker-end="url(#a)" stroke-dasharray="1 10" stroke-linecap="round"/>
+<text x="90" y="470" font-family="Georgia,serif" font-size="22" fill="#fdf0c8">Water from the soil</text>
+<path d="M190 300 L330 225" stroke="#3b2a1a" stroke-width="4" fill="none" marker-end="url(#a)"/>
+<text x="40" y="318" font-family="Georgia,serif" font-size="22" fill="#3b2a1a">Carbon dioxide (CO₂)</text>
+<path d="M545 120 L650 70" stroke="#3b2a1a" stroke-width="4" fill="none" marker-end="url(#a)"/>
+<text x="600" y="62" font-family="Georgia,serif" font-size="22" fill="#3b2a1a">Oxygen (O₂)</text>
+<circle cx="500" cy="190" r="34" fill="#fdf0c8" stroke="#2f6b2b" stroke-width="3"/>
+<text x="500" y="196" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#3b2a1a">Sugar</text>
+<text x="400" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="26" font-weight="bold" fill="#2f6b2b">Light + Water + Carbon dioxide → Sugar + Oxygen</text>
+</svg>

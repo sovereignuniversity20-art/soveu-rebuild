@@ -14,7 +14,7 @@ import { Pill, Shell } from './RootsPlants'
 const GREEN = '#58b04a'
 const SOIL = '#5a4128'
 
-function Meter({ label, value, hint, color = '#e0b85a' }) {
+export function Meter({ label, value, hint, color = '#e0b85a' }) {
   const v = Math.max(0, Math.min(100, Math.round(value)))
   return (
     <div>
@@ -31,7 +31,7 @@ function Meter({ label, value, hint, color = '#e0b85a' }) {
 
 const word = (v) => (v < 34 ? 'low' : v < 67 ? 'medium' : 'high')
 
-function Choices({ label, items, value, onPick }) {
+export function Choices({ label, items, value, onPick }) {
   return (
     <div role="radiogroup" aria-label={label} className="mt-2 flex flex-wrap gap-2">
       {items.map((o) => (

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="An original drawing of a mule-drawn wagon with a canvas top rolling past three bands of crops under a morning sun">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2b872"/><stop offset="1" stop-color="#f6dfa8"/></linearGradient></defs>
+<rect width="640" height="400" fill="url(#sky)"/>
+<circle cx="520" cy="90" r="42" fill="#fff1c4" opacity="0.9"/>
+<path d="M0 210 Q160 180 320 205 T640 195 V400 H0 Z" fill="#7a9a4f"/>
+<path d="M0 250 Q200 232 400 248 T640 240 V400 H0 Z" fill="#5f8a3e"/>
+<path d="M0 300 Q220 288 420 300 T640 292 V400 H0 Z" fill="#8a5a2e"/>
+<g stroke="#3f6b2a" stroke-width="3" fill="none" stroke-linecap="round">
+<path d="M40 232 v-22 M70 230 v-24 M100 232 v-20 M130 230 v-24 M160 232 v-22 M190 231 v-20"/>
+</g>
+<g fill="#f4ead6"><circle cx="40" cy="206" r="4"/><circle cx="70" cy="203" r="4"/><circle cx="100" cy="209" r="4"/><circle cx="130" cy="203" r="4"/><circle cx="160" cy="206" r="4"/><circle cx="190" cy="208" r="4"/></g>
+<g stroke="#2f5a22" stroke-width="3" fill="#5faa4a"><ellipse cx="260" cy="262" rx="16" ry="9"/><ellipse cx="300" cy="260" rx="16" ry="9"/><ellipse cx="340" cy="263" rx="16" ry="9"/><ellipse cx="380" cy="260" rx="16" ry="9"/><ellipse cx="420" cy="263" rx="16" ry="9"/></g>
+<g stroke="#2f5a22" stroke-width="2" fill="none"><path d="M470 300 q14 -26 28 0 M510 300 q14 -26 28 0 M550 300 q14 -26 28 0 M590 300 q14 -26 28 0"/></g>
+<g fill="#c9a24b"><circle cx="484" cy="288" r="3"/><circle cx="524" cy="289" r="3"/><circle cx="564" cy="288" r="3"/><circle cx="604" cy="289" r="3"/></g>
+<g>
+<rect x="210" y="300" width="190" height="14" rx="4" fill="#6a431f"/>
+<path d="M222 300 q0 -74 84 -74 q84 0 84 74 Z" fill="#efe2c2" stroke="#8a6a3a" stroke-width="3"/>
+<path d="M240 300 q0 -52 66 -52" stroke="#c9a24b" stroke-width="2" fill="none"/>
+<circle cx="250" cy="332" r="26" fill="none" stroke="#3a2a22" stroke-width="7"/><circle cx="360" cy="332" r="26" fill="none" stroke="#3a2a22" stroke-width="7"/>
+<path d="M250 332 l0 -26 M250 332 l22 -13 M250 332 l22 13 M250 332 l0 26 M250 332 l-22 13 M250 332 l-22 -13" stroke="#3a2a22" stroke-width="3"/>
+<path d="M360 332 l0 -26 M360 332 l22 -13 M360 332 l22 13 M360 332 l0 26 M360 332 l-22 13 M360 332 l-22 -13" stroke="#3a2a22" stroke-width="3"/>
+<path d="M210 308 H150" stroke="#3a2a22" stroke-width="4"/>
+<ellipse cx="110" cy="300" rx="42" ry="22" fill="#6b4a32"/><path d="M80 292 l-16 -34 l16 8 l8 -28 l12 28" fill="#6b4a32"/>
+<rect x="80" y="314" width="8" height="38" fill="#5a3d28"/><rect x="132" y="314" width="8" height="38" fill="#5a3d28"/>
+</g>
+<path d="M0 400 V362 Q320 340 640 366 V400 Z" fill="#3a2a1c"/>
+</svg>

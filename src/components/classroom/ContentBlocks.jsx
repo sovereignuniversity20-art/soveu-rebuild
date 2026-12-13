@@ -9,6 +9,8 @@ import EmbeddedActivity from './EmbeddedActivity'
 import { Checklist, CourseProfile, CycleTap, DeepDive, FlipCards, OrderReveal, SoilParts, TapLine } from './roots/RootsBasics'
 import { GrowLab, JarTest, LivingPlot, SoilDescent, SystemsLedger } from './roots/RootsLabs'
 import { DecompBags, FoodWebBuilder, HabitatScene, NutrientSim, Symbiosis } from './roots/RootsLife'
+import { CottonCrisis, LiberationMatch, NitrogenLab, RotationPlanner, RotationWheel } from './roots/RootsCarver'
+import { EvidenceCheck, FoodMap, FoodTimeline, HerbShelf, MealBuilder, RecordTrail, SebiIdeas, WellnessWheel } from './roots/RootsFood'
 import { AphidChoice, CompostPile, CycleLoop, FarmSim, FertilityPicker, IpmCase, Irrigation, MulchLab, PestMatch, WaterWisdom } from './roots/RootsCare'
 import { BalanceSim, CabbageLab, NpkMatch, NutrientExplorer, PhSlider, Runoff, SoilTest, Uptake } from './roots/RootsNutrients'
 import { Germination, GrowthSim, LifeCycles, PlantParts, Photosynthesis, Pollination, Transpiration, WaterRoots } from './roots/RootsPlants'
@@ -955,6 +957,32 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <CycleLoop key={key} block={block} />
           case 'farmsim':
             return <FarmSim key={key} block={block} where={where} />
+          case 'foodmap':
+            return <FoodMap key={key} block={block} />
+          case 'foodtimeline':
+            return <FoodTimeline key={key} block={block} />
+          case 'herbshelf':
+            return <HerbShelf key={key} block={block} />
+          case 'recordtrail':
+            return <RecordTrail key={key} block={block} />
+          case 'sebiideas':
+            return <SebiIdeas key={key} block={block} where={where} />
+          case 'evidencecheck':
+            return <EvidenceCheck key={key} block={block} where={where} />
+          case 'mealbuilder':
+            return <MealBuilder key={key} block={block} where={where} />
+          case 'wellnesswheel':
+            return <WellnessWheel key={key} block={block} where={where} />
+          case 'cottoncrisis':
+            return <CottonCrisis key={key} block={block} />
+          case 'rotationwheel':
+            return <RotationWheel key={key} block={block} />
+          case 'nitrogenlab':
+            return <NitrogenLab key={key} block={block} />
+          case 'liberationmatch':
+            return <LiberationMatch key={key} block={block} where={where} />
+          case 'rotationplanner':
+            return <RotationPlanner key={key} block={block} where={where} />
           case 'systemsledger':
             return <SystemsLedger key={key} block={block} where={where} />
           case 'nextmodule':

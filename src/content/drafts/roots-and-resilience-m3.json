@@ -120,6 +120,15 @@
         "text": "Animals have to find food. Plants make their own. The process is called **photosynthesis**, which means \"putting together with light.\"\n\nInside leaf cells are tiny parts called **chloroplasts**, full of a green pigment called **chlorophyll** that absorbs sunlight. The leaf takes in **carbon dioxide** from the air through tiny pores called **stomata**. The roots send up **water**. Using the energy of the light, the plant combines the water and carbon dioxide into **sugar**, which is its food, and releases **oxygen** into the air.\n\nThat oxygen is the same oxygen you breathe."
       },
       {
+        "type": "image",
+        "src": "/media/agriculture/m3/photosynthesis-diagram.svg",
+        "alt": "A plant in soil. Sunlight and carbon dioxide arrows point at the leaf, water travels up from the roots, and oxygen and sugar come out.",
+        "caption": "Photosynthesis in one picture: light, water and carbon dioxide go in. Sugar and oxygen come out.",
+        "credit": {
+          "text": "Original illustration made for SoveU"
+        }
+      },
+      {
         "type": "photosynthesis",
         "title": "Make food from light",
         "intro": "Switch each ingredient on and off. What does the leaf need?",
