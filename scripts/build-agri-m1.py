@@ -126,17 +126,17 @@ add({"type": "deepdive", "title": "Deep Dive: the soil-forming equation", "text"
 add({"type": "deepdive", "title": "Deep Dive: why texture matters", "text": "Sand grains are large, so water drains through them fast and few nutrients stay. Clay particles are tiny and pack tightly, so they hold water and nutrients but can drown roots. Silt is in between. A **loam**, a soil with a balance of all three plus organic matter, is what most crops love."})
 add({"type": "phase", "phase": "lens", "title": "Soil as a living relative"})
 add({"type": "paragraph", "text": "Many African and Indigenous traditions treat soil as a living relative, worthy of respect, reciprocity and care.\n\nAmong the Akan peoples of Ghana, the Earth is **Asase Yaa**, Mother Earth. Most Akan believe the Creator made the Earth on a Thursday, so traditionally Thursday is her day of rest: no tilling the land and no burying the dead. Farmers give the Earth a day to rest, the way people rest.\n\nThe Akan symbol for this belief is **Asase Ye Duru**, \"the earth has weight\": the Earth is powerful and divine, and people must respect and nurture it. It is the symbol on this classroom's door."})
-add({"type": "paragraph", "text": "Akan people carry symbols like Asase Ye Duru on **adinkra cloth**, a cotton cloth stamped by hand with symbols called **adinkra**. Each symbol holds an idea or a proverb, and the cloth is worn to carry that message. The oldest adinkra cloth that survives was made in 1817 and has 15 stamped symbols. Below, the black and white plate shows that cloth, and the two colored photos show adinkra cloth up close."})
+add({"type": "paragraph", "text": "Akan people carry symbols like Asase Ye Duru on **adinkra cloth**, a cotton cloth stamped by hand with symbols called **adinkra**. Each symbol holds an idea or a proverb, and the cloth is worn to carry that message. The oldest adinkra cloth that survives was made in 1817 and has 15 stamped symbols. Below, the black and white plate shows that cloth, and the two colored photos show a stamped adinkra cloth from 1968."})
 add({"type": "gallery", "items": [
     {"src": "/media/agriculture/m1/adinkra-cloth-1817.webp", "alt": "A black and white plate showing a cloth covered in a grid of stamped symbols, with a woven border.",
      "caption": "The oldest known adinkra cloth, collected in Kumasi in 1817.",
      "credit": {"text": "Adinkra cloth collected by Thomas Edward Bowdich, 1817. Public domain, via Wikimedia Commons.", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adinkra_cloth.JPG", "sourceLabel": "Wikimedia Commons"}},
     {"src": "/media/agriculture/m1/adinkra-cloth-detail.webp", "alt": "A close view of cloth stamped with rows of black adinkra symbols.",
      "caption": "Close up: each stamped symbol carries its own meaning.",
-     "credit": {"text": "Adinkra cloth detail. Public domain."}},
+     "credit": {"text": "Adinkra cloth (detail), 1968, Asante people, stamped and embroidered cotton. © The Trustees of the British Museum, London. Image via Smarthistory.", "sourceUrl": "https://smarthistory.org/adinkra-cloth/", "sourceLabel": "Smarthistory"}},
     {"src": "/media/agriculture/m1/adinkra-cloth-full.webp", "alt": "A full length of cloth stamped with a grid of black adinkra symbols.",
      "caption": "A full adinkra cloth, with symbols stamped in a grid.",
-     "credit": {"text": "Adinkra cloth. Public domain."}}]})
+     "credit": {"text": "Adinkra cloth, 1968, Asante people, stamped and embroidered cotton. © The Trustees of the British Museum, London. Image via Smarthistory.", "sourceUrl": "https://smarthistory.org/adinkra-cloth/", "sourceLabel": "Smarthistory"}}]})
 add({"type": "reflection", "promptId": "agri-m1-relative", "prompt": "*Optional:* What would it mean to treat land as if it were alive?", "placeholder": "If we treated land as alive..."})
 add({"type": "phase", "phase": "lab", "title": "What grows faster?"})
 add({"type": "growlab", "promptId": "agri-m1-growlab", "title": "Lab: What grows faster?",

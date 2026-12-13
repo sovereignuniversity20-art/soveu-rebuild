@@ -290,7 +290,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Akan people carry symbols like Asase Ye Duru on **adinkra cloth**, a cotton cloth stamped by hand with symbols called **adinkra**. Each symbol holds an idea or a proverb, and the cloth is worn to carry that message. The oldest adinkra cloth that survives was made in 1817 and has 15 stamped symbols. Below, the black and white plate shows that cloth, and the two colored photos show adinkra cloth up close."
+        "text": "Akan people carry symbols like Asase Ye Duru on **adinkra cloth**, a cotton cloth stamped by hand with symbols called **adinkra**. Each symbol holds an idea or a proverb, and the cloth is worn to carry that message. The oldest adinkra cloth that survives was made in 1817 and has 15 stamped symbols. Below, the black and white plate shows that cloth, and the two colored photos show a stamped adinkra cloth from 1968."
       },
       {
         "type": "gallery",
@@ -310,7 +310,9 @@
             "alt": "A close view of cloth stamped with rows of black adinkra symbols.",
             "caption": "Close up: each stamped symbol carries its own meaning.",
             "credit": {
-              "text": "Adinkra cloth detail. Public domain."
+              "text": "Adinkra cloth (detail), 1968, Asante people, stamped and embroidered cotton. © The Trustees of the British Museum, London. Image via Smarthistory.",
+              "sourceUrl": "https://smarthistory.org/adinkra-cloth/",
+              "sourceLabel": "Smarthistory"
             }
           },
           {
@@ -318,7 +320,9 @@
             "alt": "A full length of cloth stamped with a grid of black adinkra symbols.",
             "caption": "A full adinkra cloth, with symbols stamped in a grid.",
             "credit": {
-              "text": "Adinkra cloth. Public domain."
+              "text": "Adinkra cloth, 1968, Asante people, stamped and embroidered cotton. © The Trustees of the British Museum, London. Image via Smarthistory.",
+              "sourceUrl": "https://smarthistory.org/adinkra-cloth/",
+              "sourceLabel": "Smarthistory"
             }
           }
         ]
