@@ -645,7 +645,9 @@ export function LivingPlot({ levels }) {
   const soilTop = ['#8b6a4a', '#5e4430', '#3a2a1d'][om] || '#9a7a58'
   const soilBottom = ['#a07c58', '#7a5a40', '#5a4230'][om] || '#ab8b68'
   const crumbs = om < 0 ? 0 : [6, 16, 30][om]
-  const plants = (levels.nutrients ?? -1) < 0 ? 0 : [1, 2, 4][levels.nutrients]
+  const strength = (levels.nutrients ?? -1) >= 0 ? levels.nutrients : (levels.energy ?? -1)
+  const growth = levels.growth ?? -1
+  const plants = strength < 0 ? 0 : [1, 2, 4][strength]
   const worms = life < 0 ? 0 : [0, 2, 5][life]
   const roots = life < 0 ? 0 : [0, 2, 4][life]
   const r = (n) => {
@@ -678,9 +680,9 @@ export function LivingPlot({ levels }) {
       ))}
       {Array.from({ length: plants }, (_, i) => {
         const x = 30 + (i + 0.5) * (150 / plants)
-        const h = levels.nutrients === 0 ? 10 : levels.nutrients === 1 ? 18 : 28
+        const h = strength === 0 ? 10 : strength === 1 ? 18 : 28
         return (
-          <g key={`pl${i}`} stroke={levels.nutrients === 0 ? '#9aa35a' : '#6fb04f'} fill="none" strokeWidth="1.6" strokeLinecap="round">
+          <g key={`pl${i}`} stroke={growth === 2 ? '#b08a3a' : growth === 0 || strength === 0 ? '#9aa35a' : '#6fb04f'} fill="none" strokeWidth="1.6" strokeLinecap="round">
             <path d={`M${x} 60 v${-h}`} />
             <path d={`M${x} ${60 - h * 0.55} q${-7} ${-3} ${-9} ${-8} M${x} ${60 - h * 0.8} q${7} ${-3} ${9} ${-8}`} />
           </g>

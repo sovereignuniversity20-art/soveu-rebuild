@@ -9,6 +9,7 @@ import EmbeddedActivity from './EmbeddedActivity'
 import { Checklist, CourseProfile, CycleTap, DeepDive, FlipCards, OrderReveal, SoilParts, TapLine } from './roots/RootsBasics'
 import { GrowLab, JarTest, LivingPlot, SoilDescent, SystemsLedger } from './roots/RootsLabs'
 import { DecompBags, FoodWebBuilder, HabitatScene, NutrientSim, Symbiosis } from './roots/RootsLife'
+import { Germination, GrowthSim, LifeCycles, PlantParts, Photosynthesis, Pollination, Transpiration, WaterRoots } from './roots/RootsPlants'
 import { Credit, FIT_IMG, GlowFigure, HotspotsBlock, SystemsBlock, VideoBlock } from './MediaBlocks'
 import ReflexArc from './ReflexArc'
 import AirPath from './AirPath'
@@ -898,6 +899,24 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <NutrientSim key={key} block={block} where={where} />
           case 'decompbags':
             return <DecompBags key={key} block={block} where={where} />
+          case 'handslab':
+            return <DecompBags key={key} block={block} where={where} />
+          case 'plantparts':
+            return <PlantParts key={key} block={block} />
+          case 'waterroots':
+            return <WaterRoots key={key} block={block} />
+          case 'photosynthesis':
+            return <Photosynthesis key={key} block={block} />
+          case 'transpiration':
+            return <Transpiration key={key} block={block} />
+          case 'germination':
+            return <Germination key={key} block={block} />
+          case 'lifecycles':
+            return <LifeCycles key={key} block={block} />
+          case 'pollination':
+            return <Pollination key={key} block={block} />
+          case 'growthsim':
+            return <GrowthSim key={key} block={block} where={where} />
           case 'systemsledger':
             return <SystemsLedger key={key} block={block} where={where} />
           case 'nextmodule':
