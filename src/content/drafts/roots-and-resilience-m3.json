@@ -27,6 +27,17 @@
         "career": "Plant breeder"
       },
       {
+        "type": "image",
+        "src": "/media/agriculture/m3/honey-bee-sunflower.webp",
+        "alt": "A honey bee on the center of a large yellow sunflower.",
+        "caption": "Plants and pollinators grow up together. A honey bee visits a sunflower, an annual you will meet again in this module.",
+        "credit": {
+          "text": "Photo by Annie Scott, public domain",
+          "sourceUrl": "https://www.usgs.gov/media/images/honey-bee-sunflower",
+          "sourceLabel": "USGS"
+        }
+      },
+      {
         "type": "callout",
         "variant": "ritual",
         "title": "What you will do",
@@ -151,6 +162,17 @@
       {
         "type": "paragraph",
         "text": "**Transpiration** is the release of water vapor from plant leaves. It has three steps: roots take up water from the soil, the water moves up through the plant, and the leaves release water vapor into the air through their stomata.\n\nThe amount of water is huge. Plants are responsible for about 10 percent of the water vapor in the air."
+      },
+      {
+        "type": "image",
+        "src": "/media/agriculture/m3/stomata-diagram.webp",
+        "alt": "A diagram of a stoma: carbon dioxide arrows going in and water vapor arrow going out through the pore between two guard cells.",
+        "caption": "A stoma is a tiny pore in a leaf. Two guard cells open and close it. Carbon dioxide goes in and water vapor goes out.",
+        "credit": {
+          "text": "Diagram by the U.S. Geological Survey, public domain",
+          "sourceUrl": "https://www.usgs.gov/media/116643",
+          "sourceLabel": "USGS"
+        }
       },
       {
         "type": "transpiration",
@@ -308,6 +330,17 @@
       {
         "type": "paragraph",
         "text": "Flowers make seeds, but not on their own. **Pollination** is the transfer of **pollen** from the male part of a flower to the female part. Bees, butterflies, birds, bats and other animals do this as they visit flowers. Wind and water carry pollen for some plants.\n\nWhen pollination works, the flower can make seeds, and the fruit around the seeds can grow."
+      },
+      {
+        "type": "image",
+        "src": "/media/agriculture/m3/bumble-bee-pollen.webp",
+        "alt": "A bumble bee covered in yellow pollen in the center of a sunflower.",
+        "caption": "This bumble bee is dusted with pollen. Some of it will rub off on the next flower it visits.",
+        "credit": {
+          "text": "Photo by Courtney Celley, U.S. Fish and Wildlife Service, public domain",
+          "sourceUrl": "https://www.usgs.gov/media/images/bumblebee-a-sunflower",
+          "sourceLabel": "USGS"
+        }
       },
       {
         "type": "pollination",
