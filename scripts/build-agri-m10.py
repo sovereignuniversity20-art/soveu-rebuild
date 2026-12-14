@@ -180,6 +180,22 @@ add({"type": "systemsledger", "promptId": "agri-m10-ledger", "moduleOrder": 10, 
          {"key": "loop", "label": "My feedback loop.", "hint": "Positive change → community strength → sustainability → positive change. Write your own version using your plan."},
          {"key": "leverage", "label": "My leverage point.", "hint": "The most powerful place to intervene is ____ because ____."}]})
 
+# ------------------------------------------------------------ course-long ledger recap
+add({"type": "phase", "phase": "ledger", "title": "Your journey through the course", "minutes": "5 min"})
+import json as _json
+_mods = []
+for _n in range(1, 10):
+    _d = _json.load(open(f"src/content/drafts/roots-and-resilience-m{_n}.json"))
+    _lv = [b for b in _d["body"]["blocks"] if b["type"] == "systemsledger"][0]["levels"]
+    _t = {6: "Foodways and Wellness", 9: "Climate Change and Climate Justice"}.get(_n) or _d["title"].split(":")[0]
+    _mods.append({"order": _n, "title": _t, "levels": [{"key": l["key"], "label": l["label"]} for l in _lv]})
+_mods.append({"order": 10, "title": "Systems Design for Liberation", "levels": [{"key": "food_security", "label": "Food security"}, {"key": "environmental_risk", "label": "Environmental risk"}, {"key": "power_and_access", "label": "Power and access"}]})
+add({"type": "ledgerrecap", "title": "Every ledger you filled in", "intro": "Each module asked you to rate part of the system. Here they all are, in one place, with the choices you made.",
+     "empty": "Nothing saved for this module on this device.", "modules": _mods,
+     "note": "Look for the words that come back, like water, nutrients and power. The same links kept showing up because they are connected. The ledgers are kept on this device. Your saved writing is in your Portfolio.",
+     "noneNote": "Your ledgers are kept on the device you used for each module. If this page is empty, you may have used a different device or browser."})
+add({"type": "reflection", "promptId": "agri-m10-recap-reflection", "variant": "optional", "prompt": "Look at your ledgers from the first module to the last. What changed the most in how you see the system?", "placeholder": "What changed the most is..."})
+
 # ------------------------------------------------------------ check, reflect, badge, certificate
 add({"type": "phase", "phase": "check", "title": "Check your work", "minutes": "6 min"})
 add({"type": "rubriccheck", "title": "Rubric", "progressKey": PK, "promptId": "agri-m10-rubric",

@@ -549,6 +549,213 @@
       },
       {
         "type": "phase",
+        "phase": "ledger",
+        "title": "Your journey through the course",
+        "minutes": "5 min"
+      },
+      {
+        "type": "ledgerrecap",
+        "title": "Every ledger you filled in",
+        "intro": "Each module asked you to rate part of the system. Here they all are, in one place, with the choices you made.",
+        "empty": "Nothing saved for this module on this device.",
+        "modules": [
+          {
+            "order": 1,
+            "title": "Soil Is Not Dirt",
+            "levels": [
+              {
+                "key": "organic",
+                "label": "Soil organic matter"
+              },
+              {
+                "key": "life",
+                "label": "Soil life"
+              },
+              {
+                "key": "water",
+                "label": "Water movement"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "title": "Life Beneath Our Feet",
+            "levels": [
+              {
+                "key": "organic",
+                "label": "Soil organic matter"
+              },
+              {
+                "key": "life",
+                "label": "Soil organisms"
+              },
+              {
+                "key": "nutrients",
+                "label": "Nutrient availability"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "title": "Plant Basics",
+            "levels": [
+              {
+                "key": "water",
+                "label": "Water movement"
+              },
+              {
+                "key": "growth",
+                "label": "Plant growth"
+              },
+              {
+                "key": "energy",
+                "label": "Energy capture"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "title": "Plant Nutrition",
+            "levels": [
+              {
+                "key": "nutrients",
+                "label": "Nutrient availability"
+              },
+              {
+                "key": "density",
+                "label": "Plant nutrient density"
+              },
+              {
+                "key": "water",
+                "label": "Water movement"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "title": "Crop Care Systems",
+            "levels": [
+              {
+                "key": "water",
+                "label": "Water movement"
+              },
+              {
+                "key": "organic",
+                "label": "Organic matter"
+              },
+              {
+                "key": "nutrients",
+                "label": "Nutrient availability"
+              },
+              {
+                "key": "growth",
+                "label": "Plant growth"
+              }
+            ]
+          },
+          {
+            "order": 6,
+            "title": "Foodways and Wellness",
+            "levels": [
+              {
+                "key": "nutrients",
+                "label": "Plant nutrient density"
+              },
+              {
+                "key": "diet",
+                "label": "Human diet quality"
+              },
+              {
+                "key": "power",
+                "label": "Power and access"
+              }
+            ]
+          },
+          {
+            "order": 7,
+            "title": "George Washington Carver",
+            "levels": [
+              {
+                "key": "organic",
+                "label": "Soil organic matter"
+              },
+              {
+                "key": "nutrients",
+                "label": "Nutrient availability"
+              },
+              {
+                "key": "power",
+                "label": "Power and access"
+              }
+            ]
+          },
+          {
+            "order": 8,
+            "title": "Weather Literacy",
+            "levels": [
+              {
+                "key": "environmental_risk",
+                "label": "Environmental risk"
+              },
+              {
+                "key": "water_movement",
+                "label": "Water movement"
+              },
+              {
+                "key": "plant_health",
+                "label": "Plant health"
+              }
+            ]
+          },
+          {
+            "order": 9,
+            "title": "Climate Change and Climate Justice",
+            "levels": [
+              {
+                "key": "environmental_risk",
+                "label": "Environmental risk"
+              },
+              {
+                "key": "food_security",
+                "label": "Food security"
+              },
+              {
+                "key": "power_and_access",
+                "label": "Power and access"
+              }
+            ]
+          },
+          {
+            "order": 10,
+            "title": "Systems Design for Liberation",
+            "levels": [
+              {
+                "key": "food_security",
+                "label": "Food security"
+              },
+              {
+                "key": "environmental_risk",
+                "label": "Environmental risk"
+              },
+              {
+                "key": "power_and_access",
+                "label": "Power and access"
+              }
+            ]
+          }
+        ],
+        "note": "Look for the words that come back, like water, nutrients and power. The same links kept showing up because they are connected. The ledgers are kept on this device. Your saved writing is in your Portfolio.",
+        "noneNote": "Your ledgers are kept on the device you used for each module. If this page is empty, you may have used a different device or browser."
+      },
+      {
+        "type": "reflection",
+        "promptId": "agri-m10-recap-reflection",
+        "variant": "optional",
+        "prompt": "Look at your ledgers from the first module to the last. What changed the most in how you see the system?",
+        "placeholder": "What changed the most is..."
+      },
+      {
+        "type": "phase",
         "phase": "check",
         "title": "Check your work",
         "minutes": "6 min"

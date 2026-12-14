@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 import { getProgress, onProgress, setProgress } from '../../../lib/moduleProgress'
-import { BODY, BTN, FIELD, H, PILL_OFF, PILL_ON, useLabSave } from './RootsLabs'
+import { BODY, BTN, CARD, FIELD, H, PILL_OFF, PILL_ON, readLedger, useLabSave } from './RootsLabs'
 import { Shell } from './RootsPlants'
 
 /**
@@ -462,5 +462,49 @@ export function StewardCertificate({ block }) {
         <p className={`${BODY} mt-3`}>{block.lockedText}</p>
       )}
     </Shell>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* 7. Ledger recap across the whole course                              */
+
+/** { type: 'ledgerrecap', title, intro, empty, modules: [{ order, title, levels: [{ key, label }] }], note } */
+export function LedgerRecap({ block }) {
+  const [all] = useState(() => readLedger())
+  const filled = block.modules.filter((m) => Object.keys(all[m.order]?.levels || {}).length > 0).length
+  return (
+    <section className={`${CARD} my-8 p-5`}>
+      <p className={H}>{block.title}</p>
+      {block.intro && <p className={`${BODY} mt-1`}>{block.intro}</p>}
+      <ol className="mt-4 space-y-3">
+        {block.modules.map((m) => {
+          const lv = all[m.order]?.levels || {}
+          const has = Object.keys(lv).length > 0
+          return (
+            <li key={m.order} className="rounded border border-white/15 bg-[#14100b]/60 p-3">
+              <p className="font-semibold text-[var(--color-paper)]">
+                Module {m.order}: {m.title}
+              </p>
+              {has ? (
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {m.levels
+                    .filter((l) => lv[l.key])
+                    .map((l) => (
+                      <li key={l.key} className="rounded-full border border-[#e0b85a]/50 bg-[#e0b85a]/10 px-3 py-1 text-sm text-[var(--color-paper)]">
+                        {l.label}: <span className="font-semibold">{lv[l.key]}</span>
+                      </li>
+                    ))}
+                </ul>
+              ) : (
+                <p className="mt-1 text-sm text-[var(--color-titanium)]">{block.empty}</p>
+              )}
+            </li>
+          )
+        })}
+      </ol>
+      <p className={`${BODY} mt-4`} aria-live="polite">
+        {filled === 0 ? block.noneNote : block.note}
+      </p>
+    </section>
   )
 }
