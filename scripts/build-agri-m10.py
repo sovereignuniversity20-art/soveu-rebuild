@@ -144,6 +144,9 @@ add({"type": "stewardmap", "progressKey": PK, "flag": "mapped", "promptId": "agr
 # ------------------------------------------------------------ principles
 add({"type": "phase", "phase": "lens", "title": "Afro-Indigenous design principles", "minutes": "8 min"})
 add({"type": "paragraph", "text": "Good design has values behind it. Communities across Africa and the African diaspora have designed with the land and with each other for a very long time. You have met many of their ideas in this course. These five principles can guide your plan. Choose the ones that fit it best."})
+add({"type": "image", "src": "/media/agriculture/m10/tree-planting-ghana.jpg", "alt": "A group of people in matching Green Ghana Project shirts plant a young tree seedling together outdoors, with a Forestry Commission sign for Green Ghana Day in the background.",
+     "caption": "Planting together on Green Ghana Day, 10 June 2022. Collective care and long-term thinking look like this: many hands, one seedling, a shared future.",
+     "credit": {"text": "Photo: Wikimedia Commons contributor (author named on the file page)", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tree_planting_in_Ghana_2.jpeg", "sourceLabel": "Tree planting in Ghana 2.jpeg, Wikimedia Commons", "licenseLabel": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "adapted": "Resized only"}})
 add({"type": "principlespick", "progressKey": PK, "flag": "principles", "promptId": "agri-m10-principles", "title": "Choose your guiding principles",
      "principles": [
          {"id": "land", "label": "Respect the land", "text": "Treat soil, water and plants as living partners, not just resources.", "example": "The Konso terraces hold soil and water on steep hills."},
