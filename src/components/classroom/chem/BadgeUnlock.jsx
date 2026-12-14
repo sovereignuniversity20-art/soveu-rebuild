@@ -29,7 +29,16 @@ export function BadgeMedal({ name, className = 'h-28 w-28' }) {
       </defs>
       <circle cx="60" cy="60" r="56" fill="url(#bm-gold)" stroke="#5c3f10" strokeWidth="2" />
       <circle cx="60" cy="60" r="44" fill="none" stroke="#5c3f10" strokeOpacity="0.5" strokeWidth="1.5" strokeDasharray="3 4" />
-      {name === 'Systems Translator' ? (
+      {name === 'Systems Steward' ? (
+        <>
+          {/* a tree whose roots and branches meet in a circle (Roots and Resilience, Module 10) */}
+          <circle cx="60" cy="60" r="30" fill="none" stroke="#1e1b4b" strokeWidth="3" strokeOpacity="0.5" />
+          <path d="M60 84 V50 M60 62 Q48 56 42 44 M60 56 Q72 50 78 38 M60 84 Q50 92 40 94 M60 84 Q70 92 80 94 M60 84 V96" fill="none" stroke="#3d2914" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="42" cy="42" r="8" fill="#1e1b4b" />
+          <circle cx="60" cy="34" r="9" fill="#1e1b4b" />
+          <circle cx="78" cy="36" r="8" fill="#1e1b4b" />
+        </>
+      ) : name === 'Systems Translator' ? (
         <>
           {/* a globe with two arrows passing between systems (Module 11) */}
           <circle cx="60" cy="60" r="22" fill="none" stroke="#1e1b4b" strokeWidth="5" />

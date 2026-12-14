@@ -10,6 +10,7 @@ import { Checklist, CourseProfile, CycleTap, DeepDive, FlipCards, OrderReveal, S
 import { GrowLab, JarTest, LivingPlot, SoilDescent, SystemsLedger } from './roots/RootsLabs'
 import { DecompBags, FoodWebBuilder, HabitatScene, NutrientSim, Symbiosis } from './roots/RootsLife'
 import { ActionLab, ClimateChain, HeatLayers } from './roots/RootsClimate'
+import { CapstonePick, Commitment, PlanBuilder, PrinciplesPick, StewardCertificate, StewardMap } from './roots/RootsCapstone'
 import { HazeSlider, SeasonSim, SignMatch, SkyChoice, SkyScene, SkyWatch, WeatherSort } from './roots/RootsWeather'
 import { CottonCrisis, LiberationMatch, NitrogenLab, RotationPlanner, RotationWheel } from './roots/RootsCarver'
 import { EvidenceCheck, FoodMap, FoodTimeline, HerbShelf, MealBuilder, RecordTrail, SebiIdeas, WellnessWheel } from './roots/RootsFood'
@@ -989,6 +990,18 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <HeatLayers key={key} block={block} />
           case 'actionlab':
             return <ActionLab key={key} block={block} where={where} />
+          case 'capstonepick':
+            return <CapstonePick key={key} block={block} where={where} />
+          case 'planbuilder':
+            return <PlanBuilder key={key} block={block} where={where} />
+          case 'stewardmap':
+            return <StewardMap key={key} block={block} where={where} />
+          case 'principlespick':
+            return <PrinciplesPick key={key} block={block} where={where} />
+          case 'commitment':
+            return <Commitment key={key} block={block} where={where} />
+          case 'stewardcert':
+            return <StewardCertificate key={key} block={block} />
           case 'skyscene':
             return <SkyScene key={key} block={block} />
           case 'skywatch':

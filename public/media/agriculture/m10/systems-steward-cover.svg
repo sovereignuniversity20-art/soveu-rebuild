@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="An original drawing of an elder and a young person planting a tree in a community garden, with a city and a wind turbine at sunrise behind them.">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2d4a6b"/>
+      <stop offset="0.55" stop-color="#d98b4a"/>
+      <stop offset="1" stop-color="#f3c77a"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b4a2b"/>
+      <stop offset="1" stop-color="#3b2716"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#sky)"/>
+  <circle cx="600" cy="330" r="90" fill="#fbe2a0" opacity="0.9"/>
+  <g fill="#3a3650" opacity="0.85">
+    <rect x="720" y="250" width="50" height="130"/><rect x="780" y="210" width="60" height="170"/><rect x="850" y="270" width="45" height="110"/>
+    <rect x="905" y="230" width="70" height="150"/><rect x="985" y="280" width="50" height="100"/><rect x="1045" y="240" width="60" height="140"/>
+    <rect x="1115" y="290" width="70" height="90"/>
+  </g>
+  <g stroke="#e9dfc6" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M300 380 V230"/>
+    <path d="M300 230 L300 160 M300 230 L362 266 M300 230 L238 266"/>
+  </g>
+  <path d="M0 380 Q300 340 600 372 T1200 372 V600 H0 Z" fill="#4f7a3a"/>
+  <rect y="410" width="1200" height="190" fill="url(#soil)"/>
+  <g fill="#2f5a22">
+    <ellipse cx="120" cy="420" rx="46" ry="22"/><ellipse cx="220" cy="430" rx="40" ry="18"/>
+    <ellipse cx="980" cy="425" rx="50" ry="22"/><ellipse cx="1090" cy="435" rx="40" ry="18"/>
+  </g>
+  <g stroke="#2f5a22" stroke-width="4" fill="none">
+    <path d="M140 470 q-10 -30 0 -50 M170 480 q-6 -26 4 -46 M200 470 q-10 -30 0 -50"/>
+    <path d="M960 480 q-10 -30 0 -50 M990 470 q-6 -26 4 -46 M1020 480 q-10 -30 0 -50"/>
+  </g>
+  <!-- young sapling in the center -->
+  <path d="M600 470 V390" stroke="#4a3320" stroke-width="7" stroke-linecap="round"/>
+  <g fill="#6aa84f"><ellipse cx="582" cy="384" rx="22" ry="11" transform="rotate(-30 582 384)"/><ellipse cx="620" cy="378" rx="22" ry="11" transform="rotate(30 620 378)"/><ellipse cx="601" cy="362" rx="14" ry="20"/></g>
+  <ellipse cx="600" cy="474" rx="40" ry="9" fill="#2c1b0e"/>
+  <!-- elder -->
+  <g>
+    <circle cx="505" cy="372" r="22" fill="#6b4226"/>
+    <path d="M497 358 q8 -14 18 -2" stroke="#e9e3d3" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M478 400 Q505 388 532 400 L540 480 H470 Z" fill="#c25b2e"/>
+    <path d="M540 410 L560 470" stroke="#6b4226" stroke-width="9" stroke-linecap="round"/>
+    <path d="M552 400 V486" stroke="#3b2716" stroke-width="5" stroke-linecap="round"/>
+    <path d="M478 400 L452 450" stroke="#6b4226" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <!-- youth -->
+  <g>
+    <circle cx="695" cy="392" r="20" fill="#7a4a2a"/>
+    <path d="M677 382 q18 -22 38 0" fill="#1d1610"/>
+    <path d="M672 418 Q695 408 718 418 L724 482 H666 Z" fill="#2f6f8f"/>
+    <path d="M672 424 L636 462 M718 424 L650 470" stroke="#7a4a2a" stroke-width="9" stroke-linecap="round"/>
+    <path d="M636 470 l-14 18 l30 4 z" fill="#8a8a8a"/>
+  </g>
+  <!-- wind turbine -->
+  <g stroke="#f4efe0" stroke-width="4" stroke-linecap="round">
+    <path d="M1130 380 V250"/><path d="M1130 250 L1130 190 M1130 250 L1182 280 M1130 250 L1078 280"/>
+  </g>
+</svg>

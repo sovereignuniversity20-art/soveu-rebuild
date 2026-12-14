@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '../../../lib/AuthContext'
 import { useLearningLayer } from '../../../lib/learningLayer'
 import { MODES, useLearnMode } from '../../../lib/learnMode'
+import { setProgress } from '../../../lib/moduleProgress'
 import { saveVaultEntry } from '../../../lib/vault'
 import SavedToPortfolio from '../../vault/SavedToPortfolio'
 import VaultNote from '../../vault/VaultNote'
@@ -623,13 +624,14 @@ export function SystemsLedger({ block, where }) {
           type="button"
           className={BTN}
           disabled={!anything || status === 'saving'}
-          onClick={() =>
+          onClick={() => {
+            if (block.progressKey) setProgress(block.progressKey, 'ledger')
             save(block.promptId, {
               ledger: block.title,
               levels: Object.fromEntries(block.levels.map((l) => [l.label, l.options[levels[l.key]] ?? null])),
               writes: Object.fromEntries(block.writes.map((w) => [w.label, (writes[w.key] || '').trim()])),
             })
-          }
+          }}
         >
           {status === 'saving' ? 'Saving' : 'Save my ledger'}
         </button>

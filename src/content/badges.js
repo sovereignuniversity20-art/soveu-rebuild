@@ -30,6 +30,14 @@ export const BADGES = [
     meaning: 'You can read the chemistry inside a real system in your community and design a change that helps people.',
     steps: ['Map the chemistry in your system', 'Identify the barriers', 'Design a change: what, why and who', 'Predict the impact', 'Submit your project', 'Check your work with the rubric'],
   },
+  {
+    name: 'Systems Steward',
+    classSlug: 'roots-and-resilience',
+    classTitle: 'Agriculture: Roots and Resilience',
+    module: 10,
+    meaning: 'You can trace how land, food, health, climate and power connect, and you designed a plan to change a system with your community.',
+    steps: ['Choose your role and challenge', 'Build your solution plan', 'Map your system and find the leverage point', 'Choose your design principles', 'Make your action commitment', 'Complete the final Systems Ledger', 'Check your work with the rubric'],
+  },
 ]
 
 export function badgeByName(name) {
