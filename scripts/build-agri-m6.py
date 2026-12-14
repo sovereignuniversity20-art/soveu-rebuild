@@ -248,4 +248,4 @@ add({"type": "sources", "items": [
     {"label": "Cleveland Clinic, The alkaline diet", "url": "https://health.clevelandclinic.org/alkaline-diet/"}]})
 add({"type": "nextmodule", "text": "Food systems do not exist alone. Land, crops and science shape what communities can eat.", "button": "Enter Module 7"})
 
-write(6, "Foodways, Wellness & Plant Knowledge", "/media/agriculture/m6/diaspora-kitchen.svg", B, "DRAFT 2026-12-13 (awaiting Hero approval)")
+write(6, "Foodways, Wellness & Plant Knowledge", "/media/agriculture/covers/roots-06.jpg", B, "DRAFT 2026-12-13 (awaiting Hero approval)")

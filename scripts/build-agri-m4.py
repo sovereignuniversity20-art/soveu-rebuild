@@ -208,4 +208,4 @@ add({"type": "sources", "items": [
     {"label": "Hurst et al., Soil type influences human selenium status in Malawi", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3594796"},
     {"label": "AWARD Fellowships, Abigael Nekesa Otinga profile", "url": "https://awardfellowships.org/wp-content/uploads/2020/06/Otinga-Abigael-Nekesa-AWARD-Profile.pdf"}]})
 add({"type": "nextmodule", "text": "Plants don't grow alone. Water, pests and compost also shape crop success.", "button": "Enter Module 5"})
-write(4, "Plant Nutrition: Soil Chemistry and Balance", "/media/agriculture/m1/soil-profile.webp", B, "DRAFT 2026-12-13 (awaiting Hero approval)")
+write(4, "Plant Nutrition: Soil Chemistry and Balance", "/media/agriculture/covers/roots-04.jpg", B, "DRAFT 2026-12-13 (awaiting Hero approval)")

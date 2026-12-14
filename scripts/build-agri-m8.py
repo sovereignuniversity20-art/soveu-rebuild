@@ -269,4 +269,4 @@ add({"type": "sources", "items": [
     {"label": "Oxfam America, Teff farmers and the Ethiopian rainy seasons", "url": "https://www.oxfamamerica.org/explore/stories/selas-samson-biru-faces-uncertainty-with-the-seasons/"}]})
 add({"type": "nextmodule", "text": "When weather patterns shift over the long term, it becomes climate change. Next, we look at what that means for farming.", "button": "Enter Module 9"})
 
-write(8, "Weather Literacy: Reading the Sky", "/media/agriculture/m8/sky-over-the-farm.svg", B, "DRAFT 2026-12-13 (awaiting Hero approval)")
+write(8, "Weather Literacy: Reading the Sky", "/media/agriculture/covers/roots-08.jpg", B, "DRAFT 2026-12-13 (awaiting Hero approval)")

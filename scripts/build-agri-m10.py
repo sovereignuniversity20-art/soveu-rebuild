@@ -244,4 +244,4 @@ add({"type": "sources", "items": [
     {"label": "Detroit Black Community Food Security Network and D-Town Farm (see Module 9 sources)", "url": "https://americanhistory.si.edu/ne/node/33040"}]})
 add({"type": "nextmodule", "text": "You have finished the Roots and Resilience course.", "button": "Back to the classroom"})
 
-write(10, "Systems Design for Liberation: From Knowledge to Action", COVER, B, "DRAFT 2026-12-13 (awaiting Hero approval)")
+write(10, "Systems Design for Liberation: From Knowledge to Action", "/media/agriculture/covers/roots-10.jpg", B, "DRAFT 2026-12-13 (awaiting Hero approval)")

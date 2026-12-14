@@ -266,4 +266,4 @@ add({"type": "sources", "items": [
 add({"type": "nextmodule", "text": "You have traced the whole system. Now it is time to design one.", "button": "Enter Module 10"})
 
 B = [b for b in B if b]
-write(9, "Climate Change & Climate Justice: Systems, Power & the Future", COVER, B, "DRAFT 2026-12-13 (awaiting Hero approval)")
+write(9, "Climate Change & Climate Justice: Systems, Power & the Future", "/media/agriculture/covers/roots-09.jpg", B, "DRAFT 2026-12-13 (awaiting Hero approval)")

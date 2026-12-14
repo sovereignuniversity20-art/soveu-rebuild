@@ -253,4 +253,4 @@ add({"type": "sources", "items": [
     {"label": "U.S. EPA, Composting at home", "url": "https://www.epa.gov/sustainable-management-food/composting-home"},
     {"label": "icipe, Push-pull technology", "url": "https://www.push-pull.net/"}]})
 add({"type": "nextmodule", "text": "How we grow food shapes what we eat, and how we live.", "button": "Enter Module 6"})
-write(5, "Crop Care Systems: Water, Pests & Compost", "/media/agriculture/m5/garden-ecosystem.svg", B, "DRAFT 2026-12-13 (awaiting Hero approval)")
+write(5, "Crop Care Systems: Water, Pests & Compost", "/media/agriculture/covers/roots-05.jpg", B, "DRAFT 2026-12-13 (awaiting Hero approval)")

@@ -150,4 +150,4 @@ add({"type": "sources", "items": [
     {"label": "National Park Service, The Three Sisters", "url": "https://www.nps.gov/tont/learn/nature/the-three-sisters.htm"},
     {"label": "AWARD Fellowships, Dorcas Olubunmi Ibitoye profile", "url": "https://awardfellowships.org/wp-content/uploads/2020/06/Ibitoye-Dorcas-Olubunmi-AWARD-Profile.pdf"}]})
 add({"type": "nextmodule", "text": "Now that we know how plants grow, we can explore what nutrients they need from the soil.", "button": "Enter Module 4"})
-write(3, "Plant Basics: Anatomy, Growth and Energy", "/media/agriculture/m1/soil-profile.webp", B, "DRAFT 2026-12-12 (awaiting Hero approval)")
+write(3, "Plant Basics: Anatomy, Growth and Energy", "/media/agriculture/covers/roots-03.jpg", B, "DRAFT 2026-12-12 (awaiting Hero approval)")

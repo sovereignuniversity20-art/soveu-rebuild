@@ -186,4 +186,4 @@ add({"type": "sources", "items": [
     {"label": "Alabama Extension, The Jesup Wagon", "url": "https://www.aces.edu/blog/topics/news/the-jesup-wagon-rooted-in-history-still-used-today/"}]})
 add({"type": "nextmodule", "text": "Land and crops respond to the environment. Next, we learn how weather shapes farming systems.", "button": "Enter Module 8"})
 
-write(7, "George Washington Carver: Science for Liberation", "/media/agriculture/m7/jesup-wagon-field.svg", B, "DRAFT 2026-12-13 (awaiting Hero approval)")
+write(7, "George Washington Carver: Science for Liberation", "/media/agriculture/covers/roots-07.jpg", B, "DRAFT 2026-12-13 (awaiting Hero approval)")

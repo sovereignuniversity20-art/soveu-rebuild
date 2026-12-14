@@ -154,4 +154,4 @@ add({"type": "sources", "items": [
     {"label": "AWARD Fellowships, Oluyemisi Fawole profile", "url": "https://awardfellowships.org/wp-content/uploads/2020/06/Fawole_Oluyemisi_profile.pdf"},
     {"label": "University of Ilorin, 242nd Inaugural Lecture (2023)", "url": "https://www.unilorin.edu.ng/wp-content/uploads/2025/01/242.pdf"}]})
 add({"type": "nextmodule", "text": "Soil organisms control how nutrients reach plants.\nNext, we study how plants grow, breathe and make energy.", "button": "Enter Module 3"})
-write(2, "Life Beneath Our Feet", "/media/agriculture/m1/soil-profile.webp", B, "LIVE 2026-12-12 (Hero: push the Module 2 draft)")
+write(2, "Life Beneath Our Feet", "/media/agriculture/covers/roots-02.jpg", B, "LIVE 2026-12-12 (Hero: push the Module 2 draft)")
