@@ -392,6 +392,20 @@
         "text": "The invented neighborhood is a model. St. Louis is the real thing, and it is your city. Delmar Boulevard runs west from downtown, and for nearly a century St. Louisans have used it as a marker between Black and white neighborhoods. Writer and historian Eric Sandweiss calls it a sharp crease across the city's racial geography. People call this the **Delmar Divide**.\n\nThe line was not an accident. It was built, one rule at a time, and each rule leaned on the one before. Tap each step."
       },
       {
+        "type": "image",
+        "src": "/media/agriculture/m9/stl-holc-map-1937.jpg",
+        "alt": "A 1937 map of greater St. Louis and suburbs. Neighborhoods are shaded green, blue, yellow and pink for first through fourth grade. Much of the pink fourth grade area lies along the Mississippi riverfront and in north St. Louis.",
+        "caption": "The real 1937 'Residential Security Map' of St. Louis made by the federal Home Owners' Loan Corporation. Green is A, 'First Grade'. Blue is B. Yellow is C. Pink is D, 'Fourth Grade', the neighborhoods lenders were told to avoid. Look at the pink areas near the river and north of downtown.",
+        "credit": {
+          "text": "Home Owners' Loan Corporation, May 15, 1937 (U.S. National Archives, Record Group 195). Federal government record. The base map was printed by Chas. Hoelscher, Maps and Mounting."
+        }
+      },
+      {
+        "type": "callout",
+        "title": "Look closely",
+        "text": "Find Forest Park, the big gray area in the middle of the map. Then trace the pink and yellow areas and compare them with the green and blue ones. Which kinds of neighborhoods were marked as safe for lending, and which were marked as risks? Who was this map written for, and who did it leave out?"
+      },
+      {
         "type": "foodtimeline",
         "title": "How the Delmar Divide was built",
         "whyLabel": "What it did",
