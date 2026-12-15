@@ -443,7 +443,9 @@ export default function CampusMap({ tiles, bare = false }) {
           every screen, and the easy tap targets on phones. Left out when the
           map is only scenery (bare), as in the Arrival scene. */}
       {!bare && (
-        <ul className="mx-auto mt-8 grid max-w-3xl gap-3 sm:grid-cols-2">
+        // 2026-12-15 (Hero): no bottom menu on desktop. The cards stay in the
+        // page for keyboard and screen-reader users (sr-only), and stay visible on phones.
+        <ul className="mx-auto mt-8 grid max-w-3xl gap-3 sm:grid-cols-2 md:sr-only">
           {tiles.map((tile) => {
             const row = (
               <>

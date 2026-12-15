@@ -6,7 +6,6 @@ import { useBlackFade } from '../../lib/BlackFadeContext'
 import { roomThemeFor } from './room/roomThemes'
 import NavArrow from '../ui/NavArrow'
 
-
 /**
  * The class hallway (rebuilt 2026-12-12, Hero: the old floating doors looked
  * weak next to the campus and classrooms). This is the corridor inside the
@@ -81,6 +80,8 @@ export default function ClassroomDoors() {
   // Where the walk is: arrows hide at the ends, and the swipe hint goes once the scholar has walked.
   const [edges, setEdges] = useState({ atStart: true, atEnd: false })
   const [walked, setWalked] = useState(false)
+  // Side padding that lets the first and last doors reach the center of the screen.
+  const [pad, setPad] = useState(null)
 
   const scrollerRef = useRef(null)
   const skyRef = useRef(null)
@@ -164,7 +165,45 @@ export default function ClassroomDoors() {
     setEdges(hallEdges(scroller))
   }, [classes])
 
-  // Walk one door left or right (arrow buttons and the mouse wheel).
+  // 2026-12-15 (Hero: "the arrow navigation doesn't work in the classroom
+  // hallway"). The hall's end padding was a fixed share of the screen, so the
+  // first click skipped a door and the last doors could never reach the
+  // center, which made the arrow vanish early. The padding now follows the
+  // door width so every door can be centered.
+  useEffect(() => {
+    const scroller = scrollerRef.current
+    if (!scroller || !classes) return
+    const measure = () => {
+      const door = scroller.querySelector('[data-door]')
+      if (door) setPad(Math.max(0, Math.round((scroller.clientWidth - door.offsetWidth) / 2)))
+    }
+    measure()
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null
+    ro?.observe(scroller)
+    window.addEventListener('resize', measure)
+    return () => {
+      ro?.disconnect()
+      window.removeEventListener('resize', measure)
+    }
+  }, [classes])
+
+  // The keyboard's left and right arrows walk the hall too.
+  useEffect(() => {
+    if (!classes) return
+    const onKey = (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+      const t = e.target
+      if (t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return
+      e.preventDefault()
+      setWalked(true)
+      step(e.key === 'ArrowRight' ? 1 : -1)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [classes])
+
+  // Walk one door left or right (arrow buttons, keyboard arrows and the mouse wheel).
   function step(dir) {
     const scroller = scrollerRef.current
     if (!scroller) return
@@ -251,7 +290,10 @@ export default function ClassroomDoors() {
           }}
         >
           {classes && (
-            <div className="relative flex items-end gap-[14vw] px-[24vw] md:gap-[7vw] md:px-[12vw]" style={{ height: `${FLOOR + 0.8}%` }}>
+            <div
+              className="relative flex items-end gap-[14vw] px-[24vw] md:gap-[7vw] md:px-[12vw]"
+              style={{ height: `${FLOOR + 0.8}%`, ...(pad != null ? { paddingLeft: pad, paddingRight: pad } : null) }}
+            >
               {classes.map((klass, i) => (
                 <HallBay key={klass.id} klass={klass} first={i === 0} entering={enteringSlug === klass.slug} onEnter={() => handleDoorClick(klass)} />
               ))}
@@ -323,7 +365,7 @@ export default function ClassroomDoors() {
             <p className="pointer-events-none absolute inset-x-0 bottom-[6vh] z-10 text-center">
               <span className="rounded-full bg-black/65 px-4 py-1.5 text-sm text-[var(--color-paper)] backdrop-blur-sm">
                 <span className="md:hidden">Swipe to walk the hall</span>
-                <span className="hidden md:inline">Use the arrows to walk the hall</span>
+                <span className="hidden md:inline">Use the arrows or your arrow keys to walk the hall</span>
               </span>
             </p>
           )}

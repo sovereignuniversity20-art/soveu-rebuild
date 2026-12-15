@@ -431,6 +431,19 @@
         "note": "When a farm grows many crops and has many uses for them, one bad harvest or one low price cannot sink it. A farmer with choices is harder to control."
       },
       {
+        "type": "image",
+        "small": true,
+        "src": "/media/agriculture/m7/jesup-wagon-monument.webp",
+        "alt": "A wooden wagon with a painted sign that reads The Jesup Agricultural Wagon, parked in front of a white farmhouse among bare trees.",
+        "caption": "A Jesup Agricultural Wagon at the George Washington Carver National Monument in Missouri. The wagon carried the classroom to the farm.",
+        "credit": {
+          "text": "Photo by Matthew A. Lynn, 2006, released into the public domain.",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:George-washington-carver-nmon-2.jpg",
+          "sourceLabel": "Wikimedia Commons",
+          "licenseLabel": "Public domain"
+        }
+      },
+      {
         "type": "reflection",
         "promptId": "agri-m7-diversify-think",
         "variant": "optional",
@@ -457,6 +470,34 @@
       {
         "type": "paragraph",
         "text": "Carver trained in a university, but the ideas at the center of his work are very old. Farming communities in Africa and in the Americas have long cared for soil, grown many crops together, and shared what they knew.\n\nYou have already met some of these traditions in this course. In Module 3 you learned about the Three Sisters, where beans feed the soil that corn and squash grow in. In Module 2 and Module 5 you met zaï pits and compost in Burkina Faso. In Module 6 you learned that black-eyed peas, also called cowpeas, came from Africa. Cowpeas are legumes, and Carver wrote about them for Alabama farmers.\n\nCarver's work echoed older African and Indigenous farming traditions that valued soil care, diversity and community knowledge. His gift was to test these ideas, write them down, and carry them to the people who needed them."
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/media/agriculture/m7/three-sisters-usfws.jpg",
+            "alt": "An informational graphic titled Three Sisters Planting. It shows corn, beans and squash growing together and explains each plant's job: corn gives the bean vines something to climb, beans add nitrogen to the soil, and squash leaves shade the ground.",
+            "caption": "The Three Sisters, from Module 3. Corn, beans and squash are planted together, and each helps the others.",
+            "credit": {
+              "text": "Grace Rodgers, U.S. Fish and Wildlife Service, 2022. Federal government work.",
+              "sourceUrl": "https://fws.gov/media/three-sisters-planting-method",
+              "sourceLabel": "USFWS",
+              "licenseLabel": "Public domain"
+            }
+          },
+          {
+            "src": "/media/agriculture/m2/zai-pits.webp",
+            "alt": "Five photos in a collage. The top row shows a pit dug into pale dry soil, the pit filled with dry plant material, and a pit being watered beside a young plant. The bottom row shows rows of young corn growing from the pits, and taller corn plants with ears.",
+            "caption": "Zaï pits, from Module 2. Farmers in Burkina Faso dig a pit, fill it with organic matter, plant, and water.",
+            "credit": {
+              "text": "Zaï farming technique. KAIRSESV, via Wikimedia Commons. Cropped version.",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Za%C3%AF_farming_technique_(cropped).png",
+              "sourceLabel": "Wikimedia Commons",
+              "licenseLabel": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+            }
+          }
+        ]
       },
       {
         "type": "phase",
@@ -676,9 +717,51 @@
         "title": "Careers and community"
       },
       {
+        "type": "image",
+        "narrow": true,
+        "src": "/media/agriculture/m7/gwc-portrait-c1910.webp",
+        "alt": "A black and white studio portrait of George Washington Carver as an older man with short hair and a mustache, wearing a dark suit and a white flower on his lapel.",
+        "caption": "George Washington Carver, about 1910.",
+        "credit": {
+          "text": "Tuskegee University Archives and Museum, via Wikimedia Commons. Published before 1931, so it is in the public domain in the United States.",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:George_Washington_Carver_c1910.jpg",
+          "sourceLabel": "Wikimedia Commons",
+          "licenseLabel": "Public domain"
+        }
+      },
+      {
         "type": "career",
         "role": "Agricultural scientist and educator",
         "text": "**George Washington Carver** (about 1864 to 1943) was a plant scientist who taught at Tuskegee Institute for 47 years. He ran an experiment station, wrote bulletins for poor farmers, and designed the Jesup Wagon, a movable school. In his lifetime he also taught art, painted, and cared deeply about how knowledge could lift up a community.\n\nPeople do this kind of work today. **Extension agents** carry research from universities to farmers and gardeners, and soil scientists, crop scientists and teachers all use the ideas you learned here. Alabama's extension service even runs modern mobile classrooms, such as a Mobile STEM Lab and a Mobile Nutrition Lab, that follow the Jesup Wagon idea.\n\nIf you live in the St. Louis area, Carver's birthplace is not far away. The George Washington Carver National Monument, near Diamond in southwest Missouri, was the first national park created to honor a Black American."
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/media/agriculture/m7/gwc-boyhood-home-site.webp",
+            "alt": "A small white wooden farmhouse with a covered porch and brick chimney stands in an open field in winter, with bare trees, a split-rail fence and a deep blue sky.",
+            "caption": "The 1881 Moses Carver house at the George Washington Carver National Monument near Diamond, Missouri. Carver grew up on this land.",
+            "credit": {
+              "text": "RuggyBearLA, via Flickr and Wikimedia Commons.",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:George_Washington_Carver_National_Monument_-_50332737516.jpg",
+              "sourceLabel": "Wikimedia Commons",
+              "licenseLabel": "CC BY 2.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+            }
+          },
+          {
+            "src": "/media/agriculture/m7/gwc-monument-bust.webp",
+            "alt": "A pale stone bust of George Washington Carver as an older man in a suit and tie, set on a stone pillar with his name carved on it, in an open field under a clear blue sky.",
+            "caption": "The stone bust of Carver at the national monument.",
+            "credit": {
+              "text": "RuggyBearLA, via Flickr and Wikimedia Commons.",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:George_Washington_Carver_National_Monument_-_50318788678.jpg",
+              "sourceLabel": "Wikimedia Commons",
+              "licenseLabel": "CC BY 2.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+            }
+          }
+        ]
       },
       {
         "type": "reflection",

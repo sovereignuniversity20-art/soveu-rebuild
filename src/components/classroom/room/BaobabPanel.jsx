@@ -32,15 +32,16 @@ function PartCard({ id, onClose }) {
   }, [onClose])
   if (!part) return null
   return (
-    <div className="fixed inset-0 z-[130] flex items-center justify-center bg-black/50 p-4" onClick={onClose}>
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="baobab-card-title"
-        onClick={(e) => e.stopPropagation()}
-        className="relative max-h-[86vh] w-full max-w-lg overflow-y-auto rounded-md border border-[#d9b46a]/60 bg-[#0e0c22]/95 p-6 text-[var(--color-paper)] shadow-[0_20px_60px_rgba(0,0,0,0.7)]"
-      >
-        <h2 id="baobab-card-title" className="font-serif text-2xl">
+    // 2026-12-15 (Hero): the card no longer sits over the tree. On a laptop
+    // or desktop it opens in the open space to the left of the tree, with no
+    // dimming layer; on a phone it is a short sheet along the bottom.
+    <div
+      role="dialog"
+      aria-labelledby="baobab-card-title"
+      className="fixed inset-x-3 bottom-3 z-[130] max-h-[40vh] overflow-y-auto rounded-md border border-[#d9b46a]/60 bg-[#0e0c22]/95 p-4 text-sm text-[var(--color-paper)] shadow-[0_20px_60px_rgba(0,0,0,0.7)] md:text-base md:inset-x-auto md:bottom-auto md:left-6 md:top-[22%] md:max-h-[68vh] md:w-[min(24rem,calc(50vw-13rem))] md:p-6"
+    >
+      <div>
+        <h2 id="baobab-card-title" className="font-serif text-xl md:text-2xl">
           {part.name}
         </h2>
         {part.detail && <p className="mt-1 text-sm text-[#f1dcae]">{part.detail}</p>}

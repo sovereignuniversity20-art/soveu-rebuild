@@ -28,11 +28,11 @@
       },
       {
         "type": "image",
-        "src": "/media/agriculture/m9/climate-justice-cover.svg",
-        "alt": "An original drawing. On the left, a city skyline under a hot orange sky with heat rising from the buildings. On the right, a community garden and young people planting a tree under a cooler blue sky.",
+        "src": "/media/agriculture/m9/one-city-two-futures.webp",
+        "alt": "An illustration. On the left, a city skyline under a hot orange sky with heat rising from the buildings. On the right, a community garden and young people planting a tree under a cooler blue sky.",
         "caption": "One city, two futures. The difference is what a community chooses to grow.",
         "credit": {
-          "text": "Original illustration made for SoveU"
+          "text": "Illustration made for SoveU with AI assistance (Midjourney)."
         }
       },
       {
@@ -50,6 +50,20 @@
       {
         "type": "paragraph",
         "text": "In Module 8 you learned that weather is what the sky does today, and climate is the pattern over many years. You also met farmers in Burkina Faso who told researchers that the old signs for the coming rains are becoming less reliable. When the long pattern itself shifts, that is **climate change**.\n\nFarmers feel it first, because their work depends on the rains, the heat and the soil. Seaweed farmers in Zanzibar have reported that warmer seawater is hurting crops grown in shallow water. This module follows that thread from the sky to the field to the kitchen table, and then asks a harder question: **who feels it first, and why?**"
+      },
+      {
+        "type": "image",
+        "narrow": true,
+        "src": "/media/agriculture/m9/seaweed-farmer-zanzibar.webp",
+        "alt": "A woman in a blue dress and patterned head wrap bends over shallow, clear water to tie seaweed to a line strung between wooden stakes, with a woven basket of seaweed beside her.",
+        "caption": "A seaweed farmer tends her lines in shallow water in Zanzibar, Tanzania.",
+        "credit": {
+          "text": "Jrwalz, Wiki Loves Africa 2017, via Wikimedia Commons.",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seaweed_Farmer,_Zanzibar,_Tanzania.jpg",
+          "sourceLabel": "Wikimedia Commons",
+          "licenseLabel": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
       },
       {
         "type": "callout",
@@ -393,6 +407,19 @@
       },
       {
         "type": "image",
+        "src": "/media/agriculture/m9/delmar-divide-race-map-2010.webp",
+        "alt": "A map of St. Louis made of thousands of colored dots. Blue dots for Black residents fill most of north St. Louis, and red dots for white residents fill most of the south side and the county to the west, with a sharp color change along an east-west line.",
+        "caption": "Where St. Louisans lived in 2010. Each dot is 25 people. Blue is Black, red is white, green is Asian, orange is Hispanic, yellow is other. Delmar Boulevard runs east and west through the middle of the city, and the colors change along it.",
+        "credit": {
+          "text": "Eric Fischer, from 2010 U.S. Census data. Base map OpenStreetMap contributors.",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Race_and_ethnicity_maps_by_Eric_Fischer",
+          "sourceLabel": "Wikimedia Commons",
+          "licenseLabel": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      },
+      {
+        "type": "image",
         "src": "/media/agriculture/m9/stl-holc-map-1937.jpg",
         "alt": "A 1937 map of greater St. Louis and suburbs. Neighborhoods are shaded green, blue, yellow and pink for first through fourth grade. Much of the pink fourth grade area lies along the Mississippi riverfront and in north St. Louis.",
         "caption": "The real 1937 'Residential Security Map' of St. Louis made by the federal Home Owners' Loan Corporation. Green is A, 'First Grade'. Blue is B. Yellow is C. Pink is D, 'Fourth Grade', the neighborhoods lenders were told to avoid. Look at the pink areas near the river and north of downtown.",
@@ -565,6 +592,19 @@
           }
         ],
         "after": "Notice what these four share. Each one is local, each one keeps water, soil or seed in the hands of the community, and each one shrinks the damage when the weather turns."
+      },
+      {
+        "type": "image",
+        "src": "/media/agriculture/m9/water-protector-signs-aitkin.webp",
+        "alt": "Two hand-painted signs lean against a stone memorial in front of a courthouse. The white sign has painted suns and blue waves and reads We are here to protect the water. The purple sign reads For future generations.",
+        "caption": "Hand-painted signs outside the Aitkin County Courthouse in Minnesota. People who stand up for rivers and lakes often call themselves water protectors, and many of these movements are led by Indigenous nations.",
+        "credit": {
+          "text": "Lashaull, via Wikimedia Commons.",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:We_are_here_to_Protect_the_Water_sign_outside_the_Aitkin_County_Courthouse_in_Aitkin,_Minnesota.jpg",
+          "sourceLabel": "Wikimedia Commons",
+          "licenseLabel": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
       },
       {
         "type": "image",
