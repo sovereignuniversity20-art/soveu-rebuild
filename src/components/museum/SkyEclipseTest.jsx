@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import SkyIntro from './SkyIntro'
 import BannekerStation from './BannekerStation'
-import SkyNowStations from './SkyNowStations'
+import SkyNowStations, { Bridge } from './SkyNowStations'
 
 /* LOCAL TEST of the Sky room (Hero, 2026-12-15). Not linked from anywhere.
  * Order: intro, Banneker 1792, Dendera eclipse, then the modern stations.
@@ -18,17 +18,11 @@ const smooth = (a, b, v) => {
 }
 
 const POSITIONS = [
-  {
-    who: 'Early 1800s',
-    text: 'People hoped the zodiac showed the sky at the dawn of time, which might settle old arguments about dates. The claim set off a public fight known as the Dendera Affair.',
-  },
-  { who: 'Later Egyptology', text: 'It was carved in the Ptolemaic period and shows a general or ideal sky, not one exact night. Neugebauer and Parker placed it in the first century BCE.' },
-  { who: 'Aubourg, 1995', text: 'It records one night. A disc holding an Eye of Horus is read as the total lunar eclipse of 25 September 52 BCE.' },
-  {
-    who: 'Priskin',
-    text: 'The scene follows the story of Osiris, Isis and Horus, with a full moon at the autumn equinox in 52 BCE. His date lands near Aubourg’s, but he does not fully adopt the eclipse reading. Some of it may be general and some specific.',
-  },
-  { who: 'Rogers', text: 'The imagery copies a Mesopotamian zodiac.' },
+  'In the early 1800s people hoped the zodiac showed the sky at the dawn of time, which might settle old arguments about dates. The claim set off a public fight known as the Dendera Affair.',
+  'Later Egyptologists believed it was carved in the Ptolemaic period and shows a general or ideal sky, not one exact night. Neugebauer and Parker placed it in the first century BCE.',
+  'In 1995 Aubourg understood it to represent one night. A disc holding an Eye of Horus is read as the total lunar eclipse of 25 September 52 BCE.',
+  'Priskin believed that the scene follows the story of Osiris, Isis and Horus, with a full moon at the autumn equinox in 52 BCE. His date lands near Aubourg’s, but he does not fully adopt the eclipse reading. Some of it may be general and some specific.',
+  'Rogers interprets the imagery as copying a Mesopotamian zodiac.',
 ]
 
 export default function SkyEclipseTest() {
@@ -294,12 +288,18 @@ export default function SkyEclipseTest() {
             }}
           >
             <h2 className="font-serif text-xl md:text-2xl">What is this symbol?</h2>
-            <p className="mt-1 text-sm text-[#f1e6cf]/75">A disc on the Dendera zodiac has been read in more than one way. Here is the range.</p>
+            <div className="mt-2 space-y-2 text-sm leading-relaxed text-[#f1e6cf]/85">
+              <p>A zodiac is a band of constellations along the path the Sun, Moon and planets seem to travel across the sky. People use it to tell the seasons and to track the wanderers.</p>
+              <p>
+                Dendera is a temple town on the Nile in Upper Egypt, north of Luxor. The temple belongs to Hathor, goddess of the sky. This zodiac was carved on the ceiling of a small chapel on its
+                roof, in the last years of Ptolemaic rule in Ancient Kemet (modern-day Egypt). French agents sawed it out in 1820 and 1821, and it now hangs in the Louvre. A copy fills its place.
+              </p>
+              <p>It matters because it is one of the clearest records of Kemetic sky-watching, and because Europe argued for decades over how old it was and who it belonged to.</p>
+            </div>
+            <p className="mt-3 font-semibold text-[#e7b95a]">A disc on the Dendera zodiac that has been interpreted multiple ways</p>
             <ol className="mt-3 space-y-3 text-sm leading-relaxed">
               {POSITIONS.map((x) => (
-                <li key={x.who}>
-                  <span className="font-semibold text-[#e7b95a]">{x.who}.</span> {x.text}
-                </li>
+                <li key={x.slice(0, 24)}>{x}</li>
               ))}
             </ol>
             <p className="mt-4 text-sm italic text-[#f1e6cf]/90">Which reading would you test, and what evidence would change your mind?</p>
@@ -311,6 +311,9 @@ export default function SkyEclipseTest() {
         </div>
       </section>
 
+      <Bridge to="ghana" label="Go to Ghana">
+        That sky was carved in stone. Today it is also listened to, by a dish in Ghana.
+      </Bridge>
       <SkyNowStations />
     </>
   )

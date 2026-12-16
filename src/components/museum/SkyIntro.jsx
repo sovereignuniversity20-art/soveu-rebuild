@@ -30,7 +30,7 @@ export default function SkyIntro() {
             People have always read the sky. This room asks who read it, who kept the record, and who gets believed.
           </p>
           <p className="mt-5 max-w-md text-sm leading-relaxed text-[#f1e6cf]/75 md:text-base">
-            Six stops. At each one you look at a real object or place and do one small thing. Where scholars disagree, you will see the range of what they say.
+            Six stops. At each one you look at a real object or place and do one small gesture to better understand it. Where scholars disagree, you will see the range of what they say.
           </p>
           <button
             type="button"

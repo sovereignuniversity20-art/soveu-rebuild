@@ -65,6 +65,16 @@ export default function BannekerStation() {
           people and slavery. The printed almanac went on sale that December.
         </p>
 
+        <figure className="mt-8 flex max-w-sm flex-col overflow-hidden rounded-2xl border border-[#d9a441]/30 bg-[#0b0a10]/85">
+          <img
+            src="/media/museum/sky/banneker-portrait.webp"
+            alt="Imagined portrait of Benjamin Banneker, a Black man in a dark coat and white collar, looking to one side."
+            draggable={false}
+            className="block w-full select-none"
+          />
+          <figcaption className="px-4 py-3 text-xs leading-relaxed text-[#f1e6cf]/70">Image of Benjamin Banneker. (Image is imaginary. No known portraits of Benjamin Banneker exist.)</figcaption>
+        </figure>
+
         <div className="mt-8 grid items-start gap-6 md:grid-cols-[minmax(0,26rem)_1fr] md:gap-12">
           <div>
             <div className="mb-3 flex gap-2" role="tablist" aria-label="Pages of the almanac">
@@ -135,6 +145,14 @@ export default function BannekerStation() {
             <p className="mt-4 text-xs text-[#f1e6cf]/55">Page scans: Library of Congress, Rare Book and Special Collections Division. Published 1791 and 1792, public domain.</p>
           </div>
         </div>
+      </div>
+      <div className="mx-auto mt-14 max-w-2xl text-center">
+        <p className="font-serif text-lg italic leading-snug md:text-2xl">
+          Banneker worked out one year of the sky. More than 1,800 years before him, a temple in Kemet had already carved the sky into stone.
+        </p>
+        <a href="#dendera" className="mt-4 inline-block rounded-full border border-[#f0b24c]/60 px-5 py-2 text-sm text-[#f0b24c] transition hover:bg-[#f0b24c]/10">
+          Go to Dendera
+        </a>
       </div>
     </section>
   )

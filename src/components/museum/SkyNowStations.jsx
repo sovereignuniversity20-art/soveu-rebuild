@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { createPlayer } from './signalSound'
 
 /* LOCAL TEST, Sky room "now" stations (Hero, 2026-12-15). Not linked or live.
@@ -12,6 +13,17 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const smooth = (a, b, v) => {
   const t = clamp((v - a) / (b - a))
   return t * t * (3 - 2 * t)
+}
+
+export function Bridge({ children, to, label }) {
+  return (
+    <div className="bg-[#03040a] px-4 py-10 text-center text-[#f1e6cf] md:py-14">
+      <p className="mx-auto max-w-2xl font-serif text-lg italic leading-snug md:text-2xl">{children}</p>
+      <a href={`#${to}`} className="mt-4 inline-block rounded-full border border-[#f0b24c]/60 px-5 py-2 text-sm text-[#f0b24c] transition hover:bg-[#f0b24c]/10">
+        {label}
+      </a>
+    </div>
+  )
 }
 
 const LINE = 'People have always read the sky and kept the record, and the keeping is still going on. Who is keeping it now?'
@@ -127,6 +139,17 @@ function GhanaStation() {
           At Kuntunse, Ghana, a 32 metre telecommunications dish was converted into a radio telescope and launched on 24 August 2017. It sits about 6 degrees north of the equator, so it can see the
           whole plane of the Milky Way and almost the whole sky.
         </p>
+        <div className="mt-3 max-w-2xl space-y-3 text-sm leading-relaxed text-[#f1e6cf]/85 md:text-base">
+          <p>
+            Why it matters: Africa had few radio telescopes, and building new ones is costly. Fibre-optic cables made many big satellite dishes obsolete, so the African VLBI Network is turning them
+            into telescopes. VLBI links far-apart dishes so they work as one giant instrument. Kuntunse was the first partner in the network, after South Africa, to finish the conversion, and it is
+            meant to join the Square Kilometre Array. It also trains Ghanaian engineers and scientists to run their own instruments.
+          </p>
+          <p>
+            It carries forward a tradition. Banneker taught himself astronomy and worked out a year of the sky for his own community, at a time when many people said he could not. The Dendera zodiac
+            shows Kemet reading the sky on its own land. Kuntunse continues that line: Africans building the instruments, training the scholars and keeping the record.
+          </p>
+        </div>
 
         <div className="mt-6 overflow-hidden rounded-2xl border border-[#d9a441]/30 bg-[#05060f]/70">
           <div className="relative mx-auto" style={{ aspectRatio: '1000 / 562', maxHeight: '70vh' }}>
@@ -266,22 +289,10 @@ const PEOPLE = [
 ]
 
 function CountCard() {
-  const dots = Array.from({ length: 26 })
   return (
     <div className="mt-6 rounded-2xl border border-[#d9a441]/35 bg-[#0b0a10]/80 p-5 md:p-8">
-      <h3 className="font-serif text-2xl md:text-3xl">How many? Sources do not agree.</h3>
-      <div className="mt-5 flex flex-wrap items-center gap-2" role="img" aria-label="26 dots. 23 are filled and 3 are outlined, showing that counts range from 23 to 26.">
-        {dots.map((_, i) => (
-          <span
-            key={i}
-            className="inline-block h-5 w-5 rounded-full md:h-7 md:w-7"
-            style={
-              i < 23 ? { background: 'radial-gradient(circle at 35% 30%, #fff1c8, #e0a63a 60%, #8a5a14)', boxShadow: '0 0 10px rgba(240,178,76,0.55)' } : { border: '2px dashed #e0a63a', opacity: 0.8 }
-            }
-          />
-        ))}
-      </div>
-      <p className="mt-4 font-serif text-lg md:text-xl">Counts range from 23 to 26, depending on the source.</p>
+      <h3 className="font-serif text-2xl md:text-3xl">Black Women in US Astrophysics</h3>
+      <p className="mt-4 font-serif text-lg md:text-xl">There is some debate on the current number of Black women in US astrophysics.</p>
       <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#f1e6cf]/90">
         <li>One university document counts 23 Black women in the U.S. who hold astronomy PhDs.</li>
         <li>A Scientific American headline says 26 Black women have become astrophysicists in the U.S.</li>
@@ -327,10 +338,12 @@ function People() {
         </div>
         <CountCard />
         <p className="mx-auto mt-14 max-w-2xl text-center font-serif text-2xl leading-snug md:text-3xl" style={{ textShadow: '0 0 28px rgba(240,170,70,0.35)' }}>
-          Who is keeping the record now, and how would you find out?
+          <Link to="/classroom/ancient-astrologers-almanac" className="underline decoration-[#e7b95a]/60 underline-offset-8 hover:decoration-[#e7b95a]">
+            Learn how you can keep your own record.
+          </Link>
         </p>
         <p className="mt-10 text-center text-[11px] text-[#f1e6cf]/45">
-          Local test. Card art: AI-assisted art by SoveU, made with Midjourney. Illustrations of what each scientist studies. No photos of living people are used.
+          Card art: AI-assisted art by SoveU, made with Midjourney. Illustrations of what each scientist studies. No photos of living people are used.
         </p>
       </div>
     </section>
@@ -342,6 +355,9 @@ export default function SkyNowStations() {
     <>
       <ImpactLine />
       <GhanaStation />
+      <Bridge to="people" label="Meet the people">
+        A dish needs people to point it, listen, and write down what they hear. Here are some of them.
+      </Bridge>
       <People />
     </>
   )
