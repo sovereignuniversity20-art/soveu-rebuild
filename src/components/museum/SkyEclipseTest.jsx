@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import SkyIntro from './SkyIntro'
+import BannekerStation from './BannekerStation'
 import SkyNowStations from './SkyNowStations'
 
-/* LOCAL TEST of the Sky room eclipse station (Hero, 2026-12-15). Not linked
- * from anywhere. Scroll (or drag the slider) moves the Moon into Earth's
- * shadow. When they align the Moon turns copper and the disc on the Dendera
- * zodiac glows. The debate card opens after the alignment.
- * Layers (back to front): night sky, star dust, zodiac ring, disc glow,
- * shadow, moon, copper moon, haze. All art is in public/media/museum/sky. */
+/* LOCAL TEST of the Sky room (Hero, 2026-12-15). Not linked from anywhere.
+ * Order: intro, Banneker 1792, Dendera eclipse, then the modern stations.
+ * Dendera: drag the Moon (finger or mouse) into Earth's shadow. When they
+ * align the Moon turns copper and the disc on the zodiac glows, then the
+ * debate card opens. The slider and the Skip button do the same for keyboard
+ * users. All art is in public/media/museum/sky. */
 
 const BASE = '/media/museum/sky/'
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
@@ -30,97 +32,137 @@ const POSITIONS = [
 ]
 
 export default function SkyEclipseTest() {
-  const wrap = useRef(null)
-  const [p, setP] = useState(0)
-  const [portrait, setPortrait] = useState(false)
+  const stage = useRef(null)
+  const [size, setSize] = useState({ W: 1000, H: 700 })
+  const [target, setTarget] = useState(0) // where the finger wants the Moon, 0 to 1
+  const [t, setT] = useState(0) // what is drawn, eased toward target
+  const [touched, setTouched] = useState(false)
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
+  const drag = useRef(null)
   const reduce = useMemo(() => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches, [])
 
   useEffect(() => {
-    const onScroll = () => {
-      const el = wrap.current
-      if (!el) return
-      const r = el.getBoundingClientRect()
-      const span = el.offsetHeight - window.innerHeight
-      setP(clamp(-r.top / span))
-    }
-    const onResize = () => {
-      setPortrait(window.innerHeight > window.innerWidth * 1.05)
-      onScroll()
-    }
-    onResize()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onResize)
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onResize)
-    }
+    const el = stage.current
+    if (!el) return
+    const measure = () => setSize({ W: el.clientWidth, H: el.clientHeight })
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
   }, [])
 
-  const goTo = (v) => {
-    const el = wrap.current
-    const span = el.offsetHeight - window.innerHeight
-    window.scrollTo({ top: el.offsetTop + v * span, behavior: reduce ? 'auto' : 'smooth' })
+  // ease the drawn position toward the finger so it feels smooth but never lags far behind
+  useEffect(() => {
+    let raf
+    const tick = () => {
+      setT((cur) => {
+        const d = target - cur
+        if (reduce || Math.abs(d) < 0.0008) return target
+        return cur + d * (drag.current ? 0.5 : 0.14)
+      })
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [target, reduce])
+
+  const { W, H } = size
+  const portrait = H > W * 1.05
+  const D = portrait ? Math.min(0.52 * W, 0.28 * H) : Math.min(0.34 * H, 0.24 * W)
+  const Z = portrait ? Math.min(1.04 * W, 0.56 * H) : Math.min(0.74 * H, 0.5 * W)
+  const shadowC = portrait ? [0.5 * W, 0.24 * H] : [0.56 * W, 0.44 * H]
+  const moonA = portrait ? [0.14 * W, 0.34 * H] : [0.22 * W, 0.64 * H]
+  const zod = portrait ? [0.5 * W, 0.66 * H] : [0.27 * W, 0.52 * H]
+  const mx = moonA[0] + (shadowC[0] - moonA[0]) * t
+  const my = moonA[1] + (shadowC[1] - moonA[1]) * t
+
+  const align = smooth(0.7, 0.96, t)
+  const cardOpen = t > 0.97
+  const done = target >= 0.999
+
+  const par = (k) => (reduce ? 'none' : `translate(${tilt.x * k}px, ${tilt.y * k}px)`)
+  const box = (cx, cy, size, extra = '') => ({
+    position: 'absolute',
+    left: cx,
+    top: cy,
+    width: size,
+    height: size,
+    transform: `translate(-50%, -50%) ${extra}`,
+    pointerEvents: 'none',
+  })
+
+  const projectT = (px, py) => {
+    const dx = shadowC[0] - moonA[0]
+    const dy = shadowC[1] - moonA[1]
+    return clamp(((px - moonA[0]) * dx + (py - moonA[1]) * dy) / (dx * dx + dy * dy))
+  }
+  const onDown = (e) => {
+    e.currentTarget.setPointerCapture(e.pointerId)
+    const r = stage.current.getBoundingClientRect()
+    drag.current = { ox: e.clientX - r.left - mx, oy: e.clientY - r.top - my }
+    setTouched(true)
+  }
+  const onMove = (e) => {
+    if (!drag.current) return
+    const r = stage.current.getBoundingClientRect()
+    setTarget(projectT(e.clientX - r.left - drag.current.ox, e.clientY - r.top - drag.current.oy))
+  }
+  const onUp = () => {
+    drag.current = null
+    setTarget((v) => (v > 0.88 ? 1 : v))
   }
 
-  const t = smooth(0, 0.7, p)
-  const align = smooth(0.62, 0.78, p)
-  const cardOpen = p > 0.84
-  const hint = 1 - smooth(0.02, 0.12, p)
-
-  // Layout, in percent of the stage. Landscape: eclipse on the right, zodiac left. Portrait: eclipse on top.
-  const L = portrait
-    ? { shadow: [50, 24], moonA: [14, 34], zod: [50, 66], D: 'min(52vw, 28vh)', Z: 'min(104vw, 56vh)' }
-    : { shadow: [56, 44], moonA: [22, 64], zod: [27, 52], D: 'min(34vh, 24vw)', Z: 'min(74vh, 50vw)' }
-  const mx = L.moonA[0] + (L.shadow[0] - L.moonA[0]) * t
-  const my = L.moonA[1] + (L.shadow[1] - L.moonA[1]) * t
-  const par = (k) => (reduce ? 'none' : `translate(${tilt.x * k}px, ${tilt.y * k}px)`)
-  const place = (cx, cy, size, extra = '') => ({ position: 'absolute', left: `${cx}%`, top: `${cy}%`, width: size, height: size, transform: `translate(-50%, -50%) ${extra}`, pointerEvents: 'none' })
+  const hitSize = Math.max(D * 1.25, 120)
 
   return (
     <>
-      <div ref={wrap} style={{ height: '480vh', background: '#03040a' }}>
+      <SkyIntro />
+      <BannekerStation />
+
+      <section id="dendera" aria-label="Dendera" className="relative bg-[#03040a]">
         <div
-          className="sticky top-0 h-screen w-full overflow-hidden"
+          ref={stage}
+          className="relative isolate select-none h-[100svh] min-h-[560px] w-full overflow-hidden"
           onPointerMove={(e) => {
             if (e.pointerType === 'mouse') setTilt({ x: (e.clientX / window.innerWidth - 0.5) * -2, y: (e.clientY / window.innerHeight - 0.5) * -2 })
           }}
         >
           <img src={`${BASE}sky-night.webp`} alt="" className="absolute inset-0 h-full w-full object-cover" style={{ transform: `${par(6)} scale(1.04)`, objectPosition: 'center bottom' }} />
           <img
+            draggable={false}
             src={`${BASE}stardust.webp`}
             alt=""
             className="absolute inset-0 h-full w-full object-cover"
-            style={{ mixBlendMode: 'screen', opacity: 0.75, transform: `${par(14)} translateY(${reduce ? 0 : p * -40}px) scale(1.08)` }}
+            style={{ mixBlendMode: 'screen', opacity: 0.75, transform: `${par(14)} translateY(${reduce ? 0 : t * -30}px) scale(1.08)` }}
           />
 
-          {/* Dendera zodiac, cut from the 1822 engraving plate */}
           <img
+            draggable={false}
             src={`${BASE}zodiac-ring.webp`}
             alt="The Dendera zodiac, a round carved ceiling with a ring of figures around a central disc of animals and gods."
-            style={{ ...place(L.zod[0], L.zod[1], L.Z, par(18)), mixBlendMode: 'screen', opacity: 0.55 + 0.25 * align }}
+            style={{ ...box(zod[0], zod[1], Z, par(18)), mixBlendMode: 'screen', opacity: 0.55 + 0.25 * align }}
           />
           <img
+            draggable={false}
             src={`${BASE}zodiac-disc.webp`}
             alt=""
             style={{
-              ...place(L.zod[0], L.zod[1], `calc(${L.Z} * 0.61)`, par(18)),
+              ...box(zod[0], zod[1], Z * 0.61, par(18)),
               mixBlendMode: 'screen',
-              opacity: align,
+              opacity: Math.min(1, align * 1.1),
               filter: `brightness(${1 + align * 0.8}) drop-shadow(0 0 ${12 + align * 26}px rgba(255,170,70,${0.25 + align * 0.55}))`,
             }}
           />
-
-          {/* The standing goddess from the same plate (landscape only) */}
           {!portrait && (
             <img
+              draggable={false}
               src={`${BASE}goddess.webp`}
               alt="The tall figure of a goddess carved beside the zodiac, her arms raised above her head."
               style={{
                 position: 'absolute',
                 left: '4%',
                 top: '50%',
-                height: '74vh',
+                height: '74%',
                 width: 'auto',
                 transform: `translateY(-50%) ${par(22)}`,
                 mixBlendMode: 'screen',
@@ -131,23 +173,24 @@ export default function SkyEclipseTest() {
             />
           )}
 
-          {/* Earth's shadow, then the Moon moving into it */}
           <img
+            draggable={false}
             src={`${BASE}shadow.webp`}
             alt=""
             style={{
-              ...place(L.shadow[0], L.shadow[1], `calc(${L.D} * 2.1)`, par(10)),
+              ...box(shadowC[0], shadowC[1], D * 2.1, par(10)),
               mixBlendMode: 'screen',
-              opacity: 0.55 + 0.45 * smooth(0.3, 0.7, p),
+              opacity: 0.55 + 0.45 * smooth(0.3, 0.7, t),
               WebkitMaskImage: 'radial-gradient(circle, #000 55%, transparent 72%)',
               maskImage: 'radial-gradient(circle, #000 55%, transparent 72%)',
             }}
           />
           <img
+            draggable={false}
             src={`${BASE}moon.webp`}
             alt="The full Moon."
             style={{
-              ...place(mx, my, `calc(${L.D} * 1.25)`, par(14)),
+              ...box(mx, my, D * 1.25, par(14)),
               mixBlendMode: 'screen',
               opacity: 1 - align,
               WebkitMaskImage: 'radial-gradient(closest-side, #000 84%, transparent 100%)',
@@ -155,10 +198,11 @@ export default function SkyEclipseTest() {
             }}
           />
           <img
+            draggable={false}
             src={`${BASE}moon-red.webp`}
             alt="The Moon turned copper red in Earth's shadow."
             style={{
-              ...place(mx, my, `calc(${L.D} * 1.25)`, par(14)),
+              ...box(mx, my, D * 1.25, par(14)),
               mixBlendMode: 'screen',
               opacity: align,
               WebkitMaskImage: 'radial-gradient(closest-side, #000 84%, transparent 100%)',
@@ -166,7 +210,22 @@ export default function SkyEclipseTest() {
             }}
           />
 
+          {/* drag handle on the Moon */}
+          {!done && (
+            <div
+              role="presentation"
+              onPointerDown={onDown}
+              onPointerMove={onMove}
+              onPointerUp={onUp}
+              onPointerCancel={onUp}
+              style={{ position: 'absolute', left: mx, top: my, width: hitSize, height: hitSize, transform: 'translate(-50%, -50%)', touchAction: 'none', cursor: 'grab', borderRadius: '50%' }}
+            >
+              {!touched && <span aria-hidden="true" className="sky-ring absolute inset-[8%] rounded-full border-2 border-[#f0c060]" />}
+            </div>
+          )}
+
           <img
+            draggable={false}
             src={`${BASE}haze.webp`}
             alt=""
             className="absolute inset-x-0 bottom-0 h-[46%] w-full object-cover"
@@ -176,20 +235,28 @@ export default function SkyEclipseTest() {
               transform: par(24),
               WebkitMaskImage: 'linear-gradient(to top, #000 55%, transparent)',
               maskImage: 'linear-gradient(to top, #000 55%, transparent)',
+              pointerEvents: 'none',
             }}
           />
           <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.55))', pointerEvents: 'none' }} />
 
-          {/* Title and hint */}
-          <div className="absolute left-5 top-5 max-w-[70vw] text-[#f1e6cf] md:left-10 md:top-8">
-            <p className="font-serif text-2xl md:text-4xl">Align the eclipse</p>
-            <p className="mt-1 text-xs text-[#f1e6cf]/70 md:text-sm">Local test. Draft copy, awaiting approval.</p>
+          <style>{`
+            @keyframes skyRing { 0% { transform: scale(.85); opacity: .9 } 100% { transform: scale(1.35); opacity: 0 } }
+            .sky-ring { animation: skyRing 1.6s ease-out infinite }
+            @media (prefers-reduced-motion: reduce) { .sky-ring { animation: none } }
+          `}</style>
+
+          <div className="pointer-events-none absolute left-5 top-5 max-w-[78vw] text-[#f1e6cf] md:left-10 md:top-8">
+            <p className="font-serif text-2xl md:text-4xl">Dendera, Egypt</p>
+            <p className="mt-1 max-w-md text-xs text-[#f1e6cf]/80 md:text-sm">A carved ceiling in the Temple of Hathor. One round symbol on it is read in more than one way.</p>
           </div>
-          <p className="absolute bottom-24 left-1/2 -translate-x-1/2 text-center text-sm text-[#f1e6cf]" style={{ opacity: hint }}>
-            Scroll to move the Moon into Earth&rsquo;s shadow
+          <p
+            className="pointer-events-none absolute bottom-28 left-1/2 w-[86vw] max-w-md -translate-x-1/2 text-center font-serif text-lg text-[#f6ecd6] md:bottom-24 md:text-xl"
+            style={{ opacity: touched ? 0 : 1, transition: 'opacity .5s', textShadow: '0 2px 12px #000' }}
+          >
+            Drag the Moon into Earth’s shadow
           </p>
 
-          {/* Keyboard and reduced-motion control */}
           <div className="absolute inset-x-5 bottom-14 mx-auto flex max-w-xl items-center gap-3 text-xs text-[#f1e6cf] md:bottom-10">
             <label htmlFor="eclipse-p" className="shrink-0">
               Moon
@@ -199,20 +266,26 @@ export default function SkyEclipseTest() {
               type="range"
               min="0"
               max="100"
-              value={Math.round(p * 100)}
-              onChange={(e) => goTo(Number(e.target.value) / 100)}
+              value={Math.round(target * 100)}
+              onChange={(e) => setTarget(Number(e.target.value) / 100)}
               className="w-full accent-[#d9a441]"
               aria-valuetext={align > 0.5 ? 'Aligned. The Moon is in the shadow.' : 'Moving toward the shadow'}
             />
-            <button type="button" onClick={() => goTo(p > 0.5 ? 0 : 0.9)} className="shrink-0 rounded border border-[#f1e6cf]/40 px-2 py-1">
-              {p > 0.5 ? 'Reset' : 'Skip'}
+            <button
+              type="button"
+              onClick={() => {
+                setTouched(true)
+                setTarget(target > 0.5 ? 0 : 1)
+              }}
+              className="shrink-0 rounded border border-[#f1e6cf]/40 px-2 py-1"
+            >
+              {target > 0.5 ? 'Reset' : 'Skip'}
             </button>
           </div>
 
-          {/* Debate card, opens after the alignment */}
           <aside
             aria-label="What is this symbol?"
-            className="absolute bottom-20 left-3 right-3 max-h-[54vh] overflow-y-auto rounded-xl border border-[#d9a441]/40 bg-[#0b0a10]/90 p-4 text-[#f1e6cf] backdrop-blur md:bottom-auto md:left-auto md:right-8 md:top-[14vh] md:max-h-[72vh] md:w-[26rem] md:p-6"
+            className="absolute bottom-20 left-3 right-3 max-h-[54%] overflow-y-auto rounded-xl border border-[#d9a441]/40 bg-[#0b0a10]/95 p-4 text-[#f1e6cf] md:bottom-auto md:left-auto md:right-8 md:top-[14%] md:max-h-[72%] md:w-[26rem] md:p-6"
             style={{
               opacity: cardOpen ? 1 : 0,
               transform: cardOpen ? 'none' : 'translateY(16px)',
@@ -233,10 +306,11 @@ export default function SkyEclipseTest() {
           </aside>
 
           <p className="absolute bottom-2 left-3 right-3 text-center text-[10px] text-[#f1e6cf]/50">
-            Zodiac engraving: Description de l&rsquo;Egypte, 1822 (public domain). Sky, Moon and shadow art: AI-assisted art by Hero, made with Midjourney.
+            Zodiac engraving: Description de l&rsquo;Egypte, 1822 (public domain). Sky, Moon and shadow art: AI-assisted art by SoveU, made with Midjourney.
           </p>
         </div>
-      </div>
+      </section>
+
       <SkyNowStations />
     </>
   )
