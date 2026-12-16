@@ -6,10 +6,10 @@ const BASE = '/media/museum/sky/'
 const ROUTE = [
   { id: 'banneker', when: '1792', name: 'Banneker’s almanac', line: 'A free Black farmer in Maryland works out a year of the sky and sends it to Thomas Jefferson as proof.' },
   { id: 'dendera', when: 'Egypt', name: 'Dendera', line: 'A carved ceiling and a round symbol scholars still argue about. You move the Moon into Earth’s shadow.' },
-  { id: 'timbuktu', when: '1733', name: 'Timbuktu', line: 'A manuscript about the important stars, kept in a Timbuktu library.', soon: true },
+  { id: 'timbuktu', when: '1733', name: 'Timbuktu', line: 'A star manual copied by hand and kept in a family library. You turn the heavens.' },
   { id: 'ghana', when: 'Today', name: 'Ghana', line: 'A dish that carried phone calls now listens to the sky. You point it.' },
-  { id: 'sirius', when: 'Debate', name: 'Sirius', line: 'A famous claim about a hidden star, and the question of who gets believed.', soon: true },
-  { id: 'people', when: 'Now', name: 'People today', line: 'Four scientists keeping the record now, and a count that does not agree.' },
+  { id: 'sirius', when: 'Myth', name: 'Sirius', line: 'A star at the heart of Dogon tradition, and a famous claim about it. You follow two cycles.' },
+  { id: 'people', when: 'Now', name: 'People today', line: 'Four scientists keeping the record now, and the count of Black women in US astrophysics.' },
 ]
 
 const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
@@ -24,7 +24,7 @@ export default function SkyIntro() {
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1fr_1.1fr] md:gap-16">
         <div className="md:sticky md:top-24 md:self-start">
           <h1 id="sky-intro-title" className="font-serif text-5xl leading-[1.02] md:text-7xl" style={{ textShadow: '0 0 40px rgba(240,170,70,0.25)' }}>
-            The Sky Room
+            The Melanated Cosmos
           </h1>
           <p className="mt-5 max-w-md font-serif text-xl leading-snug text-[#f6ecd6] md:text-2xl">
             People have always read the sky. This room asks who read it, who kept the record, and who gets believed.

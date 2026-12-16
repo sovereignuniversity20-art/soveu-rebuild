@@ -150,9 +150,7 @@ export default function BannekerStation() {
         <p className="font-serif text-lg italic leading-snug md:text-2xl">
           Banneker worked out one year of the sky. More than 1,800 years before him, a temple in Kemet had already carved the sky into stone.
         </p>
-        <a href="#dendera" className="mt-4 inline-block rounded-full border border-[#f0b24c]/60 px-5 py-2 text-sm text-[#f0b24c] transition hover:bg-[#f0b24c]/10">
-          Go to Dendera
-        </a>
+        <p className="mt-4 text-sm text-[#f0b24c]/80">Proceed below</p>
       </div>
     </section>
   )

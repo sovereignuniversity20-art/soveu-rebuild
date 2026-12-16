@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { createPlayer } from './signalSound'
+import SiriusStation from './SiriusStation'
 
 /* LOCAL TEST, Sky room "now" stations (Hero, 2026-12-15). Not linked or live.
  * 1. Impact line (words appear as you scroll)
@@ -15,18 +16,16 @@ const smooth = (a, b, v) => {
   return t * t * (3 - 2 * t)
 }
 
-export function Bridge({ children, to, label }) {
+export function Bridge({ children }) {
   return (
-    <div className="bg-[#03040a] px-4 py-10 text-center text-[#f1e6cf] md:py-14">
+    <div className="bg-[#03040a] px-4 py-12 text-center text-[#f1e6cf] md:py-16">
       <p className="mx-auto max-w-2xl font-serif text-lg italic leading-snug md:text-2xl">{children}</p>
-      <a href={`#${to}`} className="mt-4 inline-block rounded-full border border-[#f0b24c]/60 px-5 py-2 text-sm text-[#f0b24c] transition hover:bg-[#f0b24c]/10">
-        {label}
-      </a>
+      <p className="mt-4 text-sm text-[#f0b24c]/80">Proceed below</p>
     </div>
   )
 }
 
-const LINE = 'People have always read the sky and kept the record, and the keeping is still going on. Who is keeping it now?'
+const LINE = 'People have always read the sky and kept the record, and this continues today; but who keeps it now?'
 
 /* ---------- 1. impact line ---------- */
 function ImpactLine() {
@@ -355,9 +354,12 @@ export default function SkyNowStations() {
     <>
       <ImpactLine />
       <GhanaStation />
-      <Bridge to="people" label="Meet the people">
-        A dish needs people to point it, listen, and write down what they hear. Here are some of them.
+      <Bridge>
+        Some of the oldest sky knowledge is carried in story and ceremony, not in instruments. Next is a star in the traditions of the Dogon of Mali, and a famous claim about it that scholars still
+        argue over.
       </Bridge>
+      <SiriusStation />
+      <Bridge>Whether the record is kept in stone, on paper, in ceremony or on a dish, someone has to keep it. Here are some of the people keeping it now.</Bridge>
       <People />
     </>
   )

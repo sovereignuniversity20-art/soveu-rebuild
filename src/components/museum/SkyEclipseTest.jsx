@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import SkyIntro from './SkyIntro'
 import BannekerStation from './BannekerStation'
 import SkyNowStations, { Bridge } from './SkyNowStations'
+import TimbuktuStation from './TimbuktuStation'
 
 /* LOCAL TEST of the Sky room (Hero, 2026-12-15). Not linked from anywhere.
  * Order: intro, Banneker 1792, Dendera eclipse, then the modern stations.
@@ -288,6 +289,7 @@ export default function SkyEclipseTest() {
             }}
           >
             <h2 className="font-serif text-xl md:text-2xl">What is this symbol?</h2>
+            <p className="mt-1 font-semibold text-[#e7b95a]">A disc on the Dendera zodiac that has been interpreted multiple ways</p>
             <div className="mt-2 space-y-2 text-sm leading-relaxed text-[#f1e6cf]/85">
               <p>A zodiac is a band of constellations along the path the Sun, Moon and planets seem to travel across the sky. People use it to tell the seasons and to track the wanderers.</p>
               <p>
@@ -296,8 +298,9 @@ export default function SkyEclipseTest() {
               </p>
               <p>It matters because it is one of the clearest records of Kemetic sky-watching, and because Europe argued for decades over how old it was and who it belonged to.</p>
             </div>
-            <p className="mt-3 font-semibold text-[#e7b95a]">A disc on the Dendera zodiac that has been interpreted multiple ways</p>
-            <ol className="mt-3 space-y-3 text-sm leading-relaxed">
+
+            <p className="mt-3 text-sm font-semibold text-[#e7b95a]">The readings</p>
+            <ol className="mt-1 space-y-3 text-sm leading-relaxed">
               {POSITIONS.map((x) => (
                 <li key={x.slice(0, 24)}>{x}</li>
               ))}
@@ -311,9 +314,8 @@ export default function SkyEclipseTest() {
         </div>
       </section>
 
-      <Bridge to="ghana" label="Go to Ghana">
-        That sky was carved in stone. Today it is also listened to, by a dish in Ghana.
-      </Bridge>
+      <Bridge>Dendera’s sky was carved in stone. In Timbuktu, scholars kept theirs on paper, copied by hand and handed down in family libraries.</Bridge>
+      <TimbuktuStation />
       <SkyNowStations />
     </>
   )
