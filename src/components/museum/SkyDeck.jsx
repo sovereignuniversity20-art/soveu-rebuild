@@ -491,8 +491,14 @@ function GhOpen() {
       `}</style>
       {/* the scene fills the slide and keeps its shape */}
       <div className="absolute inset-0 flex items-center justify-center">
-        <div className="relative" style={{ aspectRatio: `${IMG_W} / ${IMG_H}`, width: 'max(100%, calc(100vh * 1.78))', minHeight: '100%' }}>
-          <img src={`${BASE}ghana-plate.webp`} alt="" draggable={false} className="absolute inset-0 h-full w-full select-none" />
+        <div className="relative" style={{ aspectRatio: `${IMG_W} / ${IMG_H}`, width: 'max(100%, calc(100vh * 1.78))', minHeight: '100%', transform: 'translateY(11%)' }}>
+          <img
+            src={`${BASE}ghana-plate.webp`}
+            alt=""
+            draggable={false}
+            className="absolute inset-0 h-full w-full select-none"
+            style={{ WebkitMaskImage: 'linear-gradient(to bottom, transparent 0, #000 10%)', maskImage: 'linear-gradient(to bottom, transparent 0, #000 10%)' }}
+          />
           <img
             src={`${BASE}ghana-dish.webp`}
             alt="The Kuntunse radio dish under the night sky."
@@ -765,7 +771,7 @@ function SrDebate() {
 }
 
 /* ---------------- people ---------------- */
-const SLUG = { 'Jedidah Isler': 'jedidah-isler', 'Chanda Prescod-Weinstein': 'chanda-prescod-weinstein', 'Aomawa Shields': 'aomawa-shields', 'Beth Brown': 'beth-brown' }
+const SLUG = { 'Jedidah Isler': 'jedidah-isler', 'Chanda Prescod-Weinstein': 'chanda-prescod-weinstein', 'Aomawa Shields': 'aomawa-shields-c', 'Beth Brown': 'beth-brown' }
 function Portrait({ p }) {
   const [ok, setOk] = useState(true)
   return ok ? (
@@ -775,64 +781,52 @@ function Portrait({ p }) {
       onError={() => setOk(false)}
       draggable={false}
       className="block h-full w-full select-none object-cover"
-      style={{ objectPosition: '50% 20%' }}
+      style={{ objectPosition: p.name === 'Aomawa Shields' ? '0% 50%' : '50% 20%' }}
     />
   ) : (
     <img src={`${BASE}${p.img}`} alt={p.alt} draggable={false} className="block h-full w-full select-none object-cover" />
   )
 }
 const ART_NAMES = { 'Jedidah Isler': 'A blazar jet', 'Chanda Prescod-Weinstein': 'The cosmic web', 'Aomawa Shields': 'An eyeball planet', 'Beth Brown': 'An X-ray galaxy' }
-function PeoArt() {
+/* The line that ties each scientist to her picture (copy awaiting Hero's approval, 2026-12-17). */
+const ART_LINES = {
+  'Jedidah Isler': 'The art beside her pictures a blazar: a black hole at the heart of a galaxy, firing a jet of light and particles almost straight toward us.',
+  'Chanda Prescod-Weinstein': 'The art beside her pictures the cosmic web: the glowing threads of dark matter that galaxies are thought to gather along.',
+  'Aomawa Shields':
+    'The art beside her pictures an eyeball planet: a world that keeps one side facing its star, so half is in light and half in dark. Planets around small, cool stars can be like this.',
+  'Beth Brown': 'The art beside her pictures an elliptical galaxy glowing in X-ray colors, the kind of galaxy she studied.',
+}
+/* Two scientists a page: her photo, the art for her work, and her story side by side. */
+function PeoPage({ names, part }) {
+  const list = PEOPLE.filter((p) => names.includes(p.name))
   return (
     <Page className="md:!py-6">
       <Stars o={0.35} />
       <div className="mx-auto flex h-full max-w-[1500px] flex-col">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <H className="text-[clamp(2rem,4.6vw,4.4rem)]">
-            What they study, <Gold>pictured</Gold>
-          </H>
-          <p className="max-w-sm text-sm text-[#f1e6cf]/80">Four pieces of science art by SoveU, one for each scientist you are about to meet.</p>
-        </div>
-        <div className="mt-4 grid min-h-0 flex-1 grid-cols-2 gap-4 md:grid-cols-4">
-          {PEOPLE.map((p) => (
-            <figure key={p.name} className="flex min-h-0 flex-col overflow-hidden rounded-2xl border border-[#d9a441]/35 bg-[#0b0a10]/80">
-              <div className="min-h-0 flex-1">
-                <img src={`${BASE}${p.img}`} alt={p.alt} draggable={false} className="block h-full w-full select-none object-cover" />
-              </div>
-              <figcaption className="p-3">
-                <p className="font-serif text-lg leading-tight">{ART_NAMES[p.name]}</p>
-                <p className="mt-1 text-xs text-[#e7b95a]">{p.tag.replace('1969 to 2008. ', '')}</p>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-        <p className="mt-3 text-[11px] text-[#f1e6cf]/55">Art by SoveU, made with Midjourney. Illustrations, not telescope images.</p>
-      </div>
-    </Page>
-  )
-}
-function PeoCards() {
-  return (
-    <Page className="md:!py-6">
-      <Stars o={0.35} />
-      <div className="mx-auto flex h-full max-w-[1600px] flex-col">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <H className="text-[clamp(2rem,4.6vw,4.4rem)]">
+          <H className="text-[clamp(2rem,4.2vw,4rem)]">
             Keeping the record <Gold>today</Gold>
           </H>
-          <p className="max-w-xs text-sm text-[#f1e6cf]/80">Open a link to hear directly from the scientist.</p>
+          <p className="max-w-xs text-sm text-[#f1e6cf]/80">{part} of 2. Open a link to hear directly from the scientist.</p>
         </div>
-        <div className="mt-4 grid min-h-0 flex-1 gap-4 md:grid-cols-2 md:grid-rows-2">
-          {PEOPLE.map((p) => (
-            <article key={p.name} className="grid min-h-0 overflow-hidden rounded-2xl border border-[#d9a441]/35 bg-[#0b0a10]/88 md:grid-cols-[34%_1fr]">
-              <div className="aspect-[4/3] min-h-0 md:aspect-auto">
-                <Portrait p={p} />
+        <div className="mt-4 grid min-h-0 flex-1 gap-4 md:grid-rows-2">
+          {list.map((p) => (
+            <article key={p.name} className="grid min-h-0 overflow-hidden rounded-2xl border border-[#d9a441]/35 bg-[#0b0a10]/88 md:grid-cols-[minmax(0,22%)_minmax(0,26%)_1fr]">
+              <div className="grid grid-cols-2 md:contents">
+                <div className="aspect-[4/5] min-h-0 md:aspect-auto">
+                  <Portrait p={p} />
+                </div>
+                <figure className="relative aspect-[4/5] min-h-0 md:aspect-auto">
+                  <img src={`${BASE}${p.img}`} alt={p.alt} draggable={false} className="block h-full w-full select-none object-cover" />
+                  <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-2.5 pt-8 text-xs text-[#f1e6cf]">{ART_NAMES[p.name]}, art by SoveU</figcaption>
+                </figure>
               </div>
-              <div className="min-h-0 overflow-y-auto p-4">
+              <div className="min-h-0 overflow-y-auto p-4 md:p-5" data-noswipe style={{ touchAction: 'pan-y' }}>
                 <p className="text-xs text-[#e7b95a]">{p.tag}</p>
-                <h3 className="font-serif text-2xl leading-tight">{p.name}</h3>
-                <p className="mt-1.5 text-[13px] leading-snug text-[#f1e6cf]/90">{p.text}</p>
-                <a href={p.href} target="_blank" rel="noopener noreferrer" className="mt-1.5 inline-block text-[13px] underline decoration-[#e7b95a] underline-offset-4">
+                <h3 className="font-serif text-2xl leading-tight md:text-3xl">{p.name}</h3>
+                <p className="mt-2 text-[14px] leading-snug text-[#f1e6cf]/90 md:text-[15px]">{p.text}</p>
+                <p className="mt-2 font-serif text-[15px] italic leading-snug text-[#f0c870] md:text-base">{ART_LINES[p.name]}</p>
+                <a href={p.href} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-[13px] underline decoration-[#e7b95a] underline-offset-4">
                   {p.link}
                 </a>
               </div>
@@ -840,12 +834,17 @@ function PeoCards() {
           ))}
         </div>
         <p className="mt-2 text-[11px] text-[#f1e6cf]/50">
-          Photos: Jedidah Isler, NASA/Joel Kowsky. Chanda Prescod-Weinstein, Library of Congress. Aomawa Shields, NASA. Beth Brown, NASA/Jay S. Friedlander. All public domain.
+          {part === 1
+            ? 'Photos: Jedidah Isler, NASA/Joel Kowsky. Chanda Prescod-Weinstein, Library of Congress. All public domain.'
+            : 'Photos: Aomawa Shields, NASA. Beth Brown, NASA/Jay S. Friedlander. All public domain.'}{' '}
+          Art by SoveU, made with Midjourney. Illustrations, not telescope images.
         </p>
       </div>
     </Page>
   )
 }
+const PeoOne = () => <PeoPage part={1} names={['Jedidah Isler', 'Chanda Prescod-Weinstein']} />
+const PeoTwo = () => <PeoPage part={2} names={['Aomawa Shields', 'Beth Brown']} />
 function PeoCount({ onDone }) {
   return (
     <Page>
@@ -913,8 +912,12 @@ function build(mode) {
     banneker: [
       { key: 'ban-open', C: BanOpen },
       { key: 'ban-book', C: BanBook },
+      { key: 't-banneker', kind: 'transition', text: T.ban },
     ],
-    dendera: [{ key: 'den', C: DenderaStage }],
+    dendera: [
+      { key: 'den', C: DenderaStage },
+      { key: 't-dendera', kind: 'transition', text: T.den },
+    ],
     timbuktu: [
       { key: 'tk-open', C: TkOpen },
       { key: 'tk-docs', C: TkDocs },
@@ -929,12 +932,13 @@ function build(mode) {
       { key: 'sr-debate', C: SrDebate },
     ],
     people: [
-      { key: 'peo-art', C: PeoArt },
-      { key: 'peo-cards', C: PeoCards },
+      { key: 'peo-1', C: PeoOne },
+      { key: 'peo-2', C: PeoTwo },
       { key: 'peo-count', C: PeoCount },
     ],
   }
-  const TR = { banneker: T.ban, dendera: T.den, ghana: T.now, sirius: T.sir, people: T.peo }
+  // Banneker's and Dendera's transitions sit after their stops (2026-12-17); the others lead into theirs.
+  const TR = { ghana: T.now, sirius: T.sir, people: T.peo }
   if (mode === 'preview') {
     return [
       { key: 'intro', C: Intro, kind: 'slide', station: 'intro' },
@@ -945,7 +949,7 @@ function build(mode) {
   const out = []
   STATION_ORDER.forEach((id) => {
     if (TR[id]) out.push({ key: `t-${id}`, kind: 'transition', text: TR[id], station: id })
-    S[id].forEach((x) => out.push({ ...x, kind: 'slide', station: id }))
+    S[id].forEach((x) => out.push({ kind: 'slide', ...x, station: id }))
   })
   return out
 }

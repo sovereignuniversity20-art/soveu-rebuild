@@ -115,7 +115,7 @@ export default function ArcadePage() {
   }
 
   return (
-    <div className="relative min-h-screen w-full px-4 pb-20 pt-28 md:px-10 md:pt-36">
+    <div className="relative min-h-screen w-full px-4 pb-20 pt-6 md:px-10 md:pt-8">
       <div className="mx-auto flex w-full max-w-5xl flex-col items-center text-center">
         <h1 className="font-impact text-3xl uppercase tracking-wide text-[var(--color-paper)] md:text-5xl">Arcade</h1>
       </div>

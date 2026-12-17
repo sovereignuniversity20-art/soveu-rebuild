@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../../lib/AuthContext'
+import { useBlackFade } from '../../lib/BlackFadeContext'
 import { CosmosDoorArt, StuddedDoorArt, LatticeDoorArt, StarDoorArt, quadMatrix, rng } from './museumArt'
 
 /* The Museum hallway. One warm earth-plaster corridor, drawn as layers so it
@@ -96,6 +97,7 @@ function Plaque({ door, state, cx, y }) {
 export default function MuseumHall() {
   const { user, loading } = useAuth()
   const navigate = useNavigate()
+  const { fadeThrough } = useBlackFade()
   const [params] = useSearchParams()
   // ?preview=scholar shows the signed-in hall while building. Dev builds only.
   const scholar = !!user || (import.meta.env.DEV && params.get('preview') === 'scholar')
@@ -152,7 +154,7 @@ export default function MuseumHall() {
     navigate('/museum/cosmos')
   }
 
-  const { k, vh } = dim
+  const { k, vw, vh } = dim
   const stageStyle = {
     width: W,
     height: H,
@@ -179,8 +181,8 @@ export default function MuseumHall() {
         }
       `}</style>
 
-      <div ref={scroller} className="absolute inset-0 overflow-x-auto overflow-y-hidden" style={{ scrollbarWidth: 'none', touchAction: 'pan-x' }}>
-        <div ref={root} className="relative" style={{ width: W * k, height: '100%', '--z': 1 }}>
+      <div ref={scroller} className="absolute inset-0 overflow-y-hidden" style={{ overflowX: vw < 700 ? 'auto' : 'hidden', scrollbarWidth: 'none', touchAction: vw < 700 ? 'pan-x' : 'none' }}>
+        <div ref={root} className="relative overflow-hidden" style={{ width: W * k, height: '100%', '--z': 1, marginLeft: vw < 700 ? 0 : (vw - W * k) / 2 }}>
           <div className="absolute left-0 top-0" style={stageStyle}>
             {/* 1. the room, doors and signs move together so they stay aligned */}
             <div className="absolute inset-0" style={{ transform: 'scale(var(--z))', transformOrigin: '50% 55%' }}>
@@ -364,17 +366,22 @@ export default function MuseumHall() {
       </div>
 
       {/* page chrome, in screen space */}
-      <div className="pointer-events-none absolute inset-x-0 top-[74px] z-10 text-center" style={{ textShadow: '0 2px 14px #000' }}>
+      <div className="pointer-events-none absolute inset-x-0 top-5 z-10 text-center" style={{ textShadow: '0 2px 14px #000' }}>
         <h1 className="font-[family-name:var(--font-impact)] text-3xl uppercase tracking-[0.06em] md:text-4xl">The Museum</h1>
         <p className="mt-1 font-serif text-sm italic text-[#efe3c9] md:text-base">Walk the hall. Each door is a room.</p>
       </div>
 
-      <p className="pointer-events-none absolute inset-x-0 top-[150px] z-10 text-center text-sm text-[#efe3c9] md:hidden" style={{ textShadow: '0 1px 8px #000' }}>
+      <p className="pointer-events-none absolute inset-x-0 top-[92px] z-10 text-center text-sm text-[#efe3c9] md:hidden" style={{ textShadow: '0 1px 8px #000' }}>
         Swipe sideways to see the doors.
       </p>
 
       <Link
         to="/"
+        onClick={(e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+          e.preventDefault()
+          fadeThrough(() => navigate('/'))
+        }}
         className="absolute bottom-5 left-4 z-10 inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/80 px-5 text-sm backdrop-blur hover:bg-[#0c0b10]"
       >
         Back to campus

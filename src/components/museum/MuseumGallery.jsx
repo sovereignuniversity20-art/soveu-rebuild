@@ -215,7 +215,7 @@ const WORKS = [
     src: PP + 'jedidah-isler.webp',
     title: 'Jedidah Isler',
     credit: 'Blazars. Photo: NASA/Joel Kowsky',
-    station: 'peo-cards',
+    station: 'peo-1',
   },
   {
     id: 'prescod',
@@ -227,7 +227,7 @@ const WORKS = [
     src: PP + 'chanda-prescod-weinstein.webp',
     title: 'Chanda Prescod-Weinstein',
     credit: 'Dark matter. Photo: Library of Congress',
-    station: 'peo-cards',
+    station: 'peo-1',
   },
   {
     id: 'shields',
@@ -236,10 +236,11 @@ const WORKS = [
     phi: 326,
     w: 290,
     h: 380,
-    src: PP + 'aomawa-shields.webp',
+    src: PP + 'aomawa-shields-c.webp',
+    pos: '0% 50%',
     title: 'Aomawa Shields',
     credit: 'Planets and their climates. Photo: NASA',
-    station: 'peo-cards',
+    station: 'peo-2',
   },
   {
     id: 'brown',
@@ -251,7 +252,7 @@ const WORKS = [
     src: PP + 'beth-brown.webp',
     title: 'Beth Brown',
     credit: 'X-ray galaxies. Photo: NASA/Jay S. Friedlander',
-    station: 'peo-cards',
+    station: 'peo-2',
   },
 ]
 WORKS.forEach((w) => {
@@ -376,6 +377,7 @@ export default function MuseumGallery() {
   const st = useRef({ theta: 0, target: 0, drag: null, moved: false, opening: false })
   idxNow.current = idx
   const busy = !!deck || !!book || !!look || veil
+  const [hover, setHover] = useState(null)
 
   const panels = useMemo(() => Array.from({ length: 180 }, (_, n) => n * STEP), [])
   const dust = useMemo(() => {
@@ -514,6 +516,15 @@ export default function MuseumGallery() {
       s.moved = false
     }
     const move = (e) => {
+      if (!s.drag && e.pointerType === 'mouse') {
+        const b = e.target?.closest?.('.mg-frame-btn')
+        setHover((h) => {
+          if (!b) return h ? null : h
+          const r = b.getBoundingClientRect()
+          return { x: r.left + r.width / 2, y: Math.max(96, r.top - 10), i: Number(b.dataset.work) }
+        })
+      }
+      if (s.drag && s.moved) setHover(null)
       if (!s.drag) return
       const dx = e.clientX - s.drag.x
       if (Math.abs(dx) > 6) s.moved = true
@@ -587,6 +598,7 @@ export default function MuseumGallery() {
         @keyframes mg-glow { 0%,100% { opacity: .55 } 50% { opacity: 1 } }
         .mg-panel { backface-visibility: hidden }
         .mg-frame-btn { cursor: pointer; background: none; border: 0; padding: 0; display: block }
+        @media (hover: none) { .mg-touch-open { display: flex } }
         .mg-frame-btn:focus-visible { outline: 3px solid #e9bd6a; outline-offset: 6px }
         @media (prefers-reduced-motion: reduce) { .mg-dust, .mg-glow { animation: none !important; opacity: .4 } }
       `}</style>
@@ -669,7 +681,7 @@ export default function MuseumGallery() {
                   <div key={w.id} className="absolute" style={{ left: 0, top: 0, transformStyle: 'preserve-3d', transform: `rotateY(${-w.phi}deg)` }}>
                     {/* warm pool of light on the wall behind */}
                     <div
-                      className="absolute"
+                      className="pointer-events-none absolute"
                       style={{
                         left: -lightW * 0.65,
                         top: top - 90,
@@ -713,10 +725,10 @@ export default function MuseumGallery() {
                           />
                         ))}
                         <div className="absolute" style={{ left: -w.w / 2, top, width: w.w, height: w.h, transform: `translateZ(${-R + OFF}px)` }}>
-                          <button type="button" className="mg-frame-btn" aria-label={`${w.title}. Open.`} onClick={onClick} style={{ borderRadius: w.kind === 'disc' ? '50%' : 0 }}>
+                          <button type="button" data-work={i} className="mg-frame-btn" aria-label={`${w.title}. Open.`} onClick={onClick} style={{ borderRadius: w.kind === 'disc' ? '50%' : 0 }}>
                             {w.kind === 'frame' && (
                               <PhotoFrame w={w.w} h={w.h} frame={w.frame}>
-                                <img src={w.src} alt={w.title} draggable={false} className="h-full w-full select-none object-cover" style={{ maxWidth: 'none' }} />
+                                <img src={w.src} alt={w.title} draggable={false} className="h-full w-full select-none object-cover" style={{ maxWidth: 'none', objectPosition: w.pos }} />
                               </PhotoFrame>
                             )}
                             {w.kind === 'intro' && (
@@ -778,6 +790,7 @@ export default function MuseumGallery() {
                               />
                               <button
                                 type="button"
+                                data-work={i}
                                 className="mg-frame-btn absolute"
                                 aria-label={`${w.title}. Turn the pages.`}
                                 onClick={onClick}
@@ -827,6 +840,7 @@ export default function MuseumGallery() {
                               />
                               <button
                                 type="button"
+                                data-work={i}
                                 className="mg-frame-btn absolute"
                                 aria-label={`${w.title}. Look closer.`}
                                 onClick={onClick}
@@ -855,18 +869,28 @@ export default function MuseumGallery() {
         <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse at 50% 52%, transparent 40%, rgba(0,0,0,0.7) 100%)' }} />
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 top-[74px] z-10 text-center" style={{ textShadow: '0 2px 14px #000' }}>
+      <div className="pointer-events-none absolute inset-x-0 top-3 z-10 text-center md:top-4" style={{ textShadow: '0 2px 14px #000' }}>
         <h1 className="font-[family-name:var(--font-impact)] text-2xl uppercase tracking-[0.06em] md:text-3xl">The Melanated Cosmos</h1>
         <p className="mt-1 text-sm text-[#efe3c9]">Swipe left to right, scroll or use the arrow keys to walk the room. Tap a work to open it.</p>
       </div>
 
-      <div className="absolute inset-x-0 bottom-[78px] z-10 flex justify-center px-4">
+      {/* A hover balloon on a computer; a small button on touch screens, where there is no hover. */}
+      {hover && !busy && (
+        <div
+          className="pointer-events-none fixed z-20 -translate-x-1/2 -translate-y-full rounded-full bg-[#f0b24c] px-4 py-2 text-[14px] font-semibold text-[#120d04] shadow-lg"
+          style={{ left: hover.x, top: hover.y }}
+        >
+          {hover.i === 0 ? 'Begin the story' : `Open: ${WORKS[hover.i]?.title}`}
+        </div>
+      )}
+      <div className="mg-touch-open absolute inset-x-0 bottom-5 z-10 hidden justify-center px-4">
         <button
           type="button"
           onClick={() => activate(idx)}
-          className="inline-flex min-h-[48px] max-w-full items-center rounded-full bg-[#f0b24c] px-6 text-[15px] font-semibold text-[#120d04] shadow-lg hover:brightness-110"
+          aria-label={idx === 0 ? 'Begin the story' : `Open: ${WORKS[idx].title}`}
+          className="inline-flex min-h-[44px] items-center rounded-full bg-[#f0b24c] px-6 text-[15px] font-semibold text-[#120d04] shadow-lg"
         >
-          {idx === 0 ? 'Begin the story' : `Open: ${WORKS[idx].title}`}
+          {idx === 0 ? 'Begin' : 'Open'}
         </button>
       </div>
 

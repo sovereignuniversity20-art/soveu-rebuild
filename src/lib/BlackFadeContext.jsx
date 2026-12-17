@@ -168,7 +168,7 @@ function BlackFadeProvider({ children }) {
       setDoor({ ...d, quick })
       setPhase('video')
       // safety net: never leave the scholar stuck at the door
-      fadeTimers.current = [setTimeout(() => finishDoor(), 3200)]
+      fadeTimers.current = [setTimeout(() => finishDoor(), 6200)]
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [fadeThrough]
@@ -206,27 +206,32 @@ function BlackFadeProvider({ children }) {
       finishDoor()
       return
     }
-    const T = door.quick ? 520 : 1650
+    const T = door.quick ? 1900 : 4600
     const opts = { duration: T, fill: 'forwards' }
+    /* A slow, ambient walk up to the door. The whole front of the building and its
+     * doorway stay in view first, the view drifts closer, and only at the end does it
+     * rush into the lit opening and out to light. */
     const keys = door.quick
       ? [
-          { offset: 0, opacity: 0, transform: 'scale(2.2)' },
-          { offset: 0.2, opacity: 1, transform: 'scale(2.6)' },
-          { offset: 0.78, opacity: 1, transform: 'scale(6)', easing: 'ease-in' },
-          { offset: 1, opacity: 0, transform: 'scale(8)' },
+          { offset: 0, opacity: 0, transform: 'scale(1)', easing: 'ease-out' },
+          { offset: 0.22, opacity: 1, transform: 'scale(1.06)', easing: 'linear' },
+          { offset: 0.55, opacity: 1, transform: 'scale(1.5)', easing: 'cubic-bezier(.5,0,.9,.4)' },
+          { offset: 0.92, opacity: 1, transform: 'scale(6)' },
+          { offset: 1, opacity: 0, transform: 'scale(7)' },
         ]
       : [
-          { offset: 0, opacity: 0, transform: 'scale(1.04)' },
-          { offset: 0.2, opacity: 1, transform: 'scale(1)', easing: 'cubic-bezier(.5,0,.8,.35)' },
-          { offset: 0.84, opacity: 1, transform: 'scale(6.5)' },
+          { offset: 0, opacity: 0, transform: 'scale(1)', easing: 'ease-out' },
+          { offset: 0.16, opacity: 1, transform: 'scale(1.02)', easing: 'linear' },
+          { offset: 0.5, opacity: 1, transform: 'scale(1.3)', easing: 'cubic-bezier(.45,0,.85,.35)' },
+          { offset: 0.9, opacity: 1, transform: 'scale(6.5)' },
           { offset: 1, opacity: 0, transform: 'scale(8)' },
         ]
     const a = img.animate(keys, opts)
     glow?.animate(
       [
         { offset: 0, opacity: 0 },
-        { offset: door.quick ? 0.45 : 0.6, opacity: 0 },
-        { offset: 0.86, opacity: 0.95 },
+        { offset: door.quick ? 0.6 : 0.72, opacity: 0 },
+        { offset: 0.92, opacity: 0.95 },
         { offset: 1, opacity: 0 },
       ],
       opts
@@ -319,7 +324,7 @@ function BlackFadeProvider({ children }) {
 }
 
 /** Paths that count as "inside a building" on the SoveU Campus. */
-export const isBuildingPath = (p) => p.startsWith('/classroom') || p.startsWith('/arcade')
+export const isBuildingPath = (p) => p.startsWith('/classroom') || p.startsWith('/arcade') || p.startsWith('/museum')
 const isCampusPath = (p) => p === '/' || p === '/hub' || p === '/arrival'
 /** Inside one classroom (its room or one of its modules), and the hallway of doors. */
 const isInsideClassroom = (p) => /^\/classroom\/.+/.test(p)
