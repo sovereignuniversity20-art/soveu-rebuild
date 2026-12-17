@@ -8,13 +8,9 @@ import { PEOPLE, CountCard } from './SkyNowStations'
 import { createPlayer } from './signalSound'
 
 /* The Melanated Cosmos as a horizontal slideshow.
- * Two ways in:
- *   story  - every slide, with the big transition sentences between stops.
- *            A transition only moves on when the scholar clicks it.
- *   entry  - one stop on its own (opened from a frame on the gallery wall),
- *            no transition slides.
- * Swipe or drag from left to right to go forward. The right arrow key does
- * the same, and the buttons at the bottom always work. */
+ * One deck holds the whole story. A frame on the gallery wall opens it at that stop.
+ * Swipe or drag from left to right, press the right arrow key, or use the buttons
+ * at the bottom to go forward. Slides change with a soft fade through black. */
 
 const BASE = '/media/museum/sky/'
 const PEOPLE_BASE = '/media/museum/people/'
@@ -72,24 +68,17 @@ const Gold = ({ children }) => <span className="text-[#f0b24c]">{children}</span
 const DROP = 'first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:font-serif first-letter:text-[4.6rem] first-letter:leading-[0.8] first-letter:text-[#f0b24c]'
 
 /* ---------------- transition ---------------- */
-function Transition({ text, onNext }) {
+/* One big sentence between stops. The arrows (keys, swipe or buttons) move on. */
+function Transition({ text }) {
   const words = text.split(' ')
   const cut = Math.max(0, words.length - 6)
   return (
-    <button
-      type="button"
-      onClick={onNext}
-      className="group relative isolate flex h-full w-full cursor-pointer flex-col items-center justify-center overflow-hidden px-6 text-center text-[#f6ecd6]"
-      aria-label={`${text} Continue.`}
-    >
+    <div className="relative isolate flex h-full w-full flex-col items-center justify-center overflow-hidden px-6 text-center text-[#f6ecd6]">
       <Stars o={0.55} />
       <p className="max-w-5xl font-serif text-[clamp(1.9rem,5.4vw,5rem)] font-bold leading-[1.08]" style={{ textShadow: '0 0 50px rgba(240,170,70,0.25)' }}>
         {words.slice(0, cut).join(' ')} <Gold>{words.slice(cut).join(' ')}</Gold>
       </p>
-      <span className="mt-10 inline-flex min-h-[48px] items-center rounded-full border border-[#f0b24c] px-7 text-sm font-semibold text-[#f0b24c] transition group-hover:bg-[#f0b24c] group-hover:text-[#120d04]">
-        Click to continue
-      </span>
-    </button>
+    </div>
   )
 }
 
@@ -192,87 +181,151 @@ function BanOpen() {
   )
 }
 
-function BanBook() {
-  const [i, setI] = useState(0) // the almanac opens on its title page
+/* A real document with glowing spots to tap. Left third: the pages. Middle third: the page.
+ * Right third: what it says. Used for Banneker's almanac and the Timbuktu manuscripts. */
+function DocSlide({ pages, kicker, links, credit }) {
+  const [i, setI] = useState(0)
   const [open, setOpen] = useState({})
-  const pg = ALMANAC_PAGES[i]
+  const pg = pages[i]
   const isOpen = !!open[pg.key]
   const [l, t, w, h] = pg.box
   return (
-    <Page>
+    <Page className="md:!px-8 md:!py-6">
       <Stars o={0.35} />
       <style>{`@keyframes banGlow2 { 0%,100% { box-shadow: 0 0 0 2px rgba(240,178,76,.9), 0 0 18px 4px rgba(240,178,76,.45) } 50% { box-shadow: 0 0 0 2px rgba(255,214,130,1), 0 0 34px 10px rgba(240,178,76,.75) } } .ban-hot2 { animation: banGlow2 1.8s ease-in-out infinite } @media (prefers-reduced-motion: reduce) { .ban-hot2 { animation: none } }`}</style>
-      <div className="mx-auto grid max-w-7xl items-center gap-8 md:min-h-full md:grid-cols-[auto_1fr] md:gap-14">
-        <div>
-          <div className="mx-auto w-full overflow-hidden rounded-md shadow-[0_30px_80px_rgba(0,0,0,0.75)]" style={{ width: 'min(100%, 58vh)' }}>
-            <div className="relative">
-              <img src={pg.src} alt={pg.alt} className="block w-full select-none" draggable="false" />
-              <button
-                type="button"
-                data-noswipe
-                aria-label={`${pg.title}. ${isOpen ? 'Showing.' : 'Tap to read.'}`}
-                onClick={() => setOpen((o) => ({ ...o, [pg.key]: !o[pg.key] }))}
-                className={`absolute rounded-sm ${isOpen ? '' : 'ban-hot2'}`}
-                style={{
-                  left: `${l}%`,
-                  top: `${t}%`,
-                  width: `${w}%`,
-                  height: `${h}%`,
-                  background: isOpen ? 'transparent' : 'rgba(240,178,76,0.12)',
-                  boxShadow: isOpen ? '0 0 0 2px #f0b24c, 0 0 0 100vmax rgba(3,4,10,0.55)' : undefined,
-                }}
-              />
-            </div>
-          </div>
-          <div className="mt-4 flex justify-center gap-2" role="tablist" aria-label="Pages of the almanac">
-            {ALMANAC_PAGES.map((p, n) => (
-              <button
-                key={p.key}
-                data-noswipe
-                role="tab"
-                aria-selected={n === i}
-                type="button"
-                onClick={() => setI(n)}
-                className={`rounded-full border px-3 py-1.5 text-xs md:text-sm ${n === i ? 'border-[#f0b24c] bg-[#f0b24c] text-[#120d04]' : 'border-[#f1e6cf]/35 hover:border-[#f0b24c]'}`}
-              >
-                {p.tab}
-              </button>
-            ))}
+      <div className="mx-auto grid h-full max-w-[1700px] items-center gap-6 md:grid-cols-3 md:gap-8">
+        <div className="flex flex-col items-stretch justify-center gap-3 md:gap-4 md:px-6" role="tablist" aria-label="Pages to look at" data-noswipe>
+          {pages.map((p, n) => (
+            <button
+              key={p.key}
+              data-noswipe
+              role="tab"
+              aria-selected={n === i}
+              type="button"
+              onClick={() => setI(n)}
+              className={`rounded-2xl border px-5 py-4 text-left font-serif text-xl leading-tight transition md:py-5 md:text-2xl ${n === i ? 'border-[#f0b24c] bg-[#f0b24c] text-[#120d04]' : 'border-[#f1e6cf]/40 bg-[#0b0a10]/60 hover:border-[#f0b24c]'}`}
+            >
+              {p.tab}
+            </button>
+          ))}
+        </div>
+        <div className="flex h-full items-center justify-center">
+          <div className="relative inline-block overflow-hidden rounded-md shadow-[0_30px_80px_rgba(0,0,0,0.75)]">
+            <img src={pg.src} alt={pg.alt} className="block select-none" draggable="false" style={{ maxHeight: 'calc(100svh - 64px - 6rem)', maxWidth: '100%', width: 'auto', height: 'auto' }} />
+            <button
+              type="button"
+              data-noswipe
+              aria-label={`${pg.title}. ${isOpen ? 'Showing.' : 'Tap to read.'}`}
+              onClick={() => setOpen((o) => ({ ...o, [pg.key]: !o[pg.key] }))}
+              className={`absolute rounded-sm ${isOpen ? '' : 'ban-hot2'}`}
+              style={{
+                left: `${l}%`,
+                top: `${t}%`,
+                width: `${w}%`,
+                height: `${h}%`,
+                background: isOpen ? 'transparent' : 'rgba(240,178,76,0.12)',
+                boxShadow: isOpen ? '0 0 0 2px #f0b24c, 0 0 0 100vmax rgba(3,4,10,0.55)' : undefined,
+              }}
+            />
           </div>
         </div>
-        <div className="max-w-xl">
-          <p className="text-sm uppercase tracking-[0.18em] text-[#e7b95a]">The real pages</p>
-          <div aria-live="polite" className="mt-3 min-h-[11rem]">
+        <div className="max-h-full overflow-y-auto md:px-4">
+          <p className="text-sm uppercase tracking-[0.18em] text-[#e7b95a]">{kicker}</p>
+          <div aria-live="polite" className="mt-3 min-h-[9rem]">
             {isOpen ? (
               <>
-                <H className="text-4xl md:text-6xl">{pg.title}</H>
-                <p className="mt-4 font-serif text-lg leading-relaxed md:text-xl">{pg.text}</p>
+                <H className="text-3xl md:text-[2.6rem]">{pg.title}</H>
+                <p className="mt-3 font-serif text-base leading-relaxed md:text-lg">{pg.text}</p>
               </>
             ) : (
-              <H className="text-4xl text-[#f0c060] md:text-6xl">{pg.prompt}</H>
+              <H className="text-3xl text-[#f0c060] md:text-[2.6rem]">{pg.prompt}</H>
             )}
           </div>
-          <ul className="mt-8 space-y-2 text-sm">
-            <li>
-              <a
-                href="https://founders.archives.gov/documents/Jefferson/01-22-02-0049"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-[#e7b95a] underline-offset-4 hover:text-[#e7b95a]"
-              >
-                Read Banneker’s 1791 letter to Jefferson
-              </a>
-            </li>
-            <li>
-              <a href="https://www.loc.gov/item/98650590/" target="_blank" rel="noopener noreferrer" className="underline decoration-[#e7b95a] underline-offset-4 hover:text-[#e7b95a]">
-                See the whole almanac at the Library of Congress
-              </a>
-            </li>
+          <ul className="mt-5 space-y-2 text-sm">
+            {links.map((x) => (
+              <li key={x.href}>
+                <a href={x.href} target="_blank" rel="noopener noreferrer" className="underline decoration-[#e7b95a] underline-offset-4 hover:text-[#e7b95a]">
+                  {x.text}
+                </a>
+              </li>
+            ))}
           </ul>
-          <p className="mt-4 text-xs text-[#f1e6cf]/55">Page scans: Library of Congress, Rare Book and Special Collections Division. Published 1791 and 1792, public domain.</p>
+          <p className="mt-3 text-xs leading-snug text-[#f1e6cf]/60">{pg.credit || credit}</p>
         </div>
       </div>
     </Page>
+  )
+}
+
+function BanBook() {
+  return (
+    <DocSlide
+      pages={ALMANAC_PAGES}
+      kicker="The real pages"
+      links={[
+        { href: 'https://founders.archives.gov/documents/Jefferson/01-22-02-0049', text: 'Read Banneker’s 1791 letter to Jefferson' },
+        { href: 'https://www.loc.gov/item/98650590/', text: 'See the whole almanac at the Library of Congress' },
+      ]}
+      credit="Page scans: Library of Congress, Rare Book and Special Collections Division. Published 1791 and 1792, public domain."
+    />
+  )
+}
+
+const TD = '/media/museum/timbuktu/docs/'
+const TK_DOCS = [
+  {
+    key: 'calc',
+    tab: 'Calculating with numbers',
+    src: TD + 'calc-numbers.webp',
+    alt: 'A page of a Timbuktu manuscript in brown ink, with two lines of the heading picked out in red ink.',
+    box: [14, 17.5, 76, 11.5],
+    prompt: 'Tap the glowing red lines.',
+    title: 'Red ink marks the heading',
+    text: 'Scribes often used red ink to pick out titles and key terms. This work, On the Calculation of Numbers in the Science of Astronomy, explains mathematical calculations and how they are used in astronomy and astrology. Its date is unknown, and the last part is missing.',
+    credit: 'Mamma Haidara Commemorative Library, Timbuktu. World Digital Library, Library of Congress. Public domain.',
+  },
+  {
+    key: 'portend',
+    tab: 'Stars and what they portend',
+    src: TD + 'stars-portend.webp',
+    alt: 'A stained and worn manuscript page with a few lines of Arabic title at the top and faint writing below.',
+    box: [14, 9.5, 72, 17],
+    prompt: 'Tap the glowing title.',
+    title: 'The stars, year by year',
+    text: 'The World Digital Library titles this work Knowledge of the Movement of the Stars and What It Portends in Every Year. It describes the text as a Platonic discourse that draws on the Greco-Roman legacy of astronomy and on discoveries by Muslim scholars, and explains how to tell which star is rising and what that foretells for the world.',
+    credit: 'Mamma Haidara Commemorative Library, Timbuktu. World Digital Library, Library of Congress. Public domain.',
+  },
+  {
+    key: 'circles',
+    tab: 'Circles and diagrams',
+    src: TD + 'circles.webp',
+    alt: 'Two facing pages of a Timbuktu manuscript with circular diagrams, rings divided into labelled sections in black and red ink, and lines of Arabic text.',
+    box: [64, 6, 33, 54],
+    prompt: 'Tap the glowing circle.',
+    title: 'Rings inside rings',
+    text: 'A circle divided into rings and labelled sections, drawn in black and red ink. In Timbuktu, astronomy was studied alongside mathematics, law and grammar. We have not yet identified which text this page belongs to.',
+    credit: 'Photograph: EurAstro, Mission to Mali, 2007. Public domain as listed on Wikimedia Commons.',
+  },
+  {
+    key: 'tables',
+    tab: 'Tables of numbers',
+    src: TD + 'tables.webp',
+    alt: 'Two facing pages of a Timbuktu manuscript ruled in red ink into grids, filled with Arabic letters used as numerals.',
+    box: [4, 6, 46, 88],
+    prompt: 'Tap the glowing page.',
+    title: 'A grid ruled in red',
+    text: 'Pages ruled into rows and columns and filled with numbers, the way astronomical tables are laid out. A footnote in the Wikipedia article on the Timbuktu manuscripts, citing Rasmussen (2014), describes a manuscript of this kind at the Ahmed Baba Institute: tables of the positions of celestial bodies by the Egyptian astronomer Ibn Yunus, written in the 10th century. We have not confirmed that this photograph shows that manuscript.',
+    credit: 'Photograph: EurAstro, Mission to Mali, 2007. Public domain as listed on Wikimedia Commons.',
+  },
+]
+function TkDocs() {
+  return (
+    <DocSlide
+      pages={TK_DOCS}
+      kicker="Real manuscripts from Timbuktu"
+      links={[{ href: 'https://www.loc.gov/exhibits/mali/mali-checklist.html', text: 'Library of Congress exhibition on the Timbuktu manuscripts' }]}
+      credit=""
+    />
   )
 }
 
@@ -305,7 +358,7 @@ function TkOpen() {
           </div>
           <div className="rounded-2xl border border-[#f0b24c]/45 bg-[#0b0a10]/85 p-5">
             <p className="font-serif text-xl">See the real manuscript</p>
-            <p className="mt-2 text-sm leading-relaxed text-[#f1e6cf]/80">The picture above is art. The book is real, and you can turn its pages online.</p>
+            <p className="mt-2 text-sm leading-relaxed text-[#f1e6cf]/80">The picture is art. The book is real, and you can turn its pages online. The next slide shows real pages from Timbuktu.</p>
             <a
               className="mt-3 inline-flex min-h-[44px] items-center rounded-full bg-[#f0b24c] px-5 text-sm font-semibold text-[#120d04]"
               href="https://archive.org/details/kashf-al-ghummah_202212"
@@ -314,7 +367,6 @@ function TkOpen() {
             >
               Open the 1733 manuscript at the Internet Archive
             </a>
-            <Supplied src={`${BASE}timbuktu-manuscript.webp`} alt="A photograph of a page from a Timbuktu astronomy manuscript." className="mt-4 overflow-hidden rounded-lg" />
             <p className="mt-3 text-xs text-[#f1e6cf]/55">
               We link to the scans instead of copying them, because the Mamma Haidara library asks that anyone reproducing its manuscripts seek permission first.
             </p>
@@ -568,6 +620,33 @@ function GhWhy() {
 }
 
 /* ---------------- Sirius ---------------- */
+const OB = '/media/museum/objects/'
+const OBJS = [
+  {
+    src: OB + 'nommo-raised.webp',
+    h: 60,
+    alt: 'A small carved Nommo figure with both arms raised.',
+    cap: 'Nommo Figure with Raised Arms, 11th to 15th century (possibly), Mopti Region, Mali. The Metropolitan Museum of Art.',
+  },
+  {
+    src: OB + 'satimbe.webp',
+    h: 86,
+    alt: 'A tall carved wooden mask with a standing female figure above it, her arms raised.',
+    cap: 'Face Mask with Female Figure (satimbe), early to mid-1900s, Mali. The Cleveland Museum of Art.',
+  },
+  {
+    src: OB + 'imina-na.webp',
+    h: 100,
+    alt: 'A very tall carved wooden mask painted in bands of red, black and white.',
+    cap: 'Imina Na (Great Mask), 18th to 19th century, Bandiagara Escarpment, Mali. The Metropolitan Museum of Art.',
+  },
+  {
+    src: OB + 'nommo-female.webp',
+    h: 74,
+    alt: 'A tall, slim carved figure seen from the side with one arm raised.',
+    cap: 'Standing Female Figure of a Nommo, 15th to 17th century, Southern Cliff, Mali. Brooklyn Museum.',
+  },
+]
 function SrStory() {
   const [b, setB] = useState(0)
   const bead = BEADS[b]
@@ -581,10 +660,10 @@ function SrStory() {
         className="pointer-events-none absolute -right-20 -top-10 -z-10 h-[34rem] w-[34rem] select-none md:right-4 md:h-[46rem] md:w-[46rem]"
         style={{ mixBlendMode: 'screen' }}
       />
-      <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-[1.2fr_1fr] md:gap-14">
-        <div>
+      <div className="mx-auto grid h-full max-w-[1700px] gap-8 md:grid-cols-[1fr_1.15fr] md:gap-12">
+        <div className="flex flex-col justify-center">
           <p className="text-sm text-[#e7b95a]">Dogon tradition · Mali</p>
-          <H className="mt-2 text-[clamp(2.4rem,6vw,5.8rem)]">
+          <H className="mt-2 text-[clamp(2.2rem,4.6vw,4.6rem)]">
             Sirius, the star of the <Gold>Sigui</Gold>
           </H>
           <p className={`mt-6 max-w-xl font-serif text-lg leading-relaxed md:text-xl ${DROP}`}>
@@ -606,38 +685,32 @@ function SrStory() {
               </button>
             ))}
           </div>
-          <div role="tabpanel" className="mt-4 min-h-[9rem] max-w-xl rounded-xl border border-[#d9a441]/40 bg-[#0b0a10]/88 p-5">
-            <p className="font-serif text-xl leading-snug md:text-2xl">{bead.text}</p>
+          <div role="tabpanel" className="mt-4 min-h-[8rem] max-w-xl rounded-xl border border-[#d9a441]/40 bg-[#0b0a10]/88 p-5">
+            <p className="font-serif text-lg leading-snug md:text-xl">{bead.text}</p>
           </div>
         </div>
-        {/* real objects from the tradition, with museum credits */}
-        <div className="grid grid-cols-6 grid-rows-[repeat(5,minmax(0,5.2rem))] gap-3 md:grid-rows-[repeat(5,minmax(0,6.4rem))]">
-          <Obj
-            src={`${BASE}dogon-satimbe.webp`}
-            alt="A tall carved wooden mask with a standing female figure above it, her arms raised."
-            cap="Face Mask with Female Figure (satimbe), early to mid-1900s, Mali. The Cleveland Museum of Art."
-            className="col-span-3 row-span-3"
-          />
-          <Obj
-            src={`${BASE}dogon-nommo-raised.webp`}
-            alt="A small carved Nommo figure with both arms raised."
-            cap="Nommo Figure with Raised Arms, 11th to 15th century (possibly), Mopti Region, Mali. The Metropolitan Museum of Art."
-            className="col-span-3 row-span-3"
-          />
-          <Obj
-            src={`${BASE}dogon-imina-na.webp`}
-            alt="A very tall carved wooden mask painted in bands of red, black and white."
-            cap="Imina Na (Great Mask), 18th to 19th century, Bandiagara Escarpment, Mali. The Metropolitan Museum of Art."
-            className="col-span-2 row-span-2"
-            fit="object-contain bg-[#2a2c30]"
-          />
-          <Obj
-            src={`${BASE}dogon-nommo-female.webp`}
-            alt="A black and white photograph of a tall, slim carved figure with raised arms."
-            cap="Standing Female Figure of a Nommo, 15th to 17th century, Southern Cliff, Mali. Brooklyn Museum."
-            className="col-span-4 row-span-2"
-            fit="object-contain bg-[#e9e9e9]"
-          />
+        {/* real objects from the tradition, with museum credits, standing on a shelf */}
+        <div className="flex h-full min-h-0 flex-col justify-end">
+          <div className="grid grid-cols-4 items-end gap-3 border-b-2 border-[#c9a24b]/60 pb-1">
+            {OBJS.map((o) => (
+              <figure key={o.src} className="flex flex-col items-center">
+                <img
+                  src={o.src}
+                  alt={o.alt}
+                  draggable={false}
+                  className="block w-auto max-w-full select-none object-contain"
+                  style={{ height: `calc(${o.h} * (100svh - 64px - 17rem) / 100)`, filter: 'drop-shadow(0 14px 18px rgba(0,0,0,0.6))' }}
+                />
+              </figure>
+            ))}
+          </div>
+          <div className="mt-2 grid grid-cols-4 gap-3">
+            {OBJS.map((o) => (
+              <p key={o.src} className="text-[10.5px] leading-snug text-[#f1e6cf]/75">
+                {o.cap}
+              </p>
+            ))}
+          </div>
         </div>
       </div>
     </Page>
@@ -687,49 +760,65 @@ function Portrait({ p }) {
     <img src={`${BASE}${p.img}`} alt={p.alt} draggable={false} className="block h-full w-full select-none object-cover" />
   )
 }
-function PeoCards() {
-  const [first, ...rest] = PEOPLE
+const ART_NAMES = { 'Jedidah Isler': 'A blazar jet', 'Chanda Prescod-Weinstein': 'The cosmic web', 'Aomawa Shields': 'An eyeball planet', 'Beth Brown': 'An X-ray galaxy' }
+function PeoArt() {
   return (
-    <Page>
+    <Page className="md:!py-6">
       <Stars o={0.35} />
-      <div className="mx-auto max-w-7xl">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <H className="text-[clamp(2.4rem,6.4vw,6rem)]">
+      <div className="mx-auto flex h-full max-w-[1500px] flex-col">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <H className="text-[clamp(2rem,4.6vw,4.4rem)]">
+            What they study, <Gold>pictured</Gold>
+          </H>
+          <p className="max-w-sm text-sm text-[#f1e6cf]/80">Four pieces of science art by SoveU, one for each scientist you are about to meet.</p>
+        </div>
+        <div className="mt-4 grid min-h-0 flex-1 grid-cols-2 gap-4 md:grid-cols-4">
+          {PEOPLE.map((p) => (
+            <figure key={p.name} className="flex min-h-0 flex-col overflow-hidden rounded-2xl border border-[#d9a441]/35 bg-[#0b0a10]/80">
+              <div className="min-h-0 flex-1">
+                <img src={`${BASE}${p.img}`} alt={p.alt} draggable={false} className="block h-full w-full select-none object-cover" />
+              </div>
+              <figcaption className="p-3">
+                <p className="font-serif text-lg leading-tight">{ART_NAMES[p.name]}</p>
+                <p className="mt-1 text-xs text-[#e7b95a]">{p.tag.replace('1969 to 2008. ', '')}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className="mt-3 text-[11px] text-[#f1e6cf]/55">Art by SoveU, made with Midjourney. Illustrations, not telescope images.</p>
+      </div>
+    </Page>
+  )
+}
+function PeoCards() {
+  return (
+    <Page className="md:!py-6">
+      <Stars o={0.35} />
+      <div className="mx-auto flex h-full max-w-[1600px] flex-col">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <H className="text-[clamp(2rem,4.6vw,4.4rem)]">
             Keeping the record <Gold>today</Gold>
           </H>
-          <p className="max-w-xs text-sm text-[#f1e6cf]/80">Each card shows who the scientist is and what they study. Open the link to hear directly from the scientist.</p>
+          <p className="max-w-xs text-sm text-[#f1e6cf]/80">Open a link to hear directly from the scientist.</p>
         </div>
-        <div className="mt-8 grid gap-5 md:grid-cols-6">
-          <article className="grid overflow-hidden rounded-2xl border border-[#d9a441]/35 bg-[#0b0a10]/88 md:col-span-6 md:grid-cols-[1fr_1.3fr]">
-            <div className="aspect-[4/3] md:aspect-auto md:min-h-[17rem]">
-              <Portrait p={first} />
-            </div>
-            <div className="p-6 md:p-8">
-              <p className="text-sm text-[#e7b95a]">{first.tag}</p>
-              <h3 className="font-serif text-4xl leading-none md:text-5xl">{first.name}</h3>
-              <p className="mt-4 text-sm leading-relaxed md:text-base">{first.text}</p>
-              <a href={first.href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm underline decoration-[#e7b95a] underline-offset-4">
-                {first.link}
-              </a>
-            </div>
-          </article>
-          {rest.map((p, n) => (
-            <article key={p.name} className={`overflow-hidden rounded-2xl border border-[#d9a441]/35 bg-[#0b0a10]/88 md:col-span-2 ${n === 1 ? 'md:translate-y-4' : ''}`}>
-              <div className="aspect-[5/4]">
+        <div className="mt-4 grid min-h-0 flex-1 gap-4 md:grid-cols-2 md:grid-rows-2">
+          {PEOPLE.map((p) => (
+            <article key={p.name} className="grid min-h-0 overflow-hidden rounded-2xl border border-[#d9a441]/35 bg-[#0b0a10]/88 md:grid-cols-[34%_1fr]">
+              <div className="aspect-[4/3] min-h-0 md:aspect-auto">
                 <Portrait p={p} />
               </div>
-              <div className="p-5">
+              <div className="min-h-0 overflow-y-auto p-4">
                 <p className="text-xs text-[#e7b95a]">{p.tag}</p>
                 <h3 className="font-serif text-2xl leading-tight">{p.name}</h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-[#f1e6cf]/90">{p.text}</p>
-                <a href={p.href} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-[13px] underline decoration-[#e7b95a] underline-offset-4">
+                <p className="mt-1.5 text-[13px] leading-snug text-[#f1e6cf]/90">{p.text}</p>
+                <a href={p.href} target="_blank" rel="noopener noreferrer" className="mt-1.5 inline-block text-[13px] underline decoration-[#e7b95a] underline-offset-4">
                   {p.link}
                 </a>
               </div>
             </article>
           ))}
         </div>
-        <p className="mt-6 text-[11px] text-[#f1e6cf]/50">
+        <p className="mt-2 text-[11px] text-[#f1e6cf]/50">
           Photos: Jedidah Isler, NASA/Joel Kowsky. Chanda Prescod-Weinstein, Library of Congress. Aomawa Shields, NASA. Beth Brown, NASA/Jay S. Friedlander. All public domain.
         </p>
       </div>
@@ -797,7 +886,7 @@ function Gate({ onDone }) {
   )
 }
 
-function build(mode, station) {
+function build(mode) {
   const S = {
     intro: [{ key: 'intro', C: Intro }],
     banneker: [
@@ -807,6 +896,7 @@ function build(mode, station) {
     dendera: [{ key: 'den', C: DenderaStage }],
     timbuktu: [
       { key: 'tk-open', C: TkOpen },
+      { key: 'tk-docs', C: TkDocs },
       { key: 'tk-wheel', C: TkWheel },
     ],
     ghana: [
@@ -818,6 +908,7 @@ function build(mode, station) {
       { key: 'sr-debate', C: SrDebate },
     ],
     people: [
+      { key: 'peo-art', C: PeoArt },
       { key: 'peo-cards', C: PeoCards },
       { key: 'peo-count', C: PeoCount },
     ],
@@ -831,30 +922,57 @@ function build(mode, station) {
     ]
   }
   const out = []
-  const ids = mode === 'story' ? STATION_ORDER : [station]
-  ids.forEach((id) => {
-    if (mode === 'story' && TR[id]) out.push({ key: `t-${id}`, kind: 'transition', text: TR[id], station: id })
-    S[id].forEach((s) => out.push({ ...s, kind: 'slide', station: id }))
+  STATION_ORDER.forEach((id) => {
+    if (TR[id]) out.push({ key: `t-${id}`, kind: 'transition', text: TR[id], station: id })
+    S[id].forEach((x) => out.push({ ...x, kind: 'slide', station: id }))
   })
   return out
 }
 
-export default function SkyDeck({ mode = 'story', station = 'banneker', onClose, standalone = false }) {
-  const slides = useMemo(() => build(mode, station), [mode, station])
-  const [i, setI] = useState(0)
+/* One slideshow. It always holds the whole story, and the arrows (keys, swipe or the buttons)
+ * move through it. A frame in the gallery opens it at that stop; "Back to the gallery" is always there.
+ * Slides change with a soft fade through black. */
+export default function SkyDeck({ mode = 'story', station = 'intro', onClose, standalone = false }) {
+  const slides = useMemo(() => build(mode), [mode])
+  const startAt = useMemo(
+    () =>
+      Math.max(
+        0,
+        slides.findIndex((x) => x.kind === 'slide' && (x.key === station || x.station === station))
+      ),
+    [slides, station]
+  )
+  const [i, setI] = useState(startAt)
+  const [shown, setShown] = useState(startAt)
+  const [dim, setDim] = useState(false)
   const root = useRef(null)
   const cur = slides[i]
   const last = i === slides.length - 1
   const goto = useCallback((n) => setI(Math.min(slides.length - 1, Math.max(0, n))), [slides.length])
   const next = useCallback(() => goto(i + 1), [goto, i])
   const prev = useCallback(() => goto(i - 1), [goto, i])
-  const forwardOk = cur.kind !== 'transition' // a transition only moves on when it is clicked
   const jump = (id) => {
-    let n = slides.findIndex((s) => s.station === id && s.kind === 'slide')
+    let n = slides.findIndex((x) => x.station === id && x.kind === 'slide')
     if (n < 0 && mode === 'preview') n = slides.length - 1
     if (n >= 0) goto(n)
   }
   const close = () => onClose?.()
+
+  /* fade to black, swap the slide, fade back in */
+  useEffect(() => {
+    if (i === shown) return
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (reduce) {
+      setShown(i)
+      return
+    }
+    setDim(true)
+    const t = window.setTimeout(() => {
+      setShown(i)
+      setDim(false)
+    }, 380)
+    return () => window.clearTimeout(t)
+  }, [i, shown])
 
   useEffect(() => {
     const prevOverflow = document.body.style.overflow
@@ -865,7 +983,7 @@ export default function SkyDeck({ mode = 'story', station = 'banneker', onClose,
     }
   }, [])
 
-  /* Swipe or drag left to right to go forward. */
+  /* Swipe or drag from left to right to go forward. */
   const gesture = useRef(null)
   const onDown = (e) => {
     if (e.target.closest?.('[data-noswipe],input,button,a,textarea,select,[role=presentation],[role=slider]')) return
@@ -878,9 +996,8 @@ export default function SkyDeck({ mode = 'story', station = 'banneker', onClose,
     const dy = e.clientY - g.y
     if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) {
       g.done = true
-      if (dx > 0) {
-        if (forwardOk) next()
-      } else prev()
+      if (dx > 0) next()
+      else prev()
     }
   }
   const onUp = () => {
@@ -890,7 +1007,7 @@ export default function SkyDeck({ mode = 'story', station = 'banneker', onClose,
     if (e.target.closest?.('input,textarea,select')) return
     if (e.key === 'ArrowRight') {
       e.preventDefault()
-      if (forwardOk) next()
+      next()
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault()
       prev()
@@ -906,6 +1023,7 @@ export default function SkyDeck({ mode = 'story', station = 'banneker', onClose,
   }, [])
 
   const pct = ((i + 1) / slides.length) * 100
+  const sh = slides[shown]
   return (
     <div
       ref={root}
@@ -919,13 +1037,9 @@ export default function SkyDeck({ mode = 'story', station = 'banneker', onClose,
       onPointerUp={onUp}
       onPointerCancel={onUp}
     >
-      <div className="absolute inset-x-0 top-0 bottom-[64px] overflow-hidden">
-        <div className="flex h-full" style={{ width: `${slides.length * 100}%`, transform: `translateX(-${(i * 100) / slides.length}%)`, transition: 'transform .7s cubic-bezier(.6,0,.2,1)' }}>
-          {slides.map((s, n) => (
-            <div key={s.key} className="h-full shrink-0" style={{ width: `${100 / slides.length}%` }} aria-hidden={n !== i} inert={n !== i ? '' : undefined}>
-              {Math.abs(n - i) <= 1 ? s.kind === 'transition' ? <Transition text={s.text} onNext={next} /> : <s.C onNext={next} onDone={close} jump={jump} mode={mode} /> : null}
-            </div>
-          ))}
+      <div className="absolute inset-x-0 top-0 bottom-[64px] overflow-hidden bg-[#03040a]">
+        <div className="h-full w-full" style={{ opacity: dim ? 0 : 1, transition: 'opacity .38s ease' }}>
+          {sh.kind === 'transition' ? <Transition key={sh.key} text={sh.text} /> : <sh.C key={sh.key} onNext={next} onDone={close} jump={jump} mode={mode} />}
         </div>
       </div>
 
@@ -934,10 +1048,7 @@ export default function SkyDeck({ mode = 'story', station = 'banneker', onClose,
           {standalone ? 'Back' : 'Back to the gallery'}
         </button>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-center text-xs text-[#e7b95a] md:text-sm">
-            {NAMES[cur.station]}
-            {mode === 'story' ? ` · ${i + 1} of ${slides.length}` : slides.length > 1 ? ` · ${i + 1} of ${slides.length}` : ''}
-          </p>
+          <p className="truncate text-center text-xs text-[#e7b95a] md:text-sm">{`${NAMES[cur.station]} · ${i + 1} of ${slides.length}`}</p>
           <div className="mx-auto mt-1.5 h-1 w-full max-w-md overflow-hidden rounded-full bg-white/10">
             <div className="h-full rounded-full bg-[#f0b24c] transition-all duration-700" style={{ width: `${pct}%` }} />
           </div>
@@ -954,8 +1065,8 @@ export default function SkyDeck({ mode = 'story', station = 'banneker', onClose,
         <button
           type="button"
           onClick={next}
-          disabled={last || !forwardOk}
-          aria-label={forwardOk ? 'Next slide' : 'Click the sentence to continue'}
+          disabled={last}
+          aria-label="Next slide"
           className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border border-[#c9a24b]/55 text-lg disabled:opacity-30"
         >
           ›

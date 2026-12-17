@@ -28,7 +28,6 @@ export default function DenderaStage() {
   const [target, setTarget] = useState(0) // where the finger wants the Moon, 0 to 1
   const [t, setT] = useState(0) // what is drawn, eased toward target
   const [touched, setTouched] = useState(false)
-  const [tilt, setTilt] = useState({ x: 0, y: 0 })
   const drag = useRef(null)
   const reduce = useMemo(() => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches, [])
 
@@ -43,15 +42,25 @@ export default function DenderaStage() {
   }, [])
 
   // ease the drawn position toward the finger so it feels smooth but never lags far behind
+  // The scene is still. Only the Moon moves. Dragging follows the finger exactly; the slider
+  // and the Skip button ease, and the loop stops as soon as it arrives.
   useEffect(() => {
+    if (drag.current || reduce) {
+      setT(target)
+      return
+    }
     let raf
     const tick = () => {
+      let more = true
       setT((cur) => {
         const d = target - cur
-        if (reduce || Math.abs(d) < 0.0008) return target
-        return cur + d * (drag.current ? 0.5 : 0.14)
+        if (Math.abs(d) < 0.0008) {
+          more = false
+          return target
+        }
+        return cur + d * 0.14
       })
-      raf = requestAnimationFrame(tick)
+      if (more) raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
@@ -71,14 +80,15 @@ export default function DenderaStage() {
   const cardOpen = t > 0.97
   const done = target >= 0.999
 
-  const par = (k) => (reduce ? 'none' : `translate(${tilt.x * k}px, ${tilt.y * k}px)`)
+  const par = () => ''
   const box = (cx, cy, size, extra = '') => ({
     position: 'absolute',
-    left: cx,
-    top: cy,
+    left: 0,
+    top: 0,
     width: size,
     height: size,
-    transform: `translate(-50%, -50%) ${extra}`,
+    transform: `translate3d(${cx - size / 2}px, ${cy - size / 2}px, 0) ${extra}`,
+    willChange: 'transform',
     pointerEvents: 'none',
   })
 
@@ -108,21 +118,9 @@ export default function DenderaStage() {
   return (
     <>
       <section id="dendera" aria-label="Dendera" className="relative h-full bg-[#03040a]">
-        <div
-          ref={stage}
-          className="relative isolate h-full w-full select-none overflow-hidden"
-          onPointerMove={(e) => {
-            if (e.pointerType === 'mouse') setTilt({ x: (e.clientX / window.innerWidth - 0.5) * -2, y: (e.clientY / window.innerHeight - 0.5) * -2 })
-          }}
-        >
-          <img src={`${BASE}sky-night.webp`} alt="" className="absolute inset-0 h-full w-full object-cover" style={{ transform: `${par(6)} scale(1.04)`, objectPosition: 'center bottom' }} />
-          <img
-            draggable={false}
-            src={`${BASE}stardust.webp`}
-            alt=""
-            className="absolute inset-0 h-full w-full object-cover"
-            style={{ mixBlendMode: 'screen', opacity: 0.75, transform: `${par(14)} translateY(${reduce ? 0 : t * -30}px) scale(1.08)` }}
-          />
+        <div ref={stage} className="relative isolate h-full w-full select-none overflow-hidden">
+          <img src={`${BASE}sky-night.webp`} alt="" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: 'center bottom' }} />
+          <img draggable={false} src={`${BASE}stardust.webp`} alt="" className="absolute inset-0 h-full w-full object-cover" style={{ mixBlendMode: 'screen', opacity: 0.75 }} />
 
           <img
             draggable={false}
@@ -152,7 +150,7 @@ export default function DenderaStage() {
                 top: '50%',
                 height: '74%',
                 width: 'auto',
-                transform: `translateY(-50%) ${par(22)}`,
+                transform: 'translateY(-50%)',
                 mixBlendMode: 'screen',
                 opacity: 0.32 + 0.4 * align,
                 filter: `drop-shadow(0 0 ${6 + align * 20}px rgba(255,170,70,${0.15 + align * 0.45}))`,
@@ -220,7 +218,6 @@ export default function DenderaStage() {
             style={{
               mixBlendMode: 'screen',
               opacity: 0.12 + 0.4 * align,
-              transform: par(24),
               WebkitMaskImage: 'linear-gradient(to top, #000 55%, transparent)',
               maskImage: 'linear-gradient(to top, #000 55%, transparent)',
               pointerEvents: 'none',

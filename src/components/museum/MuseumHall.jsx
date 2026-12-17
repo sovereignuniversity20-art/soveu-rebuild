@@ -100,6 +100,13 @@ export default function MuseumHall() {
   // ?preview=scholar shows the signed-in hall while building. Dev builds only.
   const scholar = !!user || (import.meta.env.DEV && params.get('preview') === 'scholar')
   const scroller = useRef(null)
+  useEffect(() => {
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prev
+    }
+  }, [])
   const root = useRef(null)
   const [dim, setDim] = useState({ k: 1, vw: 1440, vh: 900 })
   const [nudge, setNudge] = useState(false)
@@ -165,7 +172,7 @@ export default function MuseumHall() {
   }
 
   return (
-    <main className="museum-hall relative h-[100svh] w-full bg-black text-[#f1e6cf]" aria-label="The Museum hallway">
+    <main className="museum-hall fixed inset-0 z-[30] overflow-hidden bg-black text-[#f1e6cf]" aria-label="The Museum hallway">
       <style>{`
         @keyframes mh-twinkle { 0%,100% { opacity: .25 } 50% { opacity: 1 } }
         @keyframes mh-star { 0%,100% { opacity: .35 } 50% { opacity: 1 } }

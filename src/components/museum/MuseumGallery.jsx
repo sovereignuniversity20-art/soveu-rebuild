@@ -12,7 +12,7 @@ import AlmanacBook from './AlmanacBook'
  *     pool of warm light on the wall behind it, so it reads as off the wall
  *   - dragging, scrolling or the arrow keys walk you along the wall, and the
  *     camera drifts a little with your pointer so the depth shows
- * Scholars only. A visitor is sent back to the hallway. */
+ * The room is a closed ring: keep going and you come back to the start. */
 
 const BASE = '/media/museum/sky/'
 const P = 1100 // perspective
@@ -24,199 +24,382 @@ const EYE_BOT = 330
 const OFF = 36 // how far a frame stands off the wall
 const PX_PER_DEG = (R * Math.PI) / 180 // wall pixels per degree
 
-/* Everything on the wall, in the order of the story, left to right.
- * kind: intro (the Begin here panel), frame, disc (a round mounted artifact),
- * table (the almanac you can turn the pages of). A frame opens that stop
- * on its own; the Begin here panel opens the whole story with its transitions. */
+/* Everything on the wall, in the order of the story. Going right (right arrow, or a swipe from
+ * left to right) walks you to the next work on your right, and the room is a ring, so it loops.
+ * kind: intro (Begin here), frame, disc (a round mounted artifact), table (a real book on a table),
+ * statue (a cut-out object on a stand).
+ * station: where the slideshow opens when the work is clicked (a station or a slide key). */
+const OB = '/media/museum/objects/'
+const PP = '/media/museum/people/'
+const AL = '/media/museum/banneker/book/'
+const TD = '/media/museum/timbuktu/docs/'
+
 const WORKS = [
-  { id: 'intro', kind: 'intro', phi: 0, w: 280, h: 360, title: 'Begin here', credit: 'The whole story, in order', open: { mode: 'story', station: 'intro' } },
+  { id: 'intro', kind: 'intro', phi: 0, w: 280, h: 360, title: 'Begin here', credit: 'The whole story, in order', station: 'intro' },
+
+  /* Banneker and the sky he worked out */
+  { id: 'banneker', kind: 'frame', phi: 22, w: 270, h: 375, src: BASE + 'banneker-portrait.webp', title: 'Imagined Banneker', credit: 'Not a portrait. No portraits exist.', station: 'banneker' },
   {
-    id: 'banneker',
-    kind: 'frame',
-    phi: 19,
-    w: 270,
-    h: 375,
-    src: BASE + 'banneker-portrait.webp',
-    title: 'Imagined Banneker',
-    credit: 'Not a portrait. No portraits exist.',
-    open: { mode: 'entry', station: 'banneker' },
+    id: 'almanac',
+    kind: 'table',
+    phi: 46,
+    w: 640,
+    ratio: 1000 / 315,
+    bookW: 340,
+    bookH: 250,
+    table: OB + 'table-almanac.webp',
+    pages: [AL + 'p01.webp', AL + 'p02.webp'],
+    title: 'Banneker’s almanac, 1792',
+    credit: 'Real pages. Turn them.',
+    book: 'almanac',
+    station: 'ban-book',
   },
-  { id: 'almanac', kind: 'table', phi: 38, w: 340, h: 200, title: 'Banneker’s almanac, 1792', credit: 'Real pages. Turn them.', open: { book: true } },
-  {
-    id: 'zodiac',
-    kind: 'disc',
-    phi: 57,
-    w: 330,
-    h: 330,
-    src: BASE + 'zodiac-ring.webp',
-    title: 'The Dendera zodiac',
-    credit: 'Engraving, Description de l’Egypte, 1822',
-    open: { mode: 'entry', station: 'dendera' },
-  },
+  { id: 'zodiac', kind: 'disc', phi: 72, w: 330, h: 330, src: BASE + 'zodiac-ring.webp', title: 'The Dendera zodiac', credit: 'Engraving, Description de l’Egypte, 1822', station: 'dendera' },
+
+  /* Timbuktu */
   {
     id: 'timbuktu',
     kind: 'frame',
-    phi: 78,
+    phi: 98,
     w: 440,
     h: 246,
     src: BASE + 'timbuktu-scene.webp',
     title: 'A star manual, Timbuktu, 1733',
     credit: 'Illustration, not a photograph. AI-assisted art by SoveU.',
-    open: { mode: 'entry', station: 'timbuktu' },
+    station: 'timbuktu',
   },
-  { id: 'ghana', kind: 'frame', phi: 99, w: 440, h: 246, src: BASE + 'ghana-scene.webp', title: 'The dish at Kuntunse, Ghana', credit: '', open: { mode: 'entry', station: 'ghana' } },
-  { id: 'sirius', kind: 'frame', phi: 117, w: 310, h: 310, src: BASE + 'sirius.webp', title: 'Sirius and its companion', credit: '', open: { mode: 'entry', station: 'sirius' } },
+  {
+    id: 'tb-book',
+    kind: 'table',
+    phi: 124,
+    w: 600,
+    ratio: 899 / 360,
+    bookW: 300,
+    bookH: 235,
+    table: OB + 'table-timbuktu.webp',
+    pages: [TD + 'calc-numbers.webp', TD + 'stars-portend.webp'],
+    title: 'Manuscripts from Timbuktu',
+    credit: 'Real pages. Turn them.',
+    book: 'timbuktu',
+    station: 'tk-docs',
+  },
+
+  /* Ghana */
+  { id: 'ghana', kind: 'frame', phi: 152, w: 440, h: 246, src: BASE + 'ghana-scene.webp', title: 'The dish at Kuntunse, Ghana', credit: '', station: 'ghana' },
+
+  /* Sirius, the Dogon, and the objects of the tradition standing together */
+  { id: 'sirius', kind: 'frame', phi: 178, w: 310, h: 310, src: BASE + 'sirius.webp', title: 'Sirius and its companion', credit: '', station: 'sirius' },
   {
     id: 'nommo-raised',
-    kind: 'frame',
-    phi: 135,
-    w: 270,
-    h: 360,
-    src: BASE + 'dogon-nommo-raised.webp',
+    kind: 'statue',
+    phi: 200,
+    w: 140,
+    h: 250,
+    stand: 'column',
+    standW: 46,
     title: 'Nommo figure with raised arms',
     credit: 'Mopti Region, Mali. The Metropolitan Museum of Art.',
-    open: { mode: 'entry', station: 'sirius' },
+    station: 'sirius',
+    views: [{ src: OB + 'nommo-raised.webp', alt: 'A small carved Nommo figure with both arms raised.' }],
   },
   {
     id: 'satimbe',
-    kind: 'frame',
-    phi: 153,
-    w: 250,
-    h: 375,
-    src: BASE + 'dogon-satimbe.webp',
+    kind: 'statue',
+    phi: 218,
+    w: 150,
+    h: 346,
+    stand: 'carved',
+    standW: 300,
     title: 'Face mask with female figure (satimbe)',
     credit: 'Dogon-style, Mali. The Cleveland Museum of Art.',
-    open: { mode: 'entry', station: 'sirius' },
+    station: 'sirius',
+    views: [{ src: OB + 'satimbe.webp', alt: 'A tall carved wooden mask with a standing female figure above it, her arms raised.' }],
   },
   {
     id: 'imina-na',
-    kind: 'frame',
-    phi: 171,
-    w: 110,
-    h: 420,
-    src: BASE + 'dogon-imina-na.webp',
+    kind: 'statue',
+    phi: 236,
+    w: 108,
+    h: 410,
+    stand: 'granite-front',
+    standW: 260,
     title: 'Imina Na (Great Mask)',
     credit: 'Bandiagara Escarpment, Mali. The Metropolitan Museum of Art.',
-    open: { mode: 'entry', station: 'sirius' },
+    station: 'sirius',
+    views: [
+      { src: OB + 'imina-na.webp', alt: 'A very tall carved wooden mask painted in bands of red, black and white, shown whole.' },
+      { src: OB + 'imina-na-detail.webp', alt: 'The lower part of the Imina Na mask close up: a carved face with square eyeholes and a seated figure above it.' },
+    ],
   },
   {
     id: 'nommo-female',
-    kind: 'frame',
-    phi: 189,
-    w: 190,
-    h: 410,
-    src: BASE + 'dogon-nommo-female.webp',
+    kind: 'statue',
+    phi: 254,
+    w: 133,
+    h: 360,
+    stand: 'granite-angle',
+    standW: 280,
     title: 'Standing female figure of a Nommo',
     credit: 'Southern Cliff, Mali. Brooklyn Museum.',
-    open: { mode: 'entry', station: 'sirius' },
+    station: 'sirius',
+    views: [{ src: OB + 'nommo-female.webp', alt: 'A tall, slim carved figure seen from the side, one arm raised, standing on a small black base.' }],
   },
-  { id: 'planet', kind: 'frame', phi: 207, w: 300, h: 375, src: BASE + 'card-planet.webp', title: 'An eyeball planet', credit: 'Science art by SoveU', open: { mode: 'entry', station: 'people' } },
-  { id: 'galaxy', kind: 'frame', phi: 224, w: 300, h: 375, src: BASE + 'card-galaxy.webp', title: 'An X-ray galaxy', credit: 'Science art by SoveU', open: { mode: 'entry', station: 'people' } },
-  { id: 'blazar', kind: 'frame', phi: 241, w: 300, h: 375, src: BASE + 'card-blazar.webp', title: 'A blazar jet', credit: 'Science art by SoveU', open: { mode: 'entry', station: 'people' } },
-]
-const MAX_THETA = WORKS[WORKS.length - 1].phi
-const FRAME_CY = -90 // vertical centre of every frame, relative to eye level
 
+  /* People keeping the record now: real photographs */
+  { id: 'isler', kind: 'frame', phi: 282, w: 270, h: 340, src: PP + 'jedidah-isler.webp', title: 'Jedidah Isler', credit: 'Blazars. Photo: NASA/Joel Kowsky', station: 'peo-cards' },
+  {
+    id: 'prescod',
+    kind: 'frame',
+    phi: 304,
+    w: 270,
+    h: 340,
+    src: PP + 'chanda-prescod-weinstein.webp',
+    title: 'Chanda Prescod-Weinstein',
+    credit: 'Dark matter. Photo: Library of Congress',
+    station: 'peo-cards',
+  },
+  { id: 'shields', kind: 'frame', phi: 326, w: 270, h: 340, src: PP + 'aomawa-shields.webp', title: 'Aomawa Shields', credit: 'Planets and their climates. Photo: NASA', station: 'peo-cards' },
+  { id: 'brown', kind: 'frame', phi: 348, w: 270, h: 340, src: PP + 'beth-brown.webp', title: 'Beth Brown', credit: 'X-ray galaxies. Photo: NASA/Jay S. Friedlander', station: 'peo-cards' },
+]
+WORKS.forEach((w) => {
+  if (w.kind === 'intro' || w.kind === 'frame' || w.kind === 'disc') w.open = { deck: true }
+  else if (w.kind === 'table') w.open = { book: w.book }
+  else w.open = { look: w.id }
+})
+
+/* The stands. feet = how far down the picture the object's feet sit (0 to 1). */
+const STANDS = {
+  column: { ar: 292 / 1445, feet: 0.025 },
+  'granite-front': { ar: 1294 / 330, feet: 0.1 },
+  'granite-angle': { ar: 1298 / 467, feet: 0.22 },
+  carved: { ar: 1143 / 270, feet: 0.1 },
+}
+
+/* Look at one object from every side. Left to right moves to the next view. */
+function Turntable({ item, onClose, onContinue }) {
+  const [i, setI] = useState(0)
+  const [sx, setSx] = useState(null)
+  const n = item.views.length
+  const fwd = () => setI((v) => Math.min(n - 1, v + 1))
+  const back = () => setI((v) => Math.max(0, v - 1))
+  useEffect(() => {
+    const key = (e) => {
+      if (e.key === 'ArrowRight') fwd()
+      else if (e.key === 'ArrowLeft') back()
+      else if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', key)
+    return () => window.removeEventListener('keydown', key)
+  })
+  return (
+    <div
+      className="fixed inset-0 z-[80] flex flex-col items-center justify-center overflow-hidden bg-[#05060d] px-3 text-[#f1e6cf]"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${item.title}. Look at it closely.`}
+      onPointerDown={(e) => !e.target.closest('button,a') && setSx(e.clientX)}
+      onPointerUp={(e) => {
+        if (sx === null) return
+        const dx = e.clientX - sx
+        if (dx > 60) fwd()
+        else if (dx < -60) back()
+        setSx(null)
+      }}
+    >
+      <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse at 50% 38%, rgba(255,205,130,0.22), transparent 60%)' }} />
+      <div className="relative flex w-full max-w-3xl items-end justify-center" style={{ height: '58svh' }}>
+        {item.views.map((v, k) => (
+          <img
+            key={v.src}
+            src={v.src}
+            alt={v.alt}
+            draggable={false}
+            className="absolute bottom-0 max-h-full max-w-full select-none object-contain transition-opacity duration-500"
+            style={{ opacity: k === i ? 1 : 0, filter: 'drop-shadow(0 20px 28px rgba(0,0,0,0.6))' }}
+          />
+        ))}
+      </div>
+      <p className="relative mt-3 text-center font-serif text-xl md:text-2xl">{item.title}</p>
+      <p className="relative mt-1 max-w-xl text-center text-sm text-[#f1e6cf]/75">{item.credit}</p>
+      {n > 1 && (
+        <div className="relative mt-2 flex items-center gap-4">
+          <button
+            type="button"
+            onClick={back}
+            disabled={i === 0}
+            aria-label="Previous view"
+            className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#c9a24b]/60 text-lg disabled:opacity-30"
+          >
+            ‹
+          </button>
+          <span className="min-w-[7rem] text-center text-sm text-[#e7b95a]">{`View ${i + 1} of ${n}`}</span>
+          <button
+            type="button"
+            onClick={fwd}
+            disabled={i === n - 1}
+            aria-label="Next view"
+            className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#c9a24b]/60 text-lg disabled:opacity-30"
+          >
+            ›
+          </button>
+        </div>
+      )}
+      <div className="relative mt-3 flex flex-wrap items-center justify-center gap-3">
+        <button type="button" onClick={onClose} className="inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/60 px-6 text-sm hover:bg-white/5">
+          Back to the gallery
+        </button>
+        <button type="button" onClick={onContinue} className="inline-flex min-h-[44px] items-center rounded-full bg-[#f0b24c] px-6 text-sm font-semibold text-[#120d04] hover:brightness-110">
+          Continue the story
+        </button>
+      </div>
+    </div>
+  )
+}
+
+const FRAME_CY = -90 // vertical centre of every frame, relative to eye level
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
+const N = WORKS.length
+const wrapIdx = (i) => ((i % N) + N) % N
+const circ = (a, b) => Math.abs(((((a - b) % 360) + 540) % 360) - 180) // shortest distance between two angles
 
 export default function MuseumGallery() {
   const { user, loading } = useAuth()
   const [params] = useSearchParams()
   // Everyone can walk the room. Signed-out visitors get a preview of the first stop; a free Origins account opens the rest.
   const member = !!user || (import.meta.env.DEV && params.get('preview') === 'scholar')
-  const allowed = true
   const [gate, setGate] = useState(false)
   const [idx, setIdx] = useState(0)
-  const [deck, setDeck] = useState(null) // { mode, station } while a slideshow is open
-  const [book, setBook] = useState(false)
-  const [list, setList] = useState(false)
+  const [deck, setDeck] = useState(null) // { mode, station } while the slideshow is open
+  const [book, setBook] = useState(false) // false, or which book is open
+  const [look, setLook] = useState(null) // the object being looked at closely
+  const [veil, setVeil] = useState(false) // fade to black between the room and a viewer
   const [scale, setScale] = useState(1)
   const scene = useRef(null)
-  const rig = useRef(null)
   const world = useRef(null)
-  const st = useRef({ theta: 0, target: 0, zoom: 0, zoomTarget: 0, drag: null, moved: false })
-  const busy = !!deck || book
+  const panelEls = useRef(null)
+  const st = useRef({ theta: 0, target: 0, drag: null, moved: false, opening: false })
+  const busy = !!deck || !!book || !!look || veil
 
-  const panels = useMemo(() => {
-    const out = []
-    for (let a = -60; a <= MAX_THETA + 60; a += STEP) out.push(a)
-    return out
-  }, [])
+  const panels = useMemo(() => Array.from({ length: 180 }, (_, n) => n * STEP), [])
   const dust = useMemo(() => {
     const r = rng(23)
-    return Array.from({ length: 30 }, () => ({ a: r() * (MAX_THETA + 10) - 5, y: -480 + r() * 760, s: 1.5 + r() * 2.5, d: 14 + r() * 18, t: r() * 20 }))
+    return Array.from({ length: 36 }, () => ({ a: r() * 360, y: -480 + r() * 760, s: 1.5 + r() * 2.5, d: 14 + r() * 18, t: r() * 20 }))
   }, [])
 
-  const goTo = useCallback((i) => {
-    const n = clamp(i, 0, WORKS.length - 1)
+  /* Walk to work i. dir 1 = keep going right, -1 = keep going left, 0 = the short way. */
+  const goTo = useCallback((i, dir = 0) => {
+    const n = wrapIdx(i)
+    const s = st.current
+    const base = WORKS[n].phi
+    let t = base + 360 * Math.round((s.target - base) / 360)
+    if (dir > 0) while (t < s.target - 1) t += 360
+    if (dir < 0) while (t > s.target + 1) t -= 360
     setIdx(n)
-    st.current.target = WORKS[n].phi
+    s.target = t
   }, [])
 
-  /* Step up to a work, then open it. */
+  const withVeil = useCallback((fn, ms = 450) => {
+    setVeil(true)
+    window.setTimeout(() => {
+      fn()
+      window.setTimeout(() => setVeil(false), 140)
+    }, ms)
+  }, [])
+
+  /* Step up to a work, then fade to black and open it. */
   const activate = useCallback(
     (i) => {
-      if (busy) return
+      if (busy || st.current.opening) return
       goTo(i)
       if (!member && i !== 0) {
         setGate(true)
         return
       }
-      st.current.zoomTarget = 1
+      st.current.opening = true
       window.setTimeout(() => {
-        const o = !member ? { mode: 'preview' } : WORKS[i].open
-        if (o.book) setBook(true)
-        else setDeck(o)
-      }, 650)
+        withVeil(() => {
+          const w = WORKS[i]
+          if (!member) setDeck({ mode: 'preview', station: 'intro' })
+          else if (w.open.book) setBook(w.open.book)
+          else if (w.open.look) setLook(w.open.look)
+          else setDeck({ mode: 'story', station: w.station })
+          st.current.opening = false
+        })
+      }, 500)
     },
-    [busy, goTo, member]
+    [busy, goTo, member, withVeil]
   )
   const closeAll = useCallback(() => {
-    setDeck(null)
-    setBook(false)
-    st.current.zoomTarget = 0
+    withVeil(() => {
+      setDeck(null)
+      setBook(false)
+      setLook(null)
+    }, 400)
+  }, [withVeil])
+  const continueTo = useCallback(
+    (station) => {
+      withVeil(() => {
+        setBook(false)
+        setLook(null)
+        setDeck({ mode: 'story', station })
+      }, 400)
+    },
+    [withVeil]
+  )
+
+  /* The room is locked in the window and never scrolls. */
+  useEffect(() => {
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prev
+    }
   }, [])
 
   useEffect(() => {
     const el = scene.current
     if (!el) return
-    const measure = () => setScale(clamp(Math.min(el.clientWidth / 1250, el.clientHeight / 760), 0.5, 1.15))
+    const measure = () => setScale(clamp(Math.min(el.clientWidth / 1250, el.clientHeight / 860), 0.5, 1.05))
     measure()
     const ro = new ResizeObserver(measure)
     ro.observe(el)
     return () => ro.disconnect()
-  }, [allowed, list])
+  }, [loading])
 
-  /* The room is locked. The only camera movement is walking along the wall and
-   * a slow push in and out (the z axis). No sideways or up and down shake. */
+  /* The only movement is turning along the wall. */
   useEffect(() => {
-    if (!allowed) return
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     let raf = 0
-    const t0 = performance.now()
     const s = st.current
-    const tick = (now) => {
+    panelEls.current = Array.from(world.current?.querySelectorAll('.mg-panel') || [])
+    const tick = () => {
       s.theta += (s.target - s.theta) * (reduce ? 1 : 0.085)
-      s.zoom += (s.zoomTarget - s.zoom) * (reduce ? 1 : 0.09)
-      const bob = reduce ? 0 : Math.sin((now - t0) / 4300) * 14
-      if (world.current) world.current.style.transform = `translateZ(${P - NEAR + R}px) rotateY(${(-s.theta).toFixed(3)}deg)`
-      if (rig.current) rig.current.style.transform = `translate3d(0, 0, ${(s.zoom * 560 + bob).toFixed(1)}px)`
+      if (world.current && panelEls.current) {
+        const th = ((s.theta % 360) + 360) % 360
+        panelEls.current.forEach((el) => {
+          const a = Number(el.dataset.a)
+          const d = Math.abs(((((a - th) % 360) + 540) % 360) - 180)
+          const hide = d < 78 ? 'visible' : 'hidden'
+          if (el.style.visibility !== hide) el.style.visibility = hide
+        })
+      }
+      if (world.current) world.current.style.transform = `translateZ(${P - NEAR + R}px) rotateY(${s.theta.toFixed(3)}deg)`
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [allowed, list])
+  }, [loading])
 
-  /* Walking by hand. Drag or swipe from left to right to walk forward. */
+  /* Walking by hand. Drag or swipe from left to right to go on to the next work. */
   useEffect(() => {
     const el = scene.current
-    if (!allowed || !el || list) return
+    if (!el) return
     const s = st.current
     const pxPerDeg = () => PX_PER_DEG * scale * (P / NEAR) * 0.88
     const snap = () => {
-      const near = WORKS.reduce((b, w, i) => (Math.abs(w.phi - s.target) < Math.abs(WORKS[b].phi - s.target) ? i : b), 0)
+      const near = WORKS.reduce((b, w, i) => (circ(w.phi, s.target) < circ(WORKS[b].phi, s.target) ? i : b), 0)
       setIdx(near)
-      s.target = WORKS[near].phi
+      s.target += ((((WORKS[near].phi - s.target) % 360) + 540) % 360) - 180
     }
     const down = (e) => {
       if (e.button > 0) return
@@ -227,7 +410,7 @@ export default function MuseumGallery() {
       if (!s.drag) return
       const dx = e.clientX - s.drag.x
       if (Math.abs(dx) > 6) s.moved = true
-      if (s.moved) s.target = clamp(s.drag.theta + dx / pxPerDeg(), -4, MAX_THETA + 4)
+      if (s.moved) s.target = s.drag.theta + dx / pxPerDeg()
     }
     const up = () => {
       if (s.drag && s.moved) snap()
@@ -237,7 +420,7 @@ export default function MuseumGallery() {
     let wheelTimer = 0
     const wheel = (e) => {
       e.preventDefault()
-      s.target = clamp(s.target + (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * 0.06, -4, MAX_THETA + 4)
+      s.target += (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * 0.06
       window.clearTimeout(wheelTimer)
       wheelTimer = window.setTimeout(snap, 140)
     }
@@ -252,24 +435,24 @@ export default function MuseumGallery() {
       el.removeEventListener('wheel', wheel)
       window.clearTimeout(wheelTimer)
     }
-  }, [allowed, scale, list])
+  }, [scale, loading])
 
   useEffect(() => {
     if (busy) return
     const key = (e) => {
       if (e.key === 'ArrowRight') {
         e.preventDefault()
-        goTo(idx + 1)
+        goTo(idx + 1, 1)
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault()
-        goTo(idx - 1)
-      } else if (e.key === 'Enter' && !list && document.activeElement === document.body) activate(idx)
+        goTo(idx - 1, -1)
+      } else if (e.key === 'Enter' && document.activeElement === document.body) activate(idx)
     }
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
-  }, [idx, goTo, busy, activate, list])
+  }, [idx, goTo, busy, activate])
 
-  if (loading) return <main className="h-[100svh] bg-[#0b1426]" />
+  if (loading) return <main className="fixed inset-0 bg-[#0b1426]" />
 
   const label = (w, top, z) => (
     <div className="pointer-events-none absolute text-center" style={{ left: -w.w / 2, width: w.w, top, transform: `translateZ(${z}px)` }}>
@@ -284,7 +467,7 @@ export default function MuseumGallery() {
   )
 
   return (
-    <main className="relative h-[100svh] w-full overflow-hidden bg-[#070d1b] text-[#f1e6cf]" aria-label="The Melanated Cosmos gallery">
+    <main className="fixed inset-0 z-[30] overflow-hidden bg-[#070d1b] text-[#f1e6cf]" aria-label="The Melanated Cosmos gallery">
       <style>{`
         @keyframes mg-dust { 0% { opacity: 0; transform: translateY(0) } 15% { opacity: .55 } 85% { opacity: .5 } 100% { opacity: 0; transform: translateY(-90px) } }
         @keyframes mg-glow { 0%,100% { opacity: .55 } 50% { opacity: 1 } }
@@ -294,298 +477,301 @@ export default function MuseumGallery() {
         @media (prefers-reduced-motion: reduce) { .mg-dust, .mg-glow { animation: none !important; opacity: .4 } }
       `}</style>
 
-      {!list && (
-        <div ref={scene} className="absolute inset-0 touch-pan-y select-none" style={{ perspective: P, perspectiveOrigin: '50% 46%', cursor: 'grab' }}>
-          <div className="absolute left-1/2 h-0 w-0" style={{ top: 'calc(50% + 46px)', transformStyle: 'preserve-3d' }}>
-            <div style={{ transformStyle: 'preserve-3d', transform: `scale(${scale})` }}>
-              <div ref={rig} style={{ transformStyle: 'preserve-3d' }}>
-                <div ref={world} style={{ transformStyle: 'preserve-3d' }}>
-                  {/* the wall, a ring of narrow panels */}
-                  {panels.map((a) => (
+      <div ref={scene} className="absolute inset-0 touch-pan-y select-none" style={{ perspective: P, perspectiveOrigin: '50% 46%', cursor: 'grab' }}>
+        <div className="absolute left-1/2 h-0 w-0" style={{ top: 'calc(50% - 6px)', transformStyle: 'preserve-3d' }}>
+          <div style={{ transformStyle: 'preserve-3d', transform: `scale(${scale})` }}>
+            <div ref={world} style={{ transformStyle: 'preserve-3d' }}>
+              {/* floor and ceiling */}
+              <div
+                className="absolute"
+                style={{
+                  left: -(R + 30),
+                  top: -(R + 30),
+                  width: (R + 30) * 2,
+                  height: (R + 30) * 2,
+                  transform: `translateY(${EYE_BOT}px) rotateX(90deg)`,
+                  borderRadius: '50%',
+                  background: 'radial-gradient(circle, #4a2f1c 0%, #33200f 45%, #1a0f07 72%, #080402 100%)',
+                }}
+              />
+              <div
+                className="absolute"
+                style={{
+                  left: -(R + 30),
+                  top: -(R + 30),
+                  width: (R + 30) * 2,
+                  height: (R + 30) * 2,
+                  transform: `translateY(${EYE_TOP}px) rotateX(90deg)`,
+                  borderRadius: '50%',
+                  background: 'radial-gradient(circle, #0a1020 30%, #060a14 100%)',
+                }}
+              />
+
+              {/* the wall, a ring of narrow panels */}
+              {panels.map((a) => (
+                <div
+                  key={a}
+                  className="mg-panel absolute"
+                  data-a={a}
+                  style={{
+                    left: -32.5,
+                    top: EYE_TOP,
+                    width: 65,
+                    height: EYE_BOT - EYE_TOP,
+                    transform: `rotateY(${-a}deg) translateZ(${-R}px)`,
+                    background: 'linear-gradient(180deg, #0a1428 0%, #14264a 38%, #172c52 62%, #0c1730 94%), #12223f',
+                  }}
+                >
+                  <div className="absolute inset-x-0 bottom-0 h-[34px]" style={{ background: 'linear-gradient(#3a2415, #24150c)', borderTop: '2px solid #c9a24b' }} />
+                  <div className="absolute inset-x-0 top-0 h-[10px]" style={{ background: 'linear-gradient(#caa04a, #8a6a2c)' }} />
+                </div>
+              ))}
+
+              {dust.map((d, i) => (
+                <span
+                  key={i}
+                  className="mg-dust absolute rounded-full"
+                  aria-hidden="true"
+                  style={{
+                    left: -3,
+                    top: d.y,
+                    width: d.s,
+                    height: d.s,
+                    background: '#ffe9bd',
+                    opacity: 0,
+                    transform: `rotateY(${-d.a}deg) translateZ(${-(R - 260)}px)`,
+                    animation: `mg-dust ${d.d}s linear ${-d.t}s infinite`,
+                  }}
+                />
+              ))}
+
+              {WORKS.map((w, i) => {
+                const top = FRAME_CY - (w.h || 300) / 2
+                const onClick = () => {
+                  if (!st.current.moved) activate(i)
+                }
+                const lightW = w.kind === 'table' ? w.w : w.w
+                return (
+                  <div key={w.id} className="absolute" style={{ left: 0, top: 0, transformStyle: 'preserve-3d', transform: `rotateY(${-w.phi}deg)` }}>
+                    {/* warm pool of light on the wall behind */}
                     <div
-                      key={a}
-                      className="mg-panel absolute"
+                      className="absolute"
                       style={{
-                        left: -32.5,
-                        top: EYE_TOP,
-                        width: 65,
-                        height: EYE_BOT - EYE_TOP,
-                        transform: `rotateY(${a}deg) translateZ(${-R}px)`,
-                        background: 'linear-gradient(180deg, #0a1428 0%, #14264a 38%, #172c52 62%, #0c1730 94%), #12223f',
-                      }}
-                    >
-                      <div className="absolute inset-x-0 bottom-0 h-[34px]" style={{ background: 'linear-gradient(#3a2415, #24150c)', borderTop: '2px solid #c9a24b' }} />
-                      <div className="absolute inset-x-0 top-0 h-[10px]" style={{ background: 'linear-gradient(#caa04a, #8a6a2c)' }} />
-                    </div>
-                  ))}
-
-                  {/* floor and ceiling */}
-                  <div
-                    className="absolute"
-                    style={{
-                      left: -R,
-                      top: -R,
-                      width: R * 2,
-                      height: R * 2,
-                      transform: `translateY(${EYE_BOT}px) rotateX(90deg)`,
-                      borderRadius: '50%',
-                      background: 'radial-gradient(circle, #4a2f1c 0%, #33200f 45%, #1a0f07 72%, #080402 100%)',
-                    }}
-                  />
-                  <div
-                    className="absolute"
-                    style={{
-                      left: -R,
-                      top: -R,
-                      width: R * 2,
-                      height: R * 2,
-                      transform: `translateY(${EYE_TOP}px) rotateX(90deg)`,
-                      borderRadius: '50%',
-                      background: 'radial-gradient(circle, #0a1020 30%, #060a14 100%)',
-                    }}
-                  />
-
-                  {dust.map((d, i) => (
-                    <span
-                      key={i}
-                      className="mg-dust absolute rounded-full"
-                      aria-hidden="true"
-                      style={{
-                        left: -3,
-                        top: d.y,
-                        width: d.s,
-                        height: d.s,
-                        background: '#ffe9bd',
-                        opacity: 0,
-                        transform: `rotateY(${d.a}deg) translateZ(${-(R - 260)}px)`,
-                        animation: `mg-dust ${d.d}s linear ${-d.t}s infinite`,
+                        left: -lightW * 0.65,
+                        top: top - 90,
+                        width: lightW * 1.3,
+                        height: (w.h || 300) + 260,
+                        transform: `translateZ(${-R + 50}px)`,
+                        background: 'radial-gradient(ellipse at 50% 40%, rgba(255,205,130,0.34), rgba(255,170,90,0.1) 50%, transparent 72%)',
                       }}
                     />
-                  ))}
 
-                  {WORKS.map((w, i) => {
-                    const top = FRAME_CY - w.h / 2
-                    const onClick = () => {
-                      if (!st.current.moved) activate(i)
-                    }
-                    return (
-                      <div key={w.id} className="absolute" style={{ left: 0, top: 0, transformStyle: 'preserve-3d', transform: `rotateY(${w.phi}deg)` }}>
-                        {/* warm pool of light on the wall behind */}
+                    {(w.kind === 'frame' || w.kind === 'intro' || w.kind === 'disc') && (
+                      <>
+                        {/* shadow thrown on the wall */}
                         <div
                           className="absolute"
                           style={{
-                            left: -w.w * 0.65,
-                            top: top - 90,
-                            width: w.w * 1.3,
-                            height: w.h + 260,
-                            transform: `translateZ(${-R + 50}px)`,
-                            background: 'radial-gradient(ellipse at 50% 40%, rgba(255,205,130,0.34), rgba(255,170,90,0.1) 50%, transparent 72%)',
+                            left: -w.w / 2 - 6,
+                            top: top + 16,
+                            width: w.w + 12,
+                            height: w.h + 12,
+                            transform: `translateZ(${-R + 22}px)`,
+                            background: 'rgba(0,0,0,0.6)',
+                            filter: 'blur(16px)',
+                            borderRadius: w.kind === 'disc' ? '50%' : 0,
                           }}
                         />
-
-                        {w.kind !== 'table' && (
-                          <>
-                            {/* shadow thrown on the wall */}
-                            <div
-                              className="absolute"
-                              style={{
-                                left: -w.w / 2 - 6,
-                                top: top + 16,
-                                width: w.w + 12,
-                                height: w.h + 12,
-                                transform: `translateZ(${-R + 22}px)`,
-                                background: 'rgba(0,0,0,0.6)',
-                                filter: 'blur(16px)',
-                                borderRadius: w.kind === 'disc' ? '50%' : 0,
-                              }}
-                            />
-                            {/* thickness: dark slabs between the wall and the face */}
-                            {[OFF - 6, OFF - 16, OFF - 26].map((z, n) => (
+                        {/* thickness: dark slabs between the wall and the face */}
+                        {[OFF - 6, OFF - 16, OFF - 26].map((z, n) => (
+                          <div
+                            key={n}
+                            className="absolute"
+                            style={{
+                              left: -w.w / 2,
+                              top,
+                              width: w.w,
+                              height: w.h,
+                              background: `rgb(${28 - n * 4}, ${16 - n * 2}, ${9 - n})`,
+                              borderRadius: w.kind === 'disc' ? '50%' : 0,
+                              transform: `translateZ(${-R + z}px)`,
+                            }}
+                          />
+                        ))}
+                        <div className="absolute" style={{ left: -w.w / 2, top, width: w.w, height: w.h, transform: `translateZ(${-R + OFF}px)` }}>
+                          <button type="button" className="mg-frame-btn" aria-label={`${w.title}. Open.`} onClick={onClick} style={{ borderRadius: w.kind === 'disc' ? '50%' : 0 }}>
+                            {w.kind === 'frame' && <CarvedFrame w={w.w} h={w.h} src={w.src} alt={w.title} thickness={w.w > 400 ? 30 : 28} />}
+                            {w.kind === 'intro' && (
+                              <div className="relative">
+                                <CarvedFrame w={w.w} h={w.h} src={BASE + 'sky-night.webp'} alt="" thickness={28} />
+                                <div className="absolute inset-[34px] flex flex-col items-center justify-center bg-[#05070f]/55 px-3 text-center">
+                                  <span className="font-serif text-[15px] italic text-[#e7b95a]">Start here</span>
+                                  <span className="mt-1 font-serif text-[28px] font-semibold leading-[1.05] text-[#f6ecd6]">The Melanated Cosmos</span>
+                                  <span className="mt-3 text-[12px] leading-snug text-[#f1e6cf]/85">Six stops. One story. Tap to begin.</span>
+                                </div>
+                              </div>
+                            )}
+                            {w.kind === 'disc' && (
                               <div
-                                key={n}
-                                className="absolute"
+                                className="relative overflow-hidden rounded-full"
                                 style={{
-                                  left: -w.w / 2,
-                                  top,
                                   width: w.w,
                                   height: w.h,
-                                  background: `rgb(${28 - n * 4}, ${16 - n * 2}, ${9 - n})`,
-                                  borderRadius: w.kind === 'disc' ? '50%' : 0,
-                                  transform: `translateZ(${-R + z}px)`,
+                                  background: 'radial-gradient(circle, #1a1410 0%, #0a0806 100%)',
+                                  boxShadow: '0 0 0 12px #3a2315, 0 0 0 14px #caa04a, 0 0 0 26px #24150c, inset 0 0 40px rgba(0,0,0,0.8)',
+                                }}
+                              >
+                                <img
+                                  src={w.src}
+                                  alt="The Dendera zodiac, a round carved ceiling with a ring of figures around a central disc."
+                                  draggable={false}
+                                  className="h-full w-full select-none object-cover"
+                                  style={{ mixBlendMode: 'screen', opacity: 0.95 }}
+                                />
+                              </div>
+                            )}
+                          </button>
+                        </div>
+                        {label(w, top + w.h + (w.kind === 'disc' ? 44 : 24), -R + OFF - 4)}
+                      </>
+                    )}
+
+                    {w.kind === 'table' && (
+                      <>
+                        {/* a table standing on the floor, with a real book open and upright on it */}
+                        {(() => {
+                          const zt = -(R - 150)
+                          const tw = w.w
+                          const th = tw / w.ratio
+                          const topY = EYE_BOT - th
+                          return (
+                            <>
+                              <div
+                                className="pointer-events-none absolute"
+                                style={{
+                                  left: -tw * 0.62,
+                                  top: EYE_BOT - 26,
+                                  width: tw * 1.24,
+                                  height: 52,
+                                  transform: `translateZ(${zt - 2}px) rotateX(90deg)`,
+                                  background: 'radial-gradient(ellipse, rgba(0,0,0,0.65), transparent 70%)',
                                 }}
                               />
-                            ))}
-                            <div className="absolute" style={{ left: -w.w / 2, top, width: w.w, height: w.h, transform: `translateZ(${-R + OFF}px)` }}>
-                              <button type="button" className="mg-frame-btn" aria-label={`${w.title}. Open.`} onClick={onClick} style={{ borderRadius: w.kind === 'disc' ? '50%' : 0 }}>
-                                {w.kind === 'frame' && <CarvedFrame w={w.w} h={w.h} src={w.src} alt={w.title} thickness={w.w > 400 ? 30 : 28} />}
-                                {w.kind === 'intro' && (
-                                  <div className="relative">
-                                    <CarvedFrame w={w.w} h={w.h} src={BASE + 'sky-night.webp'} alt="" thickness={28} />
-                                    <div className="absolute inset-[34px] flex flex-col items-center justify-center bg-[#05070f]/55 px-3 text-center">
-                                      <span className="font-serif text-[15px] italic text-[#e7b95a]">Start here</span>
-                                      <span className="mt-1 font-serif text-[28px] font-semibold leading-[1.05] text-[#f6ecd6]">The Melanated Cosmos</span>
-                                      <span className="mt-3 text-[12px] leading-snug text-[#f1e6cf]/85">Six stops. One story. Tap to begin.</span>
-                                    </div>
-                                  </div>
-                                )}
-                                {w.kind === 'disc' && (
-                                  <div
-                                    className="relative overflow-hidden rounded-full"
-                                    style={{
-                                      width: w.w,
-                                      height: w.h,
-                                      background: 'radial-gradient(circle, #1a1410 0%, #0a0806 100%)',
-                                      boxShadow: '0 0 0 12px #3a2315, 0 0 0 14px #caa04a, 0 0 0 26px #24150c, inset 0 0 40px rgba(0,0,0,0.8)',
-                                    }}
-                                  >
-                                    <img
-                                      src={w.src}
-                                      alt="The Dendera zodiac, a round carved ceiling with a ring of figures around a central disc."
-                                      draggable={false}
-                                      className="h-full w-full select-none object-cover"
-                                      style={{ mixBlendMode: 'screen', opacity: 0.95 }}
-                                    />
-                                  </div>
-                                )}
+                              <img
+                                src={w.table}
+                                alt=""
+                                draggable={false}
+                                className="pointer-events-none absolute select-none"
+                                style={{ left: -tw / 2, top: topY, width: tw, height: th, maxWidth: 'none', transform: `translateZ(${zt}px)` }}
+                              />
+                              <button
+                                type="button"
+                                className="mg-frame-btn absolute"
+                                aria-label={`${w.title}. Turn the pages.`}
+                                onClick={onClick}
+                                style={{ left: -w.bookW / 2, top: topY + th * 0.08 - w.bookH, width: w.bookW, height: w.bookH, transform: `translateZ(${zt + 4}px)` }}
+                              >
+                                <span className="absolute inset-0 rounded-sm" style={{ background: '#d9cfb4', boxShadow: '0 0 0 4px #3a2315, 0 18px 24px rgba(0,0,0,0.5)' }} />
+                                <img src={w.pages[0]} alt="" draggable={false} className="absolute left-1/2 top-[4%] h-[92%] w-[46%] -translate-x-[103%] rounded-sm object-cover object-top" />
+                                <img src={w.pages[1]} alt="" draggable={false} className="absolute left-1/2 top-[4%] h-[92%] w-[46%] rounded-sm object-cover object-top" />
+                                <span className="mg-glow absolute -inset-3 rounded-md" style={{ boxShadow: '0 0 40px 10px rgba(240,178,76,0.55)', animation: 'mg-glow 3s ease-in-out infinite' }} />
                               </button>
-                            </div>
-                            {label(w, top + w.h + (w.kind === 'disc' ? 44 : 24), -R + OFF - 4)}
-                          </>
-                        )}
+                              {label(w, EYE_BOT + 10, zt + 6)}
+                            </>
+                          )
+                        })()}
+                      </>
+                    )}
 
-                        {w.kind === 'table' && (
-                          <>
-                            {/* a table standing in the room, with the almanac lying open on it */}
-                            {(() => {
-                              const zt = -(R - 120)
-                              const topY = EYE_BOT - 290
-                              return (
-                                <>
-                                  <div
-                                    className="absolute"
-                                    style={{
-                                      left: -w.w / 2,
-                                      top: topY - w.h / 2,
-                                      width: w.w,
-                                      height: w.h,
-                                      background: 'linear-gradient(135deg, #5a3720, #3a2112)',
-                                      border: '2px solid #caa04a',
-                                      borderRadius: 6,
-                                      boxShadow: '0 0 60px rgba(0,0,0,0.7)',
-                                      transform: `translateZ(${zt}px) rotateX(90deg)`,
-                                    }}
-                                  />
-                                  {[
-                                    [-1, -1],
-                                    [1, -1],
-                                    [-1, 1],
-                                    [1, 1],
-                                  ].map(([sx, sz], n) => (
-                                    <div
-                                      key={n}
-                                      className="absolute"
-                                      style={{
-                                        left: sx * (w.w / 2 - 16) - 7,
-                                        top: topY,
-                                        width: 14,
-                                        height: 150,
-                                        background: 'linear-gradient(90deg,#2a170c,#4a2d1a)',
-                                        transform: `translateZ(${zt + sz * (w.h / 2 - 16)}px)`,
-                                      }}
-                                    />
-                                  ))}
-                                  <button
-                                    type="button"
-                                    className="mg-frame-btn absolute"
-                                    aria-label="Banneker’s almanac on the table. Turn the pages."
-                                    onClick={onClick}
-                                    style={{ left: -120, top: topY - 205, width: 240, height: 190, transform: `translateZ(${zt}px) rotateX(-58deg)`, transformOrigin: '50% 100%' }}
-                                  >
-                                    <span className="absolute inset-0 rounded-sm" style={{ background: '#d9cfb4', boxShadow: '0 0 0 4px #3a2315' }} />
-                                    <img
-                                      src="/media/museum/banneker/page-1.webp"
-                                      alt=""
-                                      draggable={false}
-                                      className="absolute left-1/2 top-[4%] h-[92%] w-[40%] -translate-x-[103%] rounded-sm object-cover object-top"
-                                    />
-                                    <img src="/media/museum/banneker/page-4.webp" alt="" draggable={false} className="absolute left-1/2 top-[4%] h-[92%] w-[40%] rounded-sm object-cover object-top" />
-                                    <span className="mg-glow absolute -inset-3 rounded-md" style={{ boxShadow: '0 0 40px 10px rgba(240,178,76,0.55)', animation: 'mg-glow 3s ease-in-out infinite' }} />
-                                  </button>
-                                  {label(w, topY + 40, zt + w.h / 2 + 6)}
-                                </>
-                              )
-                            })()}
-                          </>
-                        )}
-                      </div>
-                    )
-                  })}
-                </div>
-              </div>
+                    {w.kind === 'statue' && (
+                      <>
+                        {/* a cut-out object standing free on its own stand, no frame, no wall behind it */}
+                        {(() => {
+                          const zt = -(R - 170)
+                          const sp = STANDS[w.stand]
+                          const sw = w.standW
+                          const sh = sw / sp.ar
+                          const standTop = EYE_BOT - sh
+                          const feetY = standTop + sp.feet * sh
+                          return (
+                            <>
+                              <div
+                                className="pointer-events-none absolute"
+                                style={{
+                                  left: -Math.max(sw, 160) * 0.8,
+                                  top: EYE_BOT - 30,
+                                  width: Math.max(sw, 160) * 1.6,
+                                  height: 60,
+                                  transform: `translateZ(${zt - 2}px) rotateX(90deg)`,
+                                  background: 'radial-gradient(ellipse, rgba(0,0,0,0.7), transparent 70%)',
+                                }}
+                              />
+                              <img
+                                src={`/media/museum/stands/${w.stand}.webp`}
+                                alt=""
+                                draggable={false}
+                                className="pointer-events-none absolute select-none"
+                                style={{ left: -sw / 2, top: standTop, width: sw, height: sh, maxWidth: 'none', transform: `translateZ(${zt}px)` }}
+                              />
+                              <button
+                                type="button"
+                                className="mg-frame-btn absolute"
+                                aria-label={`${w.title}. Look closer.`}
+                                onClick={onClick}
+                                style={{ left: -w.w / 2, top: feetY - w.h, width: w.w, height: w.h, transform: `translateZ(${zt + 4}px)`, filter: 'drop-shadow(0 14px 18px rgba(0,0,0,0.55))' }}
+                              >
+                                <img
+                                  src={w.views[0].src}
+                                  alt={w.views[0].alt}
+                                  draggable={false}
+                                  className="block h-full w-full select-none object-contain object-bottom"
+                                  style={{ maxWidth: 'none' }}
+                                />
+                              </button>
+                              {label(w, EYE_BOT + 14, zt + 6)}
+                            </>
+                          )
+                        })()}
+                      </>
+                    )}
+                  </div>
+                )
+              })}
             </div>
           </div>
-          <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse at 50% 52%, transparent 40%, rgba(0,0,0,0.7) 100%)' }} />
         </div>
-      )}
-
-      {list && (
-        <div className="absolute inset-0 overflow-y-auto px-4 pb-32 pt-32">
-          <ul className="mx-auto grid max-w-4xl gap-5 sm:grid-cols-2">
-            {WORKS.map((w, i) => (
-              <li key={w.id} className="rounded-2xl border border-[#c9a24b]/40 bg-[#0e1730] p-4">
-                {w.src && <img src={w.src} alt={w.title} className="mb-3 max-h-64 w-full rounded-lg object-cover" loading="lazy" />}
-                <h2 className="font-serif text-lg">{w.title}</h2>
-                {w.credit && <p className="mt-1 text-sm text-[#cdbfa0]">{w.credit}</p>}
-                <button type="button" onClick={() => activate(i)} className="mt-2 inline-block text-sm underline underline-offset-4">
-                  Open
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+        <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse at 50% 52%, transparent 40%, rgba(0,0,0,0.7) 100%)' }} />
+      </div>
 
       <div className="pointer-events-none absolute inset-x-0 top-[74px] z-10 text-center" style={{ textShadow: '0 2px 14px #000' }}>
         <h1 className="font-[family-name:var(--font-impact)] text-2xl uppercase tracking-[0.06em] md:text-3xl">The Melanated Cosmos</h1>
-        <p className="mt-1 text-sm text-[#efe3c9]">{list ? 'All the works in this room.' : 'Swipe left to right, scroll or use the arrow keys to walk the wall. Tap a work to open it.'}</p>
+        <p className="mt-1 text-sm text-[#efe3c9]">Swipe left to right, scroll or use the arrow keys to walk the room. Tap a work to open it.</p>
       </div>
 
       <div className="absolute bottom-5 left-4 z-10 flex gap-2">
         <Link to="/museum" className="inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/85 px-5 text-sm backdrop-blur">
           Back to the hall
         </Link>
-        <button
-          type="button"
-          onClick={() => setList((v) => !v)}
-          className="inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/85 px-5 text-sm backdrop-blur"
-          aria-pressed={list}
-        >
-          {list ? 'Walk the room' : 'List view'}
-        </button>
       </div>
 
-      {!list && (
-        <div className="absolute bottom-5 right-4 z-10 flex gap-2">
-          <button
-            type="button"
-            onClick={() => goTo(idx - 1)}
-            disabled={idx === 0}
-            aria-label="Previous work"
-            className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/85 text-lg backdrop-blur disabled:opacity-35"
-          >
-            ‹
-          </button>
-          <button
-            type="button"
-            onClick={() => goTo(idx + 1)}
-            disabled={idx === WORKS.length - 1}
-            aria-label="Next work"
-            className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/85 text-lg backdrop-blur disabled:opacity-35"
-          >
-            ›
-          </button>
-        </div>
-      )}
+      <div className="absolute bottom-5 right-4 z-10 flex gap-2">
+        <button
+          type="button"
+          onClick={() => goTo(idx - 1, -1)}
+          aria-label="Previous work"
+          className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/85 text-lg backdrop-blur"
+        >
+          ‹
+        </button>
+        <button
+          type="button"
+          onClick={() => goTo(idx + 1, 1)}
+          aria-label="Next work"
+          className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/85 text-lg backdrop-blur"
+        >
+          ›
+        </button>
+      </div>
 
       {gate && (
         <div
@@ -607,7 +793,9 @@ export default function MuseumGallery() {
         </div>
       )}
       {deck && <SkyDeck mode={deck.mode} station={deck.station} onClose={closeAll} />}
-      {book && <AlmanacBook onClose={closeAll} />}
+      {book && <AlmanacBook which={book} onClose={closeAll} onContinue={() => continueTo(WORKS.find((x) => x.book === book)?.station || 'banneker')} />}
+      {look && <Turntable item={WORKS.find((x) => x.id === look)} onClose={closeAll} onContinue={() => continueTo('sirius')} />}
+      <div className="pointer-events-none fixed inset-0 z-[95] bg-black" style={{ opacity: veil ? 1 : 0, transition: `opacity ${veil ? 0.45 : 0.7}s ease` }} aria-hidden="true" />
     </main>
   )
 }

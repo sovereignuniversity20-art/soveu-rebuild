@@ -19,7 +19,45 @@ const PAGES = Array.from({ length: 48 }, (_, i) => {
   return { src: `${B}book/p${String(n).padStart(2, '0')}.webp`, alt }
 })
 
-export default function AlmanacBook({ onClose }) {
+const TB = '/media/museum/timbuktu/book/'
+const TD = '/media/museum/timbuktu/docs/'
+const TB_PAGES = [
+  { src: `${TD}calc-numbers.webp`, alt: 'A page from On the Calculation of Numbers in the Science of Astronomy, brown ink with red heading lines.' },
+  { src: `${TD}stars-portend.webp`, alt: 'A stained page with the Arabic title of Knowledge of the Movement of the Stars at the top.' },
+  { src: `${TD}circles-l.webp`, alt: 'A manuscript page with two circular diagrams divided into labelled rings.' },
+  { src: `${TD}circles-r.webp`, alt: 'A manuscript page with a large circular diagram of labelled rings above lines of Arabic.' },
+  { src: `${TD}tables-l.webp`, alt: 'A manuscript page ruled in red ink into a grid of numbers.' },
+  { src: `${TD}tables-r.webp`, alt: 'A manuscript page ruled in red ink into a grid of numbers, with stains.' },
+  ...Array.from({ length: 64 }, (_, i) => ({
+    src: `${TB}p${String(i + 1).padStart(2, '0')}.webp`,
+    alt: `Page ${i + 1} of a handwritten Arabic manuscript from Timbuktu, brown ink on aged paper.`,
+  })),
+]
+const BOOKS = {
+  almanac: {
+    title: 'Banneker’s almanac, 1792',
+    pages: PAGES,
+    ratio: '0.58',
+    label: 'Banneker’s almanac on the table. Turn the pages.',
+    credit: 'Real page scans: Library of Congress, Rare Book and Special Collections Division, public domain.',
+    href: 'https://www.loc.gov/item/98650590/',
+    link: 'See the whole almanac',
+  },
+  timbuktu: {
+    title: 'Manuscripts from Timbuktu',
+    pages: TB_PAGES,
+    ratio: '0.76',
+    label: 'Manuscripts from Timbuktu. Turn the pages.',
+    credit:
+      'The first six pages are astronomy and mathematics manuscripts: two from the Mamma Haidara Commemorative Library (World Digital Library, Library of Congress) and four pages from photographs by EurAstro, Mission to Mali, 2007. All public domain as listed. The rest is the Book of the Blessed Merits of Crafts and Agriculture, also from the Mamma Haidara library: it is about crafts and farming, not the stars.',
+    href: 'https://www.wdl.org/en/item/9669/',
+    link: 'See the crafts and agriculture book',
+  },
+}
+
+export default function AlmanacBook({ onClose, onContinue, which = 'almanac' }) {
+  const BK = BOOKS[which]
+  const PAGES = BK.pages
   const sheets = []
   for (let n = 0; n < PAGES.length; n += 2) sheets.push({ front: PAGES[n], back: PAGES[n + 1] || null })
   const [turned, setTurned] = useState(0) // how many sheets have been turned
@@ -40,16 +78,16 @@ export default function AlmanacBook({ onClose }) {
   // swipe from left to right goes forward, like everywhere else in the room
   const [sx, setSx] = useState(null)
 
-  const pageStyle = { aspectRatio: '0.58', width: 'min(40vw, 36vh)' }
+  const pageStyle = { aspectRatio: BK.ratio, width: `min(40vw, calc(52svh * ${BK.ratio}))` }
   const closed = turned === 0
   const shift = closed ? 'translateX(-25%)' : turned === total ? 'translateX(25%)' : 'translateX(0)'
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex flex-col items-center justify-center bg-[#05060d]/95 px-3 text-[#f1e6cf]"
+      className="fixed inset-0 z-[80] flex flex-col items-center justify-center overflow-hidden bg-[#05060d] px-3 text-[#f1e6cf]"
       role="dialog"
       aria-modal="true"
-      aria-label="Banneker’s almanac, 1792. Turn the pages."
+      aria-label={BK.label}
       onPointerDown={(e) => !e.target.closest('button,a') && setSx(e.clientX)}
       onPointerUp={(e) => {
         if (sx === null) return
@@ -59,7 +97,7 @@ export default function AlmanacBook({ onClose }) {
         setSx(null)
       }}
     >
-      <p className="mb-4 text-center font-serif text-xl md:text-2xl">Banneker’s almanac, 1792</p>
+      <p className="mb-3 text-center font-serif text-lg md:text-xl">{BK.title}</p>
       <div className="relative" style={{ perspective: 2400, transition: 'transform .8s ease', transform: shift }}>
         <div className="relative flex" style={{ transformStyle: 'preserve-3d' }}>
           {/* left side: the back of every sheet already turned */}
@@ -110,7 +148,7 @@ export default function AlmanacBook({ onClose }) {
           </div>
         </div>
       </div>
-      <div className="mt-6 flex items-center gap-3">
+      <div className="mt-4 flex items-center gap-3">
         <button
           type="button"
           onClick={back}
@@ -121,7 +159,7 @@ export default function AlmanacBook({ onClose }) {
           ‹
         </button>
         <p className="min-w-[9rem] text-center text-sm text-[#e7b95a]">
-          {turned === 0 ? 'Title page' : turned === total ? `Page ${PAGES.length}` : `Pages ${turned * 2} and ${turned * 2 + 1} of ${PAGES.length}`}
+          {turned === 0 ? (which === 'almanac' ? 'Title page' : 'First page') : turned === total ? `Page ${PAGES.length}` : `Pages ${turned * 2} and ${turned * 2 + 1} of ${PAGES.length}`}
         </p>
         <button
           type="button"
@@ -133,15 +171,22 @@ export default function AlmanacBook({ onClose }) {
           ›
         </button>
       </div>
-      <p className="mt-3 max-w-md text-center text-xs text-[#f1e6cf]/60">
-        Real page scans: Library of Congress, Rare Book and Special Collections Division, public domain.{' '}
-        <a href="https://www.loc.gov/item/98650590/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-          See the whole almanac
+      <p className="mt-2 max-w-xl text-center text-[11px] leading-snug text-[#f1e6cf]/60">
+        {BK.credit}{' '}
+        <a href={BK.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+          {BK.link}
         </a>
       </p>
-      <button type="button" onClick={onClose} className="mt-4 inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/60 px-6 text-sm hover:bg-white/5">
-        Back to the gallery
-      </button>
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
+        <button type="button" onClick={onClose} className="inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/60 px-6 text-sm hover:bg-white/5">
+          Back to the gallery
+        </button>
+        {onContinue && (
+          <button type="button" onClick={onContinue} className="inline-flex min-h-[44px] items-center rounded-full bg-[#f0b24c] px-6 text-sm font-semibold text-[#120d04] hover:brightness-110">
+            Continue the story
+          </button>
+        )}
+      </div>
     </div>
   )
 }
