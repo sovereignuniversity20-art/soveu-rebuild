@@ -604,10 +604,78 @@ export function Scholar({ x, y, tone }) {
   )
 }
 
+/**
+ * MOCK (2026-12-16): the Museum, after the royal pyramids and offering
+ * chapels of Meroë, Kingdom of Kush (modern-day Sudan). Steep sandstone
+ * pyramids in a row, each with a small chapel on its east face, on a low
+ * plinth. Drawn in code like the other buildings; not yet photo-based.
+ */
+const MEROE = { top: '#8a6a4c', lit: '#b98d5e', shade: '#6d5037', line: '#4a3524' }
+
+function Pyramid({ x, y, w, h, courses = 12 }) {
+  const x1 = x + w
+  const y1 = y + w
+  const cx = x + w / 2
+  const cy = y + w / 2
+  const apex = [cx, cy, h]
+  const lines = []
+  for (let k = 1; k < courses; k += 1) {
+    const t = k / courses
+    const ax = x + (cx - x) * t
+    const bx = x1 - (x1 - cx) * t
+    const ay = y + (cy - y) * t
+    const by = y1 - (y1 - cy) * t
+    const z = h * t
+    lines.push(
+      <polyline
+        key={k}
+        points={pts([
+          [ax, by, z],
+          [bx, by, z],
+          [bx, ay, z],
+        ])}
+        fill="none"
+        stroke={MEROE.line}
+        strokeOpacity="0.55"
+        strokeWidth="0.7"
+      />
+    )
+  }
+  return (
+    <g>
+      <polygon points={pts([[x1, y, 0], [x1, y1, 0], apex])} fill={MEROE.shade} filter="url(#grain)" />
+      <polygon points={pts([[x, y1, 0], [x1, y1, 0], apex])} fill={MEROE.lit} filter="url(#grain)" />
+      {lines}
+      <polyline points={pts([[x, y1, 0], apex, [x1, y, 0]])} fill="none" stroke="#e9bd6a" strokeOpacity="0.25" strokeWidth="0.8" />
+    </g>
+  )
+}
+
+function MeroeMuseum({ lit }) {
+  const rows = [
+    { x: 2.95, y: 9.5, w: 2.0, h: 4.9, chapel: { y: 10.0, d: 0.8, h: 0.85, wd: 0.7 } },
+    { x: 3.1, y: 11.7, w: 1.5, h: 3.7, chapel: { y: 12.0, d: 0.7, h: 0.68, wd: 0.6 } },
+    { x: 3.2, y: 13.4, w: 1.15, h: 2.8, chapel: { y: 13.6, d: 0.6, h: 0.52, wd: 0.5 } },
+  ]
+  return (
+    <g>
+      <Plinth x={2.7} y={9.2} w={3.2} d={5.6} />
+      {rows.map((r) => (
+        <g key={r.y}>
+          <Pyramid x={r.x} y={r.y} w={r.w} h={r.h} />
+          <Box x={r.x + r.w} y={r.chapel.y} z={0.16} w={r.chapel.wd} d={r.chapel.d} h={r.chapel.h} c={MEROE} />
+          <Door face="x" at={r.x + r.w + r.chapel.wd} along={r.chapel.y + r.chapel.d / 2} width={r.chapel.d * 0.4} height={r.chapel.h * 0.62} lit={lit} />
+        </g>
+      ))}
+    </g>
+  )
+}
+
 export const BUILDINGS = {
   classroom: { Draw: ClassroomsHall, depth: 12, anchor: [5.6, 5.6, 3.3] },
   library: { Draw: LibraryHall, depth: 24, anchor: [18, 6.5, 3.2] },
-  bookstore: { Draw: Bookstore, depth: 24.5, anchor: [5.6, 17.4, 2.3] },
+  bookstore: { Draw: Bookstore, depth: 24.5, anchor: [5.6, 17.4, 2.3], labelDx: -70 },
+  museum: { Draw: MeroeMuseum, depth: 15.5, anchor: [4.0, 11.6, 5.2], labelDx: -75 },
   arcade: { Draw: Arcade, depth: 36, anchor: [19.6, 19.6, -0.4], below: true },
 }
 

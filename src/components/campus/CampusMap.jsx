@@ -45,12 +45,12 @@ const PATHS = {
   classroom: [CENTER, [9.4, 7.1]],
   library: [CENTER, [18, 9.7]],
   bookstore: [CENTER, [8.8, 17.6]],
+  museum: [CENTER, [6.4, 11.8]],
   arcade: [CENTER, [14.2, 17.4], [16.6, 20.9], [19.2, 20.1]],
 }
 const TREES = [
   { kind: 'baobab', x: 14.6, y: 9.6, s: 1.15 },
   { kind: 'baobab', x: 9.6, y: 21.6, s: 0.8 },
-  { kind: 'acacia', x: 2.4, y: 11.5, s: 1 },
   { kind: 'acacia', x: 11.2, y: 2.3, s: 1 },
   { kind: 'acacia', x: 21.8, y: 2.9, s: 0.9 },
   { kind: 'acacia', x: 2.6, y: 21.2, s: 0.9 },
@@ -401,7 +401,7 @@ export default function CampusMap({ tiles, bare = false }) {
           const tile = byKey[key]
           if (!tile) return null
           const [ax, ay] = iso(...b.anchor)
-          const pos = toPercent([ax, ay + (b.below ? 40 : -40)], VB)
+          const pos = toPercent([ax + (b.labelDx || 0), ay + (b.below ? 40 : -40)], VB)
           const inner = (
             <>
               <span className="relative hidden h-14 w-14 shrink-0 overflow-hidden rounded-full border border-[var(--color-gold)]/50 md:block">

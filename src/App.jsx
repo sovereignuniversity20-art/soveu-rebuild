@@ -1,5 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import SkyEclipseTest from './components/museum/SkyEclipseTest'
+import MuseumHall from './components/museum/MuseumHall'
+import MuseumGallery from './components/museum/MuseumGallery'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
@@ -136,6 +138,8 @@ function App() {
                 {/* Arcade (build order step 8, 2026-11-29). Fully open --
                  * no tier gate, per Hero's call during planning. */}
                 <Route path="/arcade" element={<ArcadePage />} />
+                <Route path="/museum" element={<MuseumHall />} />
+                <Route path="/museum/cosmos" element={<MuseumGallery />} />
                 <Route path="/museum/sky" element={<SkyEclipseTest />} />
                 <Route path="/museum/sky-test" element={<SkyEclipseTest />} />
                 {/* Renamed "My Portfolio" (2026-12-11, Hero); /vault still works for old links. */}

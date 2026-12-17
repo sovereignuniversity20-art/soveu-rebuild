@@ -69,6 +69,14 @@ export const TILES = [
     video: bookstoreVideo,
   },
   {
+    key: 'museum',
+    label: 'Museum',
+    description: 'Walk through the exhibits.',
+    to: '/museum',
+    comingSoon: false,
+    video: libraryVideo,
+  },
+  {
     key: 'arcade',
     label: 'Arcade',
     description: 'Step up and play.',
