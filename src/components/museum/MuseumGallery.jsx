@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../../lib/AuthContext'
-import { CarvedFrame, rng } from './museumArt'
+import { rng } from './museumArt'
 import SkyDeck from './SkyDeck'
 import AlmanacBook from './AlmanacBook'
 
@@ -34,11 +34,58 @@ const PP = '/media/museum/people/'
 const AL = '/media/museum/banneker/book/'
 const TD = '/media/museum/timbuktu/docs/'
 
+/* Real carved frames (Midjourney), cut out and stretched around any picture with border-image. */
+const FR = {
+  'square-chunky': { w: 1387, h: 1400, l: 402, t: 430, r: 397, b: 417 },
+  round: { w: 1400, h: 1393, l: 331, t: 339, r: 329, b: 331 },
+  'land-bleed': { w: 1400, h: 784, l: 229, t: 226, r: 227, b: 226 },
+  'land-gold': { w: 1400, h: 804, l: 274, t: 259, r: 269, b: 255 },
+  'port-cream': { w: 1130, h: 1400, l: 271, t: 277, r: 268, b: 280 },
+  'port-dark': { w: 1099, h: 1400, l: 269, t: 277, r: 272, b: 276 },
+  'square-herring': { w: 1397, h: 1400, l: 373, t: 375, r: 374, b: 368 },
+}
+function PhotoFrame({ w, h, frame, round = false, children }) {
+  const m = FR[frame]
+  const avg = (m.l + m.r + m.t + m.b) / 4
+  const k = round ? w / m.w : (0.15 * Math.min(w, h)) / avg
+  const bl = m.l * k
+  const bt = m.t * k
+  const br = m.r * k
+  const bb = m.b * k
+  const url = `/media/museum/frames/${frame}.webp`
+  return (
+    <div className="relative" style={{ width: w, height: h }}>
+      <div className="absolute overflow-hidden" style={{ left: bl - 3, top: bt - 3, right: br - 3, bottom: bb - 3, borderRadius: round ? '50%' : 0 }}>
+        {children}
+      </div>
+      {round ? (
+        <div className="pointer-events-none absolute inset-0" style={{ backgroundImage: `url(${url})`, backgroundSize: '100% 100%' }} />
+      ) : (
+        <div
+          className="pointer-events-none absolute inset-0 box-border"
+          style={{ borderStyle: 'solid', borderWidth: `${bt}px ${br}px ${bb}px ${bl}px`, borderImage: `url(${url}) ${m.t} ${m.r} ${m.b} ${m.l} / ${bt}px ${br}px ${bb}px ${bl}px stretch` }}
+        />
+      )}
+    </div>
+  )
+}
+
 const WORKS = [
-  { id: 'intro', kind: 'intro', phi: 0, w: 280, h: 360, title: 'Begin here', credit: 'The whole story, in order', station: 'intro' },
+  { id: 'intro', frame: 'port-cream', kind: 'intro', phi: 0, w: 300, h: 400, title: 'Begin here', credit: 'The whole story, in order', station: 'intro' },
 
   /* Banneker and the sky he worked out */
-  { id: 'banneker', kind: 'frame', phi: 22, w: 270, h: 375, src: BASE + 'banneker-portrait.webp', title: 'Imagined Banneker', credit: 'Not a portrait. No portraits exist.', station: 'banneker' },
+  {
+    id: 'banneker',
+    frame: 'port-dark',
+    kind: 'frame',
+    phi: 22,
+    w: 300,
+    h: 400,
+    src: BASE + 'banneker-portrait.webp',
+    title: 'Imagined Banneker',
+    credit: 'Not a portrait. No portraits exist.',
+    station: 'banneker',
+  },
   {
     id: 'almanac',
     kind: 'table',
@@ -54,15 +101,27 @@ const WORKS = [
     book: 'almanac',
     station: 'ban-book',
   },
-  { id: 'zodiac', kind: 'disc', phi: 72, w: 330, h: 330, src: BASE + 'zodiac-ring.webp', title: 'The Dendera zodiac', credit: 'Engraving, Description de l’Egypte, 1822', station: 'dendera' },
+  {
+    id: 'zodiac',
+    frame: 'round',
+    kind: 'disc',
+    phi: 72,
+    w: 560,
+    h: 560,
+    src: BASE + 'zodiac-ring.webp',
+    title: 'The Dendera zodiac',
+    credit: 'Engraving, Description de l’Egypte, 1822',
+    station: 'dendera',
+  },
 
   /* Timbuktu */
   {
     id: 'timbuktu',
+    frame: 'land-gold',
     kind: 'frame',
     phi: 98,
-    w: 440,
-    h: 246,
+    w: 500,
+    h: 310,
     src: BASE + 'timbuktu-scene.webp',
     title: 'A star manual, Timbuktu, 1733',
     credit: 'Illustration, not a photograph. AI-assisted art by SoveU.',
@@ -85,10 +144,10 @@ const WORKS = [
   },
 
   /* Ghana */
-  { id: 'ghana', kind: 'frame', phi: 152, w: 440, h: 246, src: BASE + 'ghana-scene.webp', title: 'The dish at Kuntunse, Ghana', credit: '', station: 'ghana' },
+  { id: 'ghana', frame: 'land-bleed', kind: 'frame', phi: 152, w: 500, h: 310, src: BASE + 'ghana-scene.webp', title: 'The dish at Kuntunse, Ghana', credit: '', station: 'ghana' },
 
   /* Sirius, the Dogon, and the objects of the tradition standing together */
-  { id: 'sirius', kind: 'frame', phi: 178, w: 310, h: 310, src: BASE + 'sirius.webp', title: 'Sirius and its companion', credit: '', station: 'sirius' },
+  { id: 'sirius', frame: 'square-chunky', kind: 'frame', phi: 178, w: 340, h: 340, src: BASE + 'sirius.webp', title: 'Sirius and its companion', credit: '', station: 'sirius' },
   {
     id: 'nommo-raised',
     kind: 'statue',
@@ -146,20 +205,54 @@ const WORKS = [
   },
 
   /* People keeping the record now: real photographs */
-  { id: 'isler', kind: 'frame', phi: 282, w: 270, h: 340, src: PP + 'jedidah-isler.webp', title: 'Jedidah Isler', credit: 'Blazars. Photo: NASA/Joel Kowsky', station: 'peo-cards' },
+  {
+    id: 'isler',
+    frame: 'port-dark',
+    kind: 'frame',
+    phi: 282,
+    w: 290,
+    h: 380,
+    src: PP + 'jedidah-isler.webp',
+    title: 'Jedidah Isler',
+    credit: 'Blazars. Photo: NASA/Joel Kowsky',
+    station: 'peo-cards',
+  },
   {
     id: 'prescod',
+    frame: 'port-dark',
     kind: 'frame',
     phi: 304,
-    w: 270,
-    h: 340,
+    w: 290,
+    h: 380,
     src: PP + 'chanda-prescod-weinstein.webp',
     title: 'Chanda Prescod-Weinstein',
     credit: 'Dark matter. Photo: Library of Congress',
     station: 'peo-cards',
   },
-  { id: 'shields', kind: 'frame', phi: 326, w: 270, h: 340, src: PP + 'aomawa-shields.webp', title: 'Aomawa Shields', credit: 'Planets and their climates. Photo: NASA', station: 'peo-cards' },
-  { id: 'brown', kind: 'frame', phi: 348, w: 270, h: 340, src: PP + 'beth-brown.webp', title: 'Beth Brown', credit: 'X-ray galaxies. Photo: NASA/Jay S. Friedlander', station: 'peo-cards' },
+  {
+    id: 'shields',
+    frame: 'port-dark',
+    kind: 'frame',
+    phi: 326,
+    w: 290,
+    h: 380,
+    src: PP + 'aomawa-shields.webp',
+    title: 'Aomawa Shields',
+    credit: 'Planets and their climates. Photo: NASA',
+    station: 'peo-cards',
+  },
+  {
+    id: 'brown',
+    frame: 'port-dark',
+    kind: 'frame',
+    phi: 348,
+    w: 290,
+    h: 380,
+    src: PP + 'beth-brown.webp',
+    title: 'Beth Brown',
+    credit: 'X-ray galaxies. Photo: NASA/Jay S. Friedlander',
+    station: 'peo-cards',
+  },
 ]
 WORKS.forEach((w) => {
   if (w.kind === 'statue') w.w = w.h * w.ar
@@ -621,35 +714,33 @@ export default function MuseumGallery() {
                         ))}
                         <div className="absolute" style={{ left: -w.w / 2, top, width: w.w, height: w.h, transform: `translateZ(${-R + OFF}px)` }}>
                           <button type="button" className="mg-frame-btn" aria-label={`${w.title}. Open.`} onClick={onClick} style={{ borderRadius: w.kind === 'disc' ? '50%' : 0 }}>
-                            {w.kind === 'frame' && <CarvedFrame w={w.w} h={w.h} src={w.src} alt={w.title} thickness={w.w > 400 ? 30 : 28} />}
+                            {w.kind === 'frame' && (
+                              <PhotoFrame w={w.w} h={w.h} frame={w.frame}>
+                                <img src={w.src} alt={w.title} draggable={false} className="h-full w-full select-none object-cover" style={{ maxWidth: 'none' }} />
+                              </PhotoFrame>
+                            )}
                             {w.kind === 'intro' && (
-                              <div className="relative">
-                                <CarvedFrame w={w.w} h={w.h} src={BASE + 'sky-night.webp'} alt="" thickness={28} />
-                                <div className="absolute inset-[34px] flex flex-col items-center justify-center bg-[#05070f]/55 px-3 text-center">
-                                  <span className="font-serif text-[15px] italic text-[#e7b95a]">Start here</span>
-                                  <span className="mt-1 font-serif text-[28px] font-semibold leading-[1.05] text-[#f6ecd6]">The Melanated Cosmos</span>
-                                  <span className="mt-3 text-[12px] leading-snug text-[#f1e6cf]/85">Six stops. One story. Tap to begin.</span>
+                              <PhotoFrame w={w.w} h={w.h} frame={w.frame}>
+                                <img src={BASE + 'sky-night.webp'} alt="" draggable={false} className="absolute inset-0 h-full w-full select-none object-cover" style={{ maxWidth: 'none' }} />
+                                <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#05070f]/55 px-3 text-center">
+                                  <span className="font-serif text-[14px] italic text-[#e7b95a]">Start here</span>
+                                  <span className="mt-1 font-serif text-[24px] font-semibold leading-[1.05] text-[#f6ecd6]">The Melanated Cosmos</span>
+                                  <span className="mt-3 text-[11px] leading-snug text-[#f1e6cf]/85">Six stops. One story. Tap to begin.</span>
                                 </div>
-                              </div>
+                              </PhotoFrame>
                             )}
                             {w.kind === 'disc' && (
-                              <div
-                                className="relative overflow-hidden rounded-full"
-                                style={{
-                                  width: w.w,
-                                  height: w.h,
-                                  background: 'radial-gradient(circle, #1a1410 0%, #0a0806 100%)',
-                                  boxShadow: '0 0 0 12px #3a2315, 0 0 0 14px #caa04a, 0 0 0 26px #24150c, inset 0 0 40px rgba(0,0,0,0.8)',
-                                }}
-                              >
-                                <img
-                                  src={w.src}
-                                  alt="The Dendera zodiac, a round carved ceiling with a ring of figures around a central disc."
-                                  draggable={false}
-                                  className="h-full w-full select-none object-cover"
-                                  style={{ mixBlendMode: 'screen', opacity: 0.95 }}
-                                />
-                              </div>
+                              <PhotoFrame w={w.w} h={w.h} frame={w.frame} round>
+                                <div className="h-full w-full" style={{ background: 'radial-gradient(circle, #1a1410 0%, #0a0806 100%)' }}>
+                                  <img
+                                    src={w.src}
+                                    alt="The Dendera zodiac, a round carved ceiling with a ring of figures around a central disc."
+                                    draggable={false}
+                                    className="h-full w-full select-none object-cover"
+                                    style={{ mixBlendMode: 'screen', opacity: 0.95, maxWidth: 'none' }}
+                                  />
+                                </div>
+                              </PhotoFrame>
                             )}
                           </button>
                         </div>
