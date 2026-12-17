@@ -5,7 +5,7 @@ import { useMemo, useState } from 'react'
 
 const BASE = '/media/museum/sky/'
 
-const BEADS = [
+export const BEADS = [
   {
     key: 'amma',
     name: 'Amma',
@@ -28,11 +28,10 @@ const BEADS = [
   },
 ]
 
-const POSITIONS = [
+export const POSITIONS = [
   'Griaule and Dieterlen reported in 1950 that the Dogon name a companion to Sirius, po tolo, the Digitaria star, and tie the Sigui to it.',
-  'In 1976 Robert Temple took this further and argued the Nommo were visitors from the Sirius system. Most scientists and scholars see no evidence for that reading.',
+  'In 1976 Robert Temple took this further and argued the Nommo were visitors from the Sirius system. Many in the traditional science community are still skeptical of this interpretation.',
   'In 1991 the anthropologist Walter van Beek reported that he found no evidence the Dogon knew Sirius was a double star. His informants spoke of the star differently from Griaule’s account.',
-  'Griaule’s daughter Geneviève Calame-Griaule replied that van Beek had not gone through the proper steps to be taught such knowledge.',
   'Astronomers point out that Sirius’s companion was predicted by Bessel in 1844 and first seen by Alvan Clark in 1862, long before Griaule’s fieldwork, so skeptics suggest the idea could have reached informants from outside.',
 ]
 
@@ -42,7 +41,7 @@ function kepler(M, e) {
   return E
 }
 
-function Cycles() {
+export function Cycles() {
   const [yr, setYr] = useState(0)
   const e = 0.59
   const a = 130

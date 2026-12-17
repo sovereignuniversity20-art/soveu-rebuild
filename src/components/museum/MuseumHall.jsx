@@ -11,8 +11,8 @@ import { CosmosDoorArt, StuddedDoorArt, LatticeDoorArt, StarDoorArt, quadMatrix,
  * than the wall behind them.
  * Everything is placed in a fixed 1600 by 896 stage that is scaled to cover
  * the screen, so each sign stays exactly over its door at every size.
- * Signed-out visitors see the whole hall and every door sign; only a signed-in
- * scholar can open the Cosmos door. */
+ * Signed-out visitors can step into the Cosmos for a preview; a free Origins
+ * account opens every stop. */
 
 const W = 1600
 const H = 896
@@ -127,49 +127,24 @@ export default function MuseumHall() {
     return () => ro.disconnect()
   }, [])
 
-  /* Parallax: pointer on a desktop, sideways scroll on a phone, and a slow
-   * sway so the room feels alive even when nobody moves. */
+  /* The room is locked in place. The only movement is a slow push in and out
+   * (the z axis), so it feels like standing in the hall and breathing. */
   useEffect(() => {
-    const el = scroller.current
     const node = root.current
-    if (!el || !node) return
+    if (!node) return
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     if (reduce) {
-      node.style.setProperty('--px', '0')
-      node.style.setProperty('--py', '0')
+      node.style.setProperty('--z', '1.02')
       return
     }
-    let tx = 0,
-      ty = 0,
-      cx = 0,
-      cy = 0,
-      raf = 0
+    let raf = 0
     const t0 = performance.now()
-    const move = (e) => {
-      const r = el.getBoundingClientRect()
-      tx = ((e.clientX - r.left) / r.width - 0.5) * 2
-      ty = ((e.clientY - r.top) / r.height - 0.5) * 2
-    }
-    const scrollMove = () => {
-      const max = el.scrollWidth - el.clientWidth
-      if (max > 4) tx = (el.scrollLeft / max - 0.5) * 2
-    }
     const tick = (now) => {
-      const sway = Math.sin((now - t0) / 4200) * 0.18
-      cx += (tx + sway - cx) * 0.06
-      cy += (ty + Math.cos((now - t0) / 5300) * 0.1 - cy) * 0.06
-      node.style.setProperty('--px', cx.toFixed(4))
-      node.style.setProperty('--py', cy.toFixed(4))
+      node.style.setProperty('--z', (1.03 + Math.sin((now - t0) / 5200) * 0.012).toFixed(4))
       raf = requestAnimationFrame(tick)
     }
-    el.addEventListener('pointermove', move)
-    el.addEventListener('scroll', scrollMove, { passive: true })
     raf = requestAnimationFrame(tick)
-    return () => {
-      cancelAnimationFrame(raf)
-      el.removeEventListener('pointermove', move)
-      el.removeEventListener('scroll', scrollMove)
-    }
+    return () => cancelAnimationFrame(raf)
   }, [])
 
   const stars = useMemo(() => {
@@ -178,11 +153,7 @@ export default function MuseumHall() {
   }, [])
 
   const openCosmos = () => {
-    if (scholar) navigate('/museum/cosmos')
-    else {
-      setNudge(true)
-      window.setTimeout(() => setNudge(false), 900)
-    }
+    navigate('/museum/cosmos')
   }
 
   const { k, vh } = dim
@@ -213,10 +184,10 @@ export default function MuseumHall() {
       `}</style>
 
       <div ref={scroller} className="absolute inset-0 overflow-x-auto overflow-y-hidden" style={{ scrollbarWidth: 'none', touchAction: 'pan-x' }}>
-        <div ref={root} className="relative" style={{ width: W * k, height: '100%', '--px': 0, '--py': 0 }}>
+        <div ref={root} className="relative" style={{ width: W * k, height: '100%', '--z': 1.03 }}>
           <div className="absolute left-0 top-0" style={stageStyle}>
             {/* 1. the room, doors and signs move together so they stay aligned */}
-            <div className="absolute inset-0" style={{ transform: 'translate(calc(var(--px) * -12px), calc(var(--py) * -6px)) scale(1.025)', transformOrigin: '50% 55%' }}>
+            <div className="absolute inset-0" style={{ transform: 'scale(var(--z))', transformOrigin: '50% 55%' }}>
               <img src={IMG} alt="" width={W} height={H} className="absolute inset-0 h-full w-full select-none" draggable="false" />
 
               {/* ceiling stars, kept inside the dark ceiling shape */}
@@ -241,8 +212,8 @@ export default function MuseumHall() {
 
               {/* doors in perspective */}
               {DOORS.map((d) => {
-                const locked = d.id === 'cosmos' ? !scholar : true
-                const open = d.id === 'cosmos' && scholar
+                const locked = d.id !== 'cosmos'
+                const open = d.id === 'cosmos'
                 const common = {
                   className: 'mh-door absolute left-0 top-0 block',
                   style: {
@@ -306,7 +277,7 @@ export default function MuseumHall() {
                 const [tl, tr] = d.quad
                 const cx = (tl[0] + tr[0]) / 2
                 const y = (tl[1] + tr[1]) / 2 - 10
-                const state = d.id === 'cosmos' ? (scholar ? 'About 5 minutes. Open now' : 'Create an account to open') : 'Coming soon'
+                const state = d.id === 'cosmos' ? (scholar ? 'About 5 minutes. Open now' : 'Preview open. Free account for the full tour') : 'Coming soon'
                 return <Plaque key={d.id} door={d} state={state} cx={cx} y={y} />
               })}
 
@@ -343,7 +314,6 @@ export default function MuseumHall() {
                 mixBlendMode: 'screen',
                 animation: 'mh-drift-a 41s ease-in-out infinite alternate',
                 background: 'radial-gradient(ellipse 22% 42% at 22% 56%, rgba(255,214,160,0.9), transparent 70%), radial-gradient(ellipse 18% 36% at 64% 50%, rgba(255,198,140,0.8), transparent 70%)',
-                transform: 'translateX(calc(var(--px) * -26px))',
               }}
             />
             <div
@@ -372,7 +342,6 @@ export default function MuseumHall() {
                 mixBlendMode: 'screen',
                 animation: 'mh-drift-c 33s ease-in-out infinite alternate',
                 background: 'radial-gradient(ellipse 50% 50% at 50% 70%, rgba(255,208,150,0.5), transparent 75%)',
-                transform: 'translateX(calc(var(--px) * -34px))',
               }}
             />
 
@@ -383,7 +352,7 @@ export default function MuseumHall() {
               style={{
                 backgroundImage: `url(${IMG})`,
                 backgroundSize: `${W}px ${H}px`,
-                transform: 'translate(calc(var(--px) * -30px), calc(var(--py) * -12px)) scale(1.025)',
+                transform: 'scale(calc(var(--z) + 0.008))',
                 transformOrigin: '50% 55%',
                 WebkitMaskImage:
                   'radial-gradient(ellipse 100px 146px at 400px 740px, #000 70%, transparent 100%), radial-gradient(ellipse 58px 74px at 605px 625px, #000 70%, transparent 100%), radial-gradient(ellipse 96px 120px at 1190px 705px, #000 70%, transparent 100%)',
@@ -420,7 +389,7 @@ export default function MuseumHall() {
           className="absolute inset-x-3 bottom-5 z-10 mx-auto flex max-w-[760px] flex-col items-center gap-2 rounded-3xl border border-[#c9a24b]/55 bg-[#0c0b10]/90 px-4 py-3 text-center text-[15px] backdrop-blur md:flex-row md:justify-center md:gap-4 md:rounded-full md:text-left"
           style={{ marginLeft: 'auto', marginRight: 'auto', left: undefined }}
         >
-          <span>You can see every door. Create a free account to open a room.</span>
+          <span>Step in and look around. A free Origins account opens every stop.</span>
           <span className="flex items-center gap-2">
             <Link to="/signup" className="inline-flex min-h-[44px] items-center rounded-full bg-[#e9bd6a] px-5 text-sm font-semibold text-[#1a1208]">
               Create account

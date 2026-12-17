@@ -16,7 +16,7 @@ function rng(seed) {
   }
 }
 
-function StarWheel() {
+export function StarWheel() {
   const [hours, setHours] = useState(0)
   const stars = useMemo(() => {
     const r = rng(1733)

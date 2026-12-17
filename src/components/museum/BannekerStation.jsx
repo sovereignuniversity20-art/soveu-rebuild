@@ -6,7 +6,7 @@ const BASE = '/media/museum/'
  * public domain). Tap the glowing box on each page to see what it holds.
  * Hotspot boxes are percentages of the page image: [left, top, width, height]. */
 
-const PAGES = [
+export const PAGES = [
   {
     key: 'title',
     tab: 'Title page',

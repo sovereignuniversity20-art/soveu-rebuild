@@ -87,7 +87,7 @@ const TARGETS = [
   { id: 'link', x: 900, y: 70, name: 'Other telescopes', line: 'Linked with telescopes on other continents, the dish helps make one giant telescope. This is called VLBI.' },
 ]
 
-function GhanaStation() {
+function GhanaStationOld() {
   const [sel, setSel] = useState(null)
   const [listen, setListen] = useState(false)
   const playerRef = useRef(null)
@@ -248,46 +248,46 @@ function GhanaStation() {
 }
 
 /* ---------- 3. people cards ---------- */
-const PEOPLE = [
+export const PEOPLE = [
   {
     name: 'Jedidah Isler',
     tag: 'Blazars',
     img: 'card-blazar.webp',
     alt: 'Illustration of a black hole firing a bright jet of light.',
-    text: 'She studies blazars, supermassive black holes that shoot jets of light and particles. In 2014 she became the first African American woman to earn a PhD in astrophysics from Yale. She teaches at Dartmouth and founded VanguardSTEM, a web series featuring women of color in STEM.',
+    text: 'Jedidah Isler studies blazars, supermassive black holes that shoot jets of light and particles. In 2014 Isler became the first African American woman to earn a PhD in astrophysics from Yale. Isler teaches at Dartmouth and founded VanguardSTEM, a web series featuring women of color in STEM.',
     href: 'https://www.aip.org/jedidah-isler',
-    link: 'Her profile at the American Institute of Physics',
+    link: 'Profile at the American Institute of Physics',
   },
   {
     name: 'Chanda Prescod-Weinstein',
     tag: 'Dark matter',
     img: 'card-darkmatter.webp',
     alt: 'Illustration of the cosmic web of dark matter, glowing threads in blue and gold.',
-    text: 'A theoretical physicist at the University of New Hampshire who studies dark matter and the early universe. Her book The Disordered Cosmos won the 2021 Los Angeles Times Book Prize in Science and Technology. She also started the Cite Black Women+ in Physics and Astronomy Bibliography so their work gets read and cited.',
+    text: 'Chanda Prescod-Weinstein is a theoretical physicist at the University of New Hampshire who studies dark matter and the early universe. The book The Disordered Cosmos won the 2021 Los Angeles Times Book Prize in Science and Technology. Prescod-Weinstein also started the Cite Black Women+ in Physics and Astronomy Bibliography so the work of Black women gets read and cited.',
     href: 'http://profcpw.com',
-    link: 'Her website',
+    link: 'Website',
   },
   {
     name: 'Aomawa Shields',
     tag: 'Planets and their climates',
     img: 'card-planet.webp',
     alt: 'Illustration of a planet with one half in light and one half in dark.',
-    text: 'An astronomer and astrobiologist at the University of California, Irvine. She builds computer models of the climates of Earth-sized planets around small, cool stars to ask which could hold liquid water. She wrote the memoir Life on Other Planets, and her TED talk on finding life elsewhere has more than 1.7 million views.',
+    text: 'Aomawa Shields is an astronomer and astrobiologist at the University of California, Irvine. Shields builds computer models of the climates of Earth-sized planets around small, cool stars to ask which could hold liquid water. The memoir Life on Other Planets and a TED talk on finding life elsewhere (more than 1.7 million views) carry that work to a wide audience.',
     href: 'https://faculty.sites.uci.edu/shields',
-    link: 'Her research site',
+    link: 'Research site',
   },
   {
     name: 'Beth Brown',
     tag: '1969 to 2008. X-ray galaxies',
     img: 'card-galaxy.webp',
     alt: 'Illustration of an elliptical galaxy glowing in X-ray colors.',
-    text: 'A NASA astrophysicist at Goddard who studied X-rays from elliptical galaxies and the black holes inside them. In 1998 she became the first African American woman to earn an astronomy PhD at the University of Michigan. An American Astronomical Society award for student presenters carries her name.',
+    text: 'Beth Brown was a NASA astrophysicist at Goddard who studied X-rays from elliptical galaxies and the black holes inside them. In 1998 Brown became the first African American woman to earn an astronomy PhD at the University of Michigan. An American Astronomical Society award for student presenters carries that name.',
     href: 'https://science.gsfc.nasa.gov/attic/wia2009/Dr_Beth_Brown_tribute.html',
     link: 'A tribute from NASA Goddard',
   },
 ]
 
-function CountCard() {
+export function CountCard() {
   return (
     <div className="mt-6 rounded-2xl border border-[#d9a441]/35 bg-[#0b0a10]/80 p-5 md:p-8">
       <h3 className="font-serif text-2xl md:text-3xl">Black Women in US Astrophysics</h3>
@@ -317,7 +317,7 @@ function People() {
         <h2 id="people-title" className="max-w-3xl font-serif text-3xl leading-tight md:text-5xl">
           Keeping the record today
         </h2>
-        <p className="mt-3 max-w-2xl text-sm text-[#f1e6cf]/80 md:text-base">Each picture shows what the scientist studies. Open the link to hear from her directly.</p>
+        <p className="mt-3 max-w-2xl text-sm text-[#f1e6cf]/80 md:text-base">Each picture shows what the scientist studies. Open the link to hear directly from the scientist.</p>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           {PEOPLE.map(({ name, tag, img, alt, text, href, link }) => (
             <article key={name} className="overflow-hidden rounded-2xl border border-[#d9a441]/30 bg-[#0b0a10]/85">
@@ -338,7 +338,7 @@ function People() {
         <CountCard />
         <p className="mx-auto mt-14 max-w-2xl text-center font-serif text-2xl leading-snug md:text-3xl" style={{ textShadow: '0 0 28px rgba(240,170,70,0.35)' }}>
           <Link to="/classroom/ancient-astrologers-almanac" className="underline decoration-[#e7b95a]/60 underline-offset-8 hover:decoration-[#e7b95a]">
-            Learn how you can keep your own record.
+            Carry on tradition by keeping your own record of the sky.
           </Link>
         </p>
         <p className="mt-10 text-center text-[11px] text-[#f1e6cf]/45">

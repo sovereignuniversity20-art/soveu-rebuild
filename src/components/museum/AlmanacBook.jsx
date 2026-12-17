@@ -1,0 +1,147 @@
+import { useEffect, useState } from 'react'
+
+/* A copy of Banneker's 1792 almanac that a scholar can flip through, page by
+ * page, like the book on the table. The pages are real scans (Library of
+ * Congress, public domain). It opens on the title page. To add the rest of
+ * the almanac, add the page images to PAGES in order: sheets pair them up,
+ * front and back. */
+
+const B = '/media/museum/banneker/'
+const ALTS = {
+  1: 'The title page of Benjamin Banneker’s almanac and ephemeris for 1792, printed in Baltimore.',
+  4: 'A page headed Eclipses for the Year 1792, giving the times of a solar eclipse and a lunar eclipse.',
+  6: 'The anatomy of man’s body, governed by the twelve constellations, with the characters of the planets.',
+  7: 'The January page: Moon phases, planets’ places, and sunrise and sunset for each day.',
+}
+const PAGES = Array.from({ length: 48 }, (_, i) => {
+  const n = i + 1
+  const alt = ALTS[n] || `Page ${n} of Benjamin Banneker’s almanac for 1792.`
+  return { src: `${B}book/p${String(n).padStart(2, '0')}.webp`, alt }
+})
+
+export default function AlmanacBook({ onClose }) {
+  const sheets = []
+  for (let n = 0; n < PAGES.length; n += 2) sheets.push({ front: PAGES[n], back: PAGES[n + 1] || null })
+  const [turned, setTurned] = useState(0) // how many sheets have been turned
+  const total = sheets.length
+  const forward = () => setTurned((t) => Math.min(total, t + 1))
+  const back = () => setTurned((t) => Math.max(0, t - 1))
+
+  useEffect(() => {
+    const key = (e) => {
+      if (e.key === 'ArrowRight') forward()
+      else if (e.key === 'ArrowLeft') back()
+      else if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', key)
+    return () => window.removeEventListener('keydown', key)
+  }, [onClose])
+
+  // swipe from left to right goes forward, like everywhere else in the room
+  const [sx, setSx] = useState(null)
+
+  const pageStyle = { aspectRatio: '0.58', width: 'min(40vw, 36vh)' }
+  const closed = turned === 0
+  const shift = closed ? 'translateX(-25%)' : turned === total ? 'translateX(25%)' : 'translateX(0)'
+
+  return (
+    <div
+      className="fixed inset-0 z-[80] flex flex-col items-center justify-center bg-[#05060d]/95 px-3 text-[#f1e6cf]"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Banneker’s almanac, 1792. Turn the pages."
+      onPointerDown={(e) => !e.target.closest('button,a') && setSx(e.clientX)}
+      onPointerUp={(e) => {
+        if (sx === null) return
+        const dx = e.clientX - sx
+        if (dx > 70) forward()
+        else if (dx < -70) back()
+        setSx(null)
+      }}
+    >
+      <p className="mb-4 text-center font-serif text-xl md:text-2xl">Banneker’s almanac, 1792</p>
+      <div className="relative" style={{ perspective: 2400, transition: 'transform .8s ease', transform: shift }}>
+        <div className="relative flex" style={{ transformStyle: 'preserve-3d' }}>
+          {/* left side: the back of every sheet already turned */}
+          <div style={pageStyle} className="relative">
+            {sheets.map((s, n) =>
+              n < turned && s.back ? (
+                <img
+                  key={n}
+                  src={s.back.src}
+                  alt={s.back.alt}
+                  draggable={false}
+                  className="absolute inset-0 h-full w-full rounded-l-sm object-cover object-top shadow-[0_20px_60px_rgba(0,0,0,0.7)]"
+                  style={{ zIndex: n }}
+                />
+              ) : null
+            )}
+            {turned > 0 && !sheets[turned - 1].back && <div className="absolute inset-0 rounded-l-sm bg-[#d9cfb4]" />}
+          </div>
+          {/* right side: sheets that turn */}
+          <div style={pageStyle} className="relative">
+            {sheets.map((s, n) => {
+              const flipped = n < turned
+              return (
+                <div
+                  key={n}
+                  className="absolute inset-0"
+                  style={{
+                    transformStyle: 'preserve-3d',
+                    transformOrigin: 'left center',
+                    transition: 'transform 1s cubic-bezier(.5,0,.2,1)',
+                    transform: `rotateY(${flipped ? -180 : 0}deg)`,
+                    zIndex: flipped ? n : total - n,
+                  }}
+                >
+                  <img
+                    src={s.front.src}
+                    alt={s.front.alt}
+                    draggable={false}
+                    className="absolute inset-0 h-full w-full rounded-r-sm object-cover object-top shadow-[0_20px_60px_rgba(0,0,0,0.7)]"
+                    style={{ backfaceVisibility: 'hidden' }}
+                  />
+                  <div className="absolute inset-0 rounded-l-sm" style={{ transform: 'rotateY(180deg)', backfaceVisibility: 'hidden', background: s.back ? undefined : '#d9cfb4' }}>
+                    {s.back && <img src={s.back.src} alt={s.back.alt} draggable={false} className="h-full w-full rounded-l-sm object-cover object-top" />}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </div>
+      <div className="mt-6 flex items-center gap-3">
+        <button
+          type="button"
+          onClick={back}
+          disabled={turned === 0}
+          aria-label="Turn back a page"
+          className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#c9a24b]/60 text-lg disabled:opacity-30"
+        >
+          ‹
+        </button>
+        <p className="min-w-[9rem] text-center text-sm text-[#e7b95a]">
+          {turned === 0 ? 'Title page' : turned === total ? `Page ${PAGES.length}` : `Pages ${turned * 2} and ${turned * 2 + 1} of ${PAGES.length}`}
+        </p>
+        <button
+          type="button"
+          onClick={forward}
+          disabled={turned === total}
+          aria-label="Turn the page"
+          className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#c9a24b]/60 text-lg disabled:opacity-30"
+        >
+          ›
+        </button>
+      </div>
+      <p className="mt-3 max-w-md text-center text-xs text-[#f1e6cf]/60">
+        Real page scans: Library of Congress, Rare Book and Special Collections Division, public domain.{' '}
+        <a href="https://www.loc.gov/item/98650590/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+          See the whole almanac
+        </a>
+      </p>
+      <button type="button" onClick={onClose} className="mt-4 inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/60 px-6 text-sm hover:bg-white/5">
+        Back to the gallery
+      </button>
+    </div>
+  )
+}
