@@ -147,7 +147,18 @@ const WORKS = [
   { id: 'ghana', frame: 'land-bleed', kind: 'frame', phi: 152, w: 500, h: 310, src: BASE + 'ghana-scene.webp', title: 'The dish at Kuntunse, Ghana', credit: '', station: 'ghana' },
 
   /* Sirius, the Dogon, and the objects of the tradition standing together */
-  { id: 'sirius', frame: 'square-chunky', kind: 'frame', phi: 178, w: 340, h: 340, src: BASE + 'sirius.webp', title: 'Sirius and its companion', credit: '', station: 'sirius' },
+  {
+    id: 'sirius',
+    frame: 'square-chunky',
+    kind: 'frame',
+    phi: 178,
+    w: 340,
+    h: 340,
+    src: BASE + 'sirius-hubble.webp',
+    title: 'Sirius and its companion',
+    credit: 'Hubble image. NASA, ESA, H. Bond (STScI), M. Barstow (Univ. of Leicester)',
+    station: 'sirius',
+  },
   {
     id: 'nommo-raised',
     kind: 'statue',

@@ -267,7 +267,7 @@ function DocSlide({ pages, kicker, links, credit, bookKey, bookLabel }) {
       </div>
       {reader && (
         <div className="fixed inset-0 z-[200]" data-noswipe>
-          <AlmanacBook which={bookKey} onClose={() => setReader(false)} />
+          <AlmanacBook which={bookKey} closeLabel="Back to the collection" onClose={() => setReader(false)} />
         </div>
       )}
     </Page>
@@ -455,6 +455,16 @@ const tpos = (t) => {
 }
 
 function GhOpen() {
+  /* On a phone the wide scene is fitted to the screen width so the whole sky and every target show. */
+  const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && !!window.matchMedia?.('(max-width: 767px)').matches)
+  useEffect(() => {
+    const mq = window.matchMedia?.('(max-width: 767px)')
+    if (!mq) return
+    const f = () => setNarrow(mq.matches)
+    mq.addEventListener?.('change', f)
+    return () => mq.removeEventListener?.('change', f)
+  }, [])
+  const k = narrow ? 2.1 : 1
   const [sel, setSel] = useState(null)
   const [listen, setListen] = useState(false)
   const playerRef = useRef(null)
@@ -490,8 +500,15 @@ function GhOpen() {
         @media (prefers-reduced-motion: reduce) { .gh-ping2, .gh-beam2 { animation: none } .gh-dish { transition: none !important } }
       `}</style>
       {/* the scene fills the slide and keeps its shape */}
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="relative" style={{ aspectRatio: `${IMG_W} / ${IMG_H}`, width: 'max(100%, calc(100vh * 1.78))', minHeight: '100%', transform: 'translateY(11%)' }}>
+      <div className={`absolute inset-0 flex justify-center ${narrow ? 'items-start pt-14' : 'items-center'}`}>
+        <div
+          className="relative"
+          style={
+            narrow
+              ? { aspectRatio: `${IMG_W} / ${IMG_H}`, width: '100%' }
+              : { aspectRatio: `${IMG_W} / ${IMG_H}`, width: 'max(100%, calc(100vh * 1.78))', minHeight: '100%', transform: 'translateY(12%)' }
+          }
+        >
           <img
             src={`${BASE}ghana-plate.webp`}
             alt=""
@@ -517,6 +534,7 @@ function GhOpen() {
           <svg
             viewBox={`0 0 ${IMG_W} ${IMG_H}`}
             className="absolute inset-0 h-full w-full"
+            style={{ overflow: 'visible' }}
             role="img"
             aria-label={target ? `The Kuntunse dish pointed at ${target.name}.` : 'The Kuntunse dish under the night sky, with three places in the sky to listen to.'}
           >
@@ -530,18 +548,18 @@ function GhOpen() {
               const on = t.id === sel
               return (
                 <g key={t.id} data-noswipe style={{ cursor: 'pointer' }} onClick={() => setSel(sel === t.id ? null : t.id)}>
-                  <circle cx={p.x} cy={p.y} r="48" fill="transparent" />
-                  <circle cx={p.x} cy={p.y} r={on ? 40 : 26} fill="#f0b24c" fillOpacity={on ? 0.55 : 0.3} filter="url(#gh-glow2)" />
-                  <circle cx={p.x} cy={p.y} r={on ? 11 : 8} fill={on ? '#fff3d0' : '#f6dca0'} />
+                  <circle cx={p.x} cy={p.y} r={48 * k} fill="transparent" />
+                  <circle cx={p.x} cy={p.y} r={(on ? 40 : 26) * k} fill="#f0b24c" fillOpacity={on ? 0.55 : 0.3} filter="url(#gh-glow2)" />
+                  <circle cx={p.x} cy={p.y} r={(on ? 11 : 8) * k} fill={on ? '#fff3d0' : '#f6dca0'} />
                   <text
                     x={p.x}
-                    y={p.y - 40}
+                    y={p.y - 40 * k}
                     textAnchor="middle"
                     fill="#f1e6cf"
                     fillOpacity={on ? 1 : 0.85}
-                    fontSize="34"
+                    fontSize={34 * k}
                     fontFamily="serif"
-                    style={{ paintOrder: 'stroke', stroke: 'rgba(3,4,10,0.85)', strokeWidth: 7 }}
+                    style={{ paintOrder: 'stroke', stroke: 'rgba(3,4,10,0.85)', strokeWidth: 7 * k }}
                   >
                     {t.name}
                   </text>
@@ -560,7 +578,7 @@ function GhOpen() {
       </div>
       {/* text sits on a dark panel so it can be read over the stars */}
       <div
-        className="absolute inset-x-3 top-4 z-10 max-h-[62%] overflow-y-auto rounded-2xl border border-[#d9a441]/35 bg-[#03040a]/85 p-5 shadow-[0_20px_60px_rgba(0,0,0,0.6)] backdrop-blur-sm md:inset-x-auto md:bottom-6 md:left-10 md:top-auto md:max-h-[86%] md:w-[26rem]"
+        className="absolute inset-x-3 bottom-3 z-10 max-h-[52%] overflow-y-auto rounded-2xl border border-[#d9a441]/35 bg-[#03040a]/85 p-5 shadow-[0_20px_60px_rgba(0,0,0,0.6)] backdrop-blur-sm md:inset-x-auto md:bottom-6 md:left-10 md:max-h-[86%] md:w-[26rem]"
         style={{ touchAction: 'pan-y' }}
       >
         <p className="text-sm text-[#e7b95a]">Kuntunse, Ghana</p>
@@ -603,7 +621,7 @@ function GhOpen() {
             : 'Sound is off until you press the button. It is a sound made for SoveU to suggest each signal, not a recording.'}
         </p>
       </div>
-      <p className="absolute bottom-2 right-3 z-10 max-w-[60%] rounded bg-[#03040a]/70 px-2 py-1 text-right text-[10px] text-[#f1e6cf]/60">
+      <p className="absolute right-3 top-[284px] z-10 max-w-[70%] rounded bg-[#03040a]/70 md:bottom-2 md:top-auto md:max-w-[60%] px-2 py-1 text-right text-[10px] text-[#f1e6cf]/60">
         Scene art: AI-assisted art by SoveU, made with Midjourney. An illustration, not a photo of the Kuntunse dish.
       </p>
     </div>
@@ -681,13 +699,13 @@ function SrStory() {
     <Page>
       <Stars o={0.45} />
       <img
-        src={`${BASE}sirius.webp`}
-        alt=""
+        src={`${BASE}sirius-hubble.webp`}
+        alt="Hubble Space Telescope image of Sirius A, a blazing blue-white star, with the tiny dot of Sirius B at lower left."
         draggable={false}
-        className="pointer-events-none absolute -right-20 -top-10 -z-10 h-[34rem] w-[34rem] select-none md:right-4 md:h-[46rem] md:w-[46rem]"
-        style={{ mixBlendMode: 'screen' }}
+        className="pointer-events-none absolute -right-20 -top-10 -z-10 h-[34rem] w-[34rem] select-none object-cover opacity-70 md:right-4 md:h-[46rem] md:w-[46rem]"
+        style={{ mixBlendMode: 'screen', WebkitMaskImage: 'radial-gradient(circle at 50% 50%, #000 38%, transparent 72%)', maskImage: 'radial-gradient(circle at 50% 50%, #000 38%, transparent 72%)' }}
       />
-      <div className="mx-auto grid h-full max-w-[1700px] gap-8 md:grid-cols-[1fr_1.15fr] md:gap-12">
+      <div className="mx-auto grid max-w-[1700px] gap-8 md:h-full md:grid-cols-[1fr_1.15fr] md:gap-12">
         <div className="flex flex-col justify-center">
           <p className="text-sm text-[#e7b95a]">Dogon tradition · Mali</p>
           <H className="mt-2 text-[clamp(2.2rem,4.6vw,4.6rem)]">
@@ -717,7 +735,7 @@ function SrStory() {
           </div>
         </div>
         {/* real objects from the tradition, with museum credits, standing on a shelf */}
-        <div className="flex h-full min-h-0 flex-col justify-end">
+        <div className="flex min-h-0 flex-col justify-end md:h-full">
           <div className="grid grid-cols-4 items-end gap-3 border-b-2 border-[#c9a24b]/60 pb-1">
             {OBJS.map((o) => (
               <figure key={o.src} className="flex flex-col items-center">
@@ -740,6 +758,9 @@ function SrStory() {
           </div>
         </div>
       </div>
+      <p className="relative z-10 ml-auto mt-4 max-w-full rounded bg-[#03040a]/70 px-2 py-1 text-right text-[10px] leading-snug text-[#f1e6cf]/70 md:absolute md:bottom-2 md:right-3 md:mt-0 md:max-w-[46%]">
+        Sirius A and its companion, Sirius B. Hubble Space Telescope. Credit: NASA, ESA, H. Bond (STScI) and M. Barstow (University of Leicester). Cropped.
+      </p>
     </Page>
   )
 }

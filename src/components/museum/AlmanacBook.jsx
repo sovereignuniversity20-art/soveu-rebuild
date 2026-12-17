@@ -55,31 +55,69 @@ const BOOKS = {
   },
 }
 
-export default function AlmanacBook({ onClose, onContinue, which = 'almanac' }) {
+export default function AlmanacBook({ onClose, onContinue, which = 'almanac', closeLabel = 'Back to the gallery' }) {
   const BK = BOOKS[which]
   const PAGES = BK.pages
   const sheets = []
   for (let n = 0; n < PAGES.length; n += 2) sheets.push({ front: PAGES[n], back: PAGES[n + 1] || null })
   const [turned, setTurned] = useState(0) // how many sheets have been turned
   const total = sheets.length
-  const forward = () => setTurned((t) => Math.min(total, t + 1))
-  const back = () => setTurned((t) => Math.max(0, t - 1))
+  /* On a phone held upright a spread is too small to read, so it shows one page at a time. */
+  const [single, setSingle] = useState(() => typeof window !== 'undefined' && !!window.matchMedia?.('(max-width: 639px)').matches)
+  useEffect(() => {
+    const mq = window.matchMedia?.('(max-width: 639px)')
+    if (!mq) return
+    const f = () => setSingle(mq.matches)
+    mq.addEventListener?.('change', f)
+    return () => mq.removeEventListener?.('change', f)
+  }, [])
+  const [pi, setPi] = useState(0)
+  const [full, setFull] = useState(false)
+  const forward = () => (single ? setPi((p) => Math.min(PAGES.length - 1, p + 1)) : setTurned((t) => Math.min(total, t + 1)))
+  const back = () => (single ? setPi((p) => Math.max(0, p - 1)) : setTurned((t) => Math.max(0, t - 1)))
+  /* Full screen: bigger pages with everything else tucked away. Uses the browser's own full screen where it has one. */
+  const toggleFull = () => {
+    const next = !full
+    setFull(next)
+    try {
+      if (next) document.documentElement.requestFullscreen?.()
+      else if (document.fullscreenElement) document.exitFullscreen?.()
+    } catch {
+      /* some phones have no full screen: the bigger view still works */
+    }
+  }
+  useEffect(() => {
+    const f = () => {
+      if (!document.fullscreenElement) setFull(false)
+    }
+    document.addEventListener('fullscreenchange', f)
+    return () => {
+      document.removeEventListener('fullscreenchange', f)
+      if (document.fullscreenElement) document.exitFullscreen?.()
+    }
+  }, [])
 
   useEffect(() => {
     const key = (e) => {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Escape') e.stopPropagation()
       if (e.key === 'ArrowRight') forward()
       else if (e.key === 'ArrowLeft') back()
-      else if (e.key === 'Escape') onClose()
+      else if (e.key === 'Escape') {
+        if (full) {
+          setFull(false)
+          if (document.fullscreenElement) document.exitFullscreen?.()
+        } else onClose()
+      }
     }
     window.addEventListener('keydown', key, true)
     return () => window.removeEventListener('keydown', key, true)
-  }, [onClose])
+  }, [onClose, full, single])
 
   // swipe from left to right goes forward, like everywhere else in the room
   const [sx, setSx] = useState(null)
 
-  const pageStyle = { aspectRatio: BK.ratio, width: `min(46vw, calc(54svh * ${BK.ratio}))` }
+  const pageStyle = { aspectRatio: BK.ratio, width: full ? `min(48vw, calc((100svh - 110px) * ${BK.ratio}))` : `min(46vw, calc((100svh - 230px) * ${BK.ratio}))` }
+  const singleStyle = { aspectRatio: BK.ratio, width: full ? `min(96vw, calc((100svh - 120px) * ${BK.ratio}))` : `min(94vw, calc((100svh - 330px) * ${BK.ratio}))` }
   const closed = turned === 0
   const shift = closed ? 'translateX(-25%)' : turned === total ? 'translateX(25%)' : 'translateX(0)'
 
@@ -98,8 +136,29 @@ export default function AlmanacBook({ onClose, onContinue, which = 'almanac' }) 
         setSx(null)
       }}
     >
-      <p className="relative z-10 mb-3 text-center font-serif text-lg md:text-xl">{BK.title}</p>
-      <div className="relative" style={{ perspective: 2400, transition: 'transform .8s ease', transform: shift }}>
+      <button
+        type="button"
+        onClick={toggleFull}
+        aria-pressed={full}
+        className="absolute right-3 top-3 z-20 inline-flex min-h-[40px] items-center rounded-full border border-[#c9a24b]/60 bg-[#05060d]/80 px-4 text-sm hover:bg-white/10"
+      >
+        {full ? 'Exit full screen' : 'Full screen'}
+      </button>
+      {!full && <p className="relative z-10 mb-3 mt-4 text-center font-serif text-lg md:mt-0 md:text-xl">{BK.title}</p>}
+      {single && (
+        <div className="relative" style={singleStyle}>
+          <style>{`@keyframes ab-in { from { opacity: 0; transform: translateX(26px) } to { opacity: 1; transform: none } }`}</style>
+          <img
+            key={pi}
+            src={PAGES[pi].src}
+            alt={PAGES[pi].alt}
+            draggable={false}
+            className="h-full w-full rounded-sm object-cover object-top shadow-[0_10px_24px_rgba(0,0,0,0.55)]"
+            style={{ animation: 'ab-in .45s ease' }}
+          />
+        </div>
+      )}
+      <div className={`relative ${single ? 'hidden' : ''}`} style={{ perspective: 2400, transition: 'transform .8s ease', transform: shift }}>
         <div className="relative flex" style={{ transformStyle: 'preserve-3d' }}>
           {/* left side: the back of every sheet already turned */}
           <div style={pageStyle} className="relative">
@@ -153,34 +212,42 @@ export default function AlmanacBook({ onClose, onContinue, which = 'almanac' }) 
         <button
           type="button"
           onClick={back}
-          disabled={turned === 0}
+          disabled={single ? pi === 0 : turned === 0}
           aria-label="Turn back a page"
           className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#c9a24b]/60 text-lg disabled:opacity-30"
         >
           ‹
         </button>
         <p className="min-w-[9rem] text-center text-sm text-[#e7b95a]">
-          {turned === 0 ? (which === 'almanac' ? 'Title page' : 'First page') : turned === total ? `Page ${PAGES.length}` : `Pages ${turned * 2} and ${turned * 2 + 1} of ${PAGES.length}`}
+          {single
+            ? `Page ${pi + 1} of ${PAGES.length}`
+            : turned === 0
+              ? which === 'almanac'
+                ? 'Title page'
+                : 'First page'
+              : turned === total
+                ? `Page ${PAGES.length}`
+                : `Pages ${turned * 2} and ${turned * 2 + 1} of ${PAGES.length}`}
         </p>
         <button
           type="button"
           onClick={forward}
-          disabled={turned === total}
+          disabled={single ? pi === PAGES.length - 1 : turned === total}
           aria-label="Turn the page"
           className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#c9a24b]/60 text-lg disabled:opacity-30"
         >
           ›
         </button>
       </div>
-      <p className="relative z-10 mt-2 max-w-xl text-center text-[11px] leading-snug text-[#f1e6cf]/60">
+      <p className={`relative z-10 mt-2 max-w-xl text-center text-[11px] leading-snug text-[#f1e6cf]/60 ${full ? 'hidden' : ''}`}>
         {BK.credit}{' '}
         <a href={BK.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
           {BK.link}
         </a>
       </p>
-      <div className="relative z-10 mt-3 flex flex-wrap items-center justify-center gap-3">
+      <div className={`relative z-10 mt-3 flex flex-wrap items-center justify-center gap-3 ${full ? 'hidden' : ''}`}>
         <button type="button" onClick={onClose} className="inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/60 px-6 text-sm hover:bg-white/5">
-          Back to the gallery
+          {closeLabel}
         </button>
         {onContinue && (
           <button type="button" onClick={onContinue} className="inline-flex min-h-[44px] items-center rounded-full bg-[#f0b24c] px-6 text-sm font-semibold text-[#120d04] hover:brightness-110">

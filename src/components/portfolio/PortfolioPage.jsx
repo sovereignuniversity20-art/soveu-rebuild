@@ -159,6 +159,12 @@ export default function PortfolioPage() {
     return [...groups.entries()]
   }, [tabEntries, tab])
   const titleFor = (slug) => classList.find((c) => c.slug === slug)?.title || slug || 'Saved work'
+  // One saved page per leaf, in the order they were grouped (2026-12-17: the Portfolio turns pages instead of scrolling).
+  const leaves = useMemo(
+    () => byModule.flatMap(([key, items]) => items.map((entry) => ({ entry, heading: tab === 'all' ? titleFor(key) : key === -1 ? 'Other work' : moduleLabel(key) }))),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [byModule, tab, classList]
+  )
 
   // The guide: on the first open, and again the first time a badge is pinned.
   const maybeGuide = useCallback(() => {
@@ -343,7 +349,11 @@ export default function PortfolioPage() {
             <div className="relative flex flex-col items-center pb-6 pt-24 md:py-10">
               <div className="relative">
                 {/* the first page, waiting under the cover */}
-                <div aria-hidden="true" className="absolute inset-y-[2%] left-[1%] right-[7%] overflow-hidden rounded-md shadow-[inset_0_0_30px_rgba(80,50,20,0.45)]" style={{ backgroundImage: 'url(/media/portfolio/paper.webp)', backgroundSize: '256px 256px' }}>
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-y-[2%] left-[1%] right-[7%] overflow-hidden rounded-md shadow-[inset_0_0_30px_rgba(80,50,20,0.45)]"
+                  style={{ backgroundImage: 'url(/media/portfolio/paper.webp)', backgroundSize: '256px 256px' }}
+                >
                   <div className="flex h-full flex-col items-center justify-center px-6 text-center text-[#2b1d10]">
                     <p className="font-serif text-2xl">My Portfolio</p>
                     <p className="mt-2 text-sm">{summary}</p>
@@ -401,58 +411,52 @@ export default function PortfolioPage() {
                 })}
               </div>
 
-              <div className="grid gap-0 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-                {/* left page: badges, progress and the controls */}
-                <Page side="left" innerClass="lg:sticky lg:top-24">
-                  <p className="text-xs uppercase tracking-[0.12em] text-[#7a5530]">{summary}</p>
-                  <h2 className="mt-3 font-serif text-xl">Badges</h2>
-                  <p className="mt-1 text-sm text-[#5a4026]">Tap a badge to see how to earn it.</p>
-                  <ul className="mt-3 grid grid-cols-3 gap-3">
-                    {BADGES.map((b) => (
-                      <li key={b.name}>
-                        <button
-                          type="button"
-                          onClick={() => setBadgeCard(b.name)}
-                          className="group flex w-full flex-col items-center rounded-md p-1 text-center hover:bg-white/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#7a3d14]"
-                        >
-                          <BrassPin name={b.name} earned={earned.has(b.name)} className="h-16 w-16 transition-transform group-hover:scale-105" />
-                          <span className={`mt-2 text-xs font-semibold leading-tight ${earned.has(b.name) ? '' : 'text-[#7a5530]'}`}>{b.name}</span>
-                          <span className="text-[11px] text-[#7a5530]">{earned.has(b.name) ? 'Earned' : 'Not yet'}</span>
+              <BookSpread
+                left={
+                  <>
+                    <p className="text-xs uppercase tracking-[0.12em] text-[#7a5530]">{summary}</p>
+                    <h2 className="mt-3 font-serif text-xl">Badges</h2>
+                    <p className="mt-1 text-sm text-[#5a4026]">Tap a badge to see how to earn it.</p>
+                    <ul className="mt-3 grid grid-cols-3 gap-3">
+                      {BADGES.map((b) => (
+                        <li key={b.name}>
+                          <button
+                            type="button"
+                            onClick={() => setBadgeCard(b.name)}
+                            className="group flex w-full flex-col items-center rounded-md p-1 text-center hover:bg-white/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#7a3d14]"
+                          >
+                            <BrassPin name={b.name} earned={earned.has(b.name)} className="h-16 w-16 transition-transform group-hover:scale-105" />
+                            <span className={`mt-2 text-xs font-semibold leading-tight ${earned.has(b.name) ? '' : 'text-[#7a5530]'}`}>{b.name}</span>
+                            <span className="text-[11px] text-[#7a5530]">{earned.has(b.name) ? 'Earned' : 'Not yet'}</span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {tab !== 'all' && <ClassProgress entries={shown} slug={tab} />}
+
+                    <div className="mt-6 flex flex-wrap gap-3 border-t border-[#7a5530]/30 pt-5">
+                      {count > 0 && (
+                        <button type="button" onClick={() => downloadJson(shown)} className={INK_BTN}>
+                          Export my Portfolio
                         </button>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {tab !== 'all' && <ClassProgress entries={shown} slug={tab} />}
-
-                  <div className="mt-6 flex flex-wrap gap-3 border-t border-[#7a5530]/30 pt-5">
-                    {count > 0 && (
-                      <button type="button" onClick={() => downloadJson(shown)} className={INK_BTN}>
-                        Export my Portfolio
+                      )}
+                      <button type="button" onClick={() => setOpen(false)} className={LINE_BTN}>
+                        Close the Portfolio
                       </button>
-                    )}
-                    <button type="button" onClick={() => setOpen(false)} className={LINE_BTN}>
-                      Close the Portfolio
-                    </button>
-                  </div>
-                  <p className="mt-4 text-xs leading-relaxed text-[#5a4026]">Your account owns this archive. SoveU does not track you or sell your work. Export or delete any page, anytime.</p>
-                </Page>
-
-                {/* right page: the pages themselves */}
-                <Page side="right">
-                  <RightPage
-                    entries={entries}
-                    tab={tab}
-                    tabEntries={tabEntries}
-                    byModule={byModule}
-                    titleFor={titleFor}
-                    canSave={canSaveToVault}
-                    contexts={contexts}
-                    onSaved={handleSaved}
-                    onDelete={handleDelete}
-                  />
-                </Page>
-              </div>
+                    </div>
+                    <p className="mt-4 text-xs leading-relaxed text-[#5a4026]">Your account owns this archive. SoveU does not track you or sell your work. Export or delete any page, anytime.</p>
+                  </>
+                }
+                leaves={leaves}
+                tab={tab}
+                entries={entries}
+                titleFor={titleFor}
+                canSave={canSaveToVault}
+                contexts={contexts}
+                onSaved={handleSaved}
+                onDelete={handleDelete}
+              />
             </div>
           )}
         </section>
@@ -498,51 +502,170 @@ function ClassProgress({ entries, slug }) {
   )
 }
 
-function RightPage({ entries, tab, tabEntries, byModule, titleFor, canSave, contexts, onSaved, onDelete }) {
-  if (!entries) return <p className="text-sm">Loading your pages...</p>
-  if (tabEntries.length === 0) {
-    // Empty pages say what to do next and go straight there.
-    return tab === 'all' ? (
-      <div className="py-10 text-center">
-        <h2 className="font-serif text-2xl">Your Portfolio is ready</h2>
-        <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed">Open a class and finish your first reflection. It will appear here as your first page.</p>
-        <Link to="/classroom" className={`${INK_BTN} mt-5`}>
-          Go to Classrooms
-        </Link>
-      </div>
-    ) : (
-      <div className="py-10 text-center">
-        <h2 className="font-serif text-2xl">No pages in this class yet</h2>
-        <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed">Finish a reflection in Module 1 to add your first page.</p>
-        <Link to={`/classroom/${tab}/module/1`} className={`${INK_BTN} mt-5`}>
-          Go to Module 1
-        </Link>
-      </div>
+const BOOK_H = 'h-[min(78svh,700px)]'
+const prefersReduced = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
+/* The open Portfolio: a left page that stays put (badges and controls) and a right page
+ * that turns, one saved page at a time. The book never changes size. */
+function BookSpread({ left, leaves, tab, entries, titleFor, canSave, contexts, onSaved, onDelete }) {
+  const n = leaves.length
+  const [pg, setPg] = useState(0)
+  const [turn, setTurn] = useState(null) // { from, to, dir }
+  const [showInfo, setShowInfo] = useState(false) // phones only: the left page
+  const overRef = useRef(null)
+  const touch = useRef(null)
+  useEffect(() => {
+    setPg(0)
+    setTurn(null)
+  }, [tab])
+  useEffect(() => {
+    if (pg > Math.max(0, n - 1)) setPg(Math.max(0, n - 1))
+  }, [n, pg])
+
+  const go = useCallback(
+    (to) => {
+      const t = Math.min(Math.max(0, n - 1), Math.max(0, to))
+      if (t === pg || turn) return
+      if (prefersReduced()) return setPg(t)
+      setTurn({ from: pg, to: t, dir: t > pg ? 1 : -1 })
+      setPg(t)
+    },
+    [n, pg, turn]
+  )
+  useEffect(() => {
+    if (!turn) return
+    const el = overRef.current
+    if (!el?.animate) return setTurn(null)
+    const keys = [
+      { transform: 'rotateY(0deg)', opacity: 1, offset: 0 },
+      { transform: 'rotateY(-70deg)', opacity: 1, offset: 0.7 },
+      { transform: 'rotateY(-96deg)', opacity: 0.1, offset: 1 },
+    ]
+    const a = el.animate(turn.dir > 0 ? keys : [...keys].reverse(), { duration: 750, easing: 'cubic-bezier(.55,0,.25,1)', fill: 'forwards' })
+    a.onfinish = () => setTurn(null)
+    return () => a.cancel()
+  }, [turn])
+  useEffect(() => {
+    const key = (e) => {
+      if (e.target.closest?.('input,textarea,select,[contenteditable]')) return
+      if (e.key === 'ArrowRight') go(pg + 1)
+      else if (e.key === 'ArrowLeft') go(pg - 1)
+    }
+    window.addEventListener('keydown', key)
+    return () => window.removeEventListener('keydown', key)
+  }, [go, pg])
+
+  const leaf = (i) => {
+    if (n === 0) return <EmptyLeaf entries={entries} tab={tab} />
+    const { entry, heading } = leaves[i]
+    return (
+      <>
+        <h2
+          className="mb-4 inline-block rounded-[3px] border border-[#5a3f10]/70 px-3 py-1 font-display text-sm text-[#2a1d08] shadow-[0_3px_8px_rgba(0,0,0,0.35)]"
+          style={{ background: 'linear-gradient(180deg, #f0cf83, #c39340 60%, #a77a2c)' }}
+        >
+          {heading}
+        </h2>
+        <VaultNoteCard
+          key={entry.id}
+          entry={entry}
+          where={Number.isInteger(entry.module_order) ? moduleLabel(entry.module_order) : null}
+          context={contexts[entry.id]}
+          canEdit={canSave}
+          onSaved={onSaved}
+          onDelete={onDelete}
+          tilt={0}
+          onPaper
+        />
+      </>
     )
   }
-  return byModule.map(([key, items]) => (
-    <section key={String(key)} className="mb-8 last:mb-0">
-      <h2
-        className="mb-4 inline-block rounded-[3px] border border-[#5a3f10]/70 px-3 py-1 font-display text-sm text-[#2a1d08] shadow-[0_3px_8px_rgba(0,0,0,0.35)]"
-        style={{ background: 'linear-gradient(180deg, #f0cf83, #c39340 60%, #a77a2c)' }}
-      >
-        {tab === 'all' ? titleFor(key) : key === -1 ? 'Other work' : moduleLabel(key)}
-      </h2>
-      <div className="grid gap-6 xl:grid-cols-2">
-        {items.map((entry, i) => (
-          <VaultNoteCard
-            key={entry.id}
-            entry={entry}
-            where={Number.isInteger(entry.module_order) ? moduleLabel(entry.module_order) : null}
-            context={contexts[entry.id]}
-            canEdit={canSave}
-            onSaved={onSaved}
-            onDelete={onDelete}
-            tilt={i % 3 === 0 ? -0.6 : i % 3 === 1 ? 0.5 : 0}
-            onPaper
-          />
-        ))}
+  const pageEl = (i, extra = {}) => (
+    <Page side="right" className={`h-full ${extra.className || ''}`} innerClass="h-full overflow-y-auto">
+      {entries ? leaf(i) : <p className="text-sm">Loading your pages...</p>}
+    </Page>
+  )
+  const shownIdx = turn ? (turn.dir > 0 ? turn.to : turn.from) : pg // what lies underneath
+  const overIdx = turn ? (turn.dir > 0 ? turn.from : turn.to) : null // the page that is turning
+
+  return (
+    <div>
+      <div className="grid gap-0 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className={`${showInfo ? '' : 'hidden'} lg:block`}>
+          <Page side="left" className={BOOK_H} innerClass="h-full overflow-y-auto">
+            {left}
+          </Page>
+        </div>
+        <div
+          className={`${showInfo ? 'hidden' : ''} relative lg:block ${BOOK_H}`}
+          style={{ perspective: 2200, touchAction: 'pan-y' }}
+          onPointerDown={(e) => e.pointerType !== 'mouse' && (touch.current = { x: e.clientX, y: e.clientY })}
+          onPointerUp={(e) => {
+            const t = touch.current
+            touch.current = null
+            if (!t) return
+            const dx = e.clientX - t.x
+            if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(e.clientY - t.y) * 1.5) go(pg + (dx < 0 ? 1 : -1))
+          }}
+        >
+          <div className="absolute inset-0">{pageEl(shownIdx)}</div>
+          {turn && (
+            <div ref={overRef} className="absolute inset-0" style={{ transformOrigin: 'left center', backfaceVisibility: 'hidden', willChange: 'transform' }}>
+              {pageEl(overIdx)}
+            </div>
+          )}
+        </div>
       </div>
-    </section>
-  ))
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
+        <button type="button" onClick={() => setShowInfo((v) => !v)} className="rounded-full bg-black/60 px-4 py-2 text-sm text-[#f1dcae] lg:hidden">
+          {showInfo ? 'Back to my pages' : 'Badges and tools'}
+        </button>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => go(pg - 1)}
+            disabled={pg === 0 || !!turn}
+            aria-label="Turn back a page"
+            className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full bg-black/65 text-lg text-[#f1dcae] disabled:opacity-30"
+          >
+            ‹
+          </button>
+          <p className="min-w-[8rem] rounded-full bg-black/60 px-3 py-1.5 text-center text-sm text-[#f1dcae]" aria-live="polite">
+            {n === 0 ? 'No pages yet' : `Page ${pg + 1} of ${n}`}
+          </p>
+          <button
+            type="button"
+            onClick={() => go(pg + 1)}
+            disabled={pg >= n - 1 || !!turn}
+            aria-label="Turn the page"
+            className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full bg-black/65 text-lg text-[#f1dcae] disabled:opacity-30"
+          >
+            ›
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function EmptyLeaf({ entries, tab }) {
+  if (!entries) return <p className="text-sm">Loading your pages...</p>
+  // Empty pages say what to do next and go straight there.
+  return tab === 'all' ? (
+    <div className="py-10 text-center">
+      <h2 className="font-serif text-2xl">Your Portfolio is ready</h2>
+      <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed">Open a class and finish your first reflection. It will appear here as your first page.</p>
+      <Link to="/classroom" className={`${INK_BTN} mt-5`}>
+        Go to Classrooms
+      </Link>
+    </div>
+  ) : (
+    <div className="py-10 text-center">
+      <h2 className="font-serif text-2xl">No pages in this class yet</h2>
+      <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed">Finish a reflection in Module 1 to add your first page.</p>
+      <Link to={`/classroom/${tab}/module/1`} className={`${INK_BTN} mt-5`}>
+        Go to Module 1
+      </Link>
+    </div>
+  )
 }
