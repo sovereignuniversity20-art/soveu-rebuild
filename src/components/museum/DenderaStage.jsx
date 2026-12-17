@@ -231,7 +231,7 @@ export default function DenderaStage() {
             @media (prefers-reduced-motion: reduce) { .sky-ring { animation: none } }
           `}</style>
 
-          <div className="pointer-events-none absolute left-5 top-5 max-w-[78vw] text-[#f1e6cf] md:left-10 md:top-8">
+          <div className="pointer-events-none absolute left-5 top-[72px] max-w-[78vw] text-[#f1e6cf] md:left-10 md:top-[80px]">
             <p className="font-serif text-2xl md:text-4xl">Dendera, Egypt</p>
             <p className="mt-1 max-w-md text-xs text-[#f1e6cf]/80 md:text-sm">A carved ceiling in the Temple of Hathor. One round symbol on it is read in more than one way.</p>
           </div>

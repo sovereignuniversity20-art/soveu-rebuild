@@ -353,6 +353,15 @@ export default function MuseumGallery() {
   )
 
   /* The room is locked in the window and never scrolls. */
+  /* Rooms are locked: no pinch zoom. Zooming a big 3D scene on a phone can make the browser run out of memory. */
+  useEffect(() => {
+    const m = document.querySelector('meta[name=viewport]')
+    const prev = m?.getAttribute('content')
+    m?.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no')
+    return () => {
+      if (m && prev) m.setAttribute('content', prev)
+    }
+  }, [])
   useEffect(() => {
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -364,7 +373,7 @@ export default function MuseumGallery() {
   useEffect(() => {
     const el = scene.current
     if (!el) return
-    const measure = () => setScale(clamp(Math.min(el.clientWidth / 1250, el.clientHeight / 860), 0.5, 1.05))
+    const measure = () => el.clientWidth > 0 && setScale(clamp(Math.min(el.clientWidth / 1250, el.clientHeight / 860), 0.5, 1.05))
     measure()
     const ro = new ResizeObserver(measure)
     ro.observe(el)
@@ -489,7 +498,7 @@ export default function MuseumGallery() {
         @media (prefers-reduced-motion: reduce) { .mg-dust, .mg-glow { animation: none !important; opacity: .4 } }
       `}</style>
 
-      <div ref={scene} className="absolute inset-0 touch-pan-y select-none" style={{ perspective: P, perspectiveOrigin: '50% 46%', cursor: 'grab' }}>
+      <div ref={scene} className="absolute inset-0 touch-pan-y select-none" style={{ perspective: P, perspectiveOrigin: '50% 46%', cursor: 'grab', display: busy ? 'none' : undefined }}>
         <div className="absolute left-1/2 h-0 w-0" style={{ top: 'calc(50% - 6px)', transformStyle: 'preserve-3d' }}>
           <div style={{ transformStyle: 'preserve-3d', transform: `scale(${scale})` }}>
             <div ref={world} style={{ transformStyle: 'preserve-3d' }}>

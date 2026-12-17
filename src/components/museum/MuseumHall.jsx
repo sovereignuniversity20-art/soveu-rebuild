@@ -100,6 +100,15 @@ export default function MuseumHall() {
   // ?preview=scholar shows the signed-in hall while building. Dev builds only.
   const scholar = !!user || (import.meta.env.DEV && params.get('preview') === 'scholar')
   const scroller = useRef(null)
+  /* Rooms are locked: no pinch zoom. Zooming a big 3D scene on a phone can make the browser run out of memory. */
+  useEffect(() => {
+    const m = document.querySelector('meta[name=viewport]')
+    const prev = m?.getAttribute('content')
+    m?.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no')
+    return () => {
+      if (m && prev) m.setAttribute('content', prev)
+    }
+  }, [])
   useEffect(() => {
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -119,7 +128,7 @@ export default function MuseumHall() {
     const measure = () => {
       const vw = el.clientWidth
       const vh = el.clientHeight
-      const k = Math.max(vw / W, vh / H) * (vw < 700 ? 1.45 : 1)
+      const k = Math.max(vw / W, vh / H) * (vw < 700 ? 1.05 : 1)
       setDim({ k, vw, vh })
       if (first) {
         first = false
@@ -387,6 +396,19 @@ export default function MuseumHall() {
           </span>
         </div>
       )}
+      <div className="absolute bottom-5 right-4 z-10 flex gap-2 md:hidden">
+        {[-1, 1].map((d) => (
+          <button
+            key={d}
+            type="button"
+            aria-label={d < 0 ? 'See doors to the left' : 'See doors to the right'}
+            onClick={() => scroller.current?.scrollBy({ left: d * scroller.current.clientWidth * 0.8, behavior: 'smooth' })}
+            className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/80 text-lg backdrop-blur"
+          >
+            {d < 0 ? '‹' : '›'}
+          </button>
+        ))}
+      </div>
       {scholar && (
         <p className="pointer-events-none absolute inset-x-0 bottom-[76px] z-10 px-4 text-center text-sm text-[#efe3c9]" style={{ textShadow: '0 1px 8px #000' }}>
           Tap the lit door to step into The Melanated Cosmos.
