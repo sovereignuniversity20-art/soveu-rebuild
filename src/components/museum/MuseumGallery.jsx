@@ -44,7 +44,7 @@ const WORKS = [
     kind: 'table',
     phi: 46,
     w: 640,
-    ratio: 1000 / 315,
+    ratio: 994 / 308,
     bookW: 340,
     bookH: 250,
     table: OB + 'table-almanac.webp',
@@ -73,7 +73,7 @@ const WORKS = [
     kind: 'table',
     phi: 124,
     w: 600,
-    ratio: 899 / 360,
+    ratio: 842 / 201,
     bookW: 300,
     bookH: 235,
     table: OB + 'table-timbuktu.webp',
@@ -93,8 +93,8 @@ const WORKS = [
     id: 'nommo-raised',
     kind: 'statue',
     phi: 200,
-    w: 140,
     h: 250,
+    ar: 154 / 705,
     stand: 'column',
     standW: 46,
     title: 'Nommo figure with raised arms',
@@ -106,8 +106,8 @@ const WORKS = [
     id: 'satimbe',
     kind: 'statue',
     phi: 218,
-    w: 150,
     h: 346,
+    ar: 507 / 1196,
     stand: 'carved',
     standW: 300,
     title: 'Face mask with female figure (satimbe)',
@@ -119,8 +119,8 @@ const WORKS = [
     id: 'imina-na',
     kind: 'statue',
     phi: 236,
-    w: 108,
     h: 410,
+    ar: 84 / 1064,
     stand: 'granite-front',
     standW: 260,
     title: 'Imina Na (Great Mask)',
@@ -135,8 +135,8 @@ const WORKS = [
     id: 'nommo-female',
     kind: 'statue',
     phi: 254,
-    w: 133,
     h: 360,
+    ar: 205 / 824,
     stand: 'granite-angle',
     standW: 280,
     title: 'Standing female figure of a Nommo',
@@ -162,6 +162,7 @@ const WORKS = [
   { id: 'brown', kind: 'frame', phi: 348, w: 270, h: 340, src: PP + 'beth-brown.webp', title: 'Beth Brown', credit: 'X-ray galaxies. Photo: NASA/Jay S. Friedlander', station: 'peo-cards' },
 ]
 WORKS.forEach((w) => {
+  if (w.kind === 'statue') w.w = w.h * w.ar
   if (w.kind === 'intro' || w.kind === 'frame' || w.kind === 'disc') w.open = { deck: true }
   else if (w.kind === 'table') w.open = { book: w.book }
   else w.open = { look: w.id }
@@ -277,7 +278,10 @@ export default function MuseumGallery() {
   const scene = useRef(null)
   const world = useRef(null)
   const panelEls = useRef(null)
+  const tapRef = useRef(null)
+  const idxNow = useRef(0)
   const st = useRef({ theta: 0, target: 0, drag: null, moved: false, opening: false })
+  idxNow.current = idx
   const busy = !!deck || !!book || !!look || veil
 
   const panels = useMemo(() => Array.from({ length: 180 }, (_, n) => n * STEP), [])
@@ -329,6 +333,7 @@ export default function MuseumGallery() {
     },
     [busy, goTo, member, withVeil]
   )
+  tapRef.current = () => activate(idxNow.current)
   const closeAll = useCallback(() => {
     withVeil(() => {
       setDeck(null)
@@ -412,8 +417,15 @@ export default function MuseumGallery() {
       if (Math.abs(dx) > 6) s.moved = true
       if (s.moved) s.target = s.drag.theta + dx / pxPerDeg()
     }
-    const up = () => {
+    const up = (e) => {
       if (s.drag && s.moved) snap()
+      else if (s.drag && e.target && el.contains(e.target)) {
+        // A tap on the work in the middle of the room opens it. Touch screens do not click 3D objects reliably.
+        const r = el.getBoundingClientRect()
+        const fx = (e.clientX - r.left) / r.width
+        const fy = (e.clientY - r.top) / r.height
+        if (fx > 0.18 && fx < 0.82 && fy > 0.2 && fy < 0.8) tapRef.current?.()
+      }
       s.drag = null
       window.setTimeout(() => (s.moved = false), 0)
     }
@@ -746,6 +758,16 @@ export default function MuseumGallery() {
       <div className="pointer-events-none absolute inset-x-0 top-[74px] z-10 text-center" style={{ textShadow: '0 2px 14px #000' }}>
         <h1 className="font-[family-name:var(--font-impact)] text-2xl uppercase tracking-[0.06em] md:text-3xl">The Melanated Cosmos</h1>
         <p className="mt-1 text-sm text-[#efe3c9]">Swipe left to right, scroll or use the arrow keys to walk the room. Tap a work to open it.</p>
+      </div>
+
+      <div className="absolute inset-x-0 bottom-[78px] z-10 flex justify-center px-4">
+        <button
+          type="button"
+          onClick={() => activate(idx)}
+          className="inline-flex min-h-[48px] max-w-full items-center rounded-full bg-[#f0b24c] px-6 text-[15px] font-semibold text-[#120d04] shadow-lg hover:brightness-110"
+        >
+          {idx === 0 ? 'Begin the story' : `Open: ${WORKS[idx].title}`}
+        </button>
       </div>
 
       <div className="absolute bottom-5 left-4 z-10 flex gap-2">

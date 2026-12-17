@@ -67,18 +67,19 @@ export default function AlmanacBook({ onClose, onContinue, which = 'almanac' }) 
 
   useEffect(() => {
     const key = (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Escape') e.stopPropagation()
       if (e.key === 'ArrowRight') forward()
       else if (e.key === 'ArrowLeft') back()
       else if (e.key === 'Escape') onClose()
     }
-    window.addEventListener('keydown', key)
-    return () => window.removeEventListener('keydown', key)
+    window.addEventListener('keydown', key, true)
+    return () => window.removeEventListener('keydown', key, true)
   }, [onClose])
 
   // swipe from left to right goes forward, like everywhere else in the room
   const [sx, setSx] = useState(null)
 
-  const pageStyle = { aspectRatio: BK.ratio, width: `min(40vw, calc(52svh * ${BK.ratio}))` }
+  const pageStyle = { aspectRatio: BK.ratio, width: `min(46vw, calc(54svh * ${BK.ratio}))` }
   const closed = turned === 0
   const shift = closed ? 'translateX(-25%)' : turned === total ? 'translateX(25%)' : 'translateX(0)'
 
@@ -97,7 +98,7 @@ export default function AlmanacBook({ onClose, onContinue, which = 'almanac' }) 
         setSx(null)
       }}
     >
-      <p className="mb-3 text-center font-serif text-lg md:text-xl">{BK.title}</p>
+      <p className="relative z-10 mb-3 text-center font-serif text-lg md:text-xl">{BK.title}</p>
       <div className="relative" style={{ perspective: 2400, transition: 'transform .8s ease', transform: shift }}>
         <div className="relative flex" style={{ transformStyle: 'preserve-3d' }}>
           {/* left side: the back of every sheet already turned */}
@@ -109,7 +110,7 @@ export default function AlmanacBook({ onClose, onContinue, which = 'almanac' }) 
                   src={s.back.src}
                   alt={s.back.alt}
                   draggable={false}
-                  className="absolute inset-0 h-full w-full rounded-l-sm object-cover object-top shadow-[0_20px_60px_rgba(0,0,0,0.7)]"
+                  className="absolute inset-0 h-full w-full rounded-l-sm object-cover object-top shadow-[0_10px_24px_rgba(0,0,0,0.55)]"
                   style={{ zIndex: n }}
                 />
               ) : null
@@ -136,7 +137,7 @@ export default function AlmanacBook({ onClose, onContinue, which = 'almanac' }) 
                     src={s.front.src}
                     alt={s.front.alt}
                     draggable={false}
-                    className="absolute inset-0 h-full w-full rounded-r-sm object-cover object-top shadow-[0_20px_60px_rgba(0,0,0,0.7)]"
+                    className="absolute inset-0 h-full w-full rounded-r-sm object-cover object-top shadow-[0_10px_24px_rgba(0,0,0,0.55)]"
                     style={{ backfaceVisibility: 'hidden' }}
                   />
                   <div className="absolute inset-0 rounded-l-sm" style={{ transform: 'rotateY(180deg)', backfaceVisibility: 'hidden', background: s.back ? undefined : '#d9cfb4' }}>
@@ -148,7 +149,7 @@ export default function AlmanacBook({ onClose, onContinue, which = 'almanac' }) 
           </div>
         </div>
       </div>
-      <div className="mt-4 flex items-center gap-3">
+      <div className="relative z-10 mt-4 flex items-center gap-3">
         <button
           type="button"
           onClick={back}
@@ -171,13 +172,13 @@ export default function AlmanacBook({ onClose, onContinue, which = 'almanac' }) 
           ›
         </button>
       </div>
-      <p className="mt-2 max-w-xl text-center text-[11px] leading-snug text-[#f1e6cf]/60">
+      <p className="relative z-10 mt-2 max-w-xl text-center text-[11px] leading-snug text-[#f1e6cf]/60">
         {BK.credit}{' '}
         <a href={BK.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
           {BK.link}
         </a>
       </p>
-      <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
+      <div className="relative z-10 mt-3 flex flex-wrap items-center justify-center gap-3">
         <button type="button" onClick={onClose} className="inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/60 px-6 text-sm hover:bg-white/5">
           Back to the gallery
         </button>

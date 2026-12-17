@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import DenderaStage from './DenderaStage'
+import AlmanacBook from './AlmanacBook'
 import { PAGES as ALMANAC_PAGES } from './BannekerStation'
 import { StarWheel } from './TimbuktuStation'
 import { Cycles, BEADS, POSITIONS } from './SiriusStation'
@@ -183,18 +184,19 @@ function BanOpen() {
 
 /* A real document with glowing spots to tap. Left third: the pages. Middle third: the page.
  * Right third: what it says. Used for Banneker's almanac and the Timbuktu manuscripts. */
-function DocSlide({ pages, kicker, links, credit }) {
+function DocSlide({ pages, kicker, links, credit, bookKey, bookLabel }) {
   const [i, setI] = useState(0)
+  const [reader, setReader] = useState(false)
   const [open, setOpen] = useState({})
   const pg = pages[i]
   const isOpen = !!open[pg.key]
   const [l, t, w, h] = pg.box
   return (
-    <Page className="md:!px-8 md:!py-6">
+    <Page className="!px-4 !pb-[76px] !pt-[70px] md:!px-8 md:!py-6">
       <Stars o={0.35} />
-      <style>{`@keyframes banGlow2 { 0%,100% { box-shadow: 0 0 0 2px rgba(240,178,76,.9), 0 0 18px 4px rgba(240,178,76,.45) } 50% { box-shadow: 0 0 0 2px rgba(255,214,130,1), 0 0 34px 10px rgba(240,178,76,.75) } } .ban-hot2 { animation: banGlow2 1.8s ease-in-out infinite } @media (prefers-reduced-motion: reduce) { .ban-hot2 { animation: none } }`}</style>
-      <div className="mx-auto grid h-full max-w-[1700px] items-center gap-6 md:grid-cols-3 md:gap-8">
-        <div className="flex flex-col items-stretch justify-center gap-3 md:gap-4 md:px-6" role="tablist" aria-label="Pages to look at" data-noswipe>
+      <style>{`.doc-wrap { --docH: 32svh } @media (min-width: 768px) { .doc-wrap { --docH: calc(100svh - 64px - 6rem) } } @keyframes banGlow2 { 0%,100% { box-shadow: 0 0 0 2px rgba(240,178,76,.9), 0 0 18px 4px rgba(240,178,76,.45) } 50% { box-shadow: 0 0 0 2px rgba(255,214,130,1), 0 0 34px 10px rgba(240,178,76,.75) } } .ban-hot2 { animation: banGlow2 1.8s ease-in-out infinite } @media (prefers-reduced-motion: reduce) { .ban-hot2 { animation: none } }`}</style>
+      <div className="doc-wrap mx-auto flex h-full max-w-[1700px] flex-col gap-3 md:grid md:grid-cols-3 md:items-center md:gap-8">
+        <div className="grid grid-cols-2 items-stretch gap-2 md:flex md:flex-col md:justify-center md:gap-4 md:px-6" role="tablist" aria-label="Pages to look at" data-noswipe>
           {pages.map((p, n) => (
             <button
               key={p.key}
@@ -203,15 +205,15 @@ function DocSlide({ pages, kicker, links, credit }) {
               aria-selected={n === i}
               type="button"
               onClick={() => setI(n)}
-              className={`rounded-2xl border px-5 py-4 text-left font-serif text-xl leading-tight transition md:py-5 md:text-2xl ${n === i ? 'border-[#f0b24c] bg-[#f0b24c] text-[#120d04]' : 'border-[#f1e6cf]/40 bg-[#0b0a10]/60 hover:border-[#f0b24c]'}`}
+              className={`rounded-xl border px-3 py-2 text-center font-serif text-[13px] leading-tight transition md:rounded-2xl md:text-left md:px-5 md:py-5 md:text-2xl ${n === i ? 'border-[#f0b24c] bg-[#f0b24c] text-[#120d04]' : 'border-[#f1e6cf]/40 bg-[#0b0a10]/60 hover:border-[#f0b24c]'}`}
             >
               {p.tab}
             </button>
           ))}
         </div>
-        <div className="flex h-full items-center justify-center">
+        <div className="flex min-h-0 flex-1 items-center justify-center md:h-full md:flex-none">
           <div className="relative inline-block overflow-hidden rounded-md shadow-[0_30px_80px_rgba(0,0,0,0.75)]">
-            <img src={pg.src} alt={pg.alt} className="block select-none" draggable="false" style={{ maxHeight: 'calc(100svh - 64px - 6rem)', maxWidth: '100%', width: 'auto', height: 'auto' }} />
+            <img src={pg.src} alt={pg.alt} className="block select-none" draggable="false" style={{ maxHeight: 'var(--docH)', maxWidth: '100%', width: 'auto', height: 'auto' }} />
             <button
               type="button"
               data-noswipe
@@ -229,19 +231,29 @@ function DocSlide({ pages, kicker, links, credit }) {
             />
           </div>
         </div>
-        <div className="max-h-full overflow-y-auto md:px-4">
-          <p className="text-sm uppercase tracking-[0.18em] text-[#e7b95a]">{kicker}</p>
-          <div aria-live="polite" className="mt-3 min-h-[9rem]">
+        <div className="min-h-0 flex-1 overflow-y-auto md:max-h-full md:flex-none md:px-4">
+          <p className="hidden text-sm uppercase tracking-[0.18em] text-[#e7b95a] md:block">{kicker}</p>
+          <div aria-live="polite" className="mt-2 md:mt-3 md:min-h-[9rem]">
             {isOpen ? (
               <>
-                <H className="text-3xl md:text-[2.6rem]">{pg.title}</H>
-                <p className="mt-3 font-serif text-base leading-relaxed md:text-lg">{pg.text}</p>
+                <H className="text-2xl md:text-[2.6rem]">{pg.title}</H>
+                <p className="mt-2 font-serif text-[15px] leading-snug md:mt-3 md:text-lg md:leading-relaxed">{pg.text}</p>
               </>
             ) : (
-              <H className="text-3xl text-[#f0c060] md:text-[2.6rem]">{pg.prompt}</H>
+              <H className="text-2xl text-[#f0c060] md:text-[2.6rem]">{pg.prompt}</H>
             )}
           </div>
-          <ul className="mt-5 space-y-2 text-sm">
+          {bookKey && (
+            <button
+              type="button"
+              data-noswipe
+              onClick={() => setReader(true)}
+              className="mt-3 inline-flex min-h-[44px] items-center rounded-full bg-[#f0b24c] px-6 text-sm font-semibold text-[#120d04] hover:brightness-110"
+            >
+              {bookLabel}
+            </button>
+          )}
+          <ul className="mt-3 space-y-2 text-sm md:mt-5">
             {links.map((x) => (
               <li key={x.href}>
                 <a href={x.href} target="_blank" rel="noopener noreferrer" className="underline decoration-[#e7b95a] underline-offset-4 hover:text-[#e7b95a]">
@@ -253,6 +265,11 @@ function DocSlide({ pages, kicker, links, credit }) {
           <p className="mt-3 text-xs leading-snug text-[#f1e6cf]/60">{pg.credit || credit}</p>
         </div>
       </div>
+      {reader && (
+        <div className="fixed inset-0 z-[200]" data-noswipe>
+          <AlmanacBook which={bookKey} onClose={() => setReader(false)} />
+        </div>
+      )}
     </Page>
   )
 }
@@ -261,6 +278,8 @@ function BanBook() {
   return (
     <DocSlide
       pages={ALMANAC_PAGES}
+      bookKey="almanac"
+      bookLabel="Turn all 48 pages"
       kicker="The real pages"
       links={[
         { href: 'https://founders.archives.gov/documents/Jefferson/01-22-02-0049', text: 'Read Banneker’s 1791 letter to Jefferson' },
@@ -322,6 +341,8 @@ function TkDocs() {
   return (
     <DocSlide
       pages={TK_DOCS}
+      bookKey="timbuktu"
+      bookLabel="Turn every page"
       kicker="Real manuscripts from Timbuktu"
       links={[{ href: 'https://www.loc.gov/exhibits/mali/mali-checklist.html', text: 'Library of Congress exhibition on the Timbuktu manuscripts' }]}
       credit=""

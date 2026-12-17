@@ -119,7 +119,7 @@ export default function MuseumHall() {
     const measure = () => {
       const vw = el.clientWidth
       const vh = el.clientHeight
-      const k = Math.max(vw / W, vh / H)
+      const k = Math.max(vw / W, vh / H) * (vw < 700 ? 1.45 : 1)
       setDim({ k, vw, vh })
       if (first) {
         first = false
@@ -132,26 +132,6 @@ export default function MuseumHall() {
     const ro = new ResizeObserver(measure)
     ro.observe(el)
     return () => ro.disconnect()
-  }, [])
-
-  /* The room is locked in place. The only movement is a slow push in and out
-   * (the z axis), so it feels like standing in the hall and breathing. */
-  useEffect(() => {
-    const node = root.current
-    if (!node) return
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    if (reduce) {
-      node.style.setProperty('--z', '1.02')
-      return
-    }
-    let raf = 0
-    const t0 = performance.now()
-    const tick = (now) => {
-      node.style.setProperty('--z', (1.03 + Math.sin((now - t0) / 5200) * 0.012).toFixed(4))
-      raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
   }, [])
 
   const stars = useMemo(() => {
@@ -167,7 +147,7 @@ export default function MuseumHall() {
   const stageStyle = {
     width: W,
     height: H,
-    transform: `translateY(${(vh - H * k) / 2}px) scale(${k})`,
+    transform: `translateY(${H * k >= vh ? -(H * k - vh) * 0.32 : (vh - H * k) / 2}px) scale(${k})`,
     transformOrigin: '0 0',
   }
 
@@ -191,7 +171,7 @@ export default function MuseumHall() {
       `}</style>
 
       <div ref={scroller} className="absolute inset-0 overflow-x-auto overflow-y-hidden" style={{ scrollbarWidth: 'none', touchAction: 'pan-x' }}>
-        <div ref={root} className="relative" style={{ width: W * k, height: '100%', '--z': 1.03 }}>
+        <div ref={root} className="relative" style={{ width: W * k, height: '100%', '--z': 1 }}>
           <div className="absolute left-0 top-0" style={stageStyle}>
             {/* 1. the room, doors and signs move together so they stay aligned */}
             <div className="absolute inset-0" style={{ transform: 'scale(var(--z))', transformOrigin: '50% 55%' }}>
@@ -408,7 +388,7 @@ export default function MuseumHall() {
         </div>
       )}
       {scholar && (
-        <p className="pointer-events-none absolute inset-x-0 bottom-6 z-10 text-center text-sm text-[#efe3c9]" style={{ textShadow: '0 1px 8px #000' }}>
+        <p className="pointer-events-none absolute inset-x-0 bottom-[76px] z-10 px-4 text-center text-sm text-[#efe3c9]" style={{ textShadow: '0 1px 8px #000' }}>
           Tap the lit door to step into The Melanated Cosmos.
         </p>
       )}
