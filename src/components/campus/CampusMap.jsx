@@ -37,7 +37,7 @@ const DOORS = {
   library: { src: '/media/campus/doors/library.webp', fx: 0.503, fy: 0.6 },
   bookstore: { src: '/media/campus/doors/bookstore.webp', fx: 0.516, fy: 0.62 },
   arcade: { src: '/media/campus/doors/arcade.webp', fx: 0.505, fy: 0.72 },
-  museum: { src: '/media/campus/doors/museum.webp', fx: 0.49, fy: 0.62 },
+  museum: { src: '/media/campus/doors/museum-pyramids.webp', fx: 0.285, fy: 0.8 },
 }
 const CENTER = [12, 12]
 // The bulletin board stands at the plaza's edge, facing the walk (2026-12-12).

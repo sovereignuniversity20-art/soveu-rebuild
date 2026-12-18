@@ -151,7 +151,7 @@ export default function MuseumHall() {
   }, [])
 
   const openCosmos = () => {
-    navigate('/museum/cosmos')
+    fadeThrough(() => navigate('/museum/cosmos'))
   }
 
   const { k, vw, vh } = dim

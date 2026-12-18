@@ -33,6 +33,26 @@ const OB = '/media/museum/objects/'
 const PP = '/media/museum/people/'
 const AL = '/media/museum/banneker/book/'
 const TD = '/media/museum/timbuktu/docs/'
+const GAL = new Set([
+  '/media/museum/stands/granite-angle.webp',
+  '/media/museum/stands/carved.webp',
+  '/media/museum/stands/granite-front.webp',
+  '/media/museum/stands/column.webp',
+  '/media/museum/banneker/book/p01.webp',
+  '/media/museum/objects/imina-na-detail.webp',
+  '/media/museum/objects/imina-na.webp',
+  '/media/museum/objects/satimbe.webp',
+  '/media/museum/sky/ghana-scene.webp',
+  '/media/museum/sky/sirius-hubble.webp',
+  '/media/museum/sky/sky-night.webp',
+  '/media/museum/sky/timbuktu-scene.webp',
+  '/media/museum/sky/zodiac-ring.webp',
+  '/media/museum/timbuktu/docs/calc-numbers.webp',
+  '/media/museum/timbuktu/docs/stars-portend.webp',
+])
+/* Phones (no hover) skip the blur and drop-shadow filters: on iPhones they cost a large off-screen buffer per frame and can crash the tab. */
+const TOUCH = typeof window !== 'undefined' && !!window.matchMedia?.('(hover: none)').matches
+const g = (u) => (GAL.has(u) ? '/media/museum/gal/' + u.replace('/media/museum/', '').replaceAll('/', '__') : u)
 
 /* Real carved frames (Midjourney), cut out and stretched around any picture with border-image. */
 const FR = {
@@ -715,7 +735,8 @@ export default function MuseumGallery() {
                             height: w.h + 12,
                             transform: `translateZ(${-R + 22}px)`,
                             background: 'rgba(0,0,0,0.6)',
-                            filter: 'blur(16px)',
+                            filter: TOUCH ? undefined : 'blur(16px)',
+                            boxShadow: TOUCH ? '0 0 18px 10px rgba(0,0,0,0.5)' : undefined,
                             borderRadius: w.kind === 'disc' ? '50%' : 0,
                           }}
                         />
@@ -739,12 +760,12 @@ export default function MuseumGallery() {
                           <button type="button" data-work={i} className="mg-frame-btn" aria-label={`${w.title}. Open.`} onClick={onClick} style={{ borderRadius: w.kind === 'disc' ? '50%' : 0 }}>
                             {w.kind === 'frame' && (
                               <PhotoFrame w={w.w} h={w.h} frame={w.frame}>
-                                <img src={w.src} alt={w.title} draggable={false} className="h-full w-full select-none object-cover" style={{ maxWidth: 'none', objectPosition: w.pos }} />
+                                <img src={g(w.src)} alt={w.title} draggable={false} className="h-full w-full select-none object-cover" style={{ maxWidth: 'none', objectPosition: w.pos }} />
                               </PhotoFrame>
                             )}
                             {w.kind === 'intro' && (
                               <PhotoFrame w={w.w} h={w.h} frame={w.frame}>
-                                <img src={BASE + 'sky-night.webp'} alt="" draggable={false} className="absolute inset-0 h-full w-full select-none object-cover" style={{ maxWidth: 'none' }} />
+                                <img src={g(BASE + 'sky-night.webp')} alt="" draggable={false} className="absolute inset-0 h-full w-full select-none object-cover" style={{ maxWidth: 'none' }} />
                                 <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#05070f]/55 px-3 text-center">
                                   <span className="font-serif text-[14px] italic text-[#e7b95a]">Start here</span>
                                   <span className="mt-1 font-serif text-[24px] font-semibold leading-[1.05] text-[#f6ecd6]">The Melanated Cosmos</span>
@@ -756,7 +777,7 @@ export default function MuseumGallery() {
                               <PhotoFrame w={w.w} h={w.h} frame={w.frame} round>
                                 <div className="h-full w-full" style={{ background: 'radial-gradient(circle, #1a1410 0%, #0a0806 100%)' }}>
                                   <img
-                                    src={w.src}
+                                    src={g(w.src)}
                                     alt="The Dendera zodiac, a round carved ceiling with a ring of figures around a central disc."
                                     draggable={false}
                                     className="h-full w-full select-none object-cover"
@@ -793,7 +814,7 @@ export default function MuseumGallery() {
                                 }}
                               />
                               <img
-                                src={w.table}
+                                src={g(w.table)}
                                 alt=""
                                 draggable={false}
                                 className="pointer-events-none absolute select-none"
@@ -808,8 +829,8 @@ export default function MuseumGallery() {
                                 style={{ left: -w.bookW / 2, top: topY + th * 0.08 - w.bookH, width: w.bookW, height: w.bookH, transform: `translateZ(${zt + 4}px)` }}
                               >
                                 <span className="absolute inset-0 rounded-sm" style={{ background: '#d9cfb4', boxShadow: '0 0 0 4px #3a2315, 0 18px 24px rgba(0,0,0,0.5)' }} />
-                                <img src={w.pages[0]} alt="" draggable={false} className="absolute left-1/2 top-[4%] h-[92%] w-[46%] -translate-x-[103%] rounded-sm object-cover object-top" />
-                                <img src={w.pages[1]} alt="" draggable={false} className="absolute left-1/2 top-[4%] h-[92%] w-[46%] rounded-sm object-cover object-top" />
+                                <img src={g(w.pages[0])} alt="" draggable={false} className="absolute left-1/2 top-[4%] h-[92%] w-[46%] -translate-x-[103%] rounded-sm object-cover object-top" />
+                                <img src={g(w.pages[1])} alt="" draggable={false} className="absolute left-1/2 top-[4%] h-[92%] w-[46%] rounded-sm object-cover object-top" />
                                 <span className="mg-glow absolute -inset-3 rounded-md" style={{ boxShadow: '0 0 40px 10px rgba(240,178,76,0.55)', animation: 'mg-glow 3s ease-in-out infinite' }} />
                               </button>
                               {label(w, EYE_BOT + 10, zt + 6)}
@@ -843,7 +864,7 @@ export default function MuseumGallery() {
                                 }}
                               />
                               <img
-                                src={`/media/museum/stands/${w.stand}.webp`}
+                                src={g(`/media/museum/stands/${w.stand}.webp`)}
                                 alt=""
                                 draggable={false}
                                 className="pointer-events-none absolute select-none"
@@ -855,10 +876,17 @@ export default function MuseumGallery() {
                                 className="mg-frame-btn absolute"
                                 aria-label={`${w.title}. Look closer.`}
                                 onClick={onClick}
-                                style={{ left: -w.w / 2, top: feetY - w.h, width: w.w, height: w.h, transform: `translateZ(${zt + 4}px)`, filter: 'drop-shadow(0 14px 18px rgba(0,0,0,0.55))' }}
+                                style={{
+                                  left: -w.w / 2,
+                                  top: feetY - w.h,
+                                  width: w.w,
+                                  height: w.h,
+                                  transform: `translateZ(${zt + 4}px)`,
+                                  filter: TOUCH ? undefined : 'drop-shadow(0 14px 18px rgba(0,0,0,0.55))',
+                                }}
                               >
                                 <img
-                                  src={w.views[0].src}
+                                  src={g(w.views[0].src)}
                                   alt={w.views[0].alt}
                                   draggable={false}
                                   className="block h-full w-full select-none object-contain object-bottom"
