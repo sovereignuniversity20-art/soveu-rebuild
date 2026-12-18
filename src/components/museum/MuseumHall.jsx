@@ -94,7 +94,7 @@ function Plaque({ door, state, cx, y }) {
   )
 }
 
-export default function MuseumHall() {
+function DesktopHall() {
   const { user, loading } = useAuth()
   const navigate = useNavigate()
   const { fadeThrough } = useBlackFade()
@@ -423,4 +423,157 @@ export default function MuseumHall() {
       )}
     </main>
   )
+}
+
+/* On a phone the hall is not a wide picture to pan. It is a row of doors, one at a
+ * time: swipe to the next door, read its sign, tap Enter. (Hero, 2026-12-17) */
+function PhoneHall() {
+  const { user, loading } = useAuth()
+  const navigate = useNavigate()
+  const { fadeThrough } = useBlackFade()
+  const [params] = useSearchParams()
+  const scholar = !!user || (import.meta.env.DEV && params.get('preview') === 'scholar')
+  const [idx, setIdx] = useState(0)
+  const [size, setSize] = useState({ vw: typeof window !== 'undefined' ? window.innerWidth : 390, vh: typeof window !== 'undefined' ? window.innerHeight : 780 })
+  const track = useRef(null)
+  useEffect(() => {
+    const m = document.querySelector('meta[name=viewport]')
+    const prev = m?.getAttribute('content')
+    m?.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no')
+    const ov = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const f = () => setSize({ vw: window.innerWidth, vh: window.innerHeight })
+    window.addEventListener('resize', f)
+    return () => {
+      if (m && prev) m.setAttribute('content', prev)
+      document.body.style.overflow = ov
+      window.removeEventListener('resize', f)
+    }
+  }, [])
+  const { vw, vh } = size
+  const slideW = Math.round(vw * 0.64)
+  const gap = 14
+  const maxH = Math.min(vh * 0.4, 380)
+  const onScroll = (e) => {
+    const i = Math.round(e.currentTarget.scrollLeft / (slideW + gap))
+    if (i !== idx) setIdx(Math.max(0, Math.min(DOORS.length - 1, i)))
+  }
+  const go = (i) => track.current?.scrollTo({ left: i * (slideW + gap), behavior: 'smooth' })
+  const d = DOORS[idx]
+  const c = CHIP[d.rating]
+  const enter = () => fadeThrough(() => navigate('/museum/cosmos'))
+  const state = d.id === 'cosmos' ? (scholar ? 'About 5 minutes. Open now' : 'Preview open. Free account for the full tour') : 'Coming soon'
+  return (
+    <main className="museum-hall fixed inset-0 z-[30] flex flex-col overflow-hidden bg-black text-[#f1e6cf]" aria-label="The Museum hallway">
+      <img src="/media/museum/hall/corridor-b-blur.webp" alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover" draggable="false" />
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true" style={{ background: 'radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(0,0,0,0.65) 100%)' }} />
+      <div className="relative z-10 px-4 pt-5 text-center" style={{ textShadow: '0 2px 14px #000' }}>
+        <h1 className="font-[family-name:var(--font-impact)] text-3xl uppercase tracking-[0.06em]">The Museum</h1>
+        <p className="mt-1 font-serif text-sm italic text-[#efe3c9]">Swipe to see each door. Each door is a room.</p>
+      </div>
+
+      <div
+        ref={track}
+        onScroll={onScroll}
+        className="relative z-10 mt-4 flex shrink-0 snap-x snap-mandatory items-center overflow-x-auto overflow-y-hidden"
+        style={{ gap, paddingInline: (vw - slideW) / 2, scrollbarWidth: 'none', touchAction: 'pan-x', height: maxH + 30 }}
+      >
+        {DOORS.map((door, i) => {
+          const s = Math.min(slideW / door.w, maxH / door.h)
+          const open = door.id === 'cosmos'
+          return (
+            <button
+              key={door.id}
+              type="button"
+              onClick={() => (i === idx ? (open ? enter() : undefined) : go(i))}
+              aria-label={i === idx ? (open ? `Enter ${door.name}` : `${door.name}. Coming soon.`) : `Show ${door.name}`}
+              className="relative shrink-0 snap-center overflow-hidden rounded-md border"
+              style={{
+                width: door.w * s,
+                height: door.h * s,
+                marginInline: (slideW - door.w * s) / 2,
+                borderColor: i === idx ? 'rgba(232,200,121,0.75)' : 'rgba(201,162,75,0.25)',
+                boxShadow: i === idx ? '0 0 46px rgba(232,200,121,0.28)' : 'none',
+                opacity: i === idx ? 1 : 0.55,
+                transition: 'opacity .3s, box-shadow .3s',
+              }}
+            >
+              <div style={{ width: door.w, height: door.h, transform: `scale(${s})`, transformOrigin: '0 0' }} className="relative">
+                <door.Art lit={open} />
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{ background: 'linear-gradient(90deg, rgba(40,18,6,0.2), rgba(255,170,80,0.04) 55%, rgba(20,8,2,0.08))', mixBlendMode: 'multiply' }}
+                />
+              </div>
+            </button>
+          )
+        })}
+      </div>
+
+      <div className="relative z-10 mt-3 px-6 text-center" style={{ textShadow: '0 1px 10px #000' }} aria-live="polite">
+        <div className="flex items-center justify-center gap-1.5">
+          <span className="inline-flex h-[22px] w-[22px] items-center justify-center rounded-full text-[12px] font-semibold" style={{ background: c.bg, color: c.fg }}>
+            {d.rating}
+          </span>
+          <span className="text-[13px] text-[#e6dac0]">{d.ratingWord}</span>
+        </div>
+        <h2 className="mt-1 font-[family-name:var(--font-impact)] text-2xl uppercase leading-[1.1] tracking-[0.03em]">{d.name}</h2>
+        <p className="mt-1 text-[13px] text-[#d8cbb0]">{state}</p>
+        {d.note && <p className="mt-0.5 text-[12px] text-[#bfb299]">{d.note}</p>}
+      </div>
+
+      <div className="relative z-10 mt-4 flex flex-col items-center gap-3 px-8">
+        <button
+          type="button"
+          onClick={enter}
+          disabled={d.id !== 'cosmos'}
+          className="inline-flex min-h-[52px] w-full max-w-[300px] items-center justify-center rounded-full bg-[#e9bd6a] text-base font-semibold text-[#1a1208] disabled:bg-[#3a3228] disabled:text-[#a99c84]"
+        >
+          {d.id === 'cosmos' ? 'Enter' : 'Coming soon'}
+        </button>
+        <div className="flex items-center gap-2" role="tablist" aria-label="Doors">
+          {DOORS.map((door, i) => (
+            <button key={door.id} type="button" role="tab" aria-selected={i === idx} aria-label={door.name} onClick={() => go(i)} className="flex h-6 w-6 items-center justify-center">
+              <span className="block rounded-full" style={{ width: 8, height: 8, background: i === idx ? '#e9bd6a' : 'rgba(241,230,207,0.35)' }} />
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="relative z-10 mt-auto flex flex-col gap-2 px-4 pb-4">
+        {!scholar && !loading && (
+          <p className="text-center text-[13px] text-[#efe3c9]">
+            A free Origins account opens every stop.{' '}
+            <Link to="/signup" className="font-semibold text-[#e9bd6a] underline underline-offset-4">
+              Create account
+            </Link>{' '}
+            or{' '}
+            <Link to="/login" className="underline underline-offset-4">
+              sign in
+            </Link>
+          </p>
+        )}
+        <Link
+          to="/"
+          onClick={(e) => {
+            e.preventDefault()
+            fadeThrough(() => navigate('/'))
+          }}
+          className="inline-flex min-h-[44px] items-center self-start rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/80 px-5 text-sm"
+        >
+          Back to campus
+        </Link>
+      </div>
+    </main>
+  )
+}
+
+export default function MuseumHall() {
+  const [phone, setPhone] = useState(() => typeof window !== 'undefined' && window.innerWidth < 700)
+  useEffect(() => {
+    const f = () => setPhone(window.innerWidth < 700)
+    window.addEventListener('resize', f)
+    return () => window.removeEventListener('resize', f)
+  }, [])
+  return phone ? <PhoneHall /> : <DesktopHall />
 }
