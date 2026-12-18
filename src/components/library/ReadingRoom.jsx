@@ -14,17 +14,27 @@ import { rng } from '../museum/museumArt'
 const W = 1600
 const H = 896
 const DIR = '/media/library/reading/'
+const SPINES = [
+  { f: 's01.webp', ar: 0.198, lum: 186 },
+  { f: 's02.webp', ar: 0.177, lum: 159 },
+  { f: 's03.webp', ar: 0.215, lum: 80 },
+  { f: 's04.webp', ar: 0.198, lum: 56 },
+  { f: 's05.webp', ar: 0.197, lum: 74 },
+  { f: 's06.webp', ar: 0.227, lum: 95 },
+  { f: 's07.webp', ar: 0.208, lum: 62 },
+  { f: 's08.webp', ar: 0.177, lum: 121 },
+  { f: 's09.webp', ar: 0.182, lum: 90 },
+  { f: 's10.webp', ar: 0.171, lum: 64 },
+  { f: 's11.webp', ar: 0.206, lum: 46 },
+  { f: 's12.webp', ar: 0.203, lum: 59 },
+]
+const PAGE = 24
+/* Shelf geometry, in design units (the shelf is drawn 900 wide). */
+const SH = { w: 900, head: 224, bay: 308, floor: 22, inL: 41, inR: 878, pad: 16, gap: 3 }
 const PLANES = [
   { key: 'base', f: 0.1 },
   { key: 'mid', f: 0.5 },
   { key: 'near', f: 1.1 },
-]
-/* Where lit spines sit on the shelf wall (stage coordinates, back plane). */
-const SLOTS = [
-  { x: 654, y: 640 },
-  { x: 836, y: 650 },
-  { x: 1003, y: 650 },
-  { x: 1090, y: 650 },
 ]
 /* Lamp glows, each in its own plane. */
 const LAMPS = [
@@ -54,6 +64,80 @@ const RIGHTS = {
   own_work: 'Made by SoveU.',
   permission_on_file: 'Shared with the maker’s written permission.',
   linked_only: 'Held by its owner. We link to it.',
+}
+
+function hash(str) {
+  let h = 2166136261
+  for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619)
+  h ^= h >>> 16
+  h = Math.imul(h, 2246822507)
+  h ^= h >>> 13
+  h = Math.imul(h, 3266489909)
+  h ^= h >>> 16
+  return (h >>> 0) / 4294967296
+}
+function shortTitle(t) {
+  const cut = t.split(/[:;]/)[0].trim()
+  if (cut.length <= 34) return cut
+  const w = cut.slice(0, 34).replace(/\s+\S*$/, '')
+  return `${w}…`
+}
+/* Pack books left to right into rows. Each book picks a spine, a height and a width from its slug, so it looks the same every visit. */
+function layoutShelf(items) {
+  const rows = [[]]
+  let x = SH.inL + SH.pad
+  const right = SH.inR - SH.pad
+  for (const item of items) {
+    const r = hash(item.slug)
+    const sp = SPINES[Math.floor(hash(item.slug + 'v') * SPINES.length)]
+    const h = 212 + Math.round(r * 52)
+    const w = Math.round(h * sp.ar * (0.8 + hash(item.slug + 'w') * 0.55))
+    if (x + w > right && rows[rows.length - 1].length) {
+      rows.push([])
+      x = SH.inL + SH.pad
+    }
+    rows[rows.length - 1].push({ item, sp, x, w, h })
+    x += w + SH.gap
+  }
+  const last = rows.length
+  while (rows.length < Math.max(4, last + 1)) rows.push([])
+  return rows
+}
+
+function Spine({ b, u, onOpen }) {
+  const { item, sp, x, w, h } = b
+  const title = shortTitle(item.title)
+  const dark = sp.lum > 110
+  const fs = Math.max(8, Math.min(w * 0.4, (h * 0.74) / (title.length * 0.56)))
+  return (
+    <button
+      type="button"
+      role="listitem"
+      aria-label={`Open ${item.title}`}
+      onClick={onOpen}
+      className="rr-book absolute"
+      style={{ left: x * u, bottom: SH.floor * u, width: w * u, height: h * u, padding: 0, background: 'transparent', cursor: 'pointer', touchAction: 'manipulation' }}
+    >
+      <img src={`/media/library/spines/${sp.f}`} alt="" draggable="false" loading="lazy" className="absolute inset-0 h-full w-full select-none" />
+      <span className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(0,0,0,0.38), transparent 22%, transparent 78%, rgba(0,0,0,0.5))' }} />
+      <span
+        className="absolute inset-0 flex items-center justify-center"
+        style={{
+          writingMode: 'vertical-rl',
+          fontFamily: 'var(--font-impact), serif',
+          fontSize: fs * u,
+          letterSpacing: '0.04em',
+          lineHeight: 1,
+          whiteSpace: 'nowrap',
+          textTransform: 'uppercase',
+          color: dark ? '#35250f' : '#f0d791',
+          textShadow: dark ? '0 0 2px rgba(255,245,220,0.5)' : '0 1px 2px rgba(0,0,0,0.9)',
+        }}
+      >
+        {title}
+      </span>
+    </button>
+  )
 }
 
 function ItemCard({ item, onClose }) {
@@ -135,19 +219,41 @@ export default function ReadingRoom() {
     }
   }, [])
 
-  useEffect(() => {
-    let live = true
-    supabase
+  const [more, setMore] = useState(true)
+  const busy = useRef(false)
+  const loadPage = async (from) => {
+    if (busy.current) return
+    busy.current = true
+    const { data } = await supabase
       .from('library_items')
-      .select('id,slug,title,subtitle,summary,year_label,format,age_band,rights_status,rights_note,source_name,source_url,library_item_creators(library_creators(name,life_dates))')
+      .select(
+        'id,slug,title,subtitle,summary,year_label,format,age_band,rights_status,rights_note,source_name,source_url,hosting_mode,hosted_path,library_item_creators(library_creators(name,life_dates))'
+      )
       .eq('is_published', true)
       .order('title')
-      .limit(SLOTS.length)
-      .then(({ data }) => live && setItems(data || []))
-    return () => {
-      live = false
-    }
+      .range(from, from + PAGE - 1)
+    busy.current = false
+    const rows = data || []
+    setItems((cur) => (from === 0 ? rows : [...cur, ...rows.filter((r) => !cur.some((c) => c.id === r.id))]))
+    setMore(rows.length === PAGE)
+  }
+  useEffect(() => {
+    loadPage(0)
   }, [])
+
+  /* The shelf is drawn 900 wide and scaled to the screen. */
+  const [panelW, setPanelW] = useState(() => Math.min(760, window.innerWidth - 20))
+  useEffect(() => {
+    const f = () => setPanelW(Math.min(760, window.innerWidth - 20))
+    window.addEventListener('resize', f)
+    return () => window.removeEventListener('resize', f)
+  }, [])
+  const u = panelW / SH.w
+  const rows = useMemo(() => layoutShelf(items), [items])
+  const onShelfScroll = (e) => {
+    const el = e.currentTarget
+    if (more && el.scrollTop + el.clientHeight > el.scrollHeight - 400) loadPage(items.length)
+  }
 
   useEffect(() => {
     const el = root.current
@@ -213,7 +319,7 @@ export default function ReadingRoom() {
         @keyframes rr-lamp { 0%,100% { opacity: .78; transform: translate(-50%,-50%) scale(.97) } 20% { opacity: 1; transform: translate(-50%,-50%) scale(1.04) } 45% { opacity: .85; transform: translate(-50%,-50%) scale(.99) } 70% { opacity: .97; transform: translate(-50%,-50%) scale(1.03) } }
         @keyframes rr-mote { 0% { transform: translate(0,0); opacity: 0 } 15% { opacity: .8 } 85% { opacity: .6 } 100% { transform: translate(var(--dx), -80px); opacity: 0 } }
         @keyframes rr-spine { 0%,100% { opacity: .55 } 50% { opacity: 1 } }
-        .rr-spine:focus-visible { outline: 2px solid #e9bd6a; outline-offset: 3px }
+        .rr-book { transition: transform .18s ease } .rr-book:hover, .rr-book:focus-visible { transform: translateY(-7px) } .rr-book:focus-visible { outline: 2px solid #e9bd6a; outline-offset: 2px } .rr-spine:focus-visible { outline: 2px solid #e9bd6a; outline-offset: 3px }
         @media (prefers-reduced-motion: reduce) { .rr-anim { animation: none !important } }
       `}</style>
 
@@ -280,37 +386,30 @@ export default function ReadingRoom() {
             </div>
           ))}
 
-          {/* lit spines: tap targets that ride with the shelf wall */}
-          <div ref={reg('base')} className="absolute inset-0" style={planeStyle}>
-            {items.map((it, i) => {
-              const s = SLOTS[i]
-              return (
-                <button
-                  key={it.id}
-                  type="button"
-                  className="rr-spine absolute"
-                  aria-label={`Open ${it.title}`}
-                  onClick={() => setOpen(it)}
-                  style={{ left: s.x - 28, top: s.y - 50, width: 56, height: 100, background: 'transparent', cursor: 'pointer', touchAction: 'manipulation' }}
-                >
-                  <span
-                    className="rr-anim absolute left-1/2 top-1/2 block -translate-x-1/2 -translate-y-1/2 rounded-[3px]"
-                    style={{
-                      width: 24,
-                      height: 78,
-                      background: 'linear-gradient(rgba(255,226,160,0.62), rgba(255,176,80,0.4))',
-                      border: '1px solid rgba(255,230,170,0.85)',
-                      boxShadow: '0 0 22px 7px rgba(255,190,100,0.75)',
-                      animation: `rr-spine ${3 + i * 0.7}s ease-in-out ${-i}s infinite`,
-                    }}
-                  />
-                </button>
-              )
-            })}
-          </div>
-
           <div className="pointer-events-none absolute inset-0" aria-hidden="true" style={{ background: 'radial-gradient(ellipse at 50% 58%, transparent 50%, rgba(0,0,0,0.6) 100%)' }} />
         </div>
+      </div>
+
+      {/* the shelf in the foreground: scrolls up and down, rows load as books are added */}
+      <div className="absolute inset-0 z-[5] bg-black/45" aria-hidden="true" />
+      <div
+        className="absolute bottom-[72px] left-1/2 top-[76px] z-10 -translate-x-1/2 overflow-y-auto overscroll-contain"
+        style={{ width: panelW, touchAction: 'pan-y', boxShadow: '0 0 70px rgba(0,0,0,0.8)', scrollbarWidth: 'thin' }}
+        onScroll={onShelfScroll}
+        role="list"
+        aria-label="Books in the Reading Room"
+      >
+        <div className="relative w-full overflow-hidden" style={{ height: 120 * u }}>
+          <img src="/media/library/shelf/head.webp" alt="" draggable="false" className="absolute bottom-0 left-0 block w-full select-none" style={{ height: SH.head * u }} />
+        </div>
+        {rows.map((row, ri) => (
+          <div key={ri} className="relative w-full" style={{ height: SH.bay * u, backgroundImage: 'url(/media/library/shelf/bay.webp)', backgroundSize: '100% 100%' }}>
+            {row.map((b) => (
+              <Spine key={b.item.id} b={b} u={u} onOpen={() => setOpen(b.item)} />
+            ))}
+          </div>
+        ))}
+        {more && <div className="py-3 text-center text-xs text-[#d9c9a4]">Loading more books</div>}
       </div>
 
       <div className="pointer-events-none absolute inset-x-0 top-5 z-10 text-center" style={{ textShadow: '0 2px 14px #000' }}>
