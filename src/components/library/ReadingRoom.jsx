@@ -3,6 +3,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useBlackFade } from '../../lib/BlackFadeContext'
 import { supabase } from '../../lib/supabase'
 import { rng } from '../museum/museumArt'
+import AlmanacBook from '../museum/AlmanacBook'
+import TextReader from './TextReader'
 
 /* The Reading Room (Hero, 2026-12-18). One render cut into three depth planes: the shelf wall
  * and windows (back), the ladder, lamp shades and chair (middle), and the desk, open book and
@@ -140,6 +142,45 @@ function Spine({ b, u, onOpen }) {
   )
 }
 
+/* hosted_path says which viewer opens the item:
+ *   site:almanac            the Banneker almanac page turner
+ *   site:pages/<folder>/<n> the page turner over n page images in /media/library/books/<folder>/
+ *   site:text/<file>        the text reader over /media/library/books/<file>.json */
+function Viewer({ item, onClose }) {
+  const [kind, a, b] = (item.hosted_path || '').replace('site:', '').split('/')
+  const maker = (item.library_item_creators || [])
+    .map((c) => c.library_creators?.name)
+    .filter(Boolean)
+    .join(', ')
+  const credit = item.rights_status === 'own_work' ? 'Made by Sovereign University.' : `${RIGHTS[item.rights_status] || ''} ${item.source_name ? `From ${item.source_name}.` : ''}`.trim()
+  if (kind === 'almanac') return <AlmanacBook which="almanac" onClose={onClose} closeLabel="Back to the shelf" />
+  if (kind === 'text')
+    return (
+      <TextReader
+        src={`/media/library/books/${a}.json`}
+        title={item.title}
+        author={maker}
+        credit={credit}
+        href={item.source_url}
+        link={item.source_name ? `Find it at ${item.source_name}` : ''}
+        onClose={onClose}
+      />
+    )
+  if (kind === 'pages') {
+    const n = Number(b) || 1
+    const book = {
+      title: item.title,
+      pages: Array.from({ length: n }, (_, i) => ({ src: `/media/library/books/${a}/p${String(i + 1).padStart(3, '0')}.webp`, alt: `Page ${i + 1} of ${item.title}.` })),
+      ratio: '0.667',
+      label: `${item.title}. Turn the pages.`,
+      credit,
+      firstLabel: 'Cover',
+    }
+    return <AlmanacBook book={book} onClose={onClose} closeLabel="Back to the shelf" />
+  }
+  return null
+}
+
 function ItemCard({ item, onClose }) {
   const closeRef = useRef(null)
   useEffect(() => {
@@ -198,6 +239,8 @@ export default function ReadingRoom() {
   const [dim, setDim] = useState({ k: 1, vw: 1440, vh: 900 })
   const [items, setItems] = useState([])
   const [open, setOpen] = useState(null)
+  const [view, setView] = useState(null)
+  const [zoom, setZoom] = useState(() => (window.innerWidth < 700 ? 1.45 : 1.15))
   const root = useRef(null)
   const nodes = useRef({ base: [], mid: [], near: [] })
   const reg = (key) => (el) => {
@@ -234,7 +277,10 @@ export default function ReadingRoom() {
       .range(from, from + PAGE - 1)
     busy.current = false
     const rows = data || []
-    setItems((cur) => (from === 0 ? rows : [...cur, ...rows.filter((r) => !cur.some((c) => c.id === r.id))]))
+    setItems((cur) => {
+      const base = from === 0 ? [] : cur
+      return [...base, ...rows.filter((r, i) => !base.some((c) => c.id === r.id) && rows.findIndex((x) => x.id === r.id) === i)]
+    })
     setMore(rows.length === PAGE)
   }
   useEffect(() => {
@@ -242,12 +288,14 @@ export default function ReadingRoom() {
   }, [])
 
   /* The shelf is drawn 900 wide and scaled to the screen. */
-  const [panelW, setPanelW] = useState(() => Math.min(760, window.innerWidth - 20))
+  const viewW = () => Math.min(900, window.innerWidth - 20)
+  const [vis, setVis] = useState(viewW)
   useEffect(() => {
-    const f = () => setPanelW(Math.min(760, window.innerWidth - 20))
+    const f = () => setVis(viewW())
     window.addEventListener('resize', f)
     return () => window.removeEventListener('resize', f)
   }, [])
+  const panelW = vis * zoom
   const u = panelW / SH.w
   const rows = useMemo(() => layoutShelf(items), [items])
   const onShelfScroll = (e) => {
@@ -393,23 +441,44 @@ export default function ReadingRoom() {
       {/* the shelf in the foreground: scrolls up and down, rows load as books are added */}
       <div className="absolute inset-0 z-[5] bg-black/45" aria-hidden="true" />
       <div
-        className="absolute bottom-[72px] left-1/2 top-[76px] z-10 -translate-x-1/2 overflow-y-auto overscroll-contain"
-        style={{ width: panelW, touchAction: 'pan-y', boxShadow: '0 0 70px rgba(0,0,0,0.8)', scrollbarWidth: 'thin' }}
+        className="absolute bottom-[72px] left-1/2 top-[76px] z-10 -translate-x-1/2 overflow-auto overscroll-contain"
+        style={{ width: vis, touchAction: 'pan-x pan-y', boxShadow: '0 0 70px rgba(0,0,0,0.8)', scrollbarWidth: 'thin' }}
         onScroll={onShelfScroll}
-        role="list"
-        aria-label="Books in the Reading Room"
       >
-        <div className="relative w-full overflow-hidden" style={{ height: 120 * u }}>
-          <img src="/media/library/shelf/head.webp" alt="" draggable="false" className="absolute bottom-0 left-0 block w-full select-none" style={{ height: SH.head * u }} />
-        </div>
-        {rows.map((row, ri) => (
-          <div key={ri} className="relative w-full" style={{ height: SH.bay * u, backgroundImage: 'url(/media/library/shelf/bay.webp)', backgroundSize: '100% 100%' }}>
-            {row.map((b) => (
-              <Spine key={b.item.id} b={b} u={u} onOpen={() => setOpen(b.item)} />
-            ))}
+        <div role="list" aria-label="Books in the Reading Room" style={{ width: panelW }}>
+          <div className="relative w-full overflow-hidden" style={{ height: 120 * u }}>
+            <img src="/media/library/shelf/head.webp" alt="" draggable="false" className="absolute bottom-0 left-0 block w-full select-none" style={{ height: SH.head * u }} />
           </div>
-        ))}
-        {more && <div className="py-3 text-center text-xs text-[#d9c9a4]">Loading more books</div>}
+          {rows.map((row, ri) => (
+            <div key={ri} className="relative w-full" style={{ height: SH.bay * u, backgroundImage: 'url(/media/library/shelf/bay.webp)', backgroundSize: '100% 100%' }}>
+              {row.map((b) => (
+                <Spine key={b.item.id} b={b} u={u} onOpen={() => (b.item.hosting_mode === 'hosted' && b.item.hosted_path ? setView(b.item) : setOpen(b.item))} />
+              ))}
+            </div>
+          ))}
+          {more && <div className="py-3 text-center text-xs text-[#d9c9a4]">Loading more books</div>}
+        </div>
+      </div>
+
+      <div className="absolute bottom-5 right-4 z-10 flex gap-2">
+        <button
+          type="button"
+          aria-label="Zoom out"
+          disabled={zoom <= 1}
+          onClick={() => setZoom((z) => Math.max(1, +(z - 0.3).toFixed(2)))}
+          className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/80 text-xl backdrop-blur hover:bg-[#0c0b10] disabled:opacity-30"
+        >
+          −
+        </button>
+        <button
+          type="button"
+          aria-label="Zoom in"
+          disabled={zoom >= 2.2}
+          onClick={() => setZoom((z) => Math.min(2.2, +(z + 0.3).toFixed(2)))}
+          className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/80 text-xl backdrop-blur hover:bg-[#0c0b10] disabled:opacity-30"
+        >
+          +
+        </button>
       </div>
 
       <div className="pointer-events-none absolute inset-x-0 top-5 z-10 text-center" style={{ textShadow: '0 2px 14px #000' }}>
@@ -425,6 +494,7 @@ export default function ReadingRoom() {
       </Link>
 
       {open && <ItemCard item={open} onClose={() => setOpen(null)} />}
+      {view && <Viewer item={view} onClose={() => setView(null)} />}
     </main>
   )
 }

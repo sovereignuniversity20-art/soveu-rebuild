@@ -55,8 +55,8 @@ const BOOKS = {
   },
 }
 
-export default function AlmanacBook({ onClose, onContinue, which = 'almanac', closeLabel = 'Back to the gallery', embedded = false }) {
-  const BK = BOOKS[which]
+export default function AlmanacBook({ onClose, onContinue, which = 'almanac', book = null, closeLabel = 'Back to the gallery', embedded = false }) {
+  const BK = book || BOOKS[which]
   const PAGES = BK.pages
   const sheets = []
   for (let n = 0; n < PAGES.length; n += 2) sheets.push({ front: PAGES[n], back: PAGES[n + 1] || null })
@@ -224,9 +224,7 @@ export default function AlmanacBook({ onClose, onContinue, which = 'almanac', cl
           {single
             ? `Page ${pi + 1} of ${PAGES.length}`
             : turned === 0
-              ? which === 'almanac'
-                ? 'Title page'
-                : 'First page'
+              ? BK.firstLabel || (which === 'almanac' ? 'Title page' : 'First page')
               : turned === total
                 ? `Page ${PAGES.length}`
                 : `Pages ${turned * 2} and ${turned * 2 + 1} of ${PAGES.length}`}
@@ -243,9 +241,11 @@ export default function AlmanacBook({ onClose, onContinue, which = 'almanac', cl
       </div>
       <p className={`relative z-10 mt-2 max-w-xl text-center text-[11px] leading-snug text-[#f1e6cf]/60 ${full ? 'hidden' : ''}`}>
         {BK.credit}{' '}
-        <a href={BK.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-          {BK.link}
-        </a>
+        {BK.href && (
+          <a href={BK.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+            {BK.link}
+          </a>
+        )}
       </p>
       <div className={`relative z-10 mt-3 flex flex-wrap items-center justify-center gap-3 ${full ? 'hidden' : ''}`}>
         <button type="button" onClick={onClose} className="inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/60 px-6 text-sm hover:bg-white/5">
