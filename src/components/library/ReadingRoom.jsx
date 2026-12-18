@@ -31,6 +31,8 @@ const SPINES = [
   { f: 's12.webp', ar: 0.203, lum: 59 },
 ]
 const PAGE = 24
+export const ITEM_SELECT =
+  'id,slug,title,subtitle,summary,year_label,format,age_band,rights_status,rights_note,source_name,source_url,hosting_mode,hosted_path,library_item_creators(library_creators(name,life_dates))'
 /* Shelf geometry, in design units (the shelf is drawn 900 wide). */
 const SH = { w: 900, head: 224, bay: 308, floor: 22, inL: 41, inR: 878, pad: 16, gap: 3 }
 const PLANES = [
@@ -46,7 +48,7 @@ const LAMPS = [
   { p: 'near', x: 70, y: 640, r: 90, d: 3.3, o: 0.9 },
   { p: 'near', x: 620, y: 640, r: 90, d: 2.9, o: 1.9 },
 ]
-const FORMAT = {
+export const FORMAT = {
   book: 'Book',
   article: 'Article',
   report: 'Report',
@@ -58,7 +60,7 @@ const FORMAT = {
   dataset: 'Dataset',
   glossary: 'Glossary',
 }
-const BAND = { E: 'Rated E', T: 'Rated T', A: 'Rated A' }
+export const BAND = { E: 'Rated E', T: 'Rated T', A: 'Rated A' }
 const RIGHTS = {
   public_domain: 'Public domain. Free to read and share.',
   cc0: 'Free to use, no rights reserved (CC0).',
@@ -146,7 +148,7 @@ function Spine({ b, u, onOpen }) {
  *   site:almanac            the Banneker almanac page turner
  *   site:pages/<folder>/<n> the page turner over n page images in /media/library/books/<folder>/
  *   site:text/<file>        the text reader over /media/library/books/<file>.json */
-function Viewer({ item, onClose }) {
+export function Viewer({ item, onClose }) {
   const [kind, a, b] = (item.hosted_path || '').replace('site:', '').split('/')
   const maker = (item.library_item_creators || [])
     .map((c) => c.library_creators?.name)
@@ -181,7 +183,7 @@ function Viewer({ item, onClose }) {
   return null
 }
 
-function ItemCard({ item, onClose }) {
+export function ItemCard({ item, onClose }) {
   const closeRef = useRef(null)
   useEffect(() => {
     closeRef.current?.focus()
@@ -269,9 +271,7 @@ export default function ReadingRoom() {
     busy.current = true
     const { data } = await supabase
       .from('library_items')
-      .select(
-        'id,slug,title,subtitle,summary,year_label,format,age_band,rights_status,rights_note,source_name,source_url,hosting_mode,hosted_path,library_item_creators(library_creators(name,life_dates))'
-      )
+      .select(ITEM_SELECT)
       .eq('is_published', true)
       .order('title')
       .range(from, from + PAGE - 1)

@@ -404,3 +404,22 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .pf-medallion { animation: none; box-shadow: 0 0 16px 4px rgba(255, 186, 96, 0.6), 0 6px 14px rgba(0, 0, 0, 0.6); }
 }
+
+@keyframes cat-drawer-in {
+  from {
+    transform: translateY(28px) scale(0.97);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.cat-drawer {
+  animation: cat-drawer-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cat-drawer {
+    animation: none;
+  }
+}

@@ -1,0 +1,255 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { useBlackFade } from '../../lib/BlackFadeContext'
+import { supabase } from '../../lib/supabase'
+import { BAND, FORMAT, ITEM_SELECT, ItemCard, Viewer } from './ReadingRoom'
+
+/* The Card Catalog (Hero, 2026-12-18). The render of the cabinet sits in a 960x540 stage.
+ * The painted labels are covered with blank plates that carry a letter. Tap a plate and the
+ * drawer opens with its index cards. A search box filters every card in the catalog. */
+
+const W = 960
+const H = 540
+const COLS = [168, 240, 311, 380, 447, 523, 591, 659, 726, 794]
+const ROWS = [245, 291, 338, 385, 432]
+const PLATES = ROWS.flatMap((y) => COLS.map((x) => ({ x, y })))
+const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
+
+function sortKey(t) {
+  return (t || '')
+    .replace(/^(the|a|an)\s+/i, '')
+    .trim()
+    .toUpperCase()
+}
+function drawerOf(t) {
+  const c = sortKey(t).charAt(0)
+  return LETTERS.includes(c) ? c : null
+}
+const makersOf = (it) =>
+  (it.library_item_creators || [])
+    .map((c) => c.library_creators?.name)
+    .filter(Boolean)
+    .join(', ')
+
+function Card({ item, onOpen }) {
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(item)}
+      className="block w-full rounded-[3px] border border-[#b79b62]/70 px-4 py-3 text-left text-[#2a1d0e] transition hover:-translate-y-0.5 hover:shadow-[0_6px_16px_rgba(0,0,0,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#e8c879]"
+      style={{ background: 'linear-gradient(#f3e8cc, #e9dbb8)', boxShadow: '0 2px 5px rgba(0,0,0,0.4)' }}
+    >
+      <span className="block border-b border-[#b34a3a]/40 pb-1 font-serif text-[17px] font-semibold leading-snug">{item.title}</span>
+      <span className="mt-1.5 block text-[13px]">
+        {makersOf(item)}
+        {makersOf(item) && item.year_label ? ', ' : ''}
+        {item.year_label}
+      </span>
+      <span className="mt-0.5 block text-xs text-[#5b4527]">
+        {FORMAT[item.format] || item.format}. {BAND[item.age_band]}.
+      </span>
+    </button>
+  )
+}
+
+export default function CatalogRoom() {
+  const navigate = useNavigate()
+  const { fadeThrough } = useBlackFade()
+  const [items, setItems] = useState([])
+  const [loaded, setLoaded] = useState(false)
+  const [drawer, setDrawer] = useState(null)
+  const [q, setQ] = useState('')
+  const [open, setOpen] = useState(null)
+  const [view, setView] = useState(null)
+  const [vp, setVp] = useState({ w: window.innerWidth, h: window.innerHeight })
+  const scroller = useRef(null)
+  const phone = vp.w < 700
+
+  useEffect(() => {
+    const f = () => setVp({ w: window.innerWidth, h: window.innerHeight })
+    window.addEventListener('resize', f)
+    const m = document.querySelector('meta[name=viewport]')
+    const prev = m?.getAttribute('content')
+    m?.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no')
+    const ov = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('resize', f)
+      if (m && prev) m.setAttribute('content', prev)
+      document.body.style.overflow = ov
+    }
+  }, [])
+
+  useEffect(() => {
+    let dead = false
+    ;(async () => {
+      const all = []
+      for (let from = 0; from < 2000; from += 200) {
+        const { data } = await supabase
+          .from('library_items')
+          .select(ITEM_SELECT)
+          .eq('is_published', true)
+          .order('title')
+          .range(from, from + 199)
+        const rows = data || []
+        all.push(...rows)
+        if (rows.length < 200) break
+      }
+      if (dead) return
+      setItems(all.filter((r, i) => all.findIndex((x) => x.id === r.id) === i))
+      setLoaded(true)
+    })()
+    return () => {
+      dead = true
+    }
+  }, [])
+
+  const byDrawer = useMemo(() => {
+    const m = {}
+    items.forEach((it) => {
+      const d = drawerOf(it.title)
+      if (d) (m[d] ||= []).push(it)
+    })
+    Object.values(m).forEach((a) => a.sort((x, y) => sortKey(x.title).localeCompare(sortKey(y.title))))
+    return m
+  }, [items])
+
+  const term = q.trim().toLowerCase()
+  const results = useMemo(() => {
+    if (!term) return null
+    return items.filter((it) => `${it.title} ${it.subtitle || ''} ${makersOf(it)} ${it.summary || ''} ${it.year_label || ''}`.toLowerCase().includes(term))
+  }, [items, term])
+
+  const s = phone ? 1.4 : Math.max(vp.w / W, vp.h / H)
+  useEffect(() => {
+    const el = scroller.current
+    if (el) el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2
+  }, [phone, s])
+
+  useEffect(() => {
+    if (!drawer) return
+    const k = (e) => e.key === 'Escape' && !open && !view && setDrawer(null)
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  }, [drawer, open, view])
+
+  const onOpen = (it) => (it.hosting_mode === 'hosted' && it.hosted_path ? setView(it) : setOpen(it))
+  const back = (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    e.preventDefault()
+    fadeThrough(() => navigate('/library'))
+  }
+
+  const shown = results || (drawer ? byDrawer[drawer] || [] : null)
+  const panelTitle = results ? `Search results` : drawer ? `Drawer ${drawer}` : ''
+  const panelOpen = !!results || !!drawer
+
+  return (
+    <main className="fixed inset-0 overflow-hidden bg-[#0b0907] text-[#f1e6cf]">
+      <div ref={scroller} className="absolute inset-0 overflow-x-auto overflow-y-hidden" style={{ touchAction: 'pan-x' }}>
+        <div className="relative" style={{ width: W * s, height: Math.max(H * s, vp.h), minWidth: '100%' }}>
+          <div className="absolute left-0 top-1/2 -translate-y-1/2" style={{ width: W * s, height: H * s }}>
+            <img
+              src={phone ? '/media/library/rooms/catalog.webp' : '/media/library/rooms/catalog-l.webp'}
+              alt="A wooden card catalog cabinet with fifty small drawers, a brass lamp and a glowing globe lamp."
+              draggable="false"
+              className="absolute inset-0 h-full w-full select-none"
+              style={
+                phone ? { WebkitMaskImage: 'linear-gradient(transparent, #000 10%, #000 90%, transparent)', maskImage: 'linear-gradient(transparent, #000 10%, #000 90%, transparent)' } : undefined
+              }
+            />
+            <div className="absolute inset-0" style={{ transform: `scale(${s})`, transformOrigin: '0 0', width: W, height: H }}>
+              {PLATES.map((p, i) => {
+                const L = LETTERS[i]
+                const n = L ? (byDrawer[L] || []).length : 0
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    disabled={!L}
+                    aria-label={L ? `Drawer ${L}, ${n} ${n === 1 ? 'card' : 'cards'}` : 'Empty drawer'}
+                    onClick={() => L && setDrawer(L)}
+                    className="group absolute flex items-center justify-center rounded-[2px] border border-[#8a6d35] font-serif text-[15px] font-bold text-[#3a2812] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffe9a8] enabled:hover:brightness-110 enabled:hover:shadow-[0_0_10px_2px_rgba(255,226,150,0.55)]"
+                    style={{ left: p.x - 22, top: p.y - 11, width: 44, height: 22, background: 'linear-gradient(#e9dcb9, #d3c293)', color: L && n === 0 ? '#6b5632' : undefined }}
+                  >
+                    {L || ''}
+                    {n > 0 && <span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-[#b34a3a]" aria-hidden="true" />}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="pointer-events-none absolute inset-x-0 top-4 z-10 flex flex-col items-center gap-3 px-4" style={{ textShadow: '0 2px 14px #000' }}>
+        <h1 className="font-[family-name:var(--font-impact)] text-3xl uppercase tracking-[0.06em] md:text-4xl">Card Catalog</h1>
+        <input
+          type="search"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder="Search the catalog"
+          aria-label="Search the catalog"
+          className="pointer-events-auto min-h-[44px] w-full max-w-sm rounded-full border border-[#c9a24b]/60 bg-[#0c0b10]/85 px-5 text-base text-[#f1e6cf] placeholder:text-[#bfae88] backdrop-blur focus:outline focus:outline-2 focus:outline-[#e8c879]"
+        />
+      </div>
+
+      <Link
+        to="/library"
+        onClick={back}
+        className="absolute bottom-5 left-4 z-10 inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/80 px-5 text-sm backdrop-blur hover:bg-[#0c0b10]"
+      >
+        Back to the atrium
+      </Link>
+
+      {panelOpen && (
+        <div
+          className="absolute inset-0 z-20 flex items-end justify-center bg-black/60 p-3 pt-[132px] md:items-center md:pt-3"
+          onClick={() => {
+            setDrawer(null)
+            setQ('')
+          }}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-label={panelTitle}
+            onClick={(e) => e.stopPropagation()}
+            className="cat-drawer flex max-h-full w-full max-w-lg flex-col overflow-hidden rounded-md border border-[#c9a24b]/60"
+            style={{ background: 'linear-gradient(#5a3b21, #3b2514)', boxShadow: '0 14px 60px rgba(0,0,0,0.75)' }}
+          >
+            <header className="flex items-center justify-between gap-3 border-b border-black/40 px-4 py-3">
+              <div>
+                <h2 className="font-[family-name:var(--font-impact)] text-xl uppercase tracking-[0.05em]">{panelTitle}</h2>
+                <p className="text-xs text-[#e3d3ad]">
+                  {shown.length} {shown.length === 1 ? 'card' : 'cards'}
+                </p>
+              </div>
+              <button
+                type="button"
+                autoFocus
+                onClick={() => {
+                  setDrawer(null)
+                  setQ('')
+                }}
+                className="inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/55 px-5 text-sm hover:bg-white/5"
+              >
+                Close the drawer
+              </button>
+            </header>
+            <div className="min-h-[120px] flex-1 space-y-3 overflow-y-auto p-4" style={{ background: 'linear-gradient(#21160d, #160e08)' }}>
+              {!loaded && <p className="text-sm text-[#e3d3ad]">Opening the drawer</p>}
+              {loaded && shown.length === 0 && <p className="text-sm text-[#e3d3ad]">{results ? 'No cards match.' : 'This drawer is empty.'}</p>}
+              {shown.map((it) => (
+                <Card key={it.id} item={it} onOpen={onOpen} />
+              ))}
+            </div>
+          </section>
+        </div>
+      )}
+
+      {open && <ItemCard item={open} onClose={() => setOpen(null)} />}
+      {view && <Viewer item={view} onClose={() => setView(null)} />}
+    </main>
+  )
+}
