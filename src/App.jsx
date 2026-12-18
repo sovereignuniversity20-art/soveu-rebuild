@@ -3,6 +3,7 @@ import SkyEclipseTest from './components/museum/SkyEclipseTest'
 import MuseumHall from './components/museum/MuseumHall'
 import MuseumGallery from './components/museum/MuseumGallery'
 import LibraryHall from './components/library/LibraryHall'
+import LibraryRoom from './components/library/LibraryRoom'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
@@ -141,6 +142,7 @@ function App() {
                 <Route path="/arcade" element={<ArcadePage />} />
                 {/* Library atrium (2026-12-17). First slice: three rooms, all "Coming soon". Nothing links here yet. */}
                 <Route path="/library" element={<LibraryHall />} />
+                <Route path="/library/:room" element={<LibraryRoom />} />
                 <Route path="/museum" element={<MuseumHall />} />
                 <Route path="/museum/cosmos" element={<MuseumGallery />} />
                 <Route path="/museum/sky" element={<SkyEclipseTest />} />

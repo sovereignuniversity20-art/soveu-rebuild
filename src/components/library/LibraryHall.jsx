@@ -10,7 +10,9 @@ import { rng } from '../museum/museumArt'
  * Lamps, dust and starlight are drawn in code in glow layers that ride with their plane.
  * Everything sits in a fixed 1600 by 896 stage that is scaled to cover the screen, so
  * every sign stays over its door at every size.
- * Built as a first slice: all three rooms say "Coming soon" and nothing links here yet. */
+ * Each door leads into its room (LibraryRoom.jsx). Nothing outside the Library links here yet.
+ * On a phone the same picture fills the screen with the doors in the middle, so there is
+ * nothing to pan or swipe: tap a door to go in. */
 
 const W = 1600
 const H = 896
@@ -55,29 +57,24 @@ const BEAMS = [
   { x: 915, w: 46 },
 ]
 
-function Plaque({ room, cx, y, nudge }) {
+function Plaque({ room, cx, y }) {
   return (
-    <div
-      className="pointer-events-none absolute text-center"
-      style={{ left: cx, top: y, width: 132, transform: 'translate(-50%, -100%)', color: '#f1e6cf', animation: nudge ? 'lb-nudge .45s ease' : undefined }}
-    >
+    <div className="pointer-events-none absolute text-center" style={{ left: cx, top: y, width: 132, transform: 'translate(-50%, -100%)', color: '#f1e6cf' }}>
       <div
         className="rounded-[5px] border px-2 py-1.5"
         style={{ background: 'linear-gradient(#1b1510, #120d09)', borderColor: 'rgba(201,162,75,0.65)', boxShadow: '0 6px 22px rgba(0,0,0,0.55), inset 0 0 0 1px rgba(0,0,0,0.5)' }}
       >
         <div className="font-[family-name:var(--font-impact)] text-[14px] uppercase leading-[1.1] tracking-[0.03em]">{room.name}</div>
-        <div className="mt-0.5 text-[11px] text-[#d8cbb0]">Coming soon</div>
       </div>
     </div>
   )
 }
 
-function DesktopLibrary() {
+function AtriumHall({ phone }) {
   const navigate = useNavigate()
   const { fadeThrough } = useBlackFade()
   const [dim, setDim] = useState({ k: 1, vw: 1440, vh: 900 })
   const [hot, setHot] = useState(-1)
-  const [nudge, setNudge] = useState(-1)
   const root = useRef(null)
   const nodes = useRef({ base: [], far: [], mid: [], nearmid: [], near: [] })
   const reg = (key) => (el) => {
@@ -185,7 +182,16 @@ function DesktopLibrary() {
         <div className="absolute left-0 top-0" style={stageStyle}>
           {PLANES.map((p) => (
             <div key={p.key} className="absolute inset-0">
-              <img ref={reg(p.key)} src={DIR + p.src} alt="" width={W} height={H} draggable="false" className="absolute inset-0 select-none" style={{ ...planeStyle, width: W, height: H }} />
+              <img
+                ref={reg(p.key)}
+                src={DIR + (phone ? p.src.replace('.webp', '-p.webp') : p.src)}
+                alt=""
+                width={W}
+                height={H}
+                draggable="false"
+                className={`absolute select-none ${phone ? '' : 'inset-0'}`}
+                style={phone ? { ...planeStyle, left: 450, top: 0, width: 700, height: H } : { ...planeStyle, width: W, height: H }}
+              />
 
               {/* the glow layer for this plane: rides with it, sits behind the planes in front */}
               <div ref={reg(p.key)} className="pointer-events-none absolute inset-0" style={{ ...planeStyle, mixBlendMode: 'screen' }} aria-hidden="true">
@@ -287,20 +293,26 @@ function DesktopLibrary() {
                 key={r.id}
                 type="button"
                 className="lb-door absolute rounded-[40px_40px_2px_2px]"
-                aria-label={`${r.name}. Coming soon.`}
-                style={{ left: r.box[0], top: r.box[1], width: r.box[2], height: r.box[3], cursor: 'default', background: 'transparent' }}
+                aria-label={`Enter the ${r.name}`}
+                style={{
+                  left: r.box[0] - (phone ? 6 : 0),
+                  top: r.box[1],
+                  width: r.box[2] + (phone ? 12 : 0),
+                  height: r.box[3],
+                  cursor: 'pointer',
+                  background: 'transparent',
+                  touchAction: 'manipulation',
+                }}
                 onMouseEnter={() => setHot(i)}
                 onMouseLeave={() => setHot(-1)}
                 onFocus={() => setHot(i)}
                 onBlur={() => setHot(-1)}
-                onClick={() => {
-                  setNudge(i)
-                  setTimeout(() => setNudge(-1), 500)
-                }}
+                onPointerDown={() => setHot(i)}
+                onClick={() => fadeThrough(() => navigate(`/library/${r.id}`))}
               />
             ))}
             {ROOMS.map((r, i) => (
-              <Plaque key={r.id} room={r} cx={r.cx} y={548} nudge={nudge === i} />
+              <Plaque key={r.id} room={r} cx={r.cx} y={548} />
             ))}
           </div>
 
@@ -328,108 +340,6 @@ function DesktopLibrary() {
   )
 }
 
-/* On a phone the atrium is a row of rooms, one at a time: swipe to the next room,
- * read its sign, tap the button. Same pattern as the Museum hall. */
-function PhoneLibrary() {
-  const navigate = useNavigate()
-  const { fadeThrough } = useBlackFade()
-  const [idx, setIdx] = useState(0)
-  const [size, setSize] = useState({ vw: typeof window !== 'undefined' ? window.innerWidth : 390, vh: typeof window !== 'undefined' ? window.innerHeight : 780 })
-  const track = useRef(null)
-  useEffect(() => {
-    const m = document.querySelector('meta[name=viewport]')
-    const prev = m?.getAttribute('content')
-    m?.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no')
-    const ov = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    const f = () => setSize({ vw: window.innerWidth, vh: window.innerHeight })
-    window.addEventListener('resize', f)
-    return () => {
-      if (m && prev) m.setAttribute('content', prev)
-      document.body.style.overflow = ov
-      window.removeEventListener('resize', f)
-    }
-  }, [])
-  const { vw, vh } = size
-  const slideW = Math.round(vw * 0.78)
-  const slideH = Math.round(Math.min(slideW * 0.62, vh * 0.34))
-  const gap = 14
-  const onScroll = (e) => {
-    const i = Math.round(e.currentTarget.scrollLeft / (slideW + gap))
-    if (i !== idx) setIdx(Math.max(0, Math.min(ROOMS.length - 1, i)))
-  }
-  const go = (i) => track.current?.scrollTo({ left: i * (slideW + gap), behavior: 'smooth' })
-  const r = ROOMS[idx]
-  return (
-    <main className="library-hall fixed inset-0 z-[30] flex flex-col overflow-hidden bg-black text-[#f1e6cf]" aria-label="The Library atrium">
-      <img src={DIR + 'atrium-blur.webp'} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover" draggable="false" />
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true" style={{ background: 'radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(0,0,0,0.65) 100%)' }} />
-      <div className="relative z-10 px-4 pt-5 text-center" style={{ textShadow: '0 2px 14px #000' }}>
-        <h1 className="font-[family-name:var(--font-impact)] text-3xl uppercase tracking-[0.06em]">The Library</h1>
-        <p className="mt-1 font-serif text-sm italic text-[#efe3c9]">Swipe to see each room.</p>
-      </div>
-
-      <div
-        ref={track}
-        onScroll={onScroll}
-        className="relative z-10 mt-5 flex shrink-0 snap-x snap-mandatory items-center overflow-x-auto overflow-y-hidden"
-        style={{ gap, paddingInline: (vw - slideW) / 2, scrollbarWidth: 'none', touchAction: 'pan-x', height: slideH + 30 }}
-      >
-        {ROOMS.map((room, i) => (
-          <button
-            key={room.id}
-            type="button"
-            onClick={() => (i === idx ? undefined : go(i))}
-            aria-label={i === idx ? `${room.name}. Coming soon.` : `Show ${room.name}`}
-            className="relative shrink-0 snap-center overflow-hidden rounded-md border"
-            style={{
-              width: slideW,
-              height: slideH,
-              borderColor: i === idx ? 'rgba(232,200,121,0.75)' : 'rgba(201,162,75,0.25)',
-              boxShadow: i === idx ? '0 0 46px rgba(232,200,121,0.28)' : 'none',
-              opacity: i === idx ? 1 : 0.55,
-              transition: 'opacity .3s, box-shadow .3s',
-            }}
-          >
-            <img src={room.img} alt="" width={960} height={540} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" className="h-full w-full select-none object-cover" draggable="false" />
-          </button>
-        ))}
-      </div>
-
-      <div className="relative z-10 mt-4 px-6 text-center" style={{ textShadow: '0 1px 10px #000' }} aria-live="polite">
-        <h2 className="font-[family-name:var(--font-impact)] text-2xl uppercase leading-[1.1] tracking-[0.03em]">{r.name}</h2>
-        <p className="mt-1 text-[13px] text-[#d8cbb0]">Coming soon</p>
-      </div>
-
-      <div className="relative z-10 mt-4 flex flex-col items-center gap-3 px-8">
-        <button type="button" disabled className="inline-flex min-h-[52px] w-full max-w-[300px] items-center justify-center rounded-full bg-[#3a3228] text-base font-semibold text-[#a99c84]">
-          Coming soon
-        </button>
-        <div className="flex items-center gap-2" role="tablist" aria-label="Rooms">
-          {ROOMS.map((room, i) => (
-            <button key={room.id} type="button" role="tab" aria-selected={i === idx} aria-label={room.name} onClick={() => go(i)} className="flex h-6 w-6 items-center justify-center">
-              <span className="block rounded-full" style={{ width: 8, height: 8, background: i === idx ? '#e9bd6a' : 'rgba(241,230,207,0.35)' }} />
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="relative z-10 mt-auto flex flex-col gap-2 px-4 pb-4">
-        <Link
-          to="/"
-          onClick={(e) => {
-            e.preventDefault()
-            fadeThrough(() => navigate('/'))
-          }}
-          className="inline-flex min-h-[44px] items-center self-start rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/80 px-5 text-sm"
-        >
-          Back to campus
-        </Link>
-      </div>
-    </main>
-  )
-}
-
 export default function LibraryHall() {
   const [phone, setPhone] = useState(() => typeof window !== 'undefined' && window.innerWidth < 700)
   useEffect(() => {
@@ -437,5 +347,5 @@ export default function LibraryHall() {
     window.addEventListener('resize', f)
     return () => window.removeEventListener('resize', f)
   }, [])
-  return phone ? <PhoneLibrary /> : <DesktopLibrary />
+  return <AtriumHall phone={phone} />
 }
