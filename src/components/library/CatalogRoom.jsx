@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useBlackFade } from '../../lib/BlackFadeContext'
 import { supabase } from '../../lib/supabase'
-import { BAND, FORMAT, ITEM_SELECT, ItemCard, Viewer } from './ReadingRoom'
+import { BAND, FORMAT, ITEM_SELECT, ItemCard, Viewer, needsCard } from './ReadingRoom'
 
 /* The Card Catalog (Hero, 2026-12-18). The render of the cabinet sits in a 960x540 stage.
  * The painted labels are covered with blank plates that carry a letter. Tap a plate and the
@@ -61,6 +61,7 @@ export default function CatalogRoom() {
   const [q, setQ] = useState('')
   const [open, setOpen] = useState(null)
   const [view, setView] = useState(null)
+  const [zoom, setZoom] = useState(1)
   const [vp, setVp] = useState({ w: window.innerWidth, h: window.innerHeight })
   const scroller = useRef(null)
   const phone = vp.w < 700
@@ -120,10 +121,15 @@ export default function CatalogRoom() {
     return items.filter((it) => `${it.title} ${it.subtitle || ''} ${makersOf(it)} ${it.summary || ''} ${it.year_label || ''}`.toLowerCase().includes(term))
   }, [items, term])
 
-  const s = phone ? 1.4 : Math.max(vp.w / W, vp.h / H)
+  const s = (phone ? 1.4 : Math.max(vp.w / W, vp.h / H)) * zoom
+  const zMin = phone ? 0.4 : 1
+  const zMax = phone ? 2 : 1.8
   useEffect(() => {
     const el = scroller.current
-    if (el) el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2
+    if (el) {
+      el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2
+      el.scrollTop = (el.scrollHeight - el.clientHeight) / 2
+    }
   }, [phone, s])
 
   useEffect(() => {
@@ -133,7 +139,7 @@ export default function CatalogRoom() {
     return () => window.removeEventListener('keydown', k)
   }, [drawer, open, view])
 
-  const onOpen = (it) => (it.hosting_mode === 'hosted' && it.hosted_path ? setView(it) : setOpen(it))
+  const onOpen = (it) => (needsCard(it) ? setOpen(it) : setView(it))
   const back = (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
     e.preventDefault()
@@ -146,7 +152,7 @@ export default function CatalogRoom() {
 
   return (
     <main className="fixed inset-0 overflow-hidden bg-[#0b0907] text-[#f1e6cf]">
-      <div ref={scroller} className="absolute inset-0 overflow-x-auto overflow-y-hidden" style={{ touchAction: 'pan-x' }}>
+      <div ref={scroller} className="absolute inset-0 overflow-auto" style={{ touchAction: 'pan-x pan-y' }}>
         <div className="relative" style={{ width: W * s, height: Math.max(H * s, vp.h), minWidth: '100%' }}>
           <div className="absolute left-0 top-1/2 -translate-y-1/2" style={{ width: W * s, height: H * s }}>
             <img
@@ -182,7 +188,7 @@ export default function CatalogRoom() {
         </div>
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 top-4 z-10 flex flex-col items-center gap-3 px-4" style={{ textShadow: '0 2px 14px #000' }}>
+      <div className="pointer-events-none absolute inset-x-0 top-4 z-[25] flex flex-col items-center gap-3 px-4" style={{ textShadow: '0 2px 14px #000' }}>
         <h1 className="font-[family-name:var(--font-impact)] text-3xl uppercase tracking-[0.06em] md:text-4xl">Card Catalog</h1>
         <input
           type="search"
@@ -192,6 +198,27 @@ export default function CatalogRoom() {
           aria-label="Search the catalog"
           className="pointer-events-auto min-h-[44px] w-full max-w-sm rounded-full border border-[#c9a24b]/60 bg-[#0c0b10]/85 px-5 text-base text-[#f1e6cf] placeholder:text-[#bfae88] backdrop-blur focus:outline focus:outline-2 focus:outline-[#e8c879]"
         />
+      </div>
+
+      <div className="absolute bottom-5 right-4 z-10 flex gap-2">
+        <button
+          type="button"
+          aria-label="Zoom out"
+          disabled={zoom <= zMin}
+          onClick={() => setZoom((z) => Math.max(zMin, +(z - 0.3).toFixed(2)))}
+          className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/80 text-xl backdrop-blur hover:bg-[#0c0b10] disabled:opacity-30"
+        >
+          −
+        </button>
+        <button
+          type="button"
+          aria-label="Zoom in"
+          disabled={zoom >= zMax}
+          onClick={() => setZoom((z) => Math.min(zMax, +(z + 0.3).toFixed(2)))}
+          className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/80 text-xl backdrop-blur hover:bg-[#0c0b10] disabled:opacity-30"
+        >
+          +
+        </button>
       </div>
 
       <Link
@@ -227,7 +254,7 @@ export default function CatalogRoom() {
               </div>
               <button
                 type="button"
-                autoFocus
+                autoFocus={!results}
                 onClick={() => {
                   setDrawer(null)
                   setQ('')
@@ -248,7 +275,16 @@ export default function CatalogRoom() {
         </div>
       )}
 
-      {open && <ItemCard item={open} onClose={() => setOpen(null)} />}
+      {open && (
+        <ItemCard
+          item={open}
+          onClose={() => setOpen(null)}
+          onRead={() => {
+            setView(open)
+            setOpen(null)
+          }}
+        />
+      )}
       {view && <Viewer item={view} onClose={() => setView(null)} />}
     </main>
   )

@@ -32,7 +32,7 @@ const SPINES = [
 ]
 const PAGE = 24
 export const ITEM_SELECT =
-  'id,slug,title,subtitle,summary,year_label,format,age_band,rights_status,rights_note,source_name,source_url,hosting_mode,hosted_path,library_item_creators(library_creators(name,life_dates))'
+  'id,slug,title,subtitle,summary,year_label,format,age_band,rights_status,rights_note,source_name,source_url,hosting_mode,hosted_path,context_note,library_item_creators(library_creators(name,life_dates))'
 /* Shelf geometry, in design units (the shelf is drawn 900 wide). */
 const SH = { w: 900, head: 224, bay: 308, floor: 22, inL: 41, inR: 878, pad: 16, gap: 3 }
 const PLANES = [
@@ -60,6 +60,8 @@ export const FORMAT = {
   dataset: 'Dataset',
   glossary: 'Glossary',
 }
+const PAGE_RATIO = { 'star-gate-overview': '0.773' }
+export const needsCard = (it) => !(it.hosting_mode === 'hosted' && it.hosted_path) || !!it.context_note
 export const BAND = { E: 'Rated E', T: 'Rated T', A: 'Rated A' }
 const RIGHTS = {
   public_domain: 'Public domain. Free to read and share.',
@@ -173,7 +175,7 @@ export function Viewer({ item, onClose }) {
     const book = {
       title: item.title,
       pages: Array.from({ length: n }, (_, i) => ({ src: `/media/library/books/${a}/p${String(i + 1).padStart(3, '0')}.webp`, alt: `Page ${i + 1} of ${item.title}.` })),
-      ratio: '0.667',
+      ratio: PAGE_RATIO[a] || '0.667',
       label: `${item.title}. Turn the pages.`,
       credit,
       firstLabel: 'Cover',
@@ -183,7 +185,7 @@ export function Viewer({ item, onClose }) {
   return null
 }
 
-export function ItemCard({ item, onClose }) {
+export function ItemCard({ item, onClose, onRead }) {
   const closeRef = useRef(null)
   useEffect(() => {
     closeRef.current?.focus()
@@ -213,18 +215,26 @@ export function ItemCard({ item, onClose }) {
           {FORMAT[item.format] || item.format}. {BAND[item.age_band]}.
         </p>
         {item.summary && <p className="mt-3 font-serif text-[15px] leading-relaxed">{item.summary}</p>}
+        {item.context_note && <p className="mt-3 rounded border border-[#c9a24b]/40 bg-white/5 p-3 text-sm leading-relaxed text-[#efe3c9]">{item.context_note}</p>}
         <p className="mt-3 text-sm text-[#efe3c9]">{RIGHTS[item.rights_status]}</p>
         {item.rights_note && <p className="mt-1 text-xs text-[#d9c9a4]">{item.rights_note}</p>}
         {item.source_name && <p className="mt-1 text-xs text-[#d9c9a4]">Held by {item.source_name}.</p>}
         <div className="mt-5 flex flex-wrap gap-3">
-          <a
-            href={item.source_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center rounded-full bg-[#c9a24b] px-5 text-sm font-semibold text-[#1a1208] hover:bg-[#e0b95e]"
-          >
-            Open at the source
-          </a>
+          {onRead && item.hosting_mode === 'hosted' && item.hosted_path && (
+            <button type="button" onClick={onRead} className="inline-flex min-h-[44px] items-center rounded-full bg-[#c9a24b] px-5 text-sm font-semibold text-[#1a1208] hover:bg-[#e0b95e]">
+              Read it here
+            </button>
+          )}
+          {item.source_url && (
+            <a
+              href={item.source_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center rounded-full bg-[#c9a24b] px-5 text-sm font-semibold text-[#1a1208] hover:bg-[#e0b95e]"
+            >
+              Open at the source
+            </a>
+          )}
           <button ref={closeRef} type="button" onClick={onClose} className="inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/55 px-5 text-sm hover:bg-white/5">
             Close
           </button>
@@ -452,7 +462,7 @@ export default function ReadingRoom() {
           {rows.map((row, ri) => (
             <div key={ri} className="relative w-full" style={{ height: SH.bay * u, backgroundImage: 'url(/media/library/shelf/bay.webp)', backgroundSize: '100% 100%' }}>
               {row.map((b) => (
-                <Spine key={b.item.id} b={b} u={u} onOpen={() => (b.item.hosting_mode === 'hosted' && b.item.hosted_path ? setView(b.item) : setOpen(b.item))} />
+                <Spine key={b.item.id} b={b} u={u} onOpen={() => (needsCard(b.item) ? setOpen(b.item) : setView(b.item))} />
               ))}
             </div>
           ))}
@@ -493,7 +503,16 @@ export default function ReadingRoom() {
         Back to the atrium
       </Link>
 
-      {open && <ItemCard item={open} onClose={() => setOpen(null)} />}
+      {open && (
+        <ItemCard
+          item={open}
+          onClose={() => setOpen(null)}
+          onRead={() => {
+            setView(open)
+            setOpen(null)
+          }}
+        />
+      )}
       {view && <Viewer item={view} onClose={() => setView(null)} />}
     </main>
   )
