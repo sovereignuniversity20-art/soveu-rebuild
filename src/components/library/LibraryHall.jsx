@@ -1,0 +1,441 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { useBlackFade } from '../../lib/BlackFadeContext'
+import { rng } from '../museum/museumArt'
+
+/* The Library atrium (Hero, 2026-12-17). One stone hall with a starry ceiling and three
+ * doors at the far end. The picture is cut into five depth planes (back wall and floor,
+ * far columns, middle columns, near-middle columns, near columns) so they slide against
+ * each other as the pointer moves and as the camera slowly breathes in and out.
+ * Lamps, dust and starlight are drawn in code in glow layers that ride with their plane.
+ * Everything sits in a fixed 1600 by 896 stage that is scaled to cover the screen, so
+ * every sign stays over its door at every size.
+ * Built as a first slice: all three rooms say "Coming soon" and nothing links here yet. */
+
+const W = 1600
+const H = 896
+const DIR = '/media/library/atrium/'
+
+/* f is how far a plane moves (0 = the back wall, 1 = the nearest columns). */
+const PLANES = [
+  { key: 'base', src: 'base.webp', f: 0.1 },
+  { key: 'far', src: 'far.webp', f: 0.3 },
+  { key: 'mid', src: 'mid.webp', f: 0.55 },
+  { key: 'nearmid', src: 'nearmid.webp', f: 0.85 },
+  { key: 'near', src: 'near.webp', f: 1.25 },
+]
+
+const ROOMS = [
+  { id: 'reading', name: 'Reading Room', img: '/media/library/rooms/reading.webp', box: [626, 556, 80, 192], cx: 666 },
+  { id: 'catalog', name: 'Card Catalog', img: '/media/library/rooms/catalog.webp', box: [766, 556, 80, 192], cx: 806 },
+  { id: 'map', name: 'Map Room', img: '/media/library/rooms/map.webp', box: [903, 556, 80, 192], cx: 943 },
+]
+
+/* Candle and lamp positions, each in the plane it sits in, each on its own clock. */
+const LAMPS = [
+  { p: 'near', x: 186, y: 752, r: 120, d: 2.7, o: 0 },
+  { p: 'near', x: 1397, y: 735, r: 120, d: 3.1, o: 1.7 },
+  { p: 'nearmid', x: 436, y: 735, r: 80, d: 3.9, o: 1.1 },
+  { p: 'mid', x: 537, y: 724, r: 62, d: 2.2, o: 0.4 },
+  { p: 'mid', x: 1154, y: 724, r: 70, d: 3.6, o: 2.2 },
+  { p: 'far', x: 599, y: 718, r: 46, d: 4.6, o: 2.1 },
+  { p: 'far', x: 723, y: 706, r: 66, d: 3.3, o: 0.7 },
+  { p: 'far', x: 882, y: 709, r: 66, d: 5.1, o: 1.6 },
+  { p: 'far', x: 1006, y: 712, r: 44, d: 3.0, o: 2.6 },
+  { p: 'far', x: 1062, y: 712, r: 48, d: 4.1, o: 0.2 },
+  { p: 'base', x: 668, y: 572, r: 54, d: 6.0, o: 0.5 },
+  { p: 'base', x: 807, y: 572, r: 54, d: 5.2, o: 1.9 },
+  { p: 'base', x: 944, y: 572, r: 54, d: 6.4, o: 3.1 },
+]
+
+/* Light falling from the three high windows. Each beam is a slanted strip. */
+const BEAMS = [
+  { x: 650, w: 46 },
+  { x: 783, w: 46 },
+  { x: 915, w: 46 },
+]
+
+function Plaque({ room, cx, y, nudge }) {
+  return (
+    <div
+      className="pointer-events-none absolute text-center"
+      style={{ left: cx, top: y, width: 132, transform: 'translate(-50%, -100%)', color: '#f1e6cf', animation: nudge ? 'lb-nudge .45s ease' : undefined }}
+    >
+      <div
+        className="rounded-[5px] border px-2 py-1.5"
+        style={{ background: 'linear-gradient(#1b1510, #120d09)', borderColor: 'rgba(201,162,75,0.65)', boxShadow: '0 6px 22px rgba(0,0,0,0.55), inset 0 0 0 1px rgba(0,0,0,0.5)' }}
+      >
+        <div className="font-[family-name:var(--font-impact)] text-[14px] uppercase leading-[1.1] tracking-[0.03em]">{room.name}</div>
+        <div className="mt-0.5 text-[11px] text-[#d8cbb0]">Coming soon</div>
+      </div>
+    </div>
+  )
+}
+
+function DesktopLibrary() {
+  const navigate = useNavigate()
+  const { fadeThrough } = useBlackFade()
+  const [dim, setDim] = useState({ k: 1, vw: 1440, vh: 900 })
+  const [hot, setHot] = useState(-1)
+  const [nudge, setNudge] = useState(-1)
+  const root = useRef(null)
+  const nodes = useRef({ base: [], far: [], mid: [], nearmid: [], near: [] })
+  const reg = (key) => (el) => {
+    if (el && !nodes.current[key].includes(el)) nodes.current[key].push(el)
+  }
+
+  /* Rooms are locked: no pinch zoom and no page scroll. */
+  useEffect(() => {
+    const m = document.querySelector('meta[name=viewport]')
+    const prev = m?.getAttribute('content')
+    m?.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no')
+    const ov = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      if (m && prev) m.setAttribute('content', prev)
+      document.body.style.overflow = ov
+    }
+  }, [])
+
+  useEffect(() => {
+    const el = root.current
+    if (!el) return
+    const measure = () => setDim({ k: Math.max(el.clientWidth / W, el.clientHeight / H) * 1.05, vw: el.clientWidth, vh: el.clientHeight })
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  /* One animation loop moves every plane: the pointer tilts the view, and a slow
+   * breathing push-in makes the near planes grow faster than the far ones. */
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const apply = (u, v, s) => {
+      for (const p of PLANES) {
+        const tx = -u * 18 * p.f
+        const ty = -v * 9 * p.f
+        const sc = 1 + (0.002 + 0.012 * p.f) * s
+        const t = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${sc.toFixed(4)})`
+        for (const n of nodes.current[p.key]) n.style.transform = t
+      }
+    }
+    if (reduced) {
+      apply(0, 0, 0)
+      return
+    }
+    const cur = { u: 0, v: 0 }
+    const tgt = { u: 0, v: 0 }
+    const onMove = (e) => {
+      tgt.u = (e.clientX / window.innerWidth - 0.5) * 2
+      tgt.v = (e.clientY / window.innerHeight - 0.5) * 2
+    }
+    window.addEventListener('pointermove', onMove)
+    const t0 = performance.now()
+    let raf = 0
+    const tick = (now) => {
+      cur.u += (tgt.u - cur.u) * 0.06
+      cur.v += (tgt.v - cur.v) * 0.06
+      const t = (now - t0) / 1000
+      const s = (1 - Math.cos((t * 2 * Math.PI) / 36)) / 2
+      apply(cur.u + 0.18 * Math.sin(t / 6.3), cur.v + 0.1 * Math.sin(t / 8.1), s)
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('pointermove', onMove)
+    }
+  }, [])
+
+  const stars = useMemo(() => {
+    const r = rng(11)
+    return Array.from({ length: 56 }, () => {
+      const y = 4 + r() * 228
+      const half = 288 + (y / 240) * -88
+      return { x: 800 - half + r() * half * 2, y, s: 0.9 + r() * 1.8, d: 2.2 + r() * 4.5, t: r() * 5 }
+    })
+  }, [])
+  const motes = useMemo(() => {
+    const r = rng(23)
+    const mk = (n, size, speed) =>
+      Array.from({ length: n }, () => ({ x: 120 + r() * 1360, y: 260 + r() * 520, s: size * (0.7 + r() * 0.8), d: speed * (0.8 + r() * 0.6), t: r() * 20, dx: (r() - 0.5) * 60 }))
+    return { far: mk(22, 2, 26), near: mk(12, 3.4, 15) }
+  }, [])
+
+  const { k, vw, vh } = dim
+  const stageStyle = { width: W, height: H, transform: `translate(${(vw - W * k) / 2}px, ${(vh - H * k) / 2}px) scale(${k})`, transformOrigin: '0 0' }
+  const planeStyle = { transformOrigin: '50% 58%', willChange: 'transform' }
+
+  return (
+    <main className="library-hall fixed inset-0 z-[30] overflow-hidden bg-black text-[#f1e6cf]" aria-label="The Library atrium">
+      <style>{`
+        @keyframes lb-twinkle { 0%,100% { opacity: .25 } 50% { opacity: 1 } }
+        @keyframes lb-lamp { 0%,100% { opacity: .75; transform: translate(-50%,-50%) scale(.96) } 18% { opacity: 1; transform: translate(-50%,-50%) scale(1.05) } 41% { opacity: .82; transform: translate(-50%,-50%) scale(.99) } 63% { opacity: .97; transform: translate(-50%,-50%) scale(1.03) } 82% { opacity: .78; transform: translate(-50%,-50%) scale(.97) } }
+        @keyframes lb-beam { 0%,100% { opacity: .55 } 50% { opacity: 1 } }
+        @keyframes lb-mote { 0% { transform: translate(0, 0); opacity: 0 } 15% { opacity: .85 } 85% { opacity: .7 } 100% { transform: translate(var(--dx), -90px); opacity: 0 } }
+        @keyframes lb-nudge { 0%,100% { transform: translate(-50%,-100%) } 25% { transform: translate(calc(-50% - 5px),-100%) } 75% { transform: translate(calc(-50% + 5px),-100%) } }
+        .lb-door:focus-visible { outline: 2px solid #e9bd6a; outline-offset: 3px }
+        @media (prefers-reduced-motion: reduce) {
+          .lb-anim { animation: none !important }
+        }
+      `}</style>
+
+      <div ref={root} className="absolute inset-0 overflow-hidden">
+        <div className="absolute left-0 top-0" style={stageStyle}>
+          {PLANES.map((p) => (
+            <div key={p.key} className="absolute inset-0">
+              <img ref={reg(p.key)} src={DIR + p.src} alt="" width={W} height={H} draggable="false" className="absolute inset-0 select-none" style={{ ...planeStyle, width: W, height: H }} />
+
+              {/* the glow layer for this plane: rides with it, sits behind the planes in front */}
+              <div ref={reg(p.key)} className="pointer-events-none absolute inset-0" style={{ ...planeStyle, mixBlendMode: 'screen' }} aria-hidden="true">
+                {p.key === 'base' && (
+                  <>
+                    {/* stars in the ceiling */}
+                    <div className="absolute inset-0" style={{ clipPath: 'polygon(520px 0, 1090px 0, 1004px 238px, 606px 238px)' }}>
+                      {stars.map((s, i) => (
+                        <span
+                          key={i}
+                          className="lb-anim absolute rounded-full"
+                          style={{
+                            left: s.x,
+                            top: s.y,
+                            width: s.s,
+                            height: s.s,
+                            background: '#fff3d6',
+                            boxShadow: '0 0 4px rgba(255,236,190,0.9)',
+                            animation: `lb-twinkle ${s.d}s ease-in-out ${-s.t}s infinite`,
+                          }}
+                        />
+                      ))}
+                    </div>
+                    {/* window light */}
+                    {BEAMS.map((b, i) => (
+                      <div
+                        key={i}
+                        className="lb-anim absolute"
+                        style={{
+                          left: b.x,
+                          top: 450,
+                          width: b.w + 70,
+                          height: 300,
+                          clipPath: `polygon(0 0, ${b.w}px 0, ${b.w + 70}px 100%, 70px 100%)`,
+                          background: 'linear-gradient(rgba(190,215,255,0.24), rgba(190,215,255,0.04) 85%, transparent)',
+                          animation: `lb-beam ${9 + i * 2.3}s ease-in-out ${-i * 3}s infinite`,
+                        }}
+                      />
+                    ))}
+                    {/* a door brightens when it is hovered or focused */}
+                    {ROOMS.map((r, i) => (
+                      <div
+                        key={r.id}
+                        className="absolute"
+                        style={{
+                          left: r.cx - 60,
+                          top: 560,
+                          width: 120,
+                          height: 200,
+                          background: 'radial-gradient(ellipse 50% 55% at 50% 55%, rgba(255,205,130,0.55), transparent 72%)',
+                          opacity: hot === i ? 1 : 0,
+                          transition: 'opacity .35s ease',
+                        }}
+                      />
+                    ))}
+                  </>
+                )}
+                {LAMPS.filter((l) => l.p === p.key).map((l, i) => (
+                  <span
+                    key={i}
+                    className="lb-anim absolute rounded-full"
+                    style={{
+                      left: l.x,
+                      top: l.y,
+                      width: l.r * 2.4,
+                      height: l.r * 2.4,
+                      transform: 'translate(-50%,-50%)',
+                      background: 'radial-gradient(circle, rgba(255,196,110,0.55) 0%, rgba(255,160,70,0.2) 38%, transparent 70%)',
+                      animation: `lb-lamp ${l.d}s ease-in-out ${-l.o}s infinite`,
+                    }}
+                  />
+                ))}
+                {/* dust: small slow motes behind, bigger faster ones in front */}
+                {(p.key === 'far' ? motes.far : p.key === 'nearmid' ? motes.near : []).map((m, i) => (
+                  <span
+                    key={i}
+                    className="lb-anim absolute rounded-full"
+                    style={{
+                      left: m.x,
+                      top: m.y,
+                      width: m.s,
+                      height: m.s,
+                      background: '#ffe9bf',
+                      boxShadow: '0 0 6px rgba(255,220,150,0.8)',
+                      '--dx': `${m.dx}px`,
+                      opacity: 0,
+                      animation: `lb-mote ${m.d}s linear ${-m.t}s infinite`,
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+          ))}
+
+          {/* doors: tap targets and signs, riding with the back wall */}
+          <div ref={reg('base')} className="absolute inset-0" style={planeStyle}>
+            {ROOMS.map((r, i) => (
+              <button
+                key={r.id}
+                type="button"
+                className="lb-door absolute rounded-[40px_40px_2px_2px]"
+                aria-label={`${r.name}. Coming soon.`}
+                style={{ left: r.box[0], top: r.box[1], width: r.box[2], height: r.box[3], cursor: 'default', background: 'transparent' }}
+                onMouseEnter={() => setHot(i)}
+                onMouseLeave={() => setHot(-1)}
+                onFocus={() => setHot(i)}
+                onBlur={() => setHot(-1)}
+                onClick={() => {
+                  setNudge(i)
+                  setTimeout(() => setNudge(-1), 500)
+                }}
+              />
+            ))}
+            {ROOMS.map((r, i) => (
+              <Plaque key={r.id} room={r} cx={r.cx} y={548} nudge={nudge === i} />
+            ))}
+          </div>
+
+          <div className="pointer-events-none absolute inset-0" aria-hidden="true" style={{ background: 'radial-gradient(ellipse at 50% 58%, transparent 50%, rgba(0,0,0,0.6) 100%)' }} />
+        </div>
+      </div>
+
+      <div className="pointer-events-none absolute inset-x-0 top-5 z-10 text-center" style={{ textShadow: '0 2px 14px #000' }}>
+        <h1 className="font-[family-name:var(--font-impact)] text-3xl uppercase tracking-[0.06em] md:text-4xl">The Library</h1>
+        <p className="mt-1 font-serif text-sm italic text-[#efe3c9] md:text-base">Walk the hall. Each door is a room.</p>
+      </div>
+
+      <Link
+        to="/"
+        onClick={(e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+          e.preventDefault()
+          fadeThrough(() => navigate('/'))
+        }}
+        className="absolute bottom-5 left-4 z-10 inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/80 px-5 text-sm backdrop-blur hover:bg-[#0c0b10]"
+      >
+        Back to campus
+      </Link>
+    </main>
+  )
+}
+
+/* On a phone the atrium is a row of rooms, one at a time: swipe to the next room,
+ * read its sign, tap the button. Same pattern as the Museum hall. */
+function PhoneLibrary() {
+  const navigate = useNavigate()
+  const { fadeThrough } = useBlackFade()
+  const [idx, setIdx] = useState(0)
+  const [size, setSize] = useState({ vw: typeof window !== 'undefined' ? window.innerWidth : 390, vh: typeof window !== 'undefined' ? window.innerHeight : 780 })
+  const track = useRef(null)
+  useEffect(() => {
+    const m = document.querySelector('meta[name=viewport]')
+    const prev = m?.getAttribute('content')
+    m?.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no')
+    const ov = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const f = () => setSize({ vw: window.innerWidth, vh: window.innerHeight })
+    window.addEventListener('resize', f)
+    return () => {
+      if (m && prev) m.setAttribute('content', prev)
+      document.body.style.overflow = ov
+      window.removeEventListener('resize', f)
+    }
+  }, [])
+  const { vw, vh } = size
+  const slideW = Math.round(vw * 0.78)
+  const slideH = Math.round(Math.min(slideW * 0.62, vh * 0.34))
+  const gap = 14
+  const onScroll = (e) => {
+    const i = Math.round(e.currentTarget.scrollLeft / (slideW + gap))
+    if (i !== idx) setIdx(Math.max(0, Math.min(ROOMS.length - 1, i)))
+  }
+  const go = (i) => track.current?.scrollTo({ left: i * (slideW + gap), behavior: 'smooth' })
+  const r = ROOMS[idx]
+  return (
+    <main className="library-hall fixed inset-0 z-[30] flex flex-col overflow-hidden bg-black text-[#f1e6cf]" aria-label="The Library atrium">
+      <img src={DIR + 'atrium-blur.webp'} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover" draggable="false" />
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true" style={{ background: 'radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(0,0,0,0.65) 100%)' }} />
+      <div className="relative z-10 px-4 pt-5 text-center" style={{ textShadow: '0 2px 14px #000' }}>
+        <h1 className="font-[family-name:var(--font-impact)] text-3xl uppercase tracking-[0.06em]">The Library</h1>
+        <p className="mt-1 font-serif text-sm italic text-[#efe3c9]">Swipe to see each room.</p>
+      </div>
+
+      <div
+        ref={track}
+        onScroll={onScroll}
+        className="relative z-10 mt-5 flex shrink-0 snap-x snap-mandatory items-center overflow-x-auto overflow-y-hidden"
+        style={{ gap, paddingInline: (vw - slideW) / 2, scrollbarWidth: 'none', touchAction: 'pan-x', height: slideH + 30 }}
+      >
+        {ROOMS.map((room, i) => (
+          <button
+            key={room.id}
+            type="button"
+            onClick={() => (i === idx ? undefined : go(i))}
+            aria-label={i === idx ? `${room.name}. Coming soon.` : `Show ${room.name}`}
+            className="relative shrink-0 snap-center overflow-hidden rounded-md border"
+            style={{
+              width: slideW,
+              height: slideH,
+              borderColor: i === idx ? 'rgba(232,200,121,0.75)' : 'rgba(201,162,75,0.25)',
+              boxShadow: i === idx ? '0 0 46px rgba(232,200,121,0.28)' : 'none',
+              opacity: i === idx ? 1 : 0.55,
+              transition: 'opacity .3s, box-shadow .3s',
+            }}
+          >
+            <img src={room.img} alt="" width={960} height={540} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" className="h-full w-full select-none object-cover" draggable="false" />
+          </button>
+        ))}
+      </div>
+
+      <div className="relative z-10 mt-4 px-6 text-center" style={{ textShadow: '0 1px 10px #000' }} aria-live="polite">
+        <h2 className="font-[family-name:var(--font-impact)] text-2xl uppercase leading-[1.1] tracking-[0.03em]">{r.name}</h2>
+        <p className="mt-1 text-[13px] text-[#d8cbb0]">Coming soon</p>
+      </div>
+
+      <div className="relative z-10 mt-4 flex flex-col items-center gap-3 px-8">
+        <button type="button" disabled className="inline-flex min-h-[52px] w-full max-w-[300px] items-center justify-center rounded-full bg-[#3a3228] text-base font-semibold text-[#a99c84]">
+          Coming soon
+        </button>
+        <div className="flex items-center gap-2" role="tablist" aria-label="Rooms">
+          {ROOMS.map((room, i) => (
+            <button key={room.id} type="button" role="tab" aria-selected={i === idx} aria-label={room.name} onClick={() => go(i)} className="flex h-6 w-6 items-center justify-center">
+              <span className="block rounded-full" style={{ width: 8, height: 8, background: i === idx ? '#e9bd6a' : 'rgba(241,230,207,0.35)' }} />
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="relative z-10 mt-auto flex flex-col gap-2 px-4 pb-4">
+        <Link
+          to="/"
+          onClick={(e) => {
+            e.preventDefault()
+            fadeThrough(() => navigate('/'))
+          }}
+          className="inline-flex min-h-[44px] items-center self-start rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/80 px-5 text-sm"
+        >
+          Back to campus
+        </Link>
+      </div>
+    </main>
+  )
+}
+
+export default function LibraryHall() {
+  const [phone, setPhone] = useState(() => typeof window !== 'undefined' && window.innerWidth < 700)
+  useEffect(() => {
+    const f = () => setPhone(window.innerWidth < 700)
+    window.addEventListener('resize', f)
+    return () => window.removeEventListener('resize', f)
+  }, [])
+  return phone ? <PhoneLibrary /> : <DesktopLibrary />
+}

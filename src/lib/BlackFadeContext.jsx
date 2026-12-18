@@ -324,7 +324,7 @@ function BlackFadeProvider({ children }) {
 }
 
 /** Paths that count as "inside a building" on the SoveU Campus. */
-export const isBuildingPath = (p) => p.startsWith('/classroom') || p.startsWith('/arcade') || p.startsWith('/museum')
+export const isBuildingPath = (p) => p.startsWith('/classroom') || p.startsWith('/arcade') || p.startsWith('/museum') || p.startsWith('/library')
 const isCampusPath = (p) => p === '/' || p === '/hub' || p === '/arrival'
 /** Inside one classroom (its room or one of its modules), and the hallway of doors. */
 const isInsideClassroom = (p) => /^\/classroom\/.+/.test(p)
