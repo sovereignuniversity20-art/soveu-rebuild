@@ -541,7 +541,7 @@ function BookSpread({ left, leaves, tab, entries, titleFor, canSave, contexts, o
       { transform: 'rotateY(-70deg)', opacity: 1, offset: 0.7 },
       { transform: 'rotateY(-96deg)', opacity: 0.1, offset: 1 },
     ]
-    const a = el.animate(turn.dir > 0 ? keys : [...keys].reverse(), { duration: 750, easing: 'cubic-bezier(.55,0,.25,1)', fill: 'forwards' })
+    const a = el.animate(turn.dir > 0 ? keys : [...keys].reverse().map((k, i) => ({ ...k, offset: [0, 0.3, 1][i] })), { duration: 750, easing: 'cubic-bezier(.55,0,.25,1)', fill: 'forwards' })
     a.onfinish = () => setTurn(null)
     return () => a.cancel()
   }, [turn])

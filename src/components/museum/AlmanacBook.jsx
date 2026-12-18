@@ -55,7 +55,7 @@ const BOOKS = {
   },
 }
 
-export default function AlmanacBook({ onClose, onContinue, which = 'almanac', closeLabel = 'Back to the gallery' }) {
+export default function AlmanacBook({ onClose, onContinue, which = 'almanac', closeLabel = 'Back to the gallery', embedded = false }) {
   const BK = BOOKS[which]
   const PAGES = BK.pages
   const sheets = []
@@ -116,14 +116,16 @@ export default function AlmanacBook({ onClose, onContinue, which = 'almanac', cl
   // swipe from left to right goes forward, like everywhere else in the room
   const [sx, setSx] = useState(null)
 
-  const pageStyle = { aspectRatio: BK.ratio, width: full ? `min(48vw, calc((100svh - 110px) * ${BK.ratio}))` : `min(46vw, calc((100svh - 230px) * ${BK.ratio}))` }
-  const singleStyle = { aspectRatio: BK.ratio, width: full ? `min(96vw, calc((100svh - 120px) * ${BK.ratio}))` : `min(94vw, calc((100svh - 330px) * ${BK.ratio}))` }
+  /* Inside the slideshow its footer bar sits along the bottom, so the book keeps clear of it. */
+  const ex = embedded ? 64 : 0
+  const pageStyle = { aspectRatio: BK.ratio, width: full ? `min(48vw, calc((100svh - ${110 + ex}px) * ${BK.ratio}))` : `min(46vw, calc((100svh - ${230 + ex}px) * ${BK.ratio}))` }
+  const singleStyle = { aspectRatio: BK.ratio, width: full ? `min(96vw, calc((100svh - ${120 + ex}px) * ${BK.ratio}))` : `min(94vw, calc((100svh - ${330 + ex}px) * ${BK.ratio}))` }
   const closed = turned === 0
   const shift = closed ? 'translateX(-25%)' : turned === total ? 'translateX(25%)' : 'translateX(0)'
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex flex-col items-center justify-center overflow-hidden bg-[#05060d] px-3 text-[#f1e6cf]"
+      className={`fixed inset-0 z-[80] flex flex-col items-center justify-center overflow-hidden bg-[#05060d] px-3 text-[#f1e6cf] ${embedded ? 'pb-[72px]' : ''}`}
       role="dialog"
       aria-modal="true"
       aria-label={BK.label}

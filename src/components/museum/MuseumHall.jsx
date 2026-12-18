@@ -353,9 +353,9 @@ export default function MuseumHall() {
                 transform: 'scale(calc(var(--z) + 0.008))',
                 transformOrigin: '50% 55%',
                 WebkitMaskImage:
-                  'radial-gradient(ellipse 100px 146px at 400px 740px, #000 70%, transparent 100%), radial-gradient(ellipse 58px 74px at 605px 625px, #000 70%, transparent 100%), radial-gradient(ellipse 96px 120px at 1190px 705px, #000 70%, transparent 100%)',
+                  'radial-gradient(ellipse 110px 158px at 400px 742px, #000 90%, transparent 100%), radial-gradient(ellipse 62px 78px at 605px 625px, #000 90%, transparent 100%), radial-gradient(ellipse 106px 126px at 1190px 700px, #000 90%, transparent 100%)',
                 maskImage:
-                  'radial-gradient(ellipse 100px 146px at 400px 740px, #000 70%, transparent 100%), radial-gradient(ellipse 58px 74px at 605px 625px, #000 70%, transparent 100%), radial-gradient(ellipse 96px 120px at 1190px 705px, #000 70%, transparent 100%)',
+                  'radial-gradient(ellipse 110px 158px at 400px 742px, #000 90%, transparent 100%), radial-gradient(ellipse 62px 78px at 605px 625px, #000 90%, transparent 100%), radial-gradient(ellipse 106px 126px at 1190px 700px, #000 90%, transparent 100%)',
               }}
             />
 

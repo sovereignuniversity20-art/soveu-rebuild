@@ -267,7 +267,7 @@ function DocSlide({ pages, kicker, links, credit, bookKey, bookLabel }) {
       </div>
       {reader && (
         <div className="fixed inset-0 z-[200]" data-noswipe>
-          <AlmanacBook which={bookKey} closeLabel="Back to the collection" onClose={() => setReader(false)} />
+          <AlmanacBook which={bookKey} closeLabel="Back to the collection" embedded onClose={() => setReader(false)} />
         </div>
       )}
     </Page>
