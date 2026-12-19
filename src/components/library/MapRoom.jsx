@@ -183,6 +183,32 @@ export default function MapRoom() {
           />
         ))}
       </div>
+      {/* depth objects: hanging lamps (middle), the globe (near) */}
+      {[
+        { left: '6%', flip: false },
+        { left: '74%', flip: true },
+      ].map((l, i) => (
+        <div
+          key={i}
+          className="pointer-events-none absolute"
+          aria-hidden="true"
+          style={{ left: l.left, top: '-6%', width: wide ? '20vw' : '38vw', transform: 'translate3d(calc(var(--px,0) * -34px), calc(var(--py,0) * -10px), 0)', willChange: 'transform' }}
+        >
+          <img src="/media/library/rooms/layers/lamp.webp" alt="" draggable="false" className="block h-auto w-full max-w-none select-none" style={{ transform: l.flip ? 'scaleX(-1)' : undefined }} />
+          <span
+            className="mr-lamp absolute left-[8%] top-[78%] h-[40%] w-[84%] animate-[mr-lamp_7s_ease-in-out_infinite]"
+            style={{ background: 'radial-gradient(ellipse at 50% 20%, rgba(255,205,120,0.38), transparent 70%)', mixBlendMode: 'screen' }}
+          />
+        </div>
+      ))}
+      <img
+        src="/media/library/rooms/layers/globe.webp"
+        alt=""
+        draggable="false"
+        className="pointer-events-none absolute max-w-none select-none"
+        aria-hidden="true"
+        style={{ right: '-4%', bottom: '-7%', width: wide ? '26vw' : '56vw', transform: 'translate3d(calc(var(--px,0) * -48px), calc(var(--py,0) * -16px), 0)', willChange: 'transform' }}
+      />
       <div className="pointer-events-none absolute inset-0" aria-hidden="true" style={{ background: 'radial-gradient(ellipse at 50% 55%, transparent 40%, rgba(0,0,0,0.65) 100%)' }} />
       <div className="pointer-events-none absolute inset-x-0 top-5 z-10 text-center" style={{ textShadow: '0 2px 14px #000' }}>
         <h1 className="font-[family-name:var(--font-impact)] text-3xl uppercase tracking-[0.06em] md:text-4xl">Map Room</h1>
@@ -200,6 +226,14 @@ export default function MapRoom() {
         </div>
       </div>
 
+      <img
+        src="/media/library/rooms/layers/tube.webp"
+        alt=""
+        draggable="false"
+        className="pointer-events-none absolute z-[11] max-w-none select-none"
+        aria-hidden="true"
+        style={{ left: '-8%', bottom: '-9%', width: wide ? '34vw' : '78vw', transform: 'translate3d(calc(var(--px,0) * 72px), calc(var(--py,0) * 26px), 0)', willChange: 'transform' }}
+      />
       {/* near: dark foreground edges that slide the most, so the table feels deep */}
       <div
         className="pointer-events-none absolute inset-x-[-6%] bottom-[-6%] z-[11] h-[22%]"
@@ -209,7 +243,7 @@ export default function MapRoom() {
       <Link
         to="/library"
         onClick={back}
-        className="absolute bottom-5 left-4 z-10 inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/80 px-5 text-sm backdrop-blur hover:bg-[#0c0b10]"
+        className="absolute bottom-5 left-4 z-[20] inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/80 px-5 text-sm backdrop-blur hover:bg-[#0c0b10]"
       >
         Back to the atrium
       </Link>
