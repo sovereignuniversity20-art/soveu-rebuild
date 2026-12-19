@@ -86,7 +86,7 @@ export default function MapRoom() {
     e.preventDefault()
     fadeThrough(() => navigate('/library'))
   }
-  const onOpen = (it) => (needsCard(it) ? setOpen(it) : setView(it))
+  const onOpen = (it) => (needsCard(it) && !(it.hosting_mode === 'hosted' && (it.hosted_path || '').startsWith('site:image/')) ? setOpen(it) : setView(it))
 
   return (
     <main className="library-hall fixed inset-0 z-[30] overflow-hidden bg-black text-[#f1e6cf]" aria-label="Map Room">

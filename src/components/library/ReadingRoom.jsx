@@ -161,7 +161,24 @@ export function Viewer({ item, onClose }) {
   const credit = item.rights_status === 'own_work' ? 'Made by Sovereign University.' : `${RIGHTS[item.rights_status] || ''} ${item.source_name ? `From ${item.source_name}.` : ''}`.trim()
   if (kind === 'image') {
     const [name, overlay] = (a || '').split('+')
-    return <MapViewer item={item} name={name} overlay={overlay} credit={credit} onClose={onClose} />
+    return (
+      <MapViewer
+        item={item}
+        name={name}
+        overlay={overlay}
+        credit={credit}
+        onClose={onClose}
+        meta={{
+          makers: (item.library_item_creators || [])
+            .map((c) => c.library_creators)
+            .filter(Boolean)
+            .map((m) => `${m.name}${m.life_dates ? ` (${m.life_dates})` : ''}`)
+            .join(', '),
+          kindLine: `${FORMAT[item.format] || item.format}. ${BAND[item.age_band]}.`,
+          rights: RIGHTS[item.rights_status] || '',
+        }}
+      />
+    )
   }
   if (kind === 'almanac') return <AlmanacBook which="almanac" onClose={onClose} closeLabel="Back to the shelf" />
   if (kind === 'text')

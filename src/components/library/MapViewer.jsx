@@ -7,7 +7,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
 
-export default function MapViewer({ item, name, credit, overlay, onClose }) {
+export default function MapViewer({ item, name, credit, overlay, meta, onClose }) {
+  const [panel, setPanel] = useState(true)
   const box = useRef(null)
   const phone = typeof window !== 'undefined' && window.innerWidth < 700
   const src = `/media/library/maps/${name}${phone ? '-s' : ''}.webp`
@@ -85,47 +86,80 @@ export default function MapViewer({ item, name, credit, overlay, onClose }) {
           Close
         </button>
       </div>
-      <div
-        ref={box}
-        className="relative min-h-0 flex-1 cursor-grab overflow-hidden active:cursor-grabbing"
-        style={{ touchAction: 'none' }}
-        onPointerDown={onDown}
-        onPointerMove={onMove}
-        onPointerUp={onUp}
-        onPointerCancel={onUp}
-        onWheel={onWheel}
-      >
-        {!nat && <p className="absolute inset-0 grid place-items-center text-sm text-[#e3d3ad]">Opening the map</p>}
-        <div style={{ position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', transform: `translate3d(${v.x}px, ${v.y}px, 0) scale(${v.k})`, willChange: 'transform' }}>
-          <img
-            src={src}
-            alt={`${item.title}. A scan of the map.`}
-            draggable="false"
-            onLoad={(e) => setNat({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })}
-            className="block max-w-none select-none"
-            style={nat ? { width: nat.w, height: nat.h } : undefined}
-          />
-          {overlay && nat && (
+      <div className="flex min-h-0 flex-1 flex-col md:flex-row">
+        <div
+          ref={box}
+          className="relative min-h-0 flex-1 cursor-grab overflow-hidden active:cursor-grabbing"
+          style={{ touchAction: 'none' }}
+          onPointerDown={onDown}
+          onPointerMove={onMove}
+          onPointerUp={onUp}
+          onPointerCancel={onUp}
+          onWheel={onWheel}
+        >
+          {!nat && <p className="absolute inset-0 grid place-items-center text-sm text-[#e3d3ad]">Opening the map</p>}
+          <div style={{ position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', transform: `translate3d(${v.x}px, ${v.y}px, 0) scale(${v.k})`, willChange: 'transform' }}>
             <img
-              src={`/media/library/maps/${overlay}.webp`}
-              alt=""
+              src={src}
+              alt={`${item.title}. A scan of the map.`}
               draggable="false"
-              className="pointer-events-none absolute left-0 top-0 max-w-none select-none"
-              style={{ width: nat.w, height: nat.h, opacity: fade }}
+              onLoad={(e) => setNat({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })}
+              className="block max-w-none select-none"
+              style={nat ? { width: nat.w, height: nat.h } : undefined}
             />
-          )}
+            {overlay && nat && (
+              <img
+                src={`/media/library/maps/${overlay}.webp`}
+                alt=""
+                draggable="false"
+                className="pointer-events-none absolute left-0 top-0 max-w-none select-none"
+                style={{ width: nat.w, height: nat.h, opacity: fade }}
+              />
+            )}
+          </div>
+          <div className="absolute bottom-3 right-3 flex gap-2">
+            <button type="button" aria-label="Zoom out" className={btn} onClick={() => zoomAt(...center(), 1 / 1.4)}>
+              −
+            </button>
+            <button type="button" aria-label="Zoom in" className={btn} onClick={() => zoomAt(...center(), 1.4)}>
+              +
+            </button>
+            <button type="button" className={`${btn} text-sm`} onClick={doFit}>
+              Fit to screen
+            </button>
+            <button type="button" className={`${btn} text-sm md:hidden`} onClick={() => setPanel((p) => !p)} aria-expanded={panel}>
+              {panel ? 'Hide details' : 'Details'}
+            </button>
+          </div>
         </div>
-        <div className="absolute bottom-3 right-3 flex gap-2">
-          <button type="button" aria-label="Zoom out" className={btn} onClick={() => zoomAt(...center(), 1 / 1.4)}>
-            −
-          </button>
-          <button type="button" aria-label="Zoom in" className={btn} onClick={() => zoomAt(...center(), 1.4)}>
-            +
-          </button>
-          <button type="button" className={`${btn} text-sm`} onClick={doFit}>
-            Fit to screen
-          </button>
-        </div>
+        {meta && (
+          <aside
+            aria-label="About this map"
+            className={`${panel ? 'block' : 'hidden'} max-h-[38%] shrink-0 overflow-y-auto border-t border-[#c9a24b]/40 bg-[#14100c] p-4 md:block md:max-h-none md:w-[340px] md:border-l md:border-t-0`}
+          >
+            {item.subtitle && <p className="font-serif text-sm italic text-[#efe3c9]">{item.subtitle}</p>}
+            <p className="mt-2 text-sm">
+              {meta.makers}
+              {meta.makers && item.year_label ? ', ' : ''}
+              {item.year_label}
+            </p>
+            <p className="mt-1 text-xs text-[#d9c9a4]">{meta.kindLine}</p>
+            {item.summary && <p className="mt-3 font-serif text-[15px] leading-relaxed">{item.summary}</p>}
+            {item.context_note && <p className="mt-3 rounded border border-[#c9a24b]/40 bg-white/5 p-3 text-sm leading-relaxed text-[#efe3c9]">{item.context_note}</p>}
+            <p className="mt-3 text-sm text-[#efe3c9]">{meta.rights}</p>
+            {item.rights_note && <p className="mt-1 text-xs text-[#d9c9a4]">{item.rights_note}</p>}
+            {item.source_url && (
+              <a
+                href={item.source_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex min-h-[44px] items-center rounded-full bg-[#c9a24b] px-5 text-sm font-semibold text-[#1a1208] hover:bg-[#e0b95e]"
+              >
+                Open at the source
+              </a>
+            )}
+          </aside>
+        )}
       </div>
       {overlay && (
         <label className="flex items-center gap-3 px-4 py-2 text-sm">
