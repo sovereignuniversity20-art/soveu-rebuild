@@ -4,6 +4,7 @@ import { useBlackFade } from '../../lib/BlackFadeContext'
 import { supabase } from '../../lib/supabase'
 import { rng } from '../museum/museumArt'
 import AlmanacBook from '../museum/AlmanacBook'
+import MapViewer from './MapViewer'
 import TextReader from './TextReader'
 
 /* The Reading Room (Hero, 2026-12-18). One render cut into three depth planes: the shelf wall
@@ -149,7 +150,8 @@ function Spine({ b, u, onOpen }) {
 /* hosted_path says which viewer opens the item:
  *   site:almanac            the Banneker almanac page turner
  *   site:pages/<folder>/<n> the page turner over n page images in /media/library/books/<folder>/
- *   site:text/<file>        the text reader over /media/library/books/<file>.json */
+ *   site:text/<file>        the text reader over /media/library/books/<file>.json
+ *   site:image/<name>[+<overlay>]  the map viewer over /media/library/maps/<name>.webp (overlay = our own line-up image) */
 export function Viewer({ item, onClose }) {
   const [kind, a, b] = (item.hosted_path || '').replace('site:', '').split('/')
   const maker = (item.library_item_creators || [])
@@ -157,6 +159,10 @@ export function Viewer({ item, onClose }) {
     .filter(Boolean)
     .join(', ')
   const credit = item.rights_status === 'own_work' ? 'Made by Sovereign University.' : `${RIGHTS[item.rights_status] || ''} ${item.source_name ? `From ${item.source_name}.` : ''}`.trim()
+  if (kind === 'image') {
+    const [name, overlay] = (a || '').split('+')
+    return <MapViewer item={item} name={name} overlay={overlay} credit={credit} onClose={onClose} />
+  }
   if (kind === 'almanac') return <AlmanacBook which="almanac" onClose={onClose} closeLabel="Back to the shelf" />
   if (kind === 'text')
     return (

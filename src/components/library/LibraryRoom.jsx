@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { useBlackFade } from '../../lib/BlackFadeContext'
 import ReadingRoom from './ReadingRoom'
 import CatalogRoom from './CatalogRoom'
+import MapRoom from './MapRoom'
 
 /* One room of the Library (Hero, 2026-12-18). The atrium doors lead here. For now each room
  * is its render at full size with a slow breathing push-in and a small pointer tilt, and a
@@ -19,6 +20,7 @@ export default function LibraryRoom() {
   const { room } = useParams()
   if (room === 'reading') return <ReadingRoom />
   if (room === 'catalog') return <CatalogRoom />
+  if (room === 'map') return <MapRoom />
   return <RoomShell room={room} />
 }
 
