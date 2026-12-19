@@ -8,6 +8,15 @@ import { BAND, FORMAT, ITEM_SELECT, ItemCard, Viewer, needsCard } from './Readin
  * library is a sheet laid on the table. Tap a sheet to open it. Maps that scholars still argue
  * about wear an "Up for debate" tag and open a context card first. */
 
+const MOTES = Array.from({ length: 22 }, (_, i) => ({
+  x: (i * 37 + 11) % 100,
+  y: 30 + ((i * 53) % 65),
+  s: 2 + (i % 3),
+  dx: ((i % 7) - 3) * 14,
+  d: 9 + (i % 6) * 2,
+  t: -((i * 1.7) % 12),
+}))
+
 const thumbOf = (it) => {
   const m = /^site:image\/(.+)$/.exec(it.hosted_path || '')
   return m ? `/media/library/maps/${m[1].split('+')[0]}-t.webp` : null
@@ -45,6 +54,8 @@ export default function MapRoom() {
   const [view, setView] = useState(null)
   const [wide, setWide] = useState(() => typeof window !== 'undefined' && window.innerWidth >= 700)
   const alive = useRef(true)
+  const room = useRef(null)
+  const rowEl = useRef(null)
 
   useEffect(() => {
     alive.current = true
@@ -62,6 +73,47 @@ export default function MapRoom() {
       document.body.style.overflow = ov
     }
   }, [])
+
+  /* Depth: layers read --px / --py (-1 to 1). A mouse drives them on desktop; on touch screens the
+   * sideways scroll of the sheet row does. Reduced motion leaves everything still. */
+  useEffect(() => {
+    const el = room.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let tx = 0,
+      ty = 0,
+      cx = 0,
+      cy = 0,
+      raf = 0
+    const tick = () => {
+      cx += (tx - cx) * 0.08
+      cy += (ty - cy) * 0.08
+      el.style.setProperty('--px', cx.toFixed(3))
+      el.style.setProperty('--py', cy.toFixed(3))
+      raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.002 ? requestAnimationFrame(tick) : 0
+    }
+    const kick = () => {
+      if (!raf) raf = requestAnimationFrame(tick)
+    }
+    const move = (e) => {
+      if (e.pointerType === 'touch') return
+      tx = (e.clientX / window.innerWidth - 0.5) * 2
+      ty = (e.clientY / window.innerHeight - 0.5) * 2
+      kick()
+    }
+    const row = rowEl.current
+    const scroll = () => {
+      const max = row.scrollWidth - row.clientWidth
+      tx = max > 0 ? (row.scrollLeft / max - 0.5) * 2 : 0
+      kick()
+    }
+    window.addEventListener('pointermove', move)
+    row?.addEventListener('scroll', scroll, { passive: true })
+    return () => {
+      window.removeEventListener('pointermove', move)
+      row?.removeEventListener('scroll', scroll)
+      cancelAnimationFrame(raf)
+    }
+  }, [loaded])
 
   useEffect(() => {
     let cancelled = false
@@ -89,25 +141,71 @@ export default function MapRoom() {
   const onOpen = (it) => (needsCard(it) && !(it.hosting_mode === 'hosted' && (it.hosted_path || '').startsWith('site:image/')) ? setOpen(it) : setView(it))
 
   return (
-    <main className="library-hall fixed inset-0 z-[30] overflow-hidden bg-black text-[#f1e6cf]" aria-label="Map Room">
-      <img src={`/media/library/rooms/map${wide ? '-l' : ''}.webp`} alt="" className="absolute inset-0 h-full w-full select-none object-cover" draggable="false" />
+    <main ref={room} className="library-hall fixed inset-0 z-[30] overflow-hidden bg-black text-[#f1e6cf]" aria-label="Map Room">
+      <style>{`
+        @keyframes mr-mote { 0% { transform: translate3d(0,0,0); opacity: 0 } 15% { opacity: .75 } 100% { transform: translate3d(var(--dx), -140px, 0); opacity: 0 } }
+        @keyframes mr-lamp { 0%,100% { opacity: .85 } 45% { opacity: 1 } 70% { opacity: .78 } }
+        @media (prefers-reduced-motion: reduce) { .mr-mote, .mr-lamp { animation: none !important } }
+      `}</style>
+      {/* far: the room, drawn a little oversize so it can slide */}
+      <img
+        src={`/media/library/rooms/map${wide ? '-l' : ''}.webp`}
+        alt=""
+        className="absolute left-[-4%] top-[-4%] h-[108%] w-[108%] max-w-none select-none object-cover"
+        draggable="false"
+        style={{ transform: 'translate3d(calc(var(--px,0) * -14px), calc(var(--py,0) * -8px), 0)', willChange: 'transform' }}
+      />
+      {/* middle: lamp light and drifting dust, moving a little more than the room */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true" style={{ transform: 'translate3d(calc(var(--px,0) * -26px), calc(var(--py,0) * -14px), 0)', willChange: 'transform' }}>
+        <div
+          className="mr-lamp absolute -left-[10%] -top-[15%] h-[75%] w-[60%] animate-[mr-lamp_6s_ease-in-out_infinite]"
+          style={{ background: 'radial-gradient(ellipse at 40% 40%, rgba(255,214,140,0.32), rgba(255,190,100,0.10) 45%, transparent 70%)', mixBlendMode: 'screen' }}
+        />
+        <div
+          className="mr-lamp absolute -right-[10%] top-[10%] h-[60%] w-[45%] animate-[mr-lamp_8s_ease-in-out_infinite]"
+          style={{ background: 'radial-gradient(ellipse at 60% 40%, rgba(255,214,140,0.20), transparent 65%)', mixBlendMode: 'screen' }}
+        />
+        {MOTES.map((m, i) => (
+          <span
+            key={i}
+            className="mr-mote absolute rounded-full"
+            style={{
+              left: `${m.x}%`,
+              top: `${m.y}%`,
+              width: m.s,
+              height: m.s,
+              background: '#ffe3a6',
+              filter: 'blur(0.6px)',
+              '--dx': `${m.dx}px`,
+              animation: `mr-mote ${m.d}s linear ${m.t}s infinite`,
+              opacity: 0,
+            }}
+          />
+        ))}
+      </div>
       <div className="pointer-events-none absolute inset-0" aria-hidden="true" style={{ background: 'radial-gradient(ellipse at 50% 55%, transparent 40%, rgba(0,0,0,0.65) 100%)' }} />
       <div className="pointer-events-none absolute inset-x-0 top-5 z-10 text-center" style={{ textShadow: '0 2px 14px #000' }}>
         <h1 className="font-[family-name:var(--font-impact)] text-3xl uppercase tracking-[0.06em] md:text-4xl">Map Room</h1>
       </div>
 
-      <div className="absolute inset-x-0 top-[96px] z-10 flex h-[calc(100%-176px)] items-center overflow-x-auto overflow-y-hidden px-4 md:justify-center" style={{ touchAction: 'pan-x' }}>
-        <div className="flex gap-4 py-4" role="list">
+      <div ref={rowEl} className="absolute inset-x-0 top-[96px] z-10 flex h-[calc(100%-176px)] items-center overflow-x-auto overflow-y-hidden px-4 md:justify-center" style={{ touchAction: 'pan-x' }}>
+        <div className="flex gap-4 py-4" role="list" style={{ transform: 'translate3d(calc(var(--px,0) * 10px), calc(var(--py,0) * 6px), 0)', willChange: 'transform' }}>
           {!loaded && <p className="text-sm">Opening the map table</p>}
           {loaded && items.length === 0 && <p className="rounded bg-black/60 px-4 py-3 text-sm">No maps on the table yet.</p>}
-          {items.map((it) => (
-            <div key={it.id} role="listitem">
+          {items.map((it, i) => (
+            <div key={it.id} role="listitem" style={{ transform: `rotate(${((i % 5) - 2) * 0.9}deg) translateY(${(i % 3) * 5 - 5}px)` }}>
               <Sheet item={it} onOpen={onOpen} />
             </div>
           ))}
         </div>
       </div>
 
+      {/* near: dark foreground edges that slide the most, so the table feels deep */}
+      <div
+        className="pointer-events-none absolute inset-x-[-6%] bottom-[-6%] z-[11] h-[22%]"
+        aria-hidden="true"
+        style={{ background: 'linear-gradient(to top, rgba(8,5,3,0.85), transparent)', transform: 'translate3d(calc(var(--px,0) * 40px), calc(var(--py,0) * 18px), 0)' }}
+      />
       <Link
         to="/library"
         onClick={back}
