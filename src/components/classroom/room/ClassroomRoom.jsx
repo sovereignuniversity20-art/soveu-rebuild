@@ -232,7 +232,7 @@ function Bookcase({ modules, palette, progress, klass, user, profile, onOpen, he
   const columns = Math.ceil(modules.length / 2)
   const cells = [...modules, ...Array.from({ length: columns * 2 - modules.length }, () => null)]
   return (
-    <div className="relative flex h-full items-stretch py-[13%] pb-[11%] md:py-[9%] md:pb-[8%]">
+    <div className="relative flex h-full items-stretch py-[15svh] pb-[12svh] md:py-[9svh] md:pb-[7svh]">
       <div className="relative flex h-full flex-col">
         {/* palm-wood beam ends above the recess */}
         <div aria-hidden="true" className="absolute -top-[5.5%] left-[4%] right-[4%] flex justify-between">
