@@ -65,6 +65,39 @@ const PAGES = [
   { n: 4, x: 1140, w: 30, dx: 50, rt: 110, d: 14, t: 8 },
 ]
 
+const BIRDS = [
+  { src: 'birds-a', box: [531, 225, 169, 94] },
+  { src: 'birds-b', box: [883, 171, 136, 88] },
+  { src: 'birds-a', box: [621, 474, 166, 109] },
+  { src: 'birds-b', box: [168, 223, 179, 85] },
+  { src: 'birds-a', box: [738, 264, 164, 99] },
+]
+
+/* One bird from the sprite sheet, drawn as a soft shadow that crosses a lit surface. */
+function BirdShadow({ bird, dw, y, from, to, dur, delay, skew, flat }) {
+  const [bx, by, bw, bh] = bird.box
+  const k = dw / bw
+  return (
+    <div
+      className="lb-anim absolute left-0"
+      style={{ top: y, width: dw, height: bh * k, '--from': `${from}px`, '--to': `${to}px`, '--sk': `${skew}deg`, animation: `lb-cross ${dur}s linear ${delay}s infinite`, opacity: 0 }}
+    >
+      <div
+        className="lb-anim h-full w-full"
+        style={{
+          backgroundImage: `url(${LAY}${bird.src}.webp)`,
+          backgroundRepeat: 'no-repeat',
+          backgroundSize: `${1400 * k}px auto`,
+          backgroundPosition: `${-bx * k}px ${-by * k}px`,
+          filter: 'blur(2.5px)',
+          animation: 'lb-flap 1.1s ease-in-out infinite',
+          '--flat': flat,
+        }}
+      />
+    </div>
+  )
+}
+
 function Plaque({ room, cx, y }) {
   return (
     <div className="pointer-events-none absolute text-center" style={{ left: cx, top: y, width: 132, transform: 'translate(-50%, -100%)', color: '#f1e6cf' }}>
@@ -185,6 +218,8 @@ function AtriumHall({ phone }) {
         @keyframes lb-sway { 0%,100% { transform: rotate(-2.4deg) } 50% { transform: rotate(2.4deg) } }
         @keyframes lb-flame { 0%,100% { opacity: .55 } 30% { opacity: 1 } 55% { opacity: .7 } 80% { opacity: .95 } }
         @keyframes lb-page { 0% { transform: translate(0,0) rotate(0deg); opacity: 0 } 12% { opacity: .9 } 80% { opacity: .6 } 100% { transform: translate(var(--px2), -150px) rotate(var(--rt)); opacity: 0 } }
+        @keyframes lb-cross { 0% { transform: translateX(var(--from)) skewX(var(--sk)); opacity: 0 } 3% { opacity: .34 } 40% { transform: translateX(var(--to)) skewX(var(--sk)); opacity: .34 } 43%,100% { transform: translateX(var(--to)) skewX(var(--sk)); opacity: 0 } }
+        @keyframes lb-flap { 0%,100% { transform: scaleY(var(--flat)) } 50% { transform: scaleY(calc(var(--flat) * .78)) } }
         @keyframes lb-bird { 0% { transform: translateX(-420px) } 100% { transform: translateX(1900px) } }
         @keyframes lb-drift { 0% { transform: translate3d(0,0,0) } 100% { transform: translate3d(-90px,-60px,0) } }
         .lb-door:focus-visible { outline: 2px solid #e9bd6a; outline-offset: 3px }
@@ -339,16 +374,15 @@ function AtriumHall({ phone }) {
               )}
               {p.key === 'far' && (
                 <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true" ref={reg('far')} style={planeStyle}>
-                  {[0, 1].map((i) => (
-                    <img
-                      key={i}
-                      src={LAY + `birds-${'ab'[i]}.webp`}
-                      alt=""
-                      draggable="false"
-                      className="lb-anim absolute max-w-none select-none"
-                      style={{ left: 0, top: 120 + i * 130, width: 700, opacity: 0.22, animation: `lb-bird ${54 + i * 16}s linear ${-i * 31}s infinite` }}
-                    />
+                  {BEAMS.map((b, bi) => (
+                    <div key={bi} className="absolute" style={{ left: b.x, top: 450, width: b.w + 70, height: 300, clipPath: `polygon(0 0, ${b.w}px 0, ${b.w + 70}px 100%, 70px 100%)` }}>
+                      <BirdShadow bird={BIRDS[bi]} dw={86} y={70 + bi * 50} from={-120} to={b.w + 190} dur={34} delay={-bi * 11 - 4} skew={-14} flat={0.95} />
+                    </div>
                   ))}
+                  <div className="absolute" style={{ left: 380, top: 768, width: 840, height: 110, clipPath: 'polygon(70px 0, 770px 0, 840px 100%, 0 100%)' }}>
+                    <BirdShadow bird={BIRDS[3]} dw={250} y={22} from={-300} to={1140} dur={46} delay={-14} skew={-38} flat={0.4} />
+                    <BirdShadow bird={BIRDS[4]} dw={190} y={52} from={1140} to={-300} dur={58} delay={-40} skew={-38} flat={0.4} />
+                  </div>
                   <img
                     src={LAY + 'dust-a.webp'}
                     alt=""
