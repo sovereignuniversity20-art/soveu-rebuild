@@ -82,46 +82,30 @@ function TitlePlaque({ title, palette }) {
 }
 
 /**
- * The progress slate: a carved stone tablet with one groove per module.
- * A groove fills with light when its module is finished.
+ * The progress strip (2026-12-20, Hero: no frame of its own, smaller, over the
+ * module list, with the modules and progress in one frame). One groove per
+ * module; a groove fills with light when its module is finished.
  */
-function ProgressSlate({ total, finishedSet, signedIn, palette }) {
+function ProgressStrip({ total, finishedSet, signedIn, palette }) {
   const done = finishedSet.size
   return (
-    <div
-      className="relative w-[min(78vw,22rem)] rounded-md p-[3px]"
-      style={{ background: 'linear-gradient(160deg, #57524c, #26231f 55%, #3b3631)', boxShadow: '0 14px 34px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08)' }}
-    >
-      <div
-        className="rounded-[5px] px-5 py-5"
-        style={{ background: 'radial-gradient(ellipse at 30% 20%, #3a3733, #1d1b19 70%)', boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.7), inset 0 -1px 0 rgba(255,255,255,0.05)' }}
-      >
-        <p className="text-center text-[11px] uppercase tracking-[0.24em] text-[#cbbfae]/80">Your progress</p>
-        <div className="mt-4 flex justify-center gap-[6px]" aria-hidden="true">
-          {Array.from({ length: total }, (_, i) => {
-            const lit = finishedSet.has(i + 1)
-            return (
-              <span
-                key={i}
-                className="h-8 w-[7px] rounded-full"
-                style={{
-                  background: lit ? 'linear-gradient(180deg, #fff3cf, #d9b46a)' : '#121110',
-                  boxShadow: lit ? `0 0 10px ${palette.foil}, 0 0 2px #fff3cf` : 'inset 0 2px 3px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.07)',
-                }}
-              />
-            )
-          })}
-        </div>
-        <p className="mt-4 text-center text-sm text-[#e9dfcf]">
-          {signedIn ? (
-            <>
-              {done} of {total} modules finished
-            </>
-          ) : (
-            'Sign in to keep track of your progress.'
-          )}
-        </p>
+    <div className="sticky left-3 z-10 mb-3 flex w-max max-w-[calc(100vw-5rem)] shrink-0 flex-wrap items-center gap-x-3 gap-y-1 md:left-6 md:mb-4">
+      <div className="flex gap-[4px]" aria-hidden="true">
+        {Array.from({ length: total }, (_, i) => {
+          const lit = finishedSet.has(i + 1)
+          return (
+            <span
+              key={i}
+              className="h-4 w-[5px] rounded-full"
+              style={{
+                background: lit ? 'linear-gradient(180deg, #fff3cf, #d9b46a)' : '#2a211a',
+                boxShadow: lit ? `0 0 8px ${palette.foil}, 0 0 2px #fff3cf` : 'inset 0 1px 2px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.07)',
+              }}
+            />
+          )
+        })}
       </div>
+      <p className="text-xs text-[#e9dfcf] md:text-sm">{signedIn ? `${done} of ${total} modules finished` : 'Sign in to keep track of your progress.'}</p>
     </div>
   )
 }
@@ -222,7 +206,7 @@ function Book({ mod, palette, status, free, onOpen }) {
  * recess with a stepped Sahelian crown and palm-wood beam ends above it,
  * like the Djenné facade.
  */
-function Bookcase({ modules, palette, progress, klass, user, profile, onOpen }) {
+function Bookcase({ modules, palette, progress, klass, user, profile, onOpen, header }) {
   // Books take their size from the height of the shelves: each shelf is half
   // the recess, less its plank, and every book keeps a 3:4 cover.
   const shelvesRef = useRef(null)
@@ -253,20 +237,29 @@ function Bookcase({ modules, palette, progress, klass, user, profile, onOpen }) 
         {/* stepped crown */}
         <div aria-hidden="true" className="mx-auto h-3 w-[96%] rounded-t-sm md:h-4" style={{ background: '#3a2415', boxShadow: '0 -1px 0 rgba(255,200,140,0.12)' }} />
         <div
-          className="relative min-h-0 flex-1 rounded-sm px-3 pt-4 md:px-6 md:pt-6"
+          className="relative flex min-h-0 flex-1 flex-col rounded-sm px-3 pt-3 md:px-6 md:pt-5"
           style={{
             background: 'linear-gradient(180deg, #120b07, #1b110a 30%, #150d08)',
             boxShadow: 'inset 0 18px 40px rgba(0,0,0,0.85), inset 0 -6px 20px rgba(0,0,0,0.5), 0 0 0 6px #3a2415, 0 0 0 7px rgba(255,200,140,0.12)',
           }}
         >
-          <ul ref={shelvesRef} className="grid h-full" style={{ gridTemplateRows: 'repeat(2, minmax(0, 1fr))', gridTemplateColumns: `repeat(${columns}, max-content)`, gridAutoFlow: 'row' }}>
+          {header}
+          <ul ref={shelvesRef} className="grid min-h-0 flex-1" style={{ gridTemplateRows: 'repeat(2, minmax(0, 1fr))', gridTemplateColumns: `repeat(${columns}, max-content)`, gridAutoFlow: 'row' }}>
             {cells.map((mod, i) => {
               const p = mod && progress.get(mod.order_index)
               const status = p?.finished ? 'finished' : p ? 'started' : 'new'
               return (
                 <li key={mod ? mod.id : `gap-${i}`} aria-hidden={mod ? undefined : 'true'} className="relative flex min-h-0 flex-col px-2.5 pt-2 md:px-4">
                   <div className="mt-auto pb-1" style={{ ...bookSize, contain: 'layout paint', isolation: 'isolate' }}>
-                    {mod && bookH > 0 && <Book mod={mod} palette={palette} status={status} free={isPreviewModule(mod.order_index) && !isModuleLocked({ klass, order: mod.order_index, user, profile })} onOpen={() => onOpen(mod)} />}
+                    {mod && bookH > 0 && (
+                      <Book
+                        mod={mod}
+                        palette={palette}
+                        status={status}
+                        free={isPreviewModule(mod.order_index) && !isModuleLocked({ klass, order: mod.order_index, user, profile })}
+                        onOpen={() => onOpen(mod)}
+                      />
+                    )}
                   </div>
                   {/* this book's stretch of shelf plank; neighbors join into one shelf */}
                   <span aria-hidden="true" className="relative -mx-2.5 h-3.5 shrink-0 md:-mx-4 md:h-4" style={PLANK_STYLE} />
@@ -311,7 +304,8 @@ function BookDetail({ mod, slug, classTitle, palette, summary, status, locked, o
           </div>
           <div>
             <p className="text-[11px] uppercase tracking-[0.22em]" style={{ color: palette.glow }}>
-              {subject ? `${subject}, ` : ''}{moduleLabel(mod.order_index)}
+              {subject ? `${subject}, ` : ''}
+              {moduleLabel(mod.order_index)}
             </p>
             <h2 id="book-detail-title" className="mt-1 text-2xl leading-tight text-[var(--color-paper)]" style={{ fontFamily: 'var(--font-display)' }}>
               {mod.title}
@@ -498,14 +492,20 @@ export default function ClassroomRoom({ klass, modules, slug, theme, profile, us
           <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-[12%]" style={{ background: 'linear-gradient(90deg, transparent, rgba(42,25,15,0.55))' }} />
         </div>
 
-        {/* the side wall: the progress slate, then the bookcase */}
+        {/* the side wall: the bookcase, with the progress strip inside its frame */}
         <div className="relative flex h-full shrink-0 items-center gap-8 pl-8 pr-[12vw] md:gap-14 md:pl-14" style={WALL}>
-          <div className="flex h-full shrink-0 snap-center items-center">
-            <ProgressSlate total={modules.length} finishedSet={finishedSet} signedIn={Boolean(user)} palette={palette} />
-          </div>
           {modules.length > 0 && (
             <div className="h-full shrink-0 snap-start">
-              <Bookcase modules={modules} palette={palette} progress={progress} klass={klass} user={user} profile={profile} onOpen={openBook} />
+              <Bookcase
+                modules={modules}
+                palette={palette}
+                progress={progress}
+                klass={klass}
+                user={user}
+                profile={profile}
+                onOpen={openBook}
+                header={<ProgressStrip total={modules.length} finishedSet={finishedSet} signedIn={Boolean(user)} palette={palette} />}
+              />
             </div>
           )}
         </div>
