@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../../lib/AuthContext'
 import { useBlackFade } from '../../lib/BlackFadeContext'
+import NavArrow from '../ui/NavArrow'
 import { CosmosDoorArt, StuddedDoorArt, LatticeDoorArt, StarDoorArt, quadMatrix, rng } from './museumArt'
 
 /* The Museum hallway. One warm earth-plaster corridor, drawn as layers so it
@@ -425,8 +426,28 @@ function DesktopHall() {
   )
 }
 
-/* On a phone the hall is not a wide picture to pan. It is a row of doors, one at a
- * time: swipe to the next door, read its sign, tap Enter. (Hero, 2026-12-17) */
+/* On a phone the Museum is a hall you walk sideways, built like the classroom
+ * hallway: night sky above, a plaster wall with the doors set into it, lamps
+ * between them, palm-wood beams overhead, a brass sign over every door, and
+ * each door snaps to the center. A door with a photo-real image (DOORS[].img)
+ * uses it; otherwise the drawn door is set into a stone frame. */
+const HALL = '/media/hallway'
+const P_WALL_TOP = 30
+const FOOT = 112 // px kept under the hall for the account line and Back to campus
+const P_FLOOR = P_WALL_TOP + (100 - P_WALL_TOP) * 0.83
+
+function PhoneLamp() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none relative shrink-0 self-end" style={{ height: '26%', aspectRatio: '360 / 522', transform: 'translateY(-118%)' }}>
+      <span
+        className="mh-lamp absolute left-1/2 top-[22%] h-[140%] w-[260%] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        style={{ background: 'radial-gradient(circle, rgba(255,190,100,0.35), rgba(255,150,60,0.12) 40%, transparent 70%)', animation: 'mh-lamp 3.2s ease-in-out infinite' }}
+      />
+      <img src={`${HALL}/lamp.webp`} alt="" className="relative h-full w-full" style={{ filter: 'drop-shadow(0 6px 10px rgba(0,0,0,0.55))' }} />
+    </div>
+  )
+}
+
 function PhoneHall() {
   const { user, loading } = useAuth()
   const navigate = useNavigate()
@@ -434,8 +455,16 @@ function PhoneHall() {
   const [params] = useSearchParams()
   const scholar = !!user || (import.meta.env.DEV && params.get('preview') === 'scholar')
   const [idx, setIdx] = useState(0)
+  const [walked, setWalked] = useState(false)
   const [size, setSize] = useState({ vw: typeof window !== 'undefined' ? window.innerWidth : 390, vh: typeof window !== 'undefined' ? window.innerHeight : 780 })
-  const track = useRef(null)
+  const scroller = useRef(null)
+  const skyRef = useRef(null)
+  const beamsRef = useRef(null)
+  const stars = useMemo(() => {
+    const r = rng(19)
+    return Array.from({ length: 46 }, () => ({ x: r() * 140 - 20, y: r() * 92 + 2, s: r() < 0.15 ? 3 : 2, d: 4 + r() * 5, t: r() * 9 }))
+  }, [])
+
   useEffect(() => {
     const m = document.querySelector('meta[name=viewport]')
     const prev = m?.getAttribute('content')
@@ -450,99 +479,199 @@ function PhoneHall() {
       window.removeEventListener('resize', f)
     }
   }, [])
+
   const { vw, vh } = size
-  const slideW = Math.round(vw * 0.64)
-  const gap = 14
-  const maxH = Math.min(vh * 0.4, 380)
+  const hv = vh - FOOT
+  const doorH = Math.min(hv * 0.42, 340)
+  const dims = DOORS.map((d) => {
+    const ratio = d.img ? 900 / 1189 : d.w / d.h
+    return { w: doorH * ratio, h: doorH }
+  })
+  const gap = Math.round(vw * 0.34)
+  const pad = Math.max(0, (vw - dims[0].w) / 2)
+  const centers = () => [...(scroller.current?.querySelectorAll('[data-door]') || [])].map((e) => e.offsetLeft + e.offsetWidth / 2)
+
   const onScroll = (e) => {
-    const i = Math.round(e.currentTarget.scrollLeft / (slideW + gap))
-    if (i !== idx) setIdx(Math.max(0, Math.min(DOORS.length - 1, i)))
+    const x = e.currentTarget.scrollLeft
+    const mid = x + e.currentTarget.clientWidth / 2
+    const cs = centers()
+    if (!cs.length) return
+    const i = cs.reduce((best, c, k) => (Math.abs(c - mid) < Math.abs(cs[best] - mid) ? k : best), 0)
+    setIdx(i)
+    if (x > 6) setWalked(true)
+    if (skyRef.current) skyRef.current.style.transform = `translate3d(${-x * 0.18}px,0,0)`
+    if (beamsRef.current) beamsRef.current.style.backgroundPosition = `${-x * 1.45}px 0`
   }
-  const go = (i) => track.current?.scrollTo({ left: i * (slideW + gap), behavior: 'smooth' })
-  const d = DOORS[idx]
-  const c = CHIP[d.rating]
-  const enter = () => fadeThrough(() => navigate('/museum/cosmos'))
-  const state = d.id === 'cosmos' ? (scholar ? 'About 5 minutes. Open now' : 'Preview open. Free account for the full tour') : 'Coming soon'
+  const step = (dir) => {
+    const cs = centers()
+    const i = Math.max(0, Math.min(cs.length - 1, idx + dir))
+    setWalked(true)
+    scroller.current?.scrollTo({ left: cs[i] - scroller.current.clientWidth / 2, behavior: 'smooth' })
+  }
+  const enter = (door) => {
+    if (door.id === 'cosmos') fadeThrough(() => navigate('/museum/cosmos'))
+  }
+
   return (
-    <main className="museum-hall fixed inset-0 z-[30] flex flex-col overflow-hidden bg-black text-[#f1e6cf]" aria-label="The Museum hallway">
-      <img src="/media/museum/hall/corridor-b-blur.webp" alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover" draggable="false" />
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true" style={{ background: 'radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(0,0,0,0.65) 100%)' }} />
-      <div className="relative z-10 px-4 pt-5 text-center" style={{ textShadow: '0 2px 14px #000' }}>
-        <h1 className="font-[family-name:var(--font-impact)] text-3xl uppercase tracking-[0.06em]">The Museum</h1>
-        <p className="mt-1 font-serif text-sm italic text-[#efe3c9]">Swipe to see each door. Each door is a room.</p>
-      </div>
+    <main className="museum-hall fixed inset-0 z-[30] overflow-hidden bg-[#07060d] text-[#f1e6cf]" aria-label="The Museum hallway">
+      <style>{`
+        @keyframes mh-twinkle { 0%,100% { opacity: .25 } 50% { opacity: 1 } }
+        @keyframes mh-lamp { 0%,100% { opacity: .78; transform: scale(.97) } 40% { opacity: 1; transform: scale(1.05) } 70% { opacity: .84; transform: scale(.99) } }
+        @media (prefers-reduced-motion: reduce) { .mh-lamp, .mh-cstar { animation: none !important } }
+      `}</style>
 
-      <div
-        ref={track}
-        onScroll={onScroll}
-        className="relative z-10 mt-4 flex shrink-0 snap-x snap-mandatory items-center overflow-x-auto overflow-y-hidden"
-        style={{ gap, paddingInline: (vw - slideW) / 2, scrollbarWidth: 'none', touchAction: 'pan-x', height: maxH + 30 }}
-      >
-        {DOORS.map((door, i) => {
-          const s = Math.min(slideW / door.w, maxH / door.h)
-          const open = door.id === 'cosmos'
-          return (
-            <button
-              key={door.id}
-              type="button"
-              onClick={() => (i === idx ? (open ? enter() : undefined) : go(i))}
-              aria-label={i === idx ? (open ? `Enter ${door.name}` : `${door.name}. Coming soon.`) : `Show ${door.name}`}
-              className="relative shrink-0 snap-center overflow-hidden rounded-md border"
-              style={{
-                width: door.w * s,
-                height: door.h * s,
-                marginInline: (slideW - door.w * s) / 2,
-                borderColor: i === idx ? 'rgba(232,200,121,0.75)' : 'rgba(201,162,75,0.25)',
-                boxShadow: i === idx ? '0 0 46px rgba(232,200,121,0.28)' : 'none',
-                opacity: i === idx ? 1 : 0.55,
-                transition: 'opacity .3s, box-shadow .3s',
-              }}
-            >
-              <div style={{ width: door.w, height: door.h, transform: `scale(${s})`, transformOrigin: '0 0' }} className="relative">
-                <door.Art lit={open} />
-                <div
-                  className="pointer-events-none absolute inset-0"
-                  style={{ background: 'linear-gradient(90deg, rgba(40,18,6,0.2), rgba(255,170,80,0.04) 55%, rgba(20,8,2,0.08))', mixBlendMode: 'multiply' }}
-                />
-              </div>
-            </button>
-          )
-        })}
-      </div>
-
-      <div className="relative z-10 mt-3 px-6 text-center" style={{ textShadow: '0 1px 10px #000' }} aria-live="polite">
-        <div className="flex items-center justify-center gap-1.5">
-          <span className="inline-flex h-[22px] w-[22px] items-center justify-center rounded-full text-[12px] font-semibold" style={{ background: c.bg, color: c.fg }}>
-            {d.rating}
-          </span>
-          <span className="text-[13px] text-[#e6dac0]">{d.ratingWord}</span>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0" style={{ height: FOOT + 30, background: 'linear-gradient(#3a2418, #1a0f09 40%, #0b0604)' }} aria-hidden="true" />
+      <div className="absolute inset-x-0 top-0" style={{ bottom: FOOT }}>
+        {/* sky */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 overflow-hidden" style={{ height: `${P_WALL_TOP + 2}%`, background: 'linear-gradient(#05061a, #0d1030 70%, #1b1a35)' }}>
+          <div ref={skyRef} className="absolute inset-0 will-change-transform">
+            {stars.map((t, i) => (
+              <span
+                key={i}
+                className="mh-cstar absolute rounded-full"
+                style={{
+                  left: `${t.x}%`,
+                  top: `${t.y}%`,
+                  width: t.s,
+                  height: t.s,
+                  background: '#fdf4e0',
+                  boxShadow: '0 0 4px 1px rgba(253,244,224,0.7)',
+                  animation: `mh-twinkle ${t.d}s ease-in-out ${-t.t}s infinite`,
+                }}
+              />
+            ))}
+          </div>
         </div>
-        <h2 className="mt-1 font-[family-name:var(--font-impact)] text-2xl uppercase leading-[1.1] tracking-[0.03em]">{d.name}</h2>
-        <p className="mt-1 text-[13px] text-[#d8cbb0]">{state}</p>
-        {d.note && <p className="mt-0.5 text-[12px] text-[#bfb299]">{d.note}</p>}
-      </div>
 
-      <div className="relative z-10 mt-4 flex flex-col items-center gap-3 px-8">
-        <button
-          type="button"
-          onClick={enter}
-          disabled={d.id !== 'cosmos'}
-          className="inline-flex min-h-[52px] w-full max-w-[300px] items-center justify-center rounded-full bg-[#e9bd6a] text-base font-semibold text-[#1a1208] disabled:bg-[#3a3228] disabled:text-[#a99c84]"
+        {/* the hall: wall painted on the moving row so the doors stay set into it */}
+        <div
+          ref={scroller}
+          onScroll={onScroll}
+          className="absolute inset-0 snap-x snap-mandatory overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          style={{ touchAction: 'pan-x' }}
+          aria-label="Museum doors"
+          role="region"
         >
-          {d.id === 'cosmos' ? 'Enter' : 'Coming soon'}
-        </button>
-        <div className="flex items-center gap-2" role="tablist" aria-label="Doors">
-          {DOORS.map((door, i) => (
-            <button key={door.id} type="button" role="tab" aria-selected={i === idx} aria-label={door.name} onClick={() => go(i)} className="flex h-6 w-6 items-center justify-center">
-              <span className="block rounded-full" style={{ width: 8, height: 8, background: i === idx ? '#e9bd6a' : 'rgba(241,230,207,0.35)' }} />
-            </button>
-          ))}
+          <div
+            className="relative h-full w-max min-w-full"
+            style={{
+              backgroundImage: `url(${HALL}/wall.webp)`,
+              backgroundRepeat: 'repeat-x',
+              backgroundSize: `auto ${100 - P_WALL_TOP}%`,
+              backgroundPosition: '0 100%',
+              filter: 'sepia(.25) saturate(1.1) hue-rotate(-8deg)',
+            }}
+          >
+            <div className="relative flex items-end" style={{ height: `${P_FLOOR + 0.8}%`, gap, paddingLeft: pad, paddingRight: pad }}>
+              {DOORS.map((door, i) => {
+                const open = door.id === 'cosmos'
+                const c = CHIP[door.rating]
+                const { w, h } = dims[i]
+                const state = open ? (scholar ? 'Open now' : 'Preview open') : 'Coming soon'
+                return (
+                  <Fragment key={door.id}>
+                    {i > 0 && <PhoneLamp />}
+                    <button
+                      type="button"
+                      data-door
+                      onClick={() => (i === idx ? enter(door) : (setWalked(true), scroller.current?.scrollTo({ left: centers()[i] - scroller.current.clientWidth / 2, behavior: 'smooth' })))}
+                      aria-label={open ? `Enter ${door.name}` : `${door.name}. Coming soon.`}
+                      className="group relative shrink-0 snap-center outline-none focus-visible:[&_.mh-sign]:ring-2 focus-visible:[&_.mh-sign]:ring-[#e9bd6a]"
+                      style={{ width: w, height: h }}
+                    >
+                      {/* brass sign above the frame */}
+                      <span
+                        className="mh-sign absolute bottom-[100%] left-1/2 mb-[3%] w-[118%] -translate-x-1/2 rounded-[3px] px-2 py-1.5 text-center"
+                        style={{
+                          background: 'linear-gradient(#d8b46a, #a77d3a 55%, #8a6328)',
+                          boxShadow: 'inset 0 1px 0 rgba(255,240,200,0.6), inset 0 -1px 0 rgba(60,35,10,0.6), 0 4px 10px rgba(0,0,0,0.55)',
+                        }}
+                      >
+                        <span className="flex items-center justify-center gap-1.5">
+                          <span className="inline-flex h-[15px] w-[15px] items-center justify-center rounded-full text-[9px] font-bold" style={{ background: c.bg, color: c.fg }}>
+                            {door.rating}
+                          </span>
+                          <span className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#3a230c]">{state}</span>
+                        </span>
+                        <span className="block font-serif text-[13px] leading-tight text-[#24150a]" style={{ textShadow: '0 1px 0 rgba(255,235,190,0.45)' }}>
+                          {door.name}
+                        </span>
+                      </span>
+
+                      {/* light spilling onto the wall from a lit door */}
+                      {open && (
+                        <span
+                          className="pointer-events-none absolute left-1/2 top-[40%] h-[70%] w-[150%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-40 blur-2xl"
+                          style={{ background: '#e8c874' }}
+                        />
+                      )}
+
+                      {door.img ? (
+                        <img src={door.img} alt="" draggable="false" className="relative h-full w-full select-none" style={{ filter: 'drop-shadow(0 12px 18px rgba(0,0,0,0.6))' }} />
+                      ) : (
+                        <span
+                          className="relative block h-full w-full overflow-hidden"
+                          style={{
+                            border: '7px solid #3a2a1b',
+                            borderTopWidth: 11,
+                            borderRadius: '3px 3px 0 0',
+                            boxShadow: '0 12px 18px rgba(0,0,0,0.6), inset 0 0 0 2px rgba(232,200,121,0.25), 0 -4px 0 #51391f',
+                          }}
+                        >
+                          <span className="block origin-top-left" style={{ width: door.w, height: door.h, transform: `scale(${(w - 14) / door.w}, ${(h - 18) / door.h})` }}>
+                            <door.Art lit={open} />
+                          </span>
+                          <span
+                            className="pointer-events-none absolute inset-0"
+                            style={{ background: 'linear-gradient(90deg, rgba(40,18,6,0.25), rgba(255,170,80,0.05) 55%, rgba(20,8,2,0.12))', mixBlendMode: 'multiply' }}
+                          />
+                        </span>
+                      )}
+                    </button>
+                  </Fragment>
+                )
+              })}
+            </div>
+          </div>
         </div>
+
+        {/* shadow at the ends and lamplight on the floor */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: `radial-gradient(ellipse 70% 40% at 50% ${P_FLOOR}%, rgba(255,170,80,0.16), transparent 70%), linear-gradient(to right, rgba(5,4,10,0.85), transparent 18%, transparent 82%, rgba(5,4,10,0.85))`,
+          }}
+        />
+
+        {/* beams */}
+        <div
+          ref={beamsRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[11%]"
+          style={{
+            backgroundImage: `url(${HALL}/beams.webp)`,
+            backgroundRepeat: 'repeat-x',
+            backgroundSize: 'auto 100%',
+            filter: 'brightness(0.62) saturate(0.9) drop-shadow(0 10px 12px rgba(0,0,0,0.6))',
+          }}
+        />
+      </div>
+      <div className="pointer-events-none absolute inset-x-0 z-10 text-center" style={{ top: '13%', textShadow: '0 2px 14px #000' }}>
+        <h1 className="font-[family-name:var(--font-impact)] text-3xl uppercase tracking-[0.06em]">The Museum</h1>
+        <p className="mt-1 font-serif text-sm italic text-[#efe3c9]">Walk the hall. Each door is a room.</p>
       </div>
 
-      <div className="relative z-10 mt-auto flex flex-col gap-2 px-4 pb-4">
+      <NavArrow dir="left" size="lg" label="Previous door" onClick={() => step(-1)} disabled={idx === 0} className="absolute left-3 top-[58%] z-10 -translate-y-1/2" />
+      <NavArrow dir="right" size="lg" label="Next door" onClick={() => step(1)} disabled={idx === DOORS.length - 1} className="absolute right-3 top-[58%] z-10 -translate-y-1/2" />
+      {!walked && (
+        <p className="pointer-events-none absolute inset-x-0 bottom-[calc(112px+14px)] z-10 text-center">
+          <span className="rounded-full bg-black/65 px-4 py-1.5 text-sm backdrop-blur-sm">Swipe to walk the hall</span>
+        </p>
+      )}
+
+      <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-2 px-4 pb-4">
         {!scholar && !loading && (
-          <p className="text-center text-[13px] text-[#efe3c9]">
+          <p className="text-center text-[13px] text-[#efe3c9]" style={{ textShadow: '0 1px 8px #000' }}>
             A free Origins account opens every stop.{' '}
             <Link to="/signup" className="font-semibold text-[#e9bd6a] underline underline-offset-4">
               Create account

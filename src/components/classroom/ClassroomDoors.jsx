@@ -82,12 +82,25 @@ export default function ClassroomDoors() {
   const [walked, setWalked] = useState(false)
   // Side padding that lets the first and last doors reach the center of the screen.
   const [pad, setPad] = useState(null)
+  const [q, setQ] = useState('')
 
   const scrollerRef = useRef(null)
   const skyRef = useRef(null)
   const beamsRef = useRef(null)
 
   const stars = useMemo(() => makeStars(46, 7), [])
+
+  // Search: every word typed must appear in the class title, subject or name.
+  const shown = useMemo(() => {
+    if (!classes) return null
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean)
+    if (!words.length) return classes
+    return classes.filter((k) => {
+      const { subject, name } = splitClassTitle(k.title)
+      const hay = `${k.title} ${subject || ''} ${name || ''}`.toLowerCase()
+      return words.every((w) => hay.includes(w))
+    })
+  }, [classes, q])
 
   useEffect(() => {
     let active = true
@@ -163,7 +176,7 @@ export default function ClassroomDoors() {
       scroller.scrollLeft = first.offsetLeft + first.offsetWidth / 2 - scroller.clientWidth / 2
     }
     setEdges(hallEdges(scroller))
-  }, [classes])
+  }, [classes, shown])
 
   // 2026-12-15 (Hero: "the arrow navigation doesn't work in the classroom
   // hallway"). The hall's end padding was a fixed share of the screen, so the
@@ -185,7 +198,7 @@ export default function ClassroomDoors() {
       ro?.disconnect()
       window.removeEventListener('resize', measure)
     }
-  }, [classes])
+  }, [classes, shown])
 
   // The keyboard's left and right arrows walk the hall too.
   useEffect(() => {
@@ -294,7 +307,7 @@ export default function ClassroomDoors() {
               className="relative flex items-end gap-[14vw] px-[24vw] md:gap-[7vw] md:px-[12vw]"
               style={{ height: `${FLOOR + 0.8}%`, ...(pad != null ? { paddingLeft: pad, paddingRight: pad } : null) }}
             >
-              {classes.map((klass, i) => (
+              {shown.map((klass, i) => (
                 <HallBay key={klass.id} klass={klass} first={i === 0} entering={enteringSlug === klass.slug} onEnter={() => handleDoorClick(klass)} />
               ))}
               <Lamp />
@@ -337,7 +350,7 @@ export default function ClassroomDoors() {
         </p>
       </div>
 
-      {classes && classes.length > 1 && (
+      {shown && shown.length > 1 && (
         <>
           <NavArrow
             dir="left"
@@ -362,7 +375,7 @@ export default function ClassroomDoors() {
             className="absolute right-3 top-[60%] z-10 -translate-y-1/2 md:right-6"
           />
           {!walked && (
-            <p className="pointer-events-none absolute inset-x-0 bottom-[6vh] z-10 text-center">
+            <p className="pointer-events-none absolute inset-x-0 bottom-[calc(4.2vh+76px)] z-10 text-center">
               <span className="rounded-full bg-black/65 px-4 py-1.5 text-sm text-[var(--color-paper)] backdrop-blur-sm">
                 <span className="md:hidden">Swipe to walk the hall</span>
                 <span className="hidden md:inline">Use the arrows or your arrow keys to walk the hall</span>
@@ -370,6 +383,33 @@ export default function ClassroomDoors() {
             </p>
           )}
         </>
+      )}
+
+      {classes && classes.length > 1 && (
+        <form
+          role="search"
+          className="absolute inset-x-0 bottom-[4.2vh] z-20 mx-auto flex w-[min(92vw,420px)] flex-col items-center gap-1"
+          onSubmit={(e) => {
+            e.preventDefault()
+            if (shown.length === 1) handleDoorClick(shown[0])
+          }}
+        >
+          <input
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            aria-label="Search the classes"
+            placeholder="Search the classes"
+            enterKeyHint="search"
+            autoComplete="off"
+            className="min-h-[44px] w-full rounded-full border border-[var(--color-gold)]/55 bg-[#0c0b10]/85 px-5 text-[16px] text-[var(--color-paper)] outline-none backdrop-blur placeholder:text-[var(--color-titanium)] focus:border-[var(--color-gold)]"
+          />
+          {q.trim() && (
+            <p className="rounded-full bg-black/65 px-3 py-0.5 text-xs text-[var(--color-paper)]" aria-live="polite">
+              {shown.length === 0 ? 'No classes match.' : `${shown.length} of ${classes.length} classes`}
+            </p>
+          )}
+        </form>
       )}
 
       {error && (
@@ -391,7 +431,7 @@ export default function ClassroomDoors() {
         </p>
       )}
 
-      <p className="pointer-events-none absolute bottom-[1.4vh] z-10 w-full text-center text-[11px] tracking-[0.08em] text-[var(--color-titanium)]/60">Click a door to enter that classroom.</p>
+      <p className="pointer-events-none absolute bottom-[1vh] z-10 w-full text-center text-[11px] tracking-[0.08em] text-[var(--color-titanium)]/60">Click a door to enter that classroom.</p>
     </div>
   )
 }
