@@ -443,15 +443,17 @@ export default function ClassroomRoom({ klass, modules, slug, theme, profile, us
       const el = trackRef.current
       if (!el) return
       const top = el.getBoundingClientRect().top + window.scrollY
-      setTrackH(Math.max(320, (window.visualViewport?.height ?? window.innerHeight) - top))
+      // iPhone Safari fires visualViewport resizes all through a swipe as its
+      // toolbar settles; re-fitting on each one made the whole shelf shake.
+      // Only a real change (rotation, keyboard) is followed.
+      const next = Math.max(320, Math.round(window.innerHeight - top))
+      setTrackH((prev) => (prev && Math.abs(prev - next) < 80 ? prev : next))
     }
     fit()
     window.addEventListener('resize', fit)
-    window.visualViewport?.addEventListener('resize', fit)
     return () => {
       unlock()
       window.removeEventListener('resize', fit)
-      window.visualViewport?.removeEventListener('resize', fit)
     }
   }, [])
 
@@ -486,10 +488,10 @@ export default function ClassroomRoom({ klass, modules, slug, theme, profile, us
         ref={trackRef}
         onScroll={onScroll}
         style={trackH ? { height: trackH, touchAction: 'pan-x' } : { touchAction: 'pan-x' }}
-        className="flex h-[calc(100svh-5rem)] snap-x snap-proximity overflow-x-auto overflow-y-hidden overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex h-[calc(100svh-5rem)] overflow-x-auto overflow-y-hidden overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {/* facing the room */}
-        <div className="relative h-full w-screen shrink-0 snap-start">
+        <div className="relative h-full w-screen shrink-0">
           <RoomScene theme={theme} className="h-full">
             <div className="absolute left-4 top-4 z-10 md:left-8 md:top-6">{backLink}</div>
             <TitlePlaque title={klass.title} palette={palette} />
@@ -501,7 +503,7 @@ export default function ClassroomRoom({ klass, modules, slug, theme, profile, us
         {/* the side wall: the bookcase, with the progress strip inside its frame */}
         <div className="relative flex h-full shrink-0 items-center gap-8 pl-8 pr-[12vw] md:gap-14 md:pl-14" style={WALL}>
           {modules.length > 0 && (
-            <div className="h-full shrink-0 snap-start">
+            <div className="h-full shrink-0">
               <Bookcase
                 modules={modules}
                 palette={palette}
