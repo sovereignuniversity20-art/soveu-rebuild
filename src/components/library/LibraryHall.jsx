@@ -57,6 +57,14 @@ const BEAMS = [
   { x: 915, w: 46 },
 ]
 
+const LAY = '/media/library/atrium/layers/'
+const PAGES = [
+  { n: 0, x: 470, w: 30, dx: 70, rt: 160, d: 11, t: 0 },
+  { n: 4, x: 540, w: 22, dx: -40, rt: -120, d: 13, t: 5 },
+  { n: 0, x: 1050, w: 30, dx: -60, rt: -150, d: 12, t: 3 },
+  { n: 4, x: 1110, w: 22, dx: 50, rt: 110, d: 14, t: 8 },
+]
+
 function Plaque({ room, cx, y }) {
   return (
     <div className="pointer-events-none absolute text-center" style={{ left: cx, top: y, width: 132, transform: 'translate(-50%, -100%)', color: '#f1e6cf' }}>
@@ -76,6 +84,7 @@ function AtriumHall({ phone }) {
   const [dim, setDim] = useState({ k: 1, vw: 1440, vh: 900 })
   const [hot, setHot] = useState(-1)
   const root = useRef(null)
+  const chartRef = useRef(null)
   const nodes = useRef({ base: [], far: [], mid: [], nearmid: [], near: [] })
   const reg = (key) => (el) => {
     if (el && !nodes.current[key].includes(el)) nodes.current[key].push(el)
@@ -134,6 +143,7 @@ function AtriumHall({ phone }) {
       cur.u += (tgt.u - cur.u) * 0.06
       cur.v += (tgt.v - cur.v) * 0.06
       const t = (now - t0) / 1000
+      if (chartRef.current) chartRef.current.style.opacity = (0.07 + 0.5 * Math.max(0, 1 - Math.hypot(cur.u, cur.v + 0.8) / 1.1)).toFixed(3)
       const s = (1 - Math.cos((t * 2 * Math.PI) / 36)) / 2
       apply(cur.u + 0.18 * Math.sin(t / 6.3), cur.v + 0.1 * Math.sin(t / 8.1), s)
       raf = requestAnimationFrame(tick)
@@ -172,6 +182,11 @@ function AtriumHall({ phone }) {
         @keyframes lb-beam { 0%,100% { opacity: .55 } 50% { opacity: 1 } }
         @keyframes lb-mote { 0% { transform: translate(0, 0); opacity: 0 } 15% { opacity: .85 } 85% { opacity: .7 } 100% { transform: translate(var(--dx), -90px); opacity: 0 } }
         @keyframes lb-nudge { 0%,100% { transform: translate(-50%,-100%) } 25% { transform: translate(calc(-50% - 5px),-100%) } 75% { transform: translate(calc(-50% + 5px),-100%) } }
+        @keyframes lb-sway { 0%,100% { transform: rotate(-2.4deg) } 50% { transform: rotate(2.4deg) } }
+        @keyframes lb-flame { 0%,100% { opacity: .55 } 30% { opacity: 1 } 55% { opacity: .7 } 80% { opacity: .95 } }
+        @keyframes lb-page { 0% { transform: translate(0,0) rotate(0deg); opacity: 0 } 12% { opacity: .9 } 80% { opacity: .6 } 100% { transform: translate(var(--px2), -150px) rotate(var(--rt)); opacity: 0 } }
+        @keyframes lb-bird { 0% { transform: translateX(-420px) } 100% { transform: translateX(1900px) } }
+        @keyframes lb-drift { 0% { transform: translate3d(0,0,0) } 100% { transform: translate3d(-90px,-60px,0) } }
         .lb-door:focus-visible { outline: 2px solid #e9bd6a; outline-offset: 3px }
         @media (prefers-reduced-motion: reduce) {
           .lb-anim { animation: none !important }
@@ -283,6 +298,128 @@ function AtriumHall({ phone }) {
                   />
                 ))}
               </div>
+
+              {p.key === 'base' && (
+                <div className="pointer-events-none absolute inset-0" aria-hidden="true" style={{ clipPath: 'polygon(520px 0, 1090px 0, 1004px 238px, 606px 238px)' }}>
+                  <img
+                    ref={chartRef}
+                    src={LAY + 'chart.webp'}
+                    alt=""
+                    draggable="false"
+                    className="absolute max-w-none select-none"
+                    style={{ left: 640, top: -250, width: 520, height: 520, opacity: 0.07, mixBlendMode: 'screen', transform: 'scaleY(.5) translateY(120px)', transformOrigin: '50% 50%' }}
+                  />
+                </div>
+              )}
+              {p.key === 'base' && (
+                <div className="pointer-events-none absolute inset-0" aria-hidden="true" ref={reg('base')} style={planeStyle}>
+                  {[
+                    [708, 566],
+                    [849, 566],
+                  ].map(([x, y], i) => (
+                    <img
+                      key={i}
+                      src={LAY + `relief-${'ab'[i]}.webp`}
+                      alt=""
+                      draggable="false"
+                      className="absolute max-w-none select-none"
+                      style={{
+                        left: x,
+                        top: y,
+                        width: 44,
+                        height: 176,
+                        opacity: 0.55,
+                        mixBlendMode: 'screen',
+                        maskImage: 'linear-gradient(transparent, #000 18%, #000 85%, transparent)',
+                        WebkitMaskImage: 'linear-gradient(transparent, #000 18%, #000 85%, transparent)',
+                      }}
+                    />
+                  ))}
+                </div>
+              )}
+              {p.key === 'far' && (
+                <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true" ref={reg('far')} style={planeStyle}>
+                  {[0, 1].map((i) => (
+                    <img
+                      key={i}
+                      src={LAY + `birds-${'ab'[i]}.webp`}
+                      alt=""
+                      draggable="false"
+                      className="lb-anim absolute max-w-none select-none"
+                      style={{ left: 0, top: 120 + i * 130, width: 700, opacity: 0.22, animation: `lb-bird ${54 + i * 16}s linear ${-i * 31}s infinite` }}
+                    />
+                  ))}
+                  <img
+                    src={LAY + 'dust-a.webp'}
+                    alt=""
+                    draggable="false"
+                    className="lb-anim absolute max-w-none select-none"
+                    style={{ left: -60, top: 40, width: 1720, opacity: 0.1, mixBlendMode: 'screen', animation: 'lb-drift 70s ease-in-out infinite alternate' }}
+                  />
+                </div>
+              )}
+              {p.key === 'mid' && (
+                <div className="pointer-events-none absolute inset-0" aria-hidden="true" ref={reg('mid')} style={planeStyle}>
+                  {[
+                    { x: 405, y: 738, w: 230, flip: false },
+                    { x: 965, y: 738, w: 230, flip: true },
+                  ].map((b, i) => (
+                    <img
+                      key={i}
+                      src={LAY + 'bench-a.webp'}
+                      alt=""
+                      draggable="false"
+                      className="absolute max-w-none select-none"
+                      style={{ left: b.x, top: b.y, width: b.w, transform: b.flip ? 'scaleX(-1)' : undefined, filter: 'brightness(.8)' }}
+                    />
+                  ))}
+                  {PAGES.map((g, i) => (
+                    <img
+                      key={i}
+                      src={LAY + `sheet-${g.n}.webp`}
+                      alt=""
+                      draggable="false"
+                      className="lb-anim absolute max-w-none select-none"
+                      style={{ left: g.x, top: 740, width: g.w, '--px2': `${g.dx}px`, '--rt': `${g.rt}deg`, opacity: 0, animation: `lb-page ${g.d}s ease-out ${-g.t}s infinite` }}
+                    />
+                  ))}
+                </div>
+              )}
+              {p.key === 'nearmid' && (
+                <div className="pointer-events-none absolute inset-0" aria-hidden="true" ref={reg('nearmid')} style={planeStyle}>
+                  {[
+                    { x: 300, h: 300, f: 'lamp-a', d: 7.5, o: 0 },
+                    { x: 1240, h: 250, f: 'lamp-b', d: 9.2, o: 3.1 },
+                  ].map((l, i) => (
+                    <div
+                      key={i}
+                      className="lb-anim absolute"
+                      style={{ left: l.x, top: -8, height: l.h, width: l.h * (l.f === 'lamp-a' ? 0.278 : 0.346), transformOrigin: '50% 0', animation: `lb-sway ${l.d}s ease-in-out ${-l.o}s infinite` }}
+                    >
+                      <img src={LAY + l.f + '.webp'} alt="" draggable="false" className="absolute inset-0 h-full w-full max-w-none select-none" />
+                      <span
+                        className="lb-anim absolute left-1/2 rounded-full"
+                        style={{
+                          top: '84%',
+                          width: 70,
+                          height: 70,
+                          transform: 'translate(-50%,-50%)',
+                          background: 'radial-gradient(circle, rgba(255,190,100,.6), transparent 70%)',
+                          mixBlendMode: 'screen',
+                          animation: `lb-flame ${2.6 + i}s ease-in-out infinite`,
+                        }}
+                      />
+                    </div>
+                  ))}
+                  <img
+                    src={LAY + 'dust-b.webp'}
+                    alt=""
+                    draggable="false"
+                    className="lb-anim absolute max-w-none select-none"
+                    style={{ left: -80, top: 0, width: 1760, opacity: 0.1, mixBlendMode: 'screen', animation: 'lb-drift 46s ease-in-out infinite alternate' }}
+                  />
+                </div>
+              )}
             </div>
           ))}
 
