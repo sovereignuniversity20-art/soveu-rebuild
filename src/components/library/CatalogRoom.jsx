@@ -159,8 +159,8 @@ export default function CatalogRoom() {
         >
           {/* a tall cabinet: drawers stacked in two columns, scrolling up and down */}
           <ol
-            className="mx-auto grid max-w-sm grid-cols-2 gap-x-3 gap-y-3 rounded-md border-2 border-[#2a1a0d] p-3"
-            style={{ background: 'linear-gradient(90deg, #3b2514, #4a2f1a 50%, #3b2514)', boxShadow: '0 10px 40px rgba(0,0,0,0.7), inset 0 0 0 1px rgba(232,200,121,0.18)' }}
+            className="mx-auto flex max-w-sm flex-col gap-2.5 rounded-md border-2 border-[#1c1108] bg-[#120c07] p-2.5"
+            style={{ boxShadow: '0 10px 40px rgba(0,0,0,0.7), inset 0 0 0 1px rgba(232,200,121,0.14)' }}
           >
             {LETTERS.map((L) => {
               const n = (byDrawer[L] || []).length
@@ -170,25 +170,22 @@ export default function CatalogRoom() {
                     type="button"
                     onClick={() => setDrawer(L)}
                     aria-label={`Drawer ${L}, ${n} ${n === 1 ? 'card' : 'cards'}`}
-                    className="relative block h-[86px] w-full rounded-[3px] border border-[#1c1108] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffe9a8] active:brightness-110"
+                    className="relative block w-full overflow-hidden rounded-[3px] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffe9a8] active:brightness-110"
                     style={{
-                      background: 'linear-gradient(180deg, #7a5230 0%, #623f22 45%, #55361d 100%)',
-                      boxShadow: 'inset 0 2px 0 rgba(255,220,160,0.25), inset 0 -3px 6px rgba(0,0,0,0.45), 0 2px 4px rgba(0,0,0,0.5)',
-                      opacity: n === 0 ? 0.72 : 1,
+                      aspectRatio: '2249 / 843',
+                      backgroundImage: 'url(/media/library/rooms/layers/drawer-front.webp)',
+                      backgroundSize: '100% 100%',
+                      boxShadow: '0 3px 8px rgba(0,0,0,0.6)',
+                      opacity: n === 0 ? 0.7 : 1,
                     }}
                   >
                     <span
-                      className="absolute left-1/2 top-2.5 flex h-[26px] w-[64px] -translate-x-1/2 items-center justify-center rounded-[2px] border border-[#8a6d35] font-serif text-lg font-bold text-[#3a2812]"
-                      style={{ background: 'linear-gradient(#e9dcb9, #d3c293)' }}
+                      className="absolute flex items-center justify-center font-serif font-bold text-[#3a2812]"
+                      style={{ left: '40.5%', width: '19%', top: '28.5%', height: '13.5%', fontSize: 15, lineHeight: 1 }}
                     >
                       {L}
                     </span>
-                    <span
-                      className="absolute bottom-3 left-1/2 h-[12px] w-[44px] -translate-x-1/2 rounded-full"
-                      style={{ background: 'radial-gradient(ellipse at 50% 30%, #f1d98c, #a8802f 70%, #6b4d17)', boxShadow: '0 2px 3px rgba(0,0,0,0.6)' }}
-                      aria-hidden="true"
-                    />
-                    <span className="absolute bottom-1 right-2 text-[11px] text-[#f1e6cf]/80">
+                    <span className="absolute bottom-[9%] right-[7%] text-[11px] text-[#f1e6cf]/85" style={{ textShadow: '0 1px 3px #000, 0 0 6px #000' }}>
                       {n} {n === 1 ? 'card' : 'cards'}
                     </span>
                   </button>
