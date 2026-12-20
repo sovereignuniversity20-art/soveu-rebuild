@@ -23,6 +23,42 @@ const thumbOf = (it) => {
   return m ? `/media/library/maps/${m[1].split('+')[0]}-t.webp` : null
 }
 
+/* A drawn stand-in for maps we link to but do not host: an aged sheet with a grid and a compass rose. */
+function LinkedPreview() {
+  return (
+    <svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden="true">
+      <defs>
+        <radialGradient id="lp-bg" cx="50%" cy="45%" r="75%">
+          <stop offset="0" stopColor="#ead9ac" />
+          <stop offset="1" stopColor="#c9b27a" />
+        </radialGradient>
+      </defs>
+      <rect width="200" height="140" fill="url(#lp-bg)" />
+      <g stroke="#8a6d35" strokeOpacity="0.35" strokeWidth="0.6" fill="none">
+        {[28, 56, 84, 112].map((y) => (
+          <path key={y} d={`M0 ${y} Q100 ${y - 6} 200 ${y}`} />
+        ))}
+        {[40, 80, 120, 160].map((x) => (
+          <path key={x} d={`M${x} 0 Q${x + 6} 70 ${x} 140`} />
+        ))}
+      </g>
+      <path
+        d="M22 96 C30 70 52 62 70 66 C84 50 108 54 112 70 C130 66 150 78 146 98 C130 112 96 108 80 114 C58 122 28 112 22 96 Z"
+        fill="#a98f57"
+        fillOpacity="0.45"
+        stroke="#6b5632"
+        strokeWidth="1"
+        strokeDasharray="3 2"
+      />
+      <g transform="translate(160 38)" fill="#5b4527" fillOpacity="0.8">
+        <circle r="15" fill="none" stroke="#5b4527" strokeOpacity="0.7" strokeWidth="0.8" />
+        <path d="M0 -15 L3 0 L0 15 L-3 0 Z" />
+        <path d="M-15 0 L0 -3 L15 0 L0 3 Z" fillOpacity="0.5" />
+      </g>
+    </svg>
+  )
+}
+
 function Sheet({ item, onOpen }) {
   const t = thumbOf(item)
   return (
@@ -33,7 +69,8 @@ function Sheet({ item, onOpen }) {
       style={{ background: 'linear-gradient(#f3e8cc, #e6d6ad)', boxShadow: '0 6px 18px rgba(0,0,0,0.55)', padding: 8, borderRadius: 3 }}
     >
       <span className="relative block h-[120px] overflow-hidden bg-[#d8c698] md:h-[140px]">
-        {t && <img src={t} alt="" loading="lazy" draggable="false" className="h-full w-full object-cover" />}
+        {t ? <img src={t} alt="" loading="lazy" draggable="false" className="h-full w-full object-cover" /> : <LinkedPreview />}
+        {!t && item.hosting_mode === 'linked' && <span className="absolute bottom-1 right-1 rounded bg-[#2a1d0e]/85 px-1.5 py-0.5 text-[11px] font-semibold text-[#f3e8cc]">Linked out</span>}
         {item.content_kind === 'contested' && <span className="absolute left-1 top-1 rounded bg-[#7a2e1f] px-1.5 py-0.5 text-[11px] font-semibold text-[#fbeed0]">Up for debate</span>}
       </span>
       <span className="mt-2 block font-serif text-[15px] font-semibold leading-snug">{item.title}</span>

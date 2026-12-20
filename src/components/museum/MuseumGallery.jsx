@@ -488,6 +488,39 @@ export default function MuseumGallery() {
       if (m && prev) m.setAttribute('content', prev)
     }
   }, [])
+  /* Hold the room on a dark screen until its art is decoded (2026-12-20, Hero: the
+   * tables rendered late, after everything else). Gives up after a few seconds so a
+   * missing file can never keep the room closed. */
+  const [artReady, setArtReady] = useState(false)
+  useEffect(() => {
+    let dead = false
+    const urls = new Set()
+    WORKS.forEach((w) => {
+      ;[w.src, w.table, w.frame && `/media/museum/frames/${w.frame}.webp`, w.stand && `/media/museum/stands/${w.stand}.webp`, ...(w.pages || []), ...(w.views || []).map((v) => v.src)]
+        .filter(Boolean)
+        .forEach((u) => urls.add(g(u)))
+    })
+    const one = (u) =>
+      new Promise((res) => {
+        const im = new Image()
+        im.decoding = 'async'
+        im.src = u
+        const done = () => res()
+        if (im.decode) im.decode().then(done, done)
+        else {
+          im.onload = done
+          im.onerror = done
+        }
+      })
+    const t = setTimeout(() => !dead && setArtReady(true), 6000)
+    Promise.all([...urls].map(one)).then(() => {
+      if (!dead) setArtReady(true)
+    })
+    return () => {
+      dead = true
+      clearTimeout(t)
+    }
+  }, [])
   useEffect(() => {
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -608,7 +641,7 @@ export default function MuseumGallery() {
     return () => window.removeEventListener('keydown', key)
   }, [idx, goTo, busy, activate])
 
-  if (loading) return <main className="fixed inset-0 bg-[#0b1426]" />
+  if (loading || !artReady) return <main className="fixed inset-0 bg-[#0b1426]" aria-busy="true" />
 
   const label = (w, top, z) => (
     <div className="pointer-events-none absolute text-center" style={{ left: -w.w / 2, width: w.w, top, transform: `translateZ(${z}px)` }}>

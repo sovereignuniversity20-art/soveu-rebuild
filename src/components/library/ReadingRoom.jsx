@@ -308,6 +308,7 @@ export default function ReadingRoom() {
       .from('library_items')
       .select(ITEM_SELECT)
       .eq('is_published', true)
+      .neq('format', 'map')
       .order('title')
       .range(from, from + PAGE - 1)
     busy.current = false
