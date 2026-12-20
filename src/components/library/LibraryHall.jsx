@@ -59,10 +59,10 @@ const BEAMS = [
 
 const LAY = '/media/library/atrium/layers/'
 const PAGES = [
-  { n: 0, x: 470, w: 30, dx: 70, rt: 160, d: 11, t: 0 },
-  { n: 4, x: 540, w: 22, dx: -40, rt: -120, d: 13, t: 5 },
-  { n: 0, x: 1050, w: 30, dx: -60, rt: -150, d: 12, t: 3 },
-  { n: 4, x: 1110, w: 22, dx: 50, rt: 110, d: 14, t: 8 },
+  { n: 0, x: 400, w: 40, dx: 70, rt: 160, d: 11, t: 0 },
+  { n: 4, x: 500, w: 30, dx: -40, rt: -120, d: 13, t: 5 },
+  { n: 0, x: 1060, w: 40, dx: -60, rt: -150, d: 12, t: 3 },
+  { n: 4, x: 1140, w: 30, dx: 50, rt: 110, d: 14, t: 8 },
 ]
 
 function Plaque({ room, cx, y }) {
@@ -361,8 +361,8 @@ function AtriumHall({ phone }) {
               {p.key === 'mid' && (
                 <div className="pointer-events-none absolute inset-0" aria-hidden="true" ref={reg('mid')} style={planeStyle}>
                   {[
-                    { x: 405, y: 738, w: 230, flip: false },
-                    { x: 965, y: 738, w: 230, flip: true },
+                    { x: 330, y: 722, w: 330, flip: false },
+                    { x: 940, y: 722, w: 330, flip: true },
                   ].map((b, i) => (
                     <img
                       key={i}
@@ -380,7 +380,7 @@ function AtriumHall({ phone }) {
                       alt=""
                       draggable="false"
                       className="lb-anim absolute max-w-none select-none"
-                      style={{ left: g.x, top: 740, width: g.w, '--px2': `${g.dx}px`, '--rt': `${g.rt}deg`, opacity: 0, animation: `lb-page ${g.d}s ease-out ${-g.t}s infinite` }}
+                      style={{ left: g.x, top: 722, width: g.w, '--px2': `${g.dx}px`, '--rt': `${g.rt}deg`, opacity: 0, animation: `lb-page ${g.d}s ease-out ${-g.t}s infinite` }}
                     />
                   ))}
                 </div>
