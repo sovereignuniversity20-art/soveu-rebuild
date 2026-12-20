@@ -57,7 +57,7 @@ const DOORS = [
     ratingWord: 'Teen and up',
     Art: StuddedDoorArt,
     img: '/media/museum/hall/door-medicine.webp',
-    imgRatio: 0.7876,
+    imgRatio: 0.8181,
     w: 260,
     h: 480,
     quad: doorQuad(485, 580, yLeft),
@@ -76,7 +76,19 @@ const DOORS = [
     quad: doorQuad(1010, 1125, yRight),
     plaque: 150,
   },
-  { id: 'kush', name: 'Nubia and Kush', rating: 'E', ratingWord: 'All ages', Art: StarDoorArt, w: 260, h: 480, quad: doorQuad(1215, 1400, yRight), plaque: 210 },
+  {
+    id: 'kush',
+    name: 'Nubia and Kush',
+    rating: 'E',
+    ratingWord: 'All ages',
+    Art: StarDoorArt,
+    img: '/media/museum/hall/door-kush.webp',
+    imgRatio: 0.6667,
+    w: 260,
+    h: 480,
+    quad: doorQuad(1215, 1400, yRight),
+    plaque: 210,
+  },
 ]
 
 /* Candle and lamp positions in the photo, each with its own breathing speed. */
