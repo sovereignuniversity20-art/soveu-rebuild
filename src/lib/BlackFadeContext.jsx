@@ -46,6 +46,7 @@ function BlackFadeProvider({ children }) {
   const [door, setDoor] = useState(null)
   const doorImg = useRef(null)
   const doorGlow = useRef(null)
+  const doorSym = useRef(null)
   const pendingGo = useRef(null)
   const clipStartTimer = useRef(null)
 
@@ -227,6 +228,8 @@ function BlackFadeProvider({ children }) {
           { offset: 1, opacity: 0, transform: 'scale(8)' },
         ]
     const a = img.animate(keys, opts)
+    // the class's Adinkra symbol on the knob rides the same glide as the door
+    doorSym.current?.animate(keys, opts)
     glow?.animate(
       [
         { offset: 0, opacity: 0 },
@@ -301,6 +304,24 @@ function BlackFadeProvider({ children }) {
             onLoad={playDoor}
             onError={() => finishDoor()}
           />
+          {/* the class's Adinkra symbol, worked into the bronze knob */}
+          {door.symbol && (
+            <div ref={doorSym} className="pointer-events-none absolute inset-0 opacity-0 will-change-transform" style={{ transformOrigin: `${door.fx * 100}% ${door.fy * 100}%` }}>
+              <span
+                className="absolute -translate-x-1/2 -translate-y-1/2"
+                style={{
+                  left: `${door.fx * 100}%`,
+                  top: `${door.fy * 100}%`,
+                  width: (door.symbolFrac || 0.0945) * Math.max(window.innerWidth, window.innerHeight * (door.aspect || 900 / 1189)),
+                  aspectRatio: '1',
+                  background: '#24130a',
+                  filter: 'drop-shadow(0 1px 0 rgba(255,225,170,0.55))',
+                  WebkitMask: `url(${door.symbol}) center / contain no-repeat`,
+                  mask: `url(${door.symbol}) center / contain no-repeat`,
+                }}
+              />
+            </div>
+          )}
           {/* the lamplight that fills the screen as you step through */}
           <div
             ref={doorGlow}

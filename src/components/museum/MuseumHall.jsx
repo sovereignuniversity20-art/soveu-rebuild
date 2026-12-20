@@ -41,6 +41,8 @@ const DOORS = [
     rating: 'E',
     ratingWord: 'All ages',
     Art: CosmosDoorArt,
+    img: '/media/museum/hall/door-cosmos.webp',
+    imgRatio: 0.5077,
     w: 300,
     h: 500,
     quad: doorQuad(250, 425, yLeft),
@@ -48,8 +50,32 @@ const DOORS = [
     open: true,
     note: 'Content note: discusses slavery.',
   },
-  { id: 'medicine', name: 'Medicine', rating: 'T', ratingWord: 'Teen and up', Art: StuddedDoorArt, w: 260, h: 480, quad: doorQuad(485, 580, yLeft), plaque: 150 },
-  { id: 'medieval', name: 'Medieval Africa', rating: 'E', ratingWord: 'All ages', Art: LatticeDoorArt, w: 260, h: 480, quad: doorQuad(1010, 1125, yRight), plaque: 150 },
+  {
+    id: 'medicine',
+    name: 'Medicine',
+    rating: 'T',
+    ratingWord: 'Teen and up',
+    Art: StuddedDoorArt,
+    img: '/media/museum/hall/door-medicine.webp',
+    imgRatio: 0.7876,
+    w: 260,
+    h: 480,
+    quad: doorQuad(485, 580, yLeft),
+    plaque: 150,
+  },
+  {
+    id: 'medieval',
+    name: 'Medieval Africa',
+    rating: 'E',
+    ratingWord: 'All ages',
+    Art: LatticeDoorArt,
+    img: '/media/museum/hall/door-medieval.webp',
+    imgRatio: 0.6174,
+    w: 260,
+    h: 480,
+    quad: doorQuad(1010, 1125, yRight),
+    plaque: 150,
+  },
   { id: 'kush', name: 'Nubia and Kush', rating: 'E', ratingWord: 'All ages', Art: StarDoorArt, w: 260, h: 480, quad: doorQuad(1215, 1400, yRight), plaque: 210 },
 ]
 
@@ -460,10 +486,6 @@ function PhoneHall() {
   const scroller = useRef(null)
   const skyRef = useRef(null)
   const beamsRef = useRef(null)
-  const stars = useMemo(() => {
-    const r = rng(19)
-    return Array.from({ length: 46 }, () => ({ x: r() * 140 - 20, y: r() * 92 + 2, s: r() < 0.15 ? 3 : 2, d: 4 + r() * 5, t: r() * 9 }))
-  }, [])
 
   useEffect(() => {
     const m = document.querySelector('meta[name=viewport]')
@@ -484,7 +506,7 @@ function PhoneHall() {
   const hv = vh - FOOT
   const doorH = Math.min(hv * 0.42, 340)
   const dims = DOORS.map((d) => {
-    const ratio = d.img ? 900 / 1189 : d.w / d.h
+    const ratio = d.img ? d.imgRatio : d.w / d.h
     return { w: doorH * ratio, h: doorH }
   })
   const gap = Math.round(vw * 0.34)
@@ -522,25 +544,20 @@ function PhoneHall() {
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0" style={{ height: FOOT + 30, background: 'linear-gradient(#3a2418, #1a0f09 40%, #0b0604)' }} aria-hidden="true" />
       <div className="absolute inset-x-0 top-0" style={{ bottom: FOOT }}>
-        {/* sky */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 overflow-hidden" style={{ height: `${P_WALL_TOP + 2}%`, background: 'linear-gradient(#05061a, #0d1030 70%, #1b1a35)' }}>
-          <div ref={skyRef} className="absolute inset-0 will-change-transform">
-            {stars.map((t, i) => (
-              <span
-                key={i}
-                className="mh-cstar absolute rounded-full"
-                style={{
-                  left: `${t.x}%`,
-                  top: `${t.y}%`,
-                  width: t.s,
-                  height: t.s,
-                  background: '#fdf4e0',
-                  boxShadow: '0 0 4px 1px rgba(253,244,224,0.7)',
-                  animation: `mh-twinkle ${t.d}s ease-in-out ${-t.t}s infinite`,
-                }}
-              />
-            ))}
+        {/* the ceiling: the inside of the corridor, not the open sky */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 overflow-hidden" style={{ height: `${P_WALL_TOP + 2}%`, background: 'linear-gradient(#0d0804, #20150d 65%, #33241a)' }}>
+          <div ref={skyRef} className="absolute inset-y-0 -left-[20%] w-[140%] will-change-transform">
+            <img src="/media/museum/hall/corridor-b-blur.webp" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full select-none object-cover opacity-55" draggable="false" />
+            <span
+              className="mh-lamp absolute left-[22%] top-[58%] h-[70%] w-[40%] rounded-full"
+              style={{ background: 'radial-gradient(circle, rgba(255,190,100,0.28), transparent 70%)', animation: 'mh-lamp 4.1s ease-in-out infinite' }}
+            />
+            <span
+              className="mh-lamp absolute left-[62%] top-[50%] h-[80%] w-[36%] rounded-full"
+              style={{ background: 'radial-gradient(circle, rgba(255,175,90,0.24), transparent 70%)', animation: 'mh-lamp 5.3s ease-in-out -2s infinite' }}
+            />
           </div>
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(rgba(0,0,0,0.55), transparent 70%)' }} />
         </div>
 
         {/* the hall: wall painted on the moving row so the doors stay set into it */}

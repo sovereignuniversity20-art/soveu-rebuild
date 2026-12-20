@@ -251,7 +251,19 @@ export default function ClassroomDoors() {
     // view glides into the class's door and its own light fills the screen
     // (full the first time each visit, quick after that).
     const tint = roomThemeFor(klass.slug)?.palette?.glow
-    thresholdThrough({ key: `class-${klass.slug}`, src: '/media/hallway/door.webp', fx: 0.505, fy: 0.42, tint }, () => navigate(`/classroom/${klass.slug}`))
+    thresholdThrough(
+      {
+        key: `class-${klass.slug}`,
+        src: '/media/hallway/door.webp',
+        fx: BOSS.cx / 100,
+        fy: BOSS.cy / 100,
+        tint,
+        symbol: roomThemeFor(klass.slug)?.symbol,
+        symbolFrac: (BOSS.d * 0.7) / 100,
+        aspect: 900 / 1189,
+      },
+      () => navigate(`/classroom/${klass.slug}`)
+    )
   }
 
   return (
