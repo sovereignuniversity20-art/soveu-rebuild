@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import NavArrow from '../ui/NavArrow'
 
@@ -312,12 +312,33 @@ export default function ArrivalScene() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [still, member])
 
-  const lookAround = (e) => {
+  // Signed out, the page ends at the scholar ID banner (2026-12-20, Hero:
+  // "they have to stop at the scholar id/enroll/look around banner. The rest
+  // of the screen only appears when they select look around"). The story and
+  // everything under it mount only after "Look around first".
+  const [revealed, setRevealed] = useState(false)
+  const [pendingScroll, setPendingScroll] = useState(false)
+  useEffect(() => {
+    if (!pendingScroll) return
     const story = document.getElementById('story')
-    if (!story) return
+    if (story) story.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' })
+    setPendingScroll(false)
+  }, [pendingScroll, still])
+  const lookAround = (e) => {
     e.preventDefault()
-    story.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' })
+    setRevealed(true)
+    setPendingScroll(true)
   }
+  const showRest = !member && revealed
+  // Lets the global footer stay out of sight while the gate is the end of the page.
+  const gateClosed = !member && !revealed
+  useEffect(() => {
+    if (!gateClosed) return
+    document.documentElement.dataset.gate = 'closed'
+    return () => {
+      delete document.documentElement.dataset.gate
+    }
+  }, [gateClosed])
 
   if (still) {
     return (
@@ -326,7 +347,7 @@ export default function ArrivalScene() {
         <div className="mt-12">
           <ScholarId member={member} onLookAround={lookAround} />
         </div>
-        {!member && (
+        {showRest && (
           <>
             <Narrative />
             <ApproachesToLearning />
@@ -445,7 +466,7 @@ export default function ArrivalScene() {
       </div>
       {/* Signed out, the rest of the home page follows the gate unchanged:
           the story, the approaches to learning and the recommended paths. */}
-      {!member && (
+      {showRest && (
         <div className="relative">
           <Narrative />
           <ApproachesToLearning />

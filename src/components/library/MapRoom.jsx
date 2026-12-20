@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useBlackFade } from '../../lib/BlackFadeContext'
 import { supabase } from '../../lib/supabase'
 import { BAND, FORMAT, ITEM_SELECT, ItemCard, Viewer, needsCard } from './ReadingRoom'
+import LibraryFilter, { EMPTY_FILTER, applyFilter } from './LibraryFilter'
 
 /* The Map Room (Hero, 2026-12-19). The render of the map table is the backdrop; every map in the
  * library is a sheet laid on the table. Tap a sheet to open it. Maps that scholars still argue
@@ -50,6 +51,7 @@ export default function MapRoom() {
   const { fadeThrough } = useBlackFade()
   const [items, setItems] = useState([])
   const [loaded, setLoaded] = useState(false)
+  const [flt, setFlt] = useState(EMPTY_FILTER)
   const [open, setOpen] = useState(null)
   const [view, setView] = useState(null)
   const [wide, setWide] = useState(() => typeof window !== 'undefined' && window.innerWidth >= 700)
@@ -133,6 +135,7 @@ export default function MapRoom() {
     }
   }, [])
 
+  const shown = useMemo(() => applyFilter(items, flt), [items, flt])
   const back = (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
     e.preventDefault()
@@ -213,12 +216,22 @@ export default function MapRoom() {
       <div className="pointer-events-none absolute inset-x-0 top-5 z-10 text-center" style={{ textShadow: '0 2px 14px #000' }}>
         <h1 className="font-[family-name:var(--font-impact)] text-3xl uppercase tracking-[0.06em] md:text-4xl">Map Room</h1>
       </div>
+      <LibraryFilter
+        className="absolute inset-x-0 top-[62px] z-[25]"
+        value={flt}
+        onChange={setFlt}
+        items={items}
+        debate
+        label="Search the maps"
+        count={`${shown.length} ${shown.length === 1 ? 'map' : 'maps'}`}
+      />
 
-      <div ref={rowEl} className="absolute inset-x-0 top-[96px] z-10 flex h-[calc(100%-176px)] items-center overflow-x-auto overflow-y-hidden px-4 md:justify-center" style={{ touchAction: 'pan-x' }}>
+      <div ref={rowEl} className="absolute inset-x-0 top-[150px] z-10 flex h-[calc(100%-230px)] items-center overflow-x-auto overflow-y-hidden px-4 md:justify-center" style={{ touchAction: 'pan-x' }}>
         <div className="flex gap-4 py-4" role="list" style={{ transform: 'translate3d(calc(var(--px,0) * 10px), calc(var(--py,0) * 6px), 0)', willChange: 'transform' }}>
           {!loaded && <p className="text-sm">Opening the map table</p>}
           {loaded && items.length === 0 && <p className="rounded bg-black/60 px-4 py-3 text-sm">No maps on the table yet.</p>}
-          {items.map((it, i) => (
+          {loaded && items.length > 0 && shown.length === 0 && <p className="rounded bg-black/60 px-4 py-3 text-sm">No maps match.</p>}
+          {shown.map((it, i) => (
             <div key={it.id} role="listitem" style={{ transform: `rotate(${((i % 5) - 2) * 0.9}deg) translateY(${(i % 3) * 5 - 5}px)` }}>
               <Sheet item={it} onOpen={onOpen} />
             </div>

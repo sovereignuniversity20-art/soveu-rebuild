@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import LibraryFilter, { EMPTY_FILTER, applyFilter, isFiltering } from './LibraryFilter'
 import { Link, useNavigate } from 'react-router-dom'
 import { useBlackFade } from '../../lib/BlackFadeContext'
 import { supabase } from '../../lib/supabase'
@@ -33,7 +34,7 @@ const SPINES = [
 ]
 const PAGE = 24
 export const ITEM_SELECT =
-  'id,slug,title,subtitle,summary,year_label,format,age_band,rights_status,rights_note,source_name,source_url,hosting_mode,hosted_path,context_note,library_item_creators(library_creators(name,life_dates))'
+  'id,slug,title,subtitle,summary,year_label,era,place,tags,format,age_band,rights_status,rights_note,source_name,source_url,hosting_mode,hosted_path,context_note,library_item_creators(library_creators(name,life_dates))'
 /* Shelf geometry, in design units (the shelf is drawn 900 wide). */
 const SH = { w: 900, head: 224, bay: 308, floor: 22, inL: 41, inR: 878, pad: 16, gap: 3 }
 const PLANES = [
@@ -298,6 +299,7 @@ export default function ReadingRoom() {
   }, [])
 
   const [more, setMore] = useState(true)
+  const [flt, setFlt] = useState(EMPTY_FILTER)
   const busy = useRef(false)
   const loadPage = async (from) => {
     if (busy.current) return
@@ -319,6 +321,11 @@ export default function ReadingRoom() {
   useEffect(() => {
     loadPage(0)
   }, [])
+  // The shelf loads in pages. While a search or filter is on, keep loading so it covers every book.
+  const filtering = isFiltering(flt)
+  useEffect(() => {
+    if (filtering && more && !busy.current && items.length > 0) loadPage(items.length)
+  }, [filtering, more, items.length])
 
   /* The shelf is drawn 900 wide and scaled to the screen. */
   const viewW = () => Math.min(900, window.innerWidth - 20)
@@ -330,7 +337,8 @@ export default function ReadingRoom() {
   }, [])
   const panelW = vis * zoom
   const u = panelW / SH.w
-  const rows = useMemo(() => layoutShelf(items), [items])
+  const shownItems = useMemo(() => applyFilter(items, flt), [items, flt])
+  const rows = useMemo(() => layoutShelf(shownItems), [shownItems])
   const onShelfScroll = (e) => {
     const el = e.currentTarget
     if (more && el.scrollTop + el.clientHeight > el.scrollHeight - 400) loadPage(items.length)
@@ -474,7 +482,7 @@ export default function ReadingRoom() {
       {/* the shelf in the foreground: scrolls up and down, rows load as books are added */}
       <div className="absolute inset-0 z-[5] bg-black/45" aria-hidden="true" />
       <div
-        className="absolute bottom-[72px] left-1/2 top-[76px] z-10 -translate-x-1/2 overflow-auto overscroll-contain"
+        className="absolute bottom-[72px] left-1/2 top-[132px] z-10 -translate-x-1/2 overflow-auto overscroll-contain"
         style={{ width: vis, touchAction: 'pan-x pan-y', boxShadow: '0 0 70px rgba(0,0,0,0.8)', scrollbarWidth: 'thin' }}
         onScroll={onShelfScroll}
       >
@@ -489,6 +497,7 @@ export default function ReadingRoom() {
               ))}
             </div>
           ))}
+          {filtering && !more && shownItems.length === 0 && <p className="px-6 py-10 text-center text-sm text-[#e3d3ad]">No books match.</p>}
           {more && <div className="py-3 text-center text-xs text-[#d9c9a4]">Loading more books</div>}
         </div>
       </div>
@@ -517,6 +526,15 @@ export default function ReadingRoom() {
       <div className="pointer-events-none absolute inset-x-0 top-5 z-10 text-center" style={{ textShadow: '0 2px 14px #000' }}>
         <h1 className="font-[family-name:var(--font-impact)] text-3xl uppercase tracking-[0.06em] md:text-4xl">Reading Room</h1>
       </div>
+      <LibraryFilter
+        className="absolute inset-x-0 top-[62px] z-[25]"
+        value={flt}
+        onChange={setFlt}
+        items={items}
+        formats
+        label="Search the shelf"
+        count={`${shownItems.length} ${shownItems.length === 1 ? 'book' : 'books'}${more ? ' so far' : ''}`}
+      />
 
       <Link
         to="/library"

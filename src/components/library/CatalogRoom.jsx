@@ -152,41 +152,89 @@ export default function CatalogRoom() {
 
   return (
     <main className="fixed inset-0 overflow-hidden bg-[#0b0907] text-[#f1e6cf]">
-      <div ref={scroller} className="absolute inset-0 overflow-auto" style={{ touchAction: 'pan-x pan-y' }}>
-        <div className="relative" style={{ width: W * s, height: Math.max(H * s, vp.h), minWidth: '100%' }}>
-          <div className="absolute left-0 top-1/2 -translate-y-1/2" style={{ width: W * s, height: H * s }}>
-            <img
-              src={phone ? '/media/library/rooms/catalog.webp' : '/media/library/rooms/catalog-l.webp'}
-              alt="A wooden card catalog cabinet with fifty small drawers, a brass lamp and a glowing globe lamp."
-              draggable="false"
-              className="absolute inset-0 h-full w-full select-none"
-              style={
-                phone ? { WebkitMaskImage: 'linear-gradient(transparent, #000 10%, #000 90%, transparent)', maskImage: 'linear-gradient(transparent, #000 10%, #000 90%, transparent)' } : undefined
-              }
-            />
-            <div className="absolute inset-0" style={{ transform: `scale(${s})`, transformOrigin: '0 0', width: W, height: H }}>
-              {PLATES.map((p, i) => {
-                const L = LETTERS[i]
-                const n = L ? (byDrawer[L] || []).length : 0
-                return (
+      {phone && (
+        <div
+          className="absolute inset-0 overflow-y-auto overscroll-contain px-4 pb-28 pt-[136px]"
+          style={{ backgroundImage: 'linear-gradient(rgba(11,9,7,0.82), rgba(11,9,7,0.92)), url(/media/library/rooms/catalog.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+        >
+          {/* a tall cabinet: drawers stacked in two columns, scrolling up and down */}
+          <ol
+            className="mx-auto grid max-w-sm grid-cols-2 gap-x-3 gap-y-3 rounded-md border-2 border-[#2a1a0d] p-3"
+            style={{ background: 'linear-gradient(90deg, #3b2514, #4a2f1a 50%, #3b2514)', boxShadow: '0 10px 40px rgba(0,0,0,0.7), inset 0 0 0 1px rgba(232,200,121,0.18)' }}
+          >
+            {LETTERS.map((L) => {
+              const n = (byDrawer[L] || []).length
+              return (
+                <li key={L}>
                   <button
-                    key={i}
                     type="button"
-                    disabled={!L}
-                    aria-label={L ? `Drawer ${L}, ${n} ${n === 1 ? 'card' : 'cards'}` : 'Empty drawer'}
-                    onClick={() => L && setDrawer(L)}
-                    className="group absolute flex items-center justify-center rounded-[2px] border border-[#8a6d35] font-serif text-[15px] font-bold text-[#3a2812] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffe9a8] enabled:hover:brightness-110 enabled:hover:shadow-[0_0_10px_2px_rgba(255,226,150,0.55)]"
-                    style={{ left: p.x - 22, top: p.y - 11, width: 44, height: 22, background: 'linear-gradient(#e9dcb9, #d3c293)', color: L && n === 0 ? '#6b5632' : undefined }}
+                    onClick={() => setDrawer(L)}
+                    aria-label={`Drawer ${L}, ${n} ${n === 1 ? 'card' : 'cards'}`}
+                    className="relative block h-[86px] w-full rounded-[3px] border border-[#1c1108] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffe9a8] active:brightness-110"
+                    style={{
+                      background: 'linear-gradient(180deg, #7a5230 0%, #623f22 45%, #55361d 100%)',
+                      boxShadow: 'inset 0 2px 0 rgba(255,220,160,0.25), inset 0 -3px 6px rgba(0,0,0,0.45), 0 2px 4px rgba(0,0,0,0.5)',
+                      opacity: n === 0 ? 0.72 : 1,
+                    }}
                   >
-                    {L || ''}
-                    {n > 0 && <span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-[#b34a3a]" aria-hidden="true" />}
+                    <span
+                      className="absolute left-1/2 top-2.5 flex h-[26px] w-[64px] -translate-x-1/2 items-center justify-center rounded-[2px] border border-[#8a6d35] font-serif text-lg font-bold text-[#3a2812]"
+                      style={{ background: 'linear-gradient(#e9dcb9, #d3c293)' }}
+                    >
+                      {L}
+                    </span>
+                    <span
+                      className="absolute bottom-3 left-1/2 h-[12px] w-[44px] -translate-x-1/2 rounded-full"
+                      style={{ background: 'radial-gradient(ellipse at 50% 30%, #f1d98c, #a8802f 70%, #6b4d17)', boxShadow: '0 2px 3px rgba(0,0,0,0.6)' }}
+                      aria-hidden="true"
+                    />
+                    <span className="absolute bottom-1 right-2 text-[11px] text-[#f1e6cf]/80">
+                      {n} {n === 1 ? 'card' : 'cards'}
+                    </span>
                   </button>
-                )
-              })}
+                </li>
+              )
+            })}
+          </ol>
+        </div>
+      )}
+      {!phone && (
+        <div ref={scroller} className="absolute inset-0 overflow-auto" style={{ touchAction: 'pan-x pan-y' }}>
+          <div className="relative" style={{ width: W * s, height: Math.max(H * s, vp.h), minWidth: '100%' }}>
+            <div className="absolute left-0 top-1/2 -translate-y-1/2" style={{ width: W * s, height: H * s }}>
+              <img
+                src={phone ? '/media/library/rooms/catalog.webp' : '/media/library/rooms/catalog-l.webp'}
+                alt="A wooden card catalog cabinet with fifty small drawers, a brass lamp and a glowing globe lamp."
+                draggable="false"
+                className="absolute inset-0 h-full w-full select-none"
+                style={
+                  phone ? { WebkitMaskImage: 'linear-gradient(transparent, #000 10%, #000 90%, transparent)', maskImage: 'linear-gradient(transparent, #000 10%, #000 90%, transparent)' } : undefined
+                }
+              />
+              <div className="absolute inset-0" style={{ transform: `scale(${s})`, transformOrigin: '0 0', width: W, height: H }}>
+                {PLATES.map((p, i) => {
+                  const L = LETTERS[i]
+                  const n = L ? (byDrawer[L] || []).length : 0
+                  return (
+                    <button
+                      key={i}
+                      type="button"
+                      disabled={!L}
+                      aria-label={L ? `Drawer ${L}, ${n} ${n === 1 ? 'card' : 'cards'}` : 'Empty drawer'}
+                      onClick={() => L && setDrawer(L)}
+                      className="group absolute flex items-center justify-center rounded-[2px] border border-[#8a6d35] font-serif text-[15px] font-bold text-[#3a2812] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffe9a8] enabled:hover:brightness-110 enabled:hover:shadow-[0_0_10px_2px_rgba(255,226,150,0.55)]"
+                      style={{ left: p.x - 22, top: p.y - 11, width: 44, height: 22, background: 'linear-gradient(#e9dcb9, #d3c293)', color: L && n === 0 ? '#6b5632' : undefined }}
+                    >
+                      {L || ''}
+                      {n > 0 && <span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-[#b34a3a]" aria-hidden="true" />}
+                    </button>
+                  )
+                })}
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      )}
 
       <div className="pointer-events-none absolute inset-x-0 top-4 z-[25] flex flex-col items-center gap-3 px-4" style={{ textShadow: '0 2px 14px #000' }}>
         <h1 className="font-[family-name:var(--font-impact)] text-3xl uppercase tracking-[0.06em] md:text-4xl">Card Catalog</h1>
@@ -200,7 +248,7 @@ export default function CatalogRoom() {
         />
       </div>
 
-      <div className="absolute bottom-5 right-4 z-10 flex gap-2">
+      <div className={`absolute bottom-5 right-4 z-10 gap-2 ${phone ? 'hidden' : 'flex'}`}>
         <button
           type="button"
           aria-label="Zoom out"

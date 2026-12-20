@@ -55,9 +55,9 @@ export const TILES = [
   {
     key: 'library',
     label: 'Library',
-    description: 'Coming soon.',
-    to: null,
-    comingSoon: true,
+    description: 'Read, search and explore the collection.',
+    to: '/library',
+    comingSoon: false,
     video: libraryVideo,
   },
   {

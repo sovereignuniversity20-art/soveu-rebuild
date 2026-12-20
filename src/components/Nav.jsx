@@ -142,7 +142,9 @@ export default function Nav() {
             Hub covers all four. */}
         {!loading && !user && (
           <>
-            <ComingSoonItem label="Library" />
+            <Link to="/library" onClick={() => setOpen(false)} className="rounded-sm px-2 py-2 text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]">
+              Library
+            </Link>
             <ComingSoonItem label="Bookstore" />
             <Link to="/arcade" onClick={() => setOpen(false)} className="rounded-sm px-2 py-2 text-[var(--color-titanium)] transition-colors hover:text-[var(--color-gold)]">
               Arcade
