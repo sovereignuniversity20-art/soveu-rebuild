@@ -53,17 +53,10 @@ export function BrassPin({ name, earned, className = '' }) {
 }
 
 const PortfolioCover = forwardRef(function PortfolioCover({ earned, tier, className = '', style }, ref) {
-  const thread = PATH_THREAD[tier] || '#e8c879'
   const spots = pinSpots(BADGES.length)
   return (
     <div ref={ref} className={`relative select-none ${className}`} style={{ aspectRatio: '1100 / 1207', ...style }}>
       <img src="/media/portfolio/cover.webp" alt="" draggable="false" className="absolute inset-0 h-full w-full" style={{ filter: 'drop-shadow(0 18px 24px rgba(0,0,0,0.6))' }} />
-      {/* stitching in the scholar's path color */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute rounded-[3px]"
-        style={{ left: '2.6%', top: '2.2%', right: '8.6%', bottom: '2.6%', border: `2px dashed ${thread}`, opacity: 0.85 }}
-      />
       {/* the SoveU seal, pressed in gold */}
       <img
         src="/media/campus/buildings/soveu-logo.webp"
