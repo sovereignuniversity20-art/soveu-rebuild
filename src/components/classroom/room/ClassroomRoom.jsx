@@ -89,7 +89,7 @@ function TitlePlaque({ title, palette }) {
 function ProgressStrip({ total, finishedSet, signedIn, palette }) {
   const done = finishedSet.size
   return (
-    <div className="sticky left-3 z-10 mb-3 flex w-max max-w-[calc(100vw-5rem)] shrink-0 flex-wrap items-center gap-x-3 gap-y-1 md:left-6 md:mb-4">
+    <div className="mb-3 flex w-max max-w-[calc(100vw-5rem)] shrink-0 flex-wrap items-center gap-x-3 gap-y-1 md:mb-4">
       <div className="flex gap-[4px]" aria-hidden="true">
         {Array.from({ length: total }, (_, i) => {
           const lit = finishedSet.has(i + 1)
