@@ -214,7 +214,13 @@ function Bookcase({ modules, palette, progress, klass, user, profile, onOpen, he
   useEffect(() => {
     const el = shelvesRef.current
     if (!el) return
-    const fit = () => setBookH(Math.max(120, el.clientHeight / 2 - 30))
+    // Round to whole 4px steps and ignore tiny changes: on iPhone the shelf
+    // height flickers by a pixel as the toolbar and rounding settle, and each
+    // flicker re-sized every book (the 1px side-to-side shake, Hero 2026-12-20).
+    const fit = () => {
+      const next = Math.max(120, Math.round((el.clientHeight / 2 - 30) / 4) * 4)
+      setBookH((prev) => (prev && Math.abs(prev - next) < 8 ? prev : next))
+    }
     fit()
     const ro = new ResizeObserver(fit)
     ro.observe(el)
