@@ -270,7 +270,18 @@ function DesktopHall() {
                 )
                 const art = (
                   <>
-                    <d.Art lit={open} />
+                    {d.img ? (
+                      <img
+                        src={d.img}
+                        alt=""
+                        aria-hidden="true"
+                        draggable="false"
+                        className="absolute inset-0 h-full w-full max-w-none select-none"
+                        style={{ objectFit: 'fill', filter: open ? undefined : 'brightness(0.92) saturate(0.95)' }}
+                      />
+                    ) : (
+                      <d.Art lit={open} />
+                    )}
                     {shade}
                   </>
                 )

@@ -410,8 +410,8 @@ export default function ClassroomDoors() {
             type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            aria-label="Search the classes"
-            placeholder="Search the classes"
+            aria-label="Search"
+            placeholder="Search"
             enterKeyHint="search"
             autoComplete="off"
             className="min-h-[44px] w-full rounded-full border border-[var(--color-gold)]/55 bg-[#0c0b10]/85 px-5 text-[16px] text-[var(--color-paper)] outline-none backdrop-blur placeholder:text-[var(--color-titanium)] focus:border-[var(--color-gold)]"
