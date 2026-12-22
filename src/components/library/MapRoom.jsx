@@ -95,6 +95,18 @@ export default function MapRoom() {
   const alive = useRef(true)
   const room = useRef(null)
   const rowEl = useRef(null)
+  // The scrollbar is hidden on desktop, so the mouse wheel moves the table sideways.
+  useEffect(() => {
+    const row = rowEl.current
+    if (!row) return
+    const onWheel = (e) => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || row.scrollWidth <= row.clientWidth) return
+      e.preventDefault()
+      row.scrollLeft += e.deltaY
+    }
+    row.addEventListener('wheel', onWheel, { passive: false })
+    return () => row.removeEventListener('wheel', onWheel)
+  }, [])
 
   useEffect(() => {
     alive.current = true
@@ -263,7 +275,11 @@ export default function MapRoom() {
         count={`${shown.length} ${shown.length === 1 ? 'map' : 'maps'}`}
       />
 
-      <div ref={rowEl} className="absolute inset-x-0 top-[150px] z-10 flex h-[calc(100%-230px)] items-center overflow-x-auto overflow-y-hidden px-4 md:justify-center" style={{ touchAction: 'pan-x' }}>
+      <div
+        ref={rowEl}
+        className="absolute inset-x-0 top-[150px] z-10 flex h-[calc(100%-230px)] items-center overflow-x-auto overflow-y-hidden px-4 md:justify-center [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        style={{ touchAction: 'pan-x' }}
+      >
         <div className="flex gap-4 py-4" role="list" style={{ transform: 'translate3d(calc(var(--px,0) * 10px), calc(var(--py,0) * 6px), 0)', willChange: 'transform' }}>
           {!loaded && <p className="text-sm">Opening the map table</p>}
           {loaded && items.length === 0 && <p className="rounded bg-black/60 px-4 py-3 text-sm">No maps on the table yet.</p>}
@@ -293,7 +309,7 @@ export default function MapRoom() {
       <Link
         to="/library"
         onClick={back}
-        className="absolute bottom-5 left-4 z-[20] inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/80 px-5 text-sm backdrop-blur hover:bg-[#0c0b10]"
+        className="absolute top-4 left-4 z-[20] inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/80 px-5 text-sm backdrop-blur hover:bg-[#0c0b10]"
       >
         Back to the atrium
       </Link>
