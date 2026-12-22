@@ -174,8 +174,8 @@ function Door({ door, side, z, open, onOpen, label }) {
         height: fh,
         transformOrigin: '0 0',
         transform: left
-          ? `translate3d(${-HW + 3}px, ${FLOOR - 44 - dh - 6}px, ${-z + fw / 2}px) rotateY(90deg)`
-          : `translate3d(${HW - 3}px, ${FLOOR - 44 - dh - 6}px, ${-z - fw / 2}px) rotateY(-90deg)`,
+          ? `translate3d(${-HW + 3}px, ${FLOOR - dh}px, ${-z + fw / 2}px) rotateY(90deg)`
+          : `translate3d(${HW - 3}px, ${FLOOR - dh}px, ${-z - fw / 2}px) rotateY(-90deg)`,
         padding: 11,
         background: 'linear-gradient(#3a2a1b, #1d130b)',
         border: '3px solid #c9a24b',
@@ -512,7 +512,7 @@ export default function AisleHall({ doors }) {
       <div
         className="ah-motes pointer-events-none absolute inset-[-3%]"
         aria-hidden="true"
-        style={{ backgroundImage: `url(${AISLE}/motes.webp)`, backgroundSize: 'cover', opacity: 0.7, animation: 'ah-drift 14s ease-in-out infinite alternate' }}
+        style={{ backgroundImage: `url(${AISLE}/motes.webp)`, backgroundSize: 'cover', opacity: 0.15, animation: 'ah-drift 14s ease-in-out infinite alternate' }}
       />
       <div className="pointer-events-none absolute inset-0" aria-hidden="true" style={{ background: 'radial-gradient(ellipse at 50% 52%, transparent 52%, rgba(0,0,0,0.7) 100%)' }} />
 
