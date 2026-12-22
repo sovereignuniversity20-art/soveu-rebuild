@@ -37,18 +37,20 @@ export const ITEM_SELECT =
   'id,slug,title,subtitle,summary,year_label,era,place,tags,format,age_band,rights_status,rights_note,source_name,source_url,hosting_mode,hosted_path,context_note,library_item_creators(library_creators(name,life_dates))'
 /* Shelf geometry, in design units (the shelf is drawn 900 wide). */
 const SH = { w: 900, head: 224, bay: 308, floor: 22, inL: 41, inR: 878, pad: 16, gap: 3 }
-const PLANES = [
-  { key: 'base', f: 0.1 },
-  { key: 'mid', f: 0.5 },
-  { key: 'near', f: 1.1 },
-]
-/* Lamp glows, each in its own plane. */
+const PLANES = [{ key: 'base', f: 0.1 }]
+/* The room plate is 1600 x 896 in design units; its floor line sits at FLOOR_Y. */
+const FLOOR_Y = 764
+const PBOT = 20 // the shelf panel stops this far above the bottom of the screen
+/* Lamp glows, in design units, over the table lamps and the two wall sconces. */
 const LAMPS = [
-  { p: 'mid', x: 380, y: 646, r: 110, d: 3.1, o: 0.2 },
-  { p: 'mid', x: 1318, y: 646, r: 110, d: 2.6, o: 1.4 },
-  { p: 'mid', x: 1560, y: 640, r: 80, d: 3.7, o: 2.1 },
-  { p: 'near', x: 70, y: 640, r: 90, d: 3.3, o: 0.9 },
-  { p: 'near', x: 620, y: 640, r: 90, d: 2.9, o: 1.9 },
+  { x: 90, y: 612, r: 70, d: 3.1, o: 0.2 },
+  { x: 180, y: 614, r: 80, d: 2.6, o: 1.4 },
+  { x: 531, y: 614, r: 80, d: 3.7, o: 2.1 },
+  { x: 1068, y: 614, r: 80, d: 3.3, o: 0.9 },
+  { x: 1422, y: 614, r: 80, d: 2.9, o: 1.9 },
+  { x: 1509, y: 612, r: 70, d: 3.4, o: 0.6 },
+  { x: 606, y: 466, r: 60, d: 4.1, o: 1.1 },
+  { x: 990, y: 466, r: 60, d: 3.8, o: 2.4 },
 ]
 export const FORMAT = {
   book: 'Book',
@@ -342,13 +344,14 @@ export default function ReadingRoom() {
   const rows = useMemo(() => layoutShelf(shownItems), [shownItems])
   const onShelfScroll = (e) => {
     const el = e.currentTarget
+    syncRoom()
     if (more && el.scrollTop + el.clientHeight > el.scrollHeight - 400) loadPage(items.length)
   }
 
   useEffect(() => {
     const el = root.current
     if (!el) return
-    const measure = () => setDim({ k: Math.max(el.clientWidth / W, el.clientHeight / H) * 1.05, vw: el.clientWidth, vh: el.clientHeight })
+    const measure = () => setDim({ k: Math.max(el.clientWidth / W, (el.clientHeight / H) * 1.45), vw: el.clientWidth, vh: el.clientHeight })
     measure()
     const ro = new ResizeObserver(measure)
     ro.observe(el)
@@ -372,7 +375,22 @@ export default function ReadingRoom() {
   }, [])
 
   const { k, vw, vh } = dim
-  const stageStyle = { width: W, height: H, transform: `translate(${(vw - W * k) / 2}px, ${(vh - H * k) / 2}px) scale(${k})`, transformOrigin: '0 0' }
+  // the room scrolls down with the shelf: at the top you see the cornice, at the foot of the shelf the floor
+  const shift = Math.max(0, FLOOR_Y * k - (vh - PBOT))
+  const stageAt = (p) => `translate(${(vw - W * k) / 2}px, ${(-p * shift).toFixed(1)}px) scale(${k})`
+  const stageEl = useRef(null)
+  const shelfEl = useRef(null)
+  const progress = () => {
+    const el = shelfEl.current
+    if (!el) return 0
+    const max = el.scrollHeight - el.clientHeight
+    return max > 2 ? Math.min(1, Math.max(0, el.scrollTop / max)) : 1
+  }
+  const syncRoom = () => {
+    if (stageEl.current) stageEl.current.style.transform = stageAt(progress())
+  }
+  useEffect(syncRoom)
+  const stageStyle = { width: W, height: H, transform: stageAt(progress()), transformOrigin: '0 0' }
   const planeStyle = { transformOrigin: '50% 62%', willChange: 'transform' }
   const imgStyle = phone ? { ...planeStyle, left: 450, top: 0, width: 700, height: H } : { ...planeStyle, width: W, height: H }
   const src = (n) => `${DIR}${n}${phone ? '-p' : ''}.webp`
@@ -393,12 +411,12 @@ export default function ReadingRoom() {
       `}</style>
 
       <div ref={root} className="absolute inset-0 overflow-hidden">
-        <div className="absolute left-0 top-0" style={stageStyle}>
+        <div ref={stageEl} className="absolute left-0 top-0" style={stageStyle}>
           {PLANES.map((p) => (
             <div key={p.key} className="absolute inset-0">
               <img ref={reg(p.key)} src={src(p.key)} alt="" width={W} height={H} draggable="false" className={`absolute select-none ${phone ? '' : 'inset-0'}`} style={imgStyle} />
               <div ref={reg(p.key)} className="pointer-events-none absolute inset-0" style={{ ...planeStyle, mixBlendMode: 'screen' }} aria-hidden="true">
-                {LAMPS.filter((l) => l.p === p.key).map((l, i) => (
+                {LAMPS.map((l, i) => (
                   <span
                     key={i}
                     className="rr-anim absolute rounded-full"
@@ -413,27 +431,7 @@ export default function ReadingRoom() {
                     }}
                   />
                 ))}
-                {p.key === 'base' && (
-                  <>
-                    {/* sheen on the two arched windows */}
-                    {[290, 1230].map((x, i) => (
-                      <div
-                        key={x}
-                        className="rr-anim absolute"
-                        style={{
-                          left: x,
-                          top: 240,
-                          width: 140,
-                          height: 470,
-                          borderRadius: '70px 70px 0 0',
-                          background: 'linear-gradient(115deg, transparent 30%, rgba(170,200,255,0.16) 50%, transparent 70%)',
-                          animation: `rr-spine ${9 + i * 3}s ease-in-out infinite`,
-                        }}
-                      />
-                    ))}
-                  </>
-                )}
-                {p.key === 'mid' &&
+                {p.key === 'base' &&
                   motes.map((m, i) => (
                     <span
                       key={i}
@@ -460,21 +458,21 @@ export default function ReadingRoom() {
       </div>
 
       {/* the shelf in the foreground: scrolls up and down, rows load as books are added */}
-      <div className="absolute inset-0 z-[5] bg-black/45" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[6] h-[38%]" aria-hidden="true" style={{ background: 'linear-gradient(transparent, rgba(4,2,1,0.92))' }} />
+      <div className="absolute inset-0 z-[5] bg-black/20" aria-hidden="true" />
       <div
-        className="absolute left-1/2 top-[132px] z-10 max-h-[calc(100%-132px)] -translate-x-1/2 overflow-y-auto overscroll-contain"
-        style={{ width: vis, overflowX: zoom > 1 ? 'auto' : 'hidden', touchAction: zoom > 1 ? 'pan-x pan-y' : 'pan-y', boxShadow: '0 0 70px rgba(0,0,0,0.8)', scrollbarWidth: 'thin' }}
+        ref={shelfEl}
+        className="absolute left-1/2 top-[132px] z-10 -translate-x-1/2 overflow-y-auto overscroll-contain"
+        style={{ bottom: PBOT, width: vis, overflowX: zoom > 1 ? 'auto' : 'hidden', touchAction: zoom > 1 ? 'pan-x pan-y' : 'pan-y', boxShadow: '0 0 70px rgba(0,0,0,0.8)', scrollbarWidth: 'thin' }}
         onScroll={onShelfScroll}
       >
-        <div role="list" aria-label="Books in the Reading Room" style={{ width: panelW }}>
+        <div role="list" aria-label="Books in the Reading Room" style={{ width: panelW, minHeight: '100%', display: 'flex', flexDirection: 'column' }}>
           {/* the crown of the shelf, so its top reads as an edge */}
-          <div aria-hidden="true" style={{ height: 14 * u, background: 'linear-gradient(#3a2412, #5a3a1f 55%, #24160b)', borderBottom: '2px solid rgba(201,162,75,0.45)' }} />
-          <div className="relative w-full overflow-hidden" style={{ height: SH.head * u }}>
+          <div aria-hidden="true" style={{ height: 14 * u, flex: 'none', background: 'linear-gradient(#3a2412, #5a3a1f 55%, #24160b)', borderBottom: '2px solid rgba(201,162,75,0.45)' }} />
+          <div className="relative w-full flex-none overflow-hidden" style={{ height: SH.head * u }}>
             <img src="/media/library/shelf/head.webp" alt="" draggable="false" className="absolute bottom-0 left-0 block w-full select-none" style={{ height: SH.head * u }} />
           </div>
           {rows.map((row, ri) => (
-            <div key={ri} className="relative w-full" style={{ height: SH.bay * u, backgroundImage: 'url(/media/library/shelf/bay.webp)', backgroundSize: '100% 100%' }}>
+            <div key={ri} className="relative w-full flex-none" style={{ height: SH.bay * u, backgroundImage: 'url(/media/library/shelf/bay.webp)', backgroundSize: '100% 100%' }}>
               {row.map((b) => (
                 <Spine key={b.item.id} b={b} u={u} onOpen={() => (needsCard(b.item) ? setOpen(b.item) : setView(b.item))} />
               ))}
@@ -482,8 +480,10 @@ export default function ReadingRoom() {
           ))}
           {filtering && !more && shownItems.length === 0 && <p className="px-6 py-10 text-center text-sm text-[#e3d3ad]">No books match.</p>}
           {more && <div className="py-3 text-center text-xs text-[#d9c9a4]">Loading more books</div>}
+          {/* empty shelves fill the case down to the floor */}
+          <div aria-hidden="true" className="w-full flex-1" style={{ backgroundImage: 'url(/media/library/shelf/bay.webp)', backgroundSize: `100% ${SH.bay * u}px`, backgroundRepeat: 'repeat-y' }} />
           {/* the foot of the bookcase, standing on the floor */}
-          <div aria-hidden="true" style={{ height: 26 * u, background: 'linear-gradient(#2a190d, #1a0f07)', borderTop: '2px solid rgba(201,162,75,0.4)' }} />
+          <div aria-hidden="true" style={{ height: 26 * u, flex: 'none', background: 'linear-gradient(#2a190d, #1a0f07)', borderTop: '2px solid rgba(201,162,75,0.4)' }} />
         </div>
       </div>
 
