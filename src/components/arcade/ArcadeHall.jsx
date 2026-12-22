@@ -24,11 +24,11 @@ function chunk(a, n) {
   return out
 }
 
-function CabinetPlane({ row, cab, game, x, z, active, onPlay }) {
+export function CabinetPlane({ row, cab, game, x, z, active, onPlay, cw = CW, floor = FLOOR, dim, tscale = 2.6 }) {
   const c = CABINETS[cab]
-  const h = Math.round((CW * c.h) / c.w)
+  const h = Math.round((cw * c.h) / c.w)
   const box = (r) => ({ left: `${r[0] * 100}%`, top: `${r[1] * 100}%`, width: `${r[2] * 100}%`, height: `${r[3] * 100}%` })
-  const mw = CW * c.marquee[2]
+  const mw = cw * c.marquee[2]
   const Tag = game ? 'button' : 'div'
   return (
     <Tag
@@ -42,9 +42,11 @@ function CabinetPlane({ row, cab, game, x, z, active, onPlay }) {
         position: 'absolute',
         left: 0,
         top: 0,
-        width: CW,
+        width: cw,
         height: h,
-        transform: `translate3d(${x - CW / 2}px, ${FLOOR - h}px, ${-z}px)`,
+        transform: `translate3d(${x - cw / 2}px, ${floor - h}px, ${-z}px)`,
+        opacity: dim ? 0.26 : undefined,
+        transition: dim === undefined ? undefined : 'opacity .35s ease',
         cursor: game ? 'pointer' : 'default',
         display: 'block',
         padding: 0,
@@ -60,12 +62,14 @@ function CabinetPlane({ row, cab, game, x, z, active, onPlay }) {
         <img src={`${ART}/cab-${cab}.webp`} alt="" draggable="false" width={c.w} height={c.h} style={{ width: '100%', height: '100%', display: 'block', maxWidth: 'none' }} />
         <span style={{ position: 'absolute', overflow: 'hidden', background: '#06080c', display: 'flex', alignItems: 'center', justifyContent: 'center', ...box(c.marquee) }}>
           {game && (
-            <span style={{ padding: '0 3%', textAlign: 'center', fontFamily: 'Georgia, serif', lineHeight: 1.05, color: '#f6dc93', fontSize: Math.min(14, (mw * 2.6) / game.title.length) }}>
+            <span style={{ padding: '0 3%', textAlign: 'center', fontFamily: 'Georgia, serif', lineHeight: 1.05, color: '#f6dc93', fontSize: Math.min(14, (mw * tscale) / game.title.length) }}>
               {game.title}
             </span>
           )}
         </span>
-        <span style={{ position: 'absolute', overflow: 'hidden', background: '#05070b', boxShadow: 'inset 0 0 22px rgba(0,0,0,.85)', ...box(c.screen) }}>{game && <GameLoop slug={game.slug} />}</span>
+        <span className="ar-screen" style={{ position: 'absolute', overflow: 'hidden', background: '#05070b', boxShadow: 'inset 0 0 22px rgba(0,0,0,.85)', ...box(c.screen) }}>
+          {game && <GameLoop slug={game.slug} />}
+        </span>
       </span>
     </Tag>
   )

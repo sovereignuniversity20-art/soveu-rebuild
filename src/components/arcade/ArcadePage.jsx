@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../../lib/AuthContext'
 import { GAMES } from '../../lib/arcadeGames'
 import ArcadeHall from './ArcadeHall'
+import ArcadeShowroom from './ArcadeShowroom'
 
 /**
  * The Arcade page (rebuilt 2026-12-21). The hall of cabinets is ArcadeHall;
@@ -87,10 +88,16 @@ function Player({ game, canPlay, authLoading, onClose }) {
 export default function ArcadePage() {
   const { user, loading: authLoading } = useAuth()
   const [slug, setSlug] = useState(null)
+  const [wide, setWide] = useState(() => window.innerWidth >= 900)
+  useEffect(() => {
+    const onR = () => setWide(window.innerWidth >= 900)
+    window.addEventListener('resize', onR)
+    return () => window.removeEventListener('resize', onR)
+  }, [])
   const game = GAMES.find((g) => g.slug === slug)
   return (
     <>
-      <ArcadeHall onPlay={setSlug} />
+      {wide ? <ArcadeShowroom onPlay={setSlug} /> : <ArcadeHall onPlay={setSlug} />}
       {game && <Player game={game} canPlay={!authLoading && !!user} authLoading={authLoading} onClose={() => setSlug(null)} />}
     </>
   )
