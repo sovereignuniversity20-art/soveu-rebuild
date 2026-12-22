@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../lib/AuthContext'
 import { useBlackFade } from '../../lib/BlackFadeContext'
 import { AISLES, CABINETS, GAMES, SPARE_CABS } from '../../lib/arcadeGames'
-import { AISLE, CEIL, clamp, FLOOR, HW, STEP, Wall, WALL_H, WIN } from '../museum/AisleHall'
+import { CEIL, clamp, FLOOR, HW, STEP, WALL_H, WIN } from '../museum/AisleHall'
 import GameLoop from './GameLoops'
 
 /* The Arcade: the Museum's walk-down-the-hall, with rows of cabinets standing
@@ -17,6 +17,37 @@ const ART = '/media/arcade'
 const CW = 150 // a cabinet's width
 const PITCH = 172 // from one cabinet to the next
 const FIRST = 650
+
+/* A plain, dark wall: one deep brown, a thin gold line at the top and foot, and the far end falling into shadow. */
+function QuietWall({ side, back }) {
+  const left = side === 'L'
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: 0,
+        top: 0,
+        width: WIN,
+        height: WALL_H,
+        transformOrigin: '0 0',
+        transform: left ? `translate3d(${-HW}px, ${CEIL}px, ${back}px) rotateY(90deg)` : `translate3d(${HW}px, ${CEIL}px, ${back - WIN}px) rotateY(-90deg)`,
+        background: 'linear-gradient(#0d0907, #17100b 45%, #120c08)',
+      }}
+    >
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 58, height: 2, background: 'rgba(201,162,75,.45)' }} />
+      <div style={{ position: 'absolute', left: 0, right: 0, bottom: 34, height: 2, background: 'rgba(201,162,75,.45)' }} />
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: left
+            ? 'linear-gradient(90deg, rgba(0,0,0,0) 0, rgba(3,2,1,.25) 35%, rgba(3,2,1,.95) 100%)'
+            : 'linear-gradient(270deg, rgba(0,0,0,0) 0, rgba(3,2,1,.25) 35%, rgba(3,2,1,.95) 100%)',
+        }}
+      />
+    </div>
+  )
+}
 
 function chunk(a, n) {
   const out = []
@@ -256,11 +287,7 @@ export default function ArcadeHall({ onPlay }) {
                 height: WIN,
                 transformOrigin: '0 0',
                 transform: `translateZ(${back}px) rotateX(-90deg)`,
-                backgroundImage: [
-                  'repeating-linear-gradient(0deg, rgba(0,0,0,0.4) 0 2px, transparent 2px 200px)',
-                  'repeating-linear-gradient(90deg, rgba(0,0,0,0.25) 0 2px, transparent 2px 170px)',
-                  'linear-gradient(90deg, #26180d, #4a3217 50%, #26180d)',
-                ].join(','),
+                backgroundImage: ['linear-gradient(90deg, #120c07, #1f150c 50%, #120c07)'].join(','),
               }}
             >
               <span style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgba(0,0,0,0) 0, rgba(5,3,2,0.35) 60%, rgba(5,3,2,0.92) 100%)' }} />
@@ -274,15 +301,13 @@ export default function ArcadeHall({ onPlay }) {
                 height: WIN,
                 transformOrigin: '0 0',
                 transform: `translateZ(${back}px) rotateX(-90deg)`,
-                backgroundImage: ['repeating-linear-gradient(0deg, #1c120a 0 30px, rgba(201,162,75,0.9) 30px 33px, transparent 33px 200px)', `url(${AISLE}/stars.webp)`].join(','),
-                backgroundSize: 'auto, 680px 680px',
-                backgroundColor: '#0a0610',
+                backgroundColor: '#0b0806',
               }}
             >
               <span style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgba(0,0,0,0) 0, rgba(5,3,2,0.2) 50%, rgba(5,3,2,0.8) 100%)' }} />
             </div>
-            <Wall side="L" back={back} />
-            <Wall side="R" back={back} />
+            <QuietWall side="L" back={back} />
+            <QuietWall side="R" back={back} />
           </div>
 
           {/* the far hall plate */}
