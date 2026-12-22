@@ -52,6 +52,150 @@ function Card({ item, onOpen }) {
   )
 }
 
+/* The room's small life, drawn over the photograph in its 960 x 540 space: each lamp
+ * swells and settles on its own beat, dust drifts through the lamplight, and a moth
+ * circles the globe. All of it is decoration and stands still for reduced motion. */
+const MOTES = Array.from({ length: 18 }, (_, i) => ({
+  x: 150 + ((i * 97) % 640),
+  y: 70 + ((i * 53) % 190),
+  d: 9 + ((i * 7) % 9),
+  dl: -((i * 3.1) % 12),
+  r: 0.9 + (i % 3) * 0.5,
+}))
+
+function CatalogLife() {
+  return (
+    <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+      <style>{`
+        @keyframes cl-swell { 0%,100% { opacity: .15 } 45% { opacity: .95 } 70% { opacity: .55 } }
+        @keyframes cl-dull { 0%,100% { opacity: .5 } 45% { opacity: 0 } 70% { opacity: .22 } }
+        @keyframes cl-swell2 { 0%,100% { opacity: .3 } 50% { opacity: 1 } }
+        @keyframes cl-dull2 { 0%,100% { opacity: .35 } 50% { opacity: 0 } }
+        @keyframes cl-mote { 0% { transform: translate(0,0); opacity: 0 } 15% { opacity: .75 } 85% { opacity: .55 } 100% { transform: translate(14px,-34px); opacity: 0 } }
+        @keyframes cl-orbit { to { offset-distance: 100% } }
+        @keyframes cl-flap { 0%,100% { transform: scaleX(1) } 50% { transform: scaleX(.35) } }
+        @media (prefers-reduced-motion: reduce) { .cl-a { animation: none !important } .cl-moth { display: none } }
+      `}</style>
+      {/* the brass lamp: a dark veil that lifts as the glow comes up */}
+      <div
+        className="cl-a absolute"
+        style={{
+          left: 281 - 70,
+          top: 92 - 55,
+          width: 140,
+          height: 110,
+          borderRadius: '50%',
+          background: 'radial-gradient(ellipse, rgba(18,9,2,.9), rgba(18,9,2,0) 70%)',
+          animation: 'cl-dull 7s ease-in-out infinite',
+        }}
+      />
+      <div
+        className="cl-a absolute"
+        style={{
+          left: 281 - 130,
+          top: 92 - 90,
+          width: 260,
+          height: 220,
+          borderRadius: '50%',
+          mixBlendMode: 'screen',
+          background: 'radial-gradient(ellipse, rgba(255,205,120,.7), rgba(255,160,60,.24) 45%, rgba(255,140,40,0) 72%)',
+          animation: 'cl-swell 7s ease-in-out infinite',
+        }}
+      />
+      <div
+        className="cl-a absolute"
+        style={{
+          left: 281 - 240,
+          top: 92 - 120,
+          width: 480,
+          height: 330,
+          borderRadius: '50%',
+          mixBlendMode: 'screen',
+          background: 'radial-gradient(ellipse, rgba(255,170,80,.2), rgba(255,150,60,0) 68%)',
+          animation: 'cl-swell 7s ease-in-out infinite',
+        }}
+      />
+      {/* the globe lamp, on a different beat */}
+      <div
+        className="cl-a absolute"
+        style={{
+          left: 670 - 38,
+          top: 133 - 34,
+          width: 76,
+          height: 68,
+          borderRadius: '50%',
+          background: 'radial-gradient(ellipse, rgba(30,18,6,.85), rgba(30,18,6,0) 72%)',
+          animation: 'cl-dull2 4.6s ease-in-out infinite',
+        }}
+      />
+      <div
+        className="cl-a absolute"
+        style={{
+          left: 670 - 120,
+          top: 133 - 100,
+          width: 240,
+          height: 210,
+          borderRadius: '50%',
+          mixBlendMode: 'screen',
+          background: 'radial-gradient(ellipse, rgba(255,240,200,.65), rgba(255,200,120,.22) 45%, rgba(255,180,90,0) 72%)',
+          animation: 'cl-swell2 4.6s ease-in-out infinite',
+        }}
+      />
+      <div
+        className="cl-a absolute"
+        style={{
+          left: 670 - 220,
+          top: 133 - 120,
+          width: 440,
+          height: 320,
+          borderRadius: '50%',
+          mixBlendMode: 'screen',
+          background: 'radial-gradient(ellipse, rgba(255,215,140,.16), rgba(255,200,120,0) 68%)',
+          animation: 'cl-swell2 4.6s ease-in-out infinite',
+        }}
+      />
+      {/* dust turning in the light */}
+      {MOTES.map((m, i) => (
+        <span
+          key={i}
+          className="cl-a absolute rounded-full"
+          style={{
+            left: m.x,
+            top: m.y,
+            width: m.r * 2,
+            height: m.r * 2,
+            background: 'rgba(255,225,165,.9)',
+            boxShadow: '0 0 4px rgba(255,210,140,.8)',
+            opacity: 0,
+            animation: `cl-mote ${m.d}s linear ${m.dl}s infinite`,
+          }}
+        />
+      ))}
+      {/* a moth around the globe */}
+      <div
+        className="cl-moth cl-a absolute"
+        style={{
+          left: 0,
+          top: 0,
+          width: 12,
+          height: 8,
+          offsetPath: "path('M 640 112 C 650 78 712 78 724 112 C 734 146 690 172 662 160 C 626 146 622 98 664 86 C 700 78 730 104 716 134 C 704 160 660 158 640 112 Z')",
+          offsetRotate: '0deg',
+          animation: 'cl-orbit 16s linear infinite',
+        }}
+      >
+        <svg width="12" height="8" viewBox="0 0 12 8" style={{ display: 'block', overflow: 'visible' }}>
+          <g className="cl-a" style={{ transformOrigin: '6px 4px', animation: 'cl-flap .16s ease-in-out infinite' }}>
+            <ellipse cx="3" cy="3.5" rx="3" ry="2.2" fill="#e8dcc0" opacity=".85" />
+            <ellipse cx="9" cy="3.5" rx="3" ry="2.2" fill="#e8dcc0" opacity=".85" />
+          </g>
+          <rect x="5.4" y="1.5" width="1.2" height="5" rx=".6" fill="#6b5632" />
+        </svg>
+      </div>
+    </div>
+  )
+}
+
 export default function CatalogRoom() {
   const navigate = useNavigate()
   const { fadeThrough } = useBlackFade()
@@ -209,6 +353,7 @@ export default function CatalogRoom() {
                 }
               />
               <div className="absolute inset-0" style={{ transform: `scale(${s})`, transformOrigin: '0 0', width: W, height: H }}>
+                <CatalogLife />
                 {PLATES.map((p, i) => {
                   const L = LETTERS[i]
                   const n = L ? (byDrawer[L] || []).length : 0
