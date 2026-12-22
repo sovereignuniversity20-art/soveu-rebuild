@@ -309,9 +309,11 @@ export default function MapRoom() {
       <Link
         to="/library"
         onClick={back}
+        aria-label="Back to the atrium"
         className="absolute top-4 left-4 z-[20] inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/80 px-5 text-sm backdrop-blur hover:bg-[#0c0b10]"
       >
-        Back to the atrium
+        <span className="md:hidden">‹ Atrium</span>
+        <span className="hidden md:inline">Back to the atrium</span>
       </Link>
 
       {open && (

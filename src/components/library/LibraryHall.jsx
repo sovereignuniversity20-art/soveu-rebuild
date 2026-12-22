@@ -498,14 +498,16 @@ function AtriumHall({ phone }) {
 
       <Link
         to="/"
+        aria-label="Back to campus"
         onClick={(e) => {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
           e.preventDefault()
           fadeThrough(() => navigate('/'))
         }}
-        className="absolute top-4 left-4 z-10 inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/80 px-5 text-sm backdrop-blur hover:bg-[#0c0b10]"
+        className="absolute top-4 left-4 z-10 inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/80 px-4 md:px-5 text-sm backdrop-blur hover:bg-[#0c0b10]"
       >
-        Back to campus
+        <span className="md:hidden">‹ Campus</span>
+        <span className="hidden md:inline">Back to campus</span>
       </Link>
     </main>
   )
