@@ -24,7 +24,7 @@ function chunk(a, n) {
   return out
 }
 
-export function CabinetPlane({ row, cab, game, x, z, active, onPlay, cw = CW, floor = FLOOR, dim, tscale = 2.6 }) {
+export function CabinetPlane({ row, cab, game, x, z, active, onPlay, cw = CW, floor = FLOOR, dim, tscale = 2.6, raf, onHover }) {
   const c = CABINETS[cab]
   const h = Math.round((cw * c.h) / c.w)
   const box = (r) => ({ left: `${r[0] * 100}%`, top: `${r[1] * 100}%`, width: `${r[2] * 100}%`, height: `${r[3] * 100}%` })
@@ -38,6 +38,14 @@ export function CabinetPlane({ row, cab, game, x, z, active, onPlay, cw = CW, fl
       onClick={game ? () => onPlay(game.slug) : undefined}
       className="ar-cab"
       data-row={row}
+      data-dim={dim ? 1 : 0}
+      data-x={x}
+      data-z={z}
+      data-h={h}
+      onPointerEnter={onHover ? () => onHover(game) : undefined}
+      onPointerLeave={onHover ? () => onHover(null) : undefined}
+      onFocus={onHover ? () => onHover(game) : undefined}
+      onBlur={onHover ? () => onHover(null) : undefined}
       style={{
         position: 'absolute',
         left: 0,
@@ -45,8 +53,8 @@ export function CabinetPlane({ row, cab, game, x, z, active, onPlay, cw = CW, fl
         width: cw,
         height: h,
         transform: `translate3d(${x - cw / 2}px, ${floor - h}px, ${-z}px)`,
-        opacity: dim ? 0.26 : undefined,
-        transition: dim === undefined ? undefined : 'opacity .35s ease',
+        opacity: !raf && dim ? 0.26 : undefined,
+        transition: raf || dim === undefined ? undefined : 'opacity .35s ease',
         cursor: game ? 'pointer' : 'default',
         display: 'block',
         padding: 0,
