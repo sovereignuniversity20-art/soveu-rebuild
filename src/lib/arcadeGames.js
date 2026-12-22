@@ -125,3 +125,15 @@ export const CABINETS = {
   malachite: { w: 560, h: 1208, screen: [0.216, 0.233, 0.584, 0.323], marquee: [0.079, 0.156, 0.843, 0.069] },
   carnelian: { w: 560, h: 1039, screen: [0.248, 0.387, 0.507, 0.231], marquee: [0.186, 0.184, 0.63, 0.097] },
 }
+
+// Cabinets from the same set that no aisle uses yet. They stand dark at the
+// back of the hall until a game takes each one.
+Object.assign(CABINETS, {
+  s1: { w: 420, h: 767, screen: [0.238, 0.383, 0.59, 0.25], marquee: [0.167, 0.19, 0.662, 0.099] },
+  s2: { w: 420, h: 747, screen: [0.25, 0.387, 0.49, 0.228], marquee: [0.167, 0.174, 0.669, 0.124] },
+  s3: { w: 420, h: 798, screen: [0.236, 0.332, 0.605, 0.302], marquee: [0.167, 0.192, 0.664, 0.099] },
+  s4: { w: 420, h: 1102, screen: [0.188, 0.354, 0.619, 0.238], marquee: [0.326, 0.226, 0.519, 0.061] },
+  s5: { w: 420, h: 942, screen: [0.226, 0.368, 0.55, 0.214], marquee: [0.19, 0.173, 0.626, 0.1] },
+  s6: { w: 420, h: 978, screen: [0.2, 0.301, 0.593, 0.309], marquee: [0.2, 0.235, 0.6, 0.055] },
+})
+export const SPARE_CABS = ['s1', 's2', 's4', 's6', 's5', 's3']

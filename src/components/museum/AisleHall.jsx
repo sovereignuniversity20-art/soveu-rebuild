@@ -11,14 +11,14 @@ import { useBlackFade } from '../../lib/BlackFadeContext'
  * Units are pixels in the hall's own space. The camera is at x 0, y 0 and the
  * scene slides toward it by `cam`. */
 
-const AISLE = '/media/museum/aisle'
-const HW = 340 // half the width of the hall
-const FLOOR = 170 // floor, below the eye
-const CEIL = -330 // ceiling, above the eye
-const WALL_H = FLOOR - CEIL
+export const AISLE = '/media/museum/aisle'
+export const HW = 340 // half the width of the hall
+export const FLOOR = 170 // floor, below the eye
+export const CEIL = -330 // ceiling, above the eye
+export const WALL_H = FLOOR - CEIL
 const L = 2400 // length of the hall
-const STEP = 200 // the wall pattern repeats every STEP, so the moving window of wall can jump by STEP without a seam
-const WIN = 3200 // length of that moving window of wall, floor and ceiling
+export const STEP = 200 // the wall pattern repeats every STEP, so the moving window of wall can jump by STEP without a seam
+export const WIN = 3200 // length of that moving window of wall, floor and ceiling
 const DOOR_H = 300
 const STOP_GAP = 340 // how far ahead of you the doors rest when you stop at them
 const CAM_MAX = 1500
@@ -29,7 +29,7 @@ const CHIP = {
   A: { bg: '#d99a8f', fg: '#240d09' },
 }
 
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
+export const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
 
 function SignBody({ door, state }) {
   const c = CHIP[door.rating]
@@ -51,7 +51,7 @@ function SignBody({ door, state }) {
 }
 
 /* One long wall. `side` is 'L' or 'R'; the wall is built running away from you, so local x is distance. */
-function Wall({ side, back }) {
+export function Wall({ side, back }) {
   const left = side === 'L'
   const lamps = []
   for (let i = 0; i * STEP < WIN; i++) lamps.push((back % STEP) + i * STEP)

@@ -57,7 +57,7 @@ export default function Nav() {
   }
 
   // Inside the museum the page is its own room: no campus header or menu over the exhibits (2026-12-17).
-  if (location.pathname.startsWith('/museum') || location.pathname.startsWith('/library')) return null
+  if (location.pathname.startsWith('/museum') || location.pathname.startsWith('/library') || location.pathname.startsWith('/arcade')) return null
 
   return (
     <header className="relative z-50 px-6 py-6">
