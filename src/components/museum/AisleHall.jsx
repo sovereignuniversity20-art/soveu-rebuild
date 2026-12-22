@@ -257,7 +257,7 @@ export default function AisleHall({ doors }) {
       if (scene.current) scene.current.style.transform = `translateZ(${cur.current.toFixed(2)}px)`
       for (const st of stops) {
         const dist = st.z - cur.current
-        const o = clamp((1150 - dist) / 350, 0, 1) * clamp((dist - 60) / 160, 0, 1)
+        const o = clamp((1150 - dist) / 350, 0, 1) * clamp((dist + 400) / 300, 0, 1)
         for (const id of st.ids) if (signs.current[id]) signs.current[id].style.opacity = o.toFixed(3)
       }
       if (slider.current) slider.current.style.transform = `translateZ(${-Math.floor(cur.current / STEP) * STEP}px)`
@@ -332,6 +332,16 @@ export default function AisleHall({ doors }) {
     return () => clearTimeout(t)
   }, [])
 
+  const [q, setQ] = useState('')
+  const [focus, setFocus] = useState(false)
+  const results = doors.filter((d) => !q.trim() || d.name.toLowerCase().includes(q.trim().toLowerCase()) || (d.short || '').toLowerCase().includes(q.trim().toLowerCase()))
+  const pick = (d) => {
+    setQ('')
+    setFocus(false)
+    if (d.id === 'cosmos') return fadeThrough(() => navigate('/museum/cosmos'))
+    const st = stops.find((x) => x.ids.includes(d.id))
+    if (st) go(restAt(st))
+  }
   const openCosmos = () => fadeThrough(() => navigate('/museum/cosmos'))
   const stateOf = (d) => (d.id === 'cosmos' ? (scholar ? 'About 5 minutes. Open now' : 'Preview open. Free account for the full tour') : 'Coming soon')
   const persp = Math.round(Math.max(vh * 1.15, vw * 0.64))
@@ -474,7 +484,17 @@ export default function AisleHall({ doors }) {
                 <div
                   key={id}
                   ref={(el) => (signs.current[id] = el)}
-                  style={{ opacity: 0, position: 'absolute', left: x - 120, top: CEIL, width: 240, transform: `translateZ(${-s.z + 40}px)`, pointerEvents: 'none' }}
+                  style={{
+                    opacity: 0,
+                    position: 'absolute',
+                    left: x - 120,
+                    top: CEIL,
+                    width: 240,
+                    transform: `translateZ(${-s.z + 40}px)`,
+                    pointerEvents: id === 'cosmos' ? 'auto' : 'none',
+                    cursor: id === 'cosmos' ? 'pointer' : 'default',
+                  }}
+                  onClick={id === 'cosmos' ? openCosmos : undefined}
                 >
                   <span style={{ position: 'absolute', left: 30, top: 0, width: 2, height: 64, background: '#8a7340' }} />
                   <span style={{ position: 'absolute', right: 30, top: 0, width: 2, height: 64, background: '#8a7340' }} />
@@ -529,33 +549,53 @@ export default function AisleHall({ doors }) {
             <div className="relative h-[6px] w-[240px] overflow-hidden rounded-full bg-white/15" aria-hidden="true">
               <div ref={bar} className="h-full rounded-full bg-[#e9bd6a]" style={{ width: 0 }} />
             </div>
-            <div className="flex gap-1.5">
-              <button type="button" onClick={() => go(0)} className="min-h-[32px] rounded-full px-3 text-xs hover:bg-white/10">
-                Entrance
-              </button>
-              {stops.map((s, i) => (
-                <button
-                  key={s.z}
-                  type="button"
-                  onClick={() => go(restAt(s))}
-                  aria-current={near === i ? 'true' : undefined}
-                  className="min-h-[32px] rounded-full px-3 text-xs hover:bg-white/10"
-                  style={near === i ? { background: 'rgba(233,189,106,0.25)' } : undefined}
+            <div className="relative">
+              {(q || focus) && (
+                <ul
+                  role="listbox"
+                  aria-label="Doors"
+                  className="absolute bottom-full left-1/2 mb-2 w-[320px] -translate-x-1/2 overflow-hidden rounded-2xl border border-[#c9a24b]/55 bg-[#0c0b10]/95 py-1 text-left backdrop-blur"
                 >
-                  {s.ids.map((id) => byId[id]?.short || byId[id]?.name).join(' and ')}
-                </button>
-              ))}
+                  {results.length === 0 && <li className="px-4 py-2 text-sm text-[#d8cbb0]">No door matches.</li>}
+                  {results.map((d) => (
+                    <li key={d.id} role="option" aria-selected="false">
+                      <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => pick(d)} className="flex w-full items-center gap-2 px-4 py-2 text-left text-sm hover:bg-white/10">
+                        <span
+                          className="inline-flex h-[20px] w-[20px] shrink-0 items-center justify-center rounded-full text-[11px] font-semibold"
+                          style={{ background: CHIP[d.rating].bg, color: CHIP[d.rating].fg }}
+                        >
+                          {d.rating}
+                        </span>
+                        <span className="flex-1">{d.name}</span>
+                        <span className="text-xs text-[#d8cbb0]">{d.id === 'cosmos' ? 'Enter' : 'Coming soon'}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <input
+                type="search"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                onFocus={() => (setFocus(true), setHint(false))}
+                onBlur={() => setFocus(false)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && results[0]) pick(results[0])
+                  if (e.key === 'Escape') (setQ(''), e.currentTarget.blur())
+                }}
+                placeholder="Search the doors"
+                aria-label="Search the doors"
+                className="h-[34px] w-[240px] rounded-full border border-white/20 bg-black/40 px-4 text-sm placeholder:text-[#bfb299] focus:border-[#e9bd6a] focus:outline-none"
+              />
             </div>
           </div>
           <button type="button" aria-label="Walk forward" onClick={() => nudge(260)} className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full text-xl hover:bg-white/10">
             ↑
           </button>
         </div>
-        {scholar && (
-          <p className="text-sm text-[#efe3c9]" style={{ textShadow: '0 1px 8px #000' }}>
-            Click the lit door on the left to step into The Melanated Cosmos.
-          </p>
-        )}
+        <button type="button" onClick={openCosmos} className="inline-flex min-h-[44px] items-center rounded-full bg-[#e9bd6a] px-5 text-sm font-semibold text-[#1a1208] shadow-lg">
+          Enter The Melanated Cosmos
+        </button>
       </div>
 
       {!scholar && !loading && (
