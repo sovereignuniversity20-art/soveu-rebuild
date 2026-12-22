@@ -99,8 +99,29 @@ export const GAMES = [
   {
     slug: 'search-daily',
     title: 'Sovereign Search Daily',
-    blurb: "A new word search every day.",
+    blurb: 'A new word search every day.',
     embed: 'iframe',
     url: 'https://sovereign-search-daily.base44.app',
   },
 ]
+
+/**
+ * Arcade aisles (2026-12-21, pairing Hero approved). Each aisle has its own
+ * cabinet render and ornament band from her Midjourney set; `cab` and `band`
+ * name files in public/media/arcade/. Aisle names are unapproved copy.
+ */
+export const AISLES = [
+  { id: 'strategy', name: 'Strategy', cab: 'gold', band: 'rods', games: ['chess', 'checkers', 'mancala', 'mahjong'] },
+  { id: 'cards-tiles', name: 'Cards and Tiles', cab: 'lapis', band: 'lapis', games: ['spades', 'solitaire', 'bones'] },
+  { id: 'mind', name: 'Mind', cab: 'malachite', band: 'malachite', games: ['trivia', 'search-daily'] },
+  { id: 'adventure', name: 'Adventure', cab: 'carnelian', band: 'amber', games: ['heru-warrior-scholar'] },
+]
+
+// Where the black marquee and screen glass sit on each cabinet render, as
+// fractions of the image: [x, y, w, h]. Image sizes are the cut-out sizes.
+export const CABINETS = {
+  gold: { w: 560, h: 1345, screen: [0.246, 0.267, 0.55, 0.323], marquee: [0.218, 0.201, 0.564, 0.062] },
+  lapis: { w: 560, h: 1256, screen: [0.227, 0.369, 0.55, 0.214], marquee: [0.191, 0.173, 0.627, 0.1] },
+  malachite: { w: 560, h: 1208, screen: [0.216, 0.233, 0.584, 0.323], marquee: [0.079, 0.156, 0.843, 0.069] },
+  carnelian: { w: 560, h: 1039, screen: [0.248, 0.387, 0.507, 0.231], marquee: [0.186, 0.184, 0.63, 0.097] },
+}

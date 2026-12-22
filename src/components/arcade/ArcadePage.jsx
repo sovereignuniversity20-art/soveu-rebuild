@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { useAuth } from '../../lib/AuthContext'
-import { GAMES } from '../../lib/arcadeGames'
+import { AISLES, CABINETS, GAMES } from '../../lib/arcadeGames'
 
 /**
  * Arcade v1 -- planned 2026-11-29 with Hero (screen recordings of the old
@@ -69,6 +69,85 @@ function LockedStrip({ game }) {
   )
 }
 
+function hash(str) {
+  let h = 2166136261
+  for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619)
+  return () => ((h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0) % 10000) / 10000
+}
+
+/** Stars joined by thin lines, the same every time for one game. */
+function Constellation({ seed, aspect, n = 7 }) {
+  const r = hash(seed)
+  const H = 100 / aspect
+  const pts = Array.from({ length: n }, (_, i) => [8 + (84 * (i + r() * 0.7)) / n, 10 + r() * (H - 20)])
+  return (
+    <svg viewBox={`0 0 100 ${H}`} preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
+      <polyline points={pts.map((p) => p.join(',')).join(' ')} fill="none" stroke="#e8c36a" strokeOpacity=".35" strokeWidth=".5" />
+      {pts.map((p, i) => (
+        <circle key={i} cx={p[0]} cy={p[1]} r={i % 3 === 0 ? 1.5 : 0.9} fill="#f6dc93" />
+      ))}
+    </svg>
+  )
+}
+
+function Cabinet({ game, aisle, active, onSelect }) {
+  const c = CABINETS[aisle.cab]
+  const box = (r) => ({ left: `${r[0] * 100}%`, top: `${r[1] * 100}%`, width: `${r[2] * 100}%`, height: `${r[3] * 100}%` })
+  const mqAspect = (c.marquee[2] * c.w) / (c.marquee[3] * c.h)
+  const scAspect = (c.screen[2] * c.w) / (c.screen[3] * c.h)
+  const len = game.title.length
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(game.slug)}
+      aria-label={`${game.title}${active ? ' (selected)' : ''}`}
+      aria-current={active}
+      className="group relative mx-auto block w-[calc(50%-6px)] max-w-[230px] shrink-0 md:w-[calc(25%-18px)] transition-transform duration-300 hover:-translate-y-1 focus-visible:-translate-y-1"
+    >
+      <div aria-hidden="true" className="absolute -bottom-2 left-[8%] right-[8%] h-4 rounded-[50%] bg-black/70 blur-md" />
+      <div className={`relative transition-[filter] duration-300 ${active ? 'drop-shadow-[0_0_22px_rgba(232,195,106,.55)]' : 'group-hover:drop-shadow-[0_0_14px_rgba(232,195,106,.35)]'}`}>
+        <img src={`/media/arcade/cab-${aisle.cab}.webp`} alt="" width={c.w} height={c.h} loading="lazy" decoding="async" className="block h-auto w-full max-w-none select-none" draggable="false" />
+        <div className="absolute overflow-hidden bg-[#06080c] [container-type:inline-size]" style={box(c.marquee)}>
+          <Constellation seed={`m-${game.slug}`} aspect={mqAspect} />
+          <div
+            className="relative flex h-full items-center justify-center px-[3cqw] text-center font-serif leading-[1.05] text-[var(--color-gold-bright)]"
+            style={{ fontSize: `${Math.min(13, 230 / len)}cqw` }}
+          >
+            {game.title}
+          </div>
+        </div>
+        <div className={`absolute overflow-hidden bg-[#05070b] ${active ? 'shadow-[inset_0_0_30px_rgba(232,195,106,.45)]' : 'shadow-[inset_0_0_24px_rgba(0,0,0,.9)]'}`} style={box(c.screen)}>
+          <Constellation seed={`s-${game.slug}`} aspect={scAspect} n={11} />
+          <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_55%,rgba(232,195,106,.18),transparent_70%)] opacity-70 transition-opacity group-hover:opacity-100" />
+        </div>
+      </div>
+    </button>
+  )
+}
+
+function Aisle({ aisle, games, activeSlug, onSelect }) {
+  return (
+    <section aria-label={`${aisle.name} aisle`} className="relative mt-12 md:mt-16">
+      <div className="relative mx-auto w-[260px] md:w-[340px]">
+        <img src="/media/arcade/sign.webp" alt="" width={900} height={457} loading="lazy" decoding="async" className="block h-[120px] w-full max-w-none object-cover object-bottom md:h-[155px]" />
+        <h2 className="absolute bottom-[4%] left-[6%] right-[6%] top-[71%] flex items-center justify-center font-impact text-sm uppercase tracking-wider text-[var(--color-gold-bright)] md:text-xl">
+          {aisle.name}
+        </h2>
+      </div>
+      <img src={`/media/arcade/band-${aisle.band}.webp`} alt="" loading="lazy" decoding="async" className="mt-3 block h-6 w-full max-w-none object-cover opacity-90 md:h-9" />
+      <div className="relative mx-auto mt-6 flex max-w-5xl flex-wrap items-end justify-center gap-x-3 gap-y-10 px-1 md:gap-x-6">
+        {games.map((g) => (
+          <Cabinet key={g.slug} game={g} aisle={aisle} active={g.slug === activeSlug} onSelect={onSelect} />
+        ))}
+      </div>
+      <div
+        aria-hidden="true"
+        className="mx-auto mt-3 h-10 w-full max-w-5xl bg-[linear-gradient(to_bottom,rgba(232,195,106,.12),transparent)] [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
+      />
+    </section>
+  )
+}
+
 export default function ArcadePage() {
   const { user, loading: authLoading } = useAuth()
   const canPlay = !authLoading && !!user
@@ -82,6 +161,8 @@ export default function ArcadePage() {
   const [engaged, setEngaged] = useState(false)
   const finePointer = typeof window !== 'undefined' && window.matchMedia?.('(pointer: fine)').matches
   const screenRef = useRef(null)
+  const [q, setQ] = useState('')
+  const [aisleFilter, setAisleFilter] = useState('all')
 
   const activeGame = GAMES.find((g) => g.slug === activeSlug) ?? GAMES[0]
 
@@ -133,7 +214,7 @@ export default function ArcadePage() {
           className={
             maximized
               ? 'fixed inset-0 z-[100] flex flex-col bg-[var(--color-onyx)]'
-              : 'relative order-2 mx-auto mt-10 flex w-full max-w-4xl flex-col overflow-hidden rounded-sm border border-[var(--color-gold)]/35 shadow-[0_0_70px_rgba(0,0,0,0.55)]'
+              : 'relative order-1 mx-auto mt-10 flex w-full max-w-4xl flex-col overflow-hidden rounded-sm border border-[var(--color-gold)]/35 shadow-[0_0_70px_rgba(0,0,0,0.55)]'
           }
         >
           <div className="flex items-center justify-between border-b border-[var(--color-gold)]/25 bg-[var(--color-onyx-2)] px-4 py-2.5">
@@ -218,32 +299,37 @@ export default function ArcadePage() {
           {!authLoading && !canPlay && <LockedStrip game={activeGame} />}
         </div>
 
-        {/* Tab-strip switcher. Hidden while maximized so the enlarged game
-         gets the full viewport rather than fighting the strip for space;
-         Esc or the shrink icon above is the way back to it. */}
+        {/* Aisles of cabinets (2026-12-21). Pick one and it plays in the screen above. */}
         {!maximized && (
-          <div className="order-3 mx-auto mt-6 w-full max-w-4xl md:order-1 md:mb-2 md:mt-10">
-            {/* All ten games at once (2026-12-03, Hero: no more scrolling a
-              small strip): a grid, two across on a phone, five on a laptop. */}
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
-              {GAMES.map((game) => {
-                const active = game.slug === activeSlug
-                return (
+          <div className="order-3 mx-auto mt-10 w-full max-w-5xl">
+            <div className="flex flex-col items-center gap-3">
+              <input
+                type="search"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder="Search"
+                aria-label="Search games"
+                className="w-full max-w-sm rounded-sm border border-[var(--color-gold)]/30 bg-[var(--color-onyx-2)] px-3 py-2 text-sm text-[var(--color-paper)] placeholder:text-[var(--color-paper)]/40 focus:border-[var(--color-gold)] focus:outline-none"
+              />
+              <div className="flex flex-wrap justify-center gap-2">
+                {[{ id: 'all', name: 'All' }, ...AISLES].map((a) => (
                   <button
-                    key={game.slug}
+                    key={a.id}
                     type="button"
-                    onClick={() => selectGame(game.slug)}
-                    aria-current={active}
-                    className={`flex min-w-0 flex-col items-start rounded-sm border px-3 py-2.5 text-left transition-colors ${
-                      active ? 'border-[var(--color-gold)] bg-[var(--color-gold)]/10' : 'border-[var(--color-gold)]/20 bg-[var(--color-onyx-2)] hover:border-[var(--color-gold)]/45'
-                    }`}
+                    onClick={() => setAisleFilter(a.id)}
+                    aria-pressed={aisleFilter === a.id}
+                    className={`rounded-full border px-3 py-1 text-xs ${aisleFilter === a.id ? 'border-[var(--color-gold)] bg-[var(--color-gold)]/15 text-[var(--color-gold-bright)]' : 'border-[var(--color-gold)]/25 text-[var(--color-paper)]/70 hover:border-[var(--color-gold)]/50'}`}
                   >
-                    <span className={`font-serif text-sm leading-tight ${active ? 'text-[var(--color-gold-bright)]' : 'text-[var(--color-paper)]/85'}`}>{game.title}</span>
-                    <span className="mt-1 line-clamp-2 text-xs leading-snug text-[var(--color-paper)]/50">{game.blurb}</span>
+                    {a.name}
                   </button>
-                )
-              })}
+                ))}
+              </div>
             </div>
+            {AISLES.filter((a) => aisleFilter === 'all' || aisleFilter === a.id).map((aisle) => {
+              const needle = q.trim().toLowerCase()
+              const games = aisle.games.map((slug) => GAMES.find((g) => g.slug === slug)).filter((g) => g && (!needle || `${g.title} ${g.blurb}`.toLowerCase().includes(needle)))
+              return games.length ? <Aisle key={aisle.id} aisle={aisle} games={games} activeSlug={activeSlug} onSelect={selectGame} /> : null
+            })}
           </div>
         )}
       </div>
