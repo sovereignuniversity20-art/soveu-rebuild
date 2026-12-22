@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../lib/AuthContext'
 import { useBlackFade } from '../../lib/BlackFadeContext'
 import { AISLES, CABINETS, GAMES, SPARE_CABS } from '../../lib/arcadeGames'
-import { CEIL, clamp, FLOOR, HW, STEP, WALL_H, WIN } from '../museum/AisleHall'
+import { AISLE, CEIL, clamp, FLOOR, HW, STEP, Wall, WALL_H, WIN } from '../museum/AisleHall'
 import GameLoop from './GameLoops'
 
 /* The Arcade: the Museum's walk-down-the-hall, with rows of cabinets standing
@@ -18,44 +18,13 @@ const CW = 150 // a cabinet's width
 const PITCH = 172 // from one cabinet to the next
 const FIRST = 650
 
-/* A plain, dark wall: one deep brown, a thin gold line at the top and foot, and the far end falling into shadow. */
-function QuietWall({ side, back }) {
-  const left = side === 'L'
-  return (
-    <div
-      style={{
-        position: 'absolute',
-        left: 0,
-        top: 0,
-        width: WIN,
-        height: WALL_H,
-        transformOrigin: '0 0',
-        transform: left ? `translate3d(${-HW}px, ${CEIL}px, ${back}px) rotateY(90deg)` : `translate3d(${HW}px, ${CEIL}px, ${back - WIN}px) rotateY(-90deg)`,
-        background: 'linear-gradient(#0d0907, #17100b 45%, #120c08)',
-      }}
-    >
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 58, height: 2, background: 'rgba(201,162,75,.45)' }} />
-      <div style={{ position: 'absolute', left: 0, right: 0, bottom: 34, height: 2, background: 'rgba(201,162,75,.45)' }} />
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          background: left
-            ? 'linear-gradient(90deg, rgba(0,0,0,0) 0, rgba(3,2,1,.25) 35%, rgba(3,2,1,.95) 100%)'
-            : 'linear-gradient(270deg, rgba(0,0,0,0) 0, rgba(3,2,1,.25) 35%, rgba(3,2,1,.95) 100%)',
-        }}
-      />
-    </div>
-  )
-}
-
 function chunk(a, n) {
   const out = []
   for (let i = 0; i < a.length; i += n) out.push(a.slice(i, i + n))
   return out
 }
 
-function CabinetPlane({ cab, game, x, z, active, onPlay }) {
+function CabinetPlane({ row, cab, game, x, z, active, onPlay }) {
   const c = CABINETS[cab]
   const h = Math.round((CW * c.h) / c.w)
   const box = (r) => ({ left: `${r[0] * 100}%`, top: `${r[1] * 100}%`, width: `${r[2] * 100}%`, height: `${r[3] * 100}%` })
@@ -68,6 +37,7 @@ function CabinetPlane({ cab, game, x, z, active, onPlay }) {
       aria-label={game ? `Play ${game.title}` : 'Cabinet. Coming soon.'}
       onClick={game ? () => onPlay(game.slug) : undefined}
       className="ar-cab"
+      data-row={row}
       style={{
         position: 'absolute',
         left: 0,
@@ -145,13 +115,22 @@ export default function ArcadeHall({ onPlay }) {
   const scale = (phone ? 0.94 : 0.72) * (vw / rowW)
   const T = Math.round(persp - persp / clamp(scale, 0.7, 1.7)) // where a row rests, in front of the screen plane
   // rows sit one eye-distance apart (plus a little), so a row you have walked past is behind the eye and gone
-  const ROWGAP = Math.ceil(persp / clamp(scale, 0.7, 1.7)) + 50
+  const ROWGAP = Math.ceil(persp / clamp(scale, 0.7, 1.7)) + 300
   rows.forEach((r, i) => (r.z = FIRST + i * ROWGAP))
   const restAt = (r) => Math.max(0, r.z + T)
   const CAM_MAX = restAt(rows[rows.length - 1])
   const L = rows[rows.length - 1].z + 1300
   const back = Math.round(clamp(persp * (1 - (2 * HW) / vw) + 40, 480, persp - STEP - 60))
   const camMax = useRef(CAM_MAX)
+  const rowEls = useRef([])
+  const zs = useRef([])
+  const Tr = useRef(0)
+  zs.current = rows.map((r) => r.z)
+  Tr.current = T
+  useEffect(() => {
+    rowEls.current = rows.map((_, i) => Array.from(scene.current.querySelectorAll(`[data-row="${i}"]`)))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rows.length, phone])
   camMax.current = CAM_MAX
 
   const go = useCallback((v) => {
@@ -171,6 +150,11 @@ export default function ArcadeHall({ onPlay }) {
       if (Math.abs(diff) < 0.05) cur.current = target.current
       if (scene.current) scene.current.style.transform = `translateZ(${cur.current.toFixed(2)}px)`
       if (slider.current) slider.current.style.transform = `translateZ(${-Math.floor(cur.current / STEP) * STEP}px)`
+      for (let i = 0; i < rowEls.current.length; i++) {
+        const d = zs.current[i] - cur.current + Tr.current
+        const o = d <= 0 ? 1 : clamp(1 - (d - 120) / 240, 0, 1)
+        for (const el of rowEls.current[i]) el.style.opacity = o.toFixed(3)
+      }
       if (bar.current) bar.current.style.width = `${(cur.current / camMax.current) * 100}%`
       if (motes.current) motes.current.style.backgroundPosition = `50% ${(cur.current * 0.05) % 1000}px`
       raf = requestAnimationFrame(tick)
@@ -287,7 +271,11 @@ export default function ArcadeHall({ onPlay }) {
                 height: WIN,
                 transformOrigin: '0 0',
                 transform: `translateZ(${back}px) rotateX(-90deg)`,
-                backgroundImage: ['linear-gradient(90deg, #120c07, #1f150c 50%, #120c07)'].join(','),
+                backgroundImage: [
+                  'repeating-linear-gradient(0deg, rgba(0,0,0,0.4) 0 2px, transparent 2px 200px)',
+                  'repeating-linear-gradient(90deg, rgba(0,0,0,0.25) 0 2px, transparent 2px 170px)',
+                  'linear-gradient(90deg, #26180d, #4a3217 50%, #26180d)',
+                ].join(','),
               }}
             >
               <span style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgba(0,0,0,0) 0, rgba(5,3,2,0.35) 60%, rgba(5,3,2,0.92) 100%)' }} />
@@ -301,13 +289,15 @@ export default function ArcadeHall({ onPlay }) {
                 height: WIN,
                 transformOrigin: '0 0',
                 transform: `translateZ(${back}px) rotateX(-90deg)`,
-                backgroundColor: '#0b0806',
+                backgroundImage: ['repeating-linear-gradient(0deg, #1c120a 0 30px, rgba(201,162,75,0.9) 30px 33px, transparent 33px 200px)', `url(${AISLE}/stars.webp)`].join(','),
+                backgroundSize: 'auto, 680px 680px',
+                backgroundColor: '#0a0610',
               }}
             >
               <span style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgba(0,0,0,0) 0, rgba(5,3,2,0.2) 50%, rgba(5,3,2,0.8) 100%)' }} />
             </div>
-            <QuietWall side="L" back={back} />
-            <QuietWall side="R" back={back} />
+            <Wall side="L" back={back} />
+            <Wall side="R" back={back} />
           </div>
 
           {/* the far hall plate */}
@@ -336,6 +326,7 @@ export default function ArcadeHall({ onPlay }) {
               <Fragment key={r.z}>
                 {/* light pool on the floor under the row */}
                 <div
+                  data-row={i}
                   style={{
                     position: 'absolute',
                     left: -HW,
@@ -350,12 +341,13 @@ export default function ArcadeHall({ onPlay }) {
                 />
                 {/* the lintel across the hall: the aisle's own band over a narrow gold trim */}
                 <div
+                  data-row={i}
                   style={{
                     position: 'absolute',
                     left: -HW,
                     top: CEIL,
                     width: HW * 2,
-                    height: 46,
+                    height: 30,
                     transform: `translateZ(${-r.z - 40}px)`,
                     backgroundImage: `url(${ART}/band-${r.band}.webp)`,
                     backgroundSize: 'auto 100%',
@@ -364,12 +356,13 @@ export default function ArcadeHall({ onPlay }) {
                   }}
                 />
                 <div
+                  data-row={i}
                   style={{
                     position: 'absolute',
                     left: -HW,
-                    top: CEIL + 46,
+                    top: CEIL + 30,
                     width: HW * 2,
-                    height: 12,
+                    height: 8,
                     transform: `translateZ(${-r.z - 40}px)`,
                     backgroundImage: `url(${ART}/band-narrow.webp)`,
                     backgroundSize: 'auto 100%',
@@ -377,7 +370,7 @@ export default function ArcadeHall({ onPlay }) {
                   }}
                 />
                 {r.sign && (
-                  <div style={{ position: 'absolute', left: -170, top: CEIL + 56, width: 340, height: 118, transform: `translateZ(${-r.z - 20}px)`, overflow: 'hidden' }}>
+                  <div data-row={i} style={{ position: 'absolute', left: -170, top: CEIL + 40, width: 340, height: 118, transform: `translateZ(${-r.z - 20}px)`, overflow: 'hidden' }}>
                     <img src={`${ART}/sign.webp`} alt="" draggable="false" style={{ position: 'absolute', left: 0, bottom: 0, width: '100%', maxWidth: 'none' }} />
                     <div
                       style={{
@@ -403,7 +396,11 @@ export default function ArcadeHall({ onPlay }) {
                 )}
                 {items.map((it, k) => {
                   const x = (k - (n - 1) / 2) * PITCH
-                  return r.spare ? <CabinetPlane key={it} cab={it} x={x} z={r.z} /> : <CabinetPlane key={it.slug} cab={r.cab} game={it} x={x} z={r.z} active={flash === it.slug} onPlay={onPlay} />
+                  return r.spare ? (
+                    <CabinetPlane key={it} row={i} cab={it} x={x} z={r.z} />
+                  ) : (
+                    <CabinetPlane key={it.slug} row={i} cab={r.cab} game={it} x={x} z={r.z} active={flash === it.slug} onPlay={onPlay} />
+                  )
                 })}
               </Fragment>
             )
@@ -416,7 +413,7 @@ export default function ArcadeHall({ onPlay }) {
         ref={motes}
         className="ar-motes pointer-events-none absolute inset-[-3%]"
         aria-hidden="true"
-        style={{ backgroundImage: `url(${ART}/motes.webp)`, backgroundSize: 'cover', opacity: 0.8, animation: 'ar-drift 14s ease-in-out infinite alternate' }}
+        style={{ backgroundImage: `url(${ART}/motes.webp)`, backgroundSize: 'cover', opacity: 0.45, animation: 'ar-drift 14s ease-in-out infinite alternate' }}
       />
       <div className="pointer-events-none absolute inset-0" aria-hidden="true" style={{ background: 'radial-gradient(ellipse at 50% 52%, transparent 52%, rgba(0,0,0,0.7) 100%)' }} />
 
