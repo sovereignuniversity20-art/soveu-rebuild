@@ -276,7 +276,7 @@ export default function ReadingRoom() {
   const [items, setItems] = useState([])
   const [open, setOpen] = useState(null)
   const [view, setView] = useState(null)
-  const [zoom, setZoom] = useState(() => (window.innerWidth < 700 ? 1.45 : 1.15))
+  const [zoom, setZoom] = useState(1)
   const root = useRef(null)
   const nodes = useRef({ base: [], mid: [], near: [] })
   const reg = (key) => (el) => {
@@ -356,35 +356,14 @@ export default function ReadingRoom() {
   }, [])
 
   useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const apply = (u, v, s) => {
       for (const p of PLANES) {
         const t = `translate3d(${(-u * 18 * p.f).toFixed(2)}px, ${(-v * 9 * p.f).toFixed(2)}px, 0) scale(${(1 + (0.002 + 0.012 * p.f) * s).toFixed(4)})`
         for (const n of nodes.current[p.key]) n.style.transform = t
       }
     }
-    if (reduced) return apply(0, 0, 0)
-    const cur = { u: 0, v: 0 }
-    const tgt = { u: 0, v: 0 }
-    const onMove = (e) => {
-      tgt.u = (e.clientX / window.innerWidth - 0.5) * 2
-      tgt.v = (e.clientY / window.innerHeight - 0.5) * 2
-    }
-    window.addEventListener('pointermove', onMove)
-    const t0 = performance.now()
-    let raf = 0
-    const tick = (now) => {
-      cur.u += (tgt.u - cur.u) * 0.06
-      cur.v += (tgt.v - cur.v) * 0.06
-      const t = (now - t0) / 1000
-      apply(cur.u + 0.18 * Math.sin(t / 6.3), cur.v + 0.1 * Math.sin(t / 8.1), (1 - Math.cos((t * 2 * Math.PI) / 36)) / 2)
-      raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => {
-      cancelAnimationFrame(raf)
-      window.removeEventListener('pointermove', onMove)
-    }
+    // the room holds still (2026-12-22): no drift with the pointer, no slow breathing
+    apply(0, 0, 0)
   }, [])
 
   const motes = useMemo(() => {
@@ -482,9 +461,10 @@ export default function ReadingRoom() {
 
       {/* the shelf in the foreground: scrolls up and down, rows load as books are added */}
       <div className="absolute inset-0 z-[5] bg-black/45" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[6] h-[38%]" aria-hidden="true" style={{ background: 'linear-gradient(transparent, rgba(4,2,1,0.92))' }} />
       <div
-        className="absolute bottom-[72px] left-1/2 top-[132px] z-10 -translate-x-1/2 overflow-auto overscroll-contain"
-        style={{ width: vis, touchAction: 'pan-x pan-y', boxShadow: '0 0 70px rgba(0,0,0,0.8)', scrollbarWidth: 'thin' }}
+        className="absolute left-1/2 top-[132px] z-10 max-h-[calc(100%-132px)] -translate-x-1/2 overflow-y-auto overscroll-contain"
+        style={{ width: vis, overflowX: zoom > 1 ? 'auto' : 'hidden', touchAction: zoom > 1 ? 'pan-x pan-y' : 'pan-y', boxShadow: '0 0 70px rgba(0,0,0,0.8)', scrollbarWidth: 'thin' }}
         onScroll={onShelfScroll}
       >
         <div role="list" aria-label="Books in the Reading Room" style={{ width: panelW }}>
@@ -502,6 +482,8 @@ export default function ReadingRoom() {
           ))}
           {filtering && !more && shownItems.length === 0 && <p className="px-6 py-10 text-center text-sm text-[#e3d3ad]">No books match.</p>}
           {more && <div className="py-3 text-center text-xs text-[#d9c9a4]">Loading more books</div>}
+          {/* the foot of the bookcase, standing on the floor */}
+          <div aria-hidden="true" style={{ height: 26 * u, background: 'linear-gradient(#2a190d, #1a0f07)', borderTop: '2px solid rgba(201,162,75,0.4)' }} />
         </div>
       </div>
 
