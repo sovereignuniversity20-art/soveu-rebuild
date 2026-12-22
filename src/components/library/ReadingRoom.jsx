@@ -488,7 +488,9 @@ export default function ReadingRoom() {
         onScroll={onShelfScroll}
       >
         <div role="list" aria-label="Books in the Reading Room" style={{ width: panelW }}>
-          <div className="relative w-full overflow-hidden" style={{ height: 120 * u }}>
+          {/* the crown of the shelf, so its top reads as an edge */}
+          <div aria-hidden="true" style={{ height: 14 * u, background: 'linear-gradient(#3a2412, #5a3a1f 55%, #24160b)', borderBottom: '2px solid rgba(201,162,75,0.45)' }} />
+          <div className="relative w-full overflow-hidden" style={{ height: SH.head * u }}>
             <img src="/media/library/shelf/head.webp" alt="" draggable="false" className="absolute bottom-0 left-0 block w-full select-none" style={{ height: SH.head * u }} />
           </div>
           {rows.map((row, ri) => (
