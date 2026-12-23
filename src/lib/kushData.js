@@ -1,0 +1,157 @@
+/* Nubia and Kush exhibit: content as data. DRAFT copy for Hero's approval (2026-12-22).
+ * Order of places is real (north to south, down the Nile); spacing in the river drawing is schematic.
+ * `verify` lists claims written from memory or a single source that need a second source before launch. */
+
+export const PLACES = [
+  { id: 'memphis', name: 'Memphis', y: 22, land: 'kemet' },
+  { id: 'thebes', name: 'Thebes', y: 62, land: 'kemet' },
+  { id: 'aswan', name: 'Aswan', y: 98, land: 'kemet' },
+  { id: 'faras', name: 'Faras', y: 138, land: 'kush' },
+  { id: 'kerma', name: 'Kerma', y: 208, land: 'kush' },
+  { id: 'dongola', name: 'Dongola', y: 236, land: 'kush' },
+  { id: 'napata', name: 'Napata', y: 264, land: 'kush' },
+  { id: 'meroe', name: 'Meroë', y: 332, land: 'kush' },
+  { id: 'soba', name: 'Soba', y: 388, land: 'kush' },
+]
+/* Cataracts: tick marks only. Numbers are the real order, positions are approximate. */
+export const CATARACTS = [
+  { n: 2, y: 168 },
+  { n: 3, y: 192 },
+  { n: 4, y: 284 },
+  { n: 5, y: 306 },
+  { n: 6, y: 358 },
+]
+
+export const ERAS = [
+  {
+    id: 'kerma',
+    years: 'About 2450 to 1500 BCE',
+    title: 'Kerma: a great kingdom in the south',
+    nodes: ['kerma'],
+    place: 'Around the Third Cataract, upstream of Egypt (Ancient Kemet, modern-day Egypt).',
+    power: 'Kerma grew into a strong kingdom with its own kings, a walled capital and huge mud-brick buildings. Archaeologists count it among the first great states in inner Africa.',
+    events: ['Egyptian texts already call the southern land Kush by the Middle Kingdom.', 'Kerma traded with Egypt and also fought it. By about 1500 BCE, Egypt had conquered it.'],
+    record: 'Almost every written word about Kerma was written by Egyptians. Its own story comes from archaeology.',
+  },
+  {
+    id: 'empire',
+    years: 'About 1550 to 1070 BCE',
+    title: 'Under Egyptian rule',
+    nodes: ['thebes', 'aswan', 'faras', 'kerma', 'napata'],
+    place: 'Egypt pushed its border far up the Nile, past the Third Cataract.',
+    power: 'Egypt governed Nubia through a viceroy, with forts, temples and gold mines. Nubians served as soldiers, builders and officials, and Nubian and Egyptian customs blended.',
+    events: ['Nubian gold flowed north to Egypt.', 'When Egypt weakened around 1070 BCE, its hold on the south ended.'],
+    record: 'Egyptian royal texts often call Kush wretched. That is the voice of a conqueror, not a neutral report.',
+  },
+  {
+    id: 'napata',
+    years: 'About 780 to 660 BCE',
+    title: 'Napata: Kush rises, then rules Egypt',
+    nodes: ['napata', 'thebes', 'memphis'],
+    place: 'A new capital at Napata, beside Jebel Barkal, the sacred mountain.',
+    power:
+      'Kushite kings, Kashta and then Piye, extended their power north. Piye\u0027s army took Egypt by about 744 BCE (sources vary). Shabaka, Shebitku, Taharqa and Tantamani followed as the 25th Dynasty. They repaired temples and built in the Egyptian style.',
+    events: [
+      'The 25th Dynasty ruled Egypt for roughly 75 to 100 years, depending on the source.',
+      'Kushite kings built the first pyramids in Nubia, starting at el-Kurru in the 700s BCE.',
+      'Assyrian armies took Memphis in 671 BCE and Thebes in 663 BCE (dates differ by source). The Kushites withdrew south.',
+    ],
+    record: 'The Kushite kings wrote in Egyptian, so later readers often assumed Egypt, not Kush, had made their monuments.',
+  },
+  {
+    id: 'meroe',
+    years: 'About 590 BCE to 350 CE',
+    title: 'Meroë: a kingdom on its own terms',
+    nodes: ['meroe', 'napata'],
+    img: {
+      src: '/media/kush/kush-trade-links.webp',
+      alt: 'Schematic map of Kush with arrows showing trade directions north along the Nile, east toward the Red Sea, and south and west toward the interior.',
+      cap: 'Schematic map. Trade directions only, not surveyed routes. SoveU original.',
+    },
+    place: 'The capital moved south to Meroë, between the Fifth and Sixth Cataracts, with grazing land, iron ore and routes to the Red Sea and the interior.',
+    power: 'Kings and queens ruled. Kandake was the title of Meroë\u0027s royal women, and some queens ruled in their own right.',
+    events: [
+      'About 590 BCE: the Egyptian king Psamtik II attacked Napata, and the capital moved to Meroë. Some scholars see a gradual shift.',
+      'In the 3rd century BCE, Kush began writing its own language in Meroitic script, in two forms.',
+      '25 to 22 BCE: Queen Amanirenas led Kush in a war against Roman Egypt. The treaty that followed kept Kush independent, and many historians call it a Kushite success.',
+      'Meroë was a major iron-working center. New radiocarbon dates show iron production there for over 1,000 years.',
+      'Kush built 200 or more pyramids, more than Egypt did.',
+    ],
+    record:
+      'The main written account of the Roman war is Greek and Roman. Meroitic can be read aloud as sounds, but the language is only partly understood, so Kush\u0027s own voice is partly silent.',
+  },
+  {
+    id: 'after',
+    years: 'About 350 to 1500 CE',
+    title: 'After Meroë: three Nubian kingdoms',
+    nodes: ['faras', 'dongola', 'soba'],
+    place: 'Nubia divided into Nobatia in the north, Makuria in the middle (capital Dongola) and Alodia in the south (capital Soba).',
+    power: 'About 350 CE, pressure from Aksum to the east, from the Noba people and from others ended the kingdom of Kush. Historians do not agree on the exact cause.',
+    events: [
+      'In the 500s CE, the Nubian kingdoms became Christian and wrote in Old Nubian, a script built from Greek letters plus three Meroitic ones.',
+      'In 652 CE, Makuria and Egypt\u0027s Muslim rulers signed the Baqt, a treaty that kept the peace for about six centuries. It included a yearly exchange of goods and enslaved people, which is part of the story too.',
+      'By the 1500s, Makuria was gone. Lower Nubia came under the Ottomans, and the south under the Funj Sultanate.',
+    ],
+    record: 'Nubian Christian writing survives, but much of the medieval story is told by Arabic and Egyptian writers.',
+  },
+  {
+    id: 'modern',
+    years: '1800s to today',
+    title: 'Rediscovery, loss and the dam',
+    nodes: ['aswan', 'faras'],
+    place: 'Lower Nubia, between Aswan and the Second Cataract, now lies under Lake Nasser.',
+    power: 'Foreign diggers, collectors and governments shaped how Nubia was studied, and then who was moved when the Nile was dammed.',
+    events: [
+      '1834: an Italian treasure hunter, Giuseppe Ferlini, looted a royal pyramid at Meroë.',
+      '1909 to 1911: Francis Griffith worked out the sound values of the Meroitic signs.',
+      'The Aswan dams raised the water and moved Nubian villagers in 1902, 1912 and 1933, and again in the 1960s.',
+      '1960 to 1980: a UNESCO campaign moved 22 ancient monuments out of the flood zone. Tens of thousands of Nubian people lost their villages too.',
+    ],
+    record: 'Temples were rescued with a worldwide campaign. The living Nubian communities got far less. Nubia\u0027s heritage has often not been treated as Nubian.',
+  },
+]
+
+export const GIFTS = [
+  { t: 'Writing', d: 'Kush built its own script, Meroitic, with 23 signs in two forms. Three of its letters lived on in Old Nubian.' },
+  { t: 'Pyramids', d: 'More pyramids stand in Sudan than in Egypt. They are smaller and steeper, and the burial chambers lie beneath them.' },
+  { t: 'Iron', d: 'Meroë was a major iron-making center for over a thousand years. How far its influence spread is still studied and debated.' },
+  { t: 'Women in power', d: 'Kandake queens, like Amanirenas, ruled in their own right and led armies.' },
+  { t: 'Statecraft', d: 'Kush governed Egypt as the 25th Dynasty, held off Rome in a war, and negotiated a lasting peace.' },
+  { t: 'Archery', d: 'Egyptians called Nubia Ta-Seti, the Land of the Bow, because of its famous archers.' },
+  { t: 'Living cultures', d: 'Nubian peoples and languages continue today in southern Egypt and northern Sudan.' },
+]
+
+export const ERASURES = [
+  { t: 'Egyptian style, assumed Egyptian', d: 'Kushite kings used Egyptian language and art. Later scholars sometimes assumed the monuments were made by Egyptians.' },
+  {
+    t: 'A wrong label',
+    d: 'In the early 1900s, the archaeologist George Reisner called Nubian finds Ethiopian, and believed only Egyptians could have made them. A Boston museum curator names this as an idea that shaped how Nubia was seen.',
+  },
+  { t: 'Records by outsiders', d: 'Egyptian, Assyrian, Greek and Roman writers tell most of the written story. Meroitic is only partly understood.' },
+  { t: 'Looting', d: 'Treasure hunters like Ferlini took royal gold from tombs, and many objects ended up far from Nubia with no record of where they were found.' },
+  {
+    t: 'A story that was too tidy',
+    d: 'Meroë was called the Birmingham of Africa in 1911, and an older idea held that iron-working spread from Meroë to all of Africa. Researchers have questioned that idea, and African iron-working has several centers.',
+  },
+  { t: 'Flooding the homeland', d: 'In the 1960s, Lower Nubia went under Lake Nasser. Monuments were saved. Villages, homes and daily life were largely lost.' },
+]
+
+export const LESSONS = [
+  'Ask who wrote the record, and who was left out of it.',
+  'A style is not an origin. Ask who made it, and where it was found.',
+  'Silence is not absence. It is often a decision.',
+  'A society can learn an empire\u0027s tools and still rebuild power on its own terms.',
+  'When we save the monuments, we must save the people who belong to them.',
+  'Keep the record open, and keep it in the hands of the community it belongs to.',
+]
+
+export const VERIFY = [
+  'Egyptian texts calling Kush "wretched" (common translation, one phrase needs a cited example).',
+  'Piye took Egypt "by about 744 BCE" and the 25th Dynasty length (75 to 100 years): sources disagree.',
+  'Reisner "Ethiopian" wording: confirm against the Saudi Aramco World article PDF Hero supplied.',
+  'Ferlini 1834 and which pyramid (Amanishakheto, N6): confirm with a second source.',
+  'The claim that iron-working did not spread from Meroë: confirm with a current source.',
+  '"Many historians call it a Kushite success" (Roman war): sources say so, but it should be cited.',
+  'Tens of thousands of Nubians displaced in the 1960s: get an exact, cited figure.',
+  'Ta-Seti "Land of the Bow": confirm with a second source.',
+]

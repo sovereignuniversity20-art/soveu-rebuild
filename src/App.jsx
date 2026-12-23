@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import SkyEclipseTest from './components/museum/SkyEclipseTest'
 import MuseumHall from './components/museum/MuseumHall'
 import MuseumGallery from './components/museum/MuseumGallery'
+import KushExhibit from './components/museum/KushExhibit'
 import LibraryHall from './components/library/LibraryHall'
 import LibraryRoom from './components/library/LibraryRoom'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
@@ -145,6 +146,7 @@ function App() {
                 <Route path="/library/:room" element={<LibraryRoom />} />
                 <Route path="/museum" element={<MuseumHall />} />
                 <Route path="/museum/cosmos" element={<MuseumGallery />} />
+                <Route path="/museum/kush" element={<KushExhibit />} />
                 <Route path="/museum/sky" element={<SkyEclipseTest />} />
                 <Route path="/museum/sky-test" element={<SkyEclipseTest />} />
                 {/* Renamed "My Portfolio" (2026-12-11, Hero); /vault still works for old links. */}
