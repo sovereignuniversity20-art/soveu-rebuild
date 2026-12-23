@@ -161,6 +161,25 @@ const SCENES = {
       ))}
     </>
   ),
+  'black-stele': () => (
+    <>
+      <rect x="30" y="14" width="40" height="74" rx="3" fill="#0a0908" stroke={GOLD} strokeWidth="1.2" />
+      <path d="M30 17 Q50 4 70 17" fill="#0a0908" stroke={GOLD} strokeWidth="1.2" />
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <rect
+          key={i}
+          x={35 + (i % 2) * 15}
+          y={24 + Math.floor(i / 2) * 20}
+          width="13"
+          height="16"
+          rx="1.5"
+          fill={GOLD}
+          opacity=".9"
+          style={{ animation: `gl-pulse 4.8s ease-in-out ${i * 0.7}s infinite` }}
+        />
+      ))}
+    </>
+  ),
   'search-daily': () => (
     <>
       {Array.from({ length: 7 }, (_, r) =>

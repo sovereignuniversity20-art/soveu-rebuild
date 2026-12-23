@@ -90,6 +90,13 @@ export const GAMES = [
     url: 'https://soveu-bones.base44.app',
   },
   {
+    slug: 'black-stele',
+    title: 'The Black Stele Protocol',
+    blurb: 'Rebuild the past of Nubia from fragmented records. Question what was erased.',
+    embed: 'self',
+    url: '/arcade/blackstele/',
+  },
+  {
     slug: 'trivia',
     title: 'Chronos Trivia',
     blurb: 'Melanated history trivia, updated monthly.',
@@ -113,7 +120,7 @@ export const GAMES = [
 export const AISLES = [
   { id: 'strategy', name: 'Strategy', cab: 'gold', band: 'rods', games: ['chess', 'checkers', 'mancala', 'mahjong'] },
   { id: 'cards-tiles', name: 'Cards and Tiles', cab: 'lapis', band: 'lapis', games: ['spades', 'solitaire', 'bones'] },
-  { id: 'mind', name: 'Mind', cab: 'malachite', band: 'malachite', games: ['trivia', 'search-daily'] },
+  { id: 'mind', name: 'Mind', cab: 'malachite', band: 'malachite', games: ['black-stele', 'trivia', 'search-daily'] },
   { id: 'adventure', name: 'Adventure', cab: 'carnelian', band: 'amber', games: ['heru-warrior-scholar'] },
 ]
 
