@@ -218,3 +218,68 @@ export const VERIFY = [
   'Tens of thousands of Nubians displaced in the 1960s: get an exact, cited figure.',
   'Ta-Seti "Land of the Bow": confirm with a second source.',
 ]
+
+/* Objects and tomb art. Files go in public/media/kush/art/<file> (Hero downloads, Claude converts to WebP).
+ * The card shows its picture only once the file exists. Every card links to the real object. Draft captions for Hero's approval. */
+export const ART = [
+  {
+    id: 'beaker',
+    file: 'kerma-beaker.webp',
+    t: 'Classic Kerma beaker',
+    when: 'About 1802 to 1640 BCE',
+    where: 'Found at Abydos, Egypt. The Metropolitan Museum of Art.',
+    kind: 'Pottery',
+    license: 'CC0, Met Open Access',
+    url: 'https://www.metmuseum.org/art/collection/search/545772',
+  },
+  {
+    id: 'bowl',
+    file: 'kerma-bowl.webp',
+    t: 'Kerma ware bowl',
+    when: 'About 1580 to 1458 BCE',
+    where: 'The Metropolitan Museum of Art.',
+    kind: 'Pottery',
+    license: 'CC0, Met Open Access',
+    url: 'https://www.metmuseum.org/art/collection/search/546967',
+  },
+  {
+    id: 'necklace',
+    file: 'kerma-necklace.webp',
+    t: 'Kerma necklace',
+    when: 'About 1700 to 1550 BCE',
+    where: 'Museum of Fine Arts, Boston. Photo: Jona Lendering, Livius.org.',
+    kind: 'Jewelry',
+    license: 'CC0, Livius.org',
+    url: 'https://www.livius.org/pictures/sudan/dukki-gel-kerma-pnubs/kerma-museum-pieces/kerma-necklace/',
+  },
+  {
+    id: 'cup',
+    file: 'faras-cup.webp',
+    t: 'Meroitic cup with geometric decoration',
+    when: '1st to 3rd century CE',
+    where: 'From Faras, Lower Nubia. The Metropolitan Museum of Art.',
+    kind: 'Pottery',
+    license: 'CC0, Met Open Access',
+    url: 'https://www.metmuseum.org/art/collection/search/552298',
+  },
+  {
+    id: 'jar',
+    file: 'meroitic-jar.webp',
+    t: 'Meroitic jar',
+    when: 'Meroitic period',
+    where: 'Royal Museums of Art and History, Brussels. Photo: Jona Lendering, Livius.org.',
+    kind: 'Pottery',
+    license: 'CC0, Livius.org',
+    url: 'https://test.livius.org/pictures/sudan/meroe/meroe-museum-pieces/meroitic-jar',
+  },
+  {
+    id: 'relief',
+    file: 'amanitenmemide-relief.webp',
+    t: 'Tomb relief of King Amanitenmemide',
+    when: 'About 1 to 50 CE',
+    where: 'From Naqa. Neues Museum, Berlin. Photo: Jona Lendering, Livius.org.',
+    kind: 'Tomb art',
+    license: 'CC0, Livius.org',
+    url: 'https://www.livius.org/pictures/sudan/naqa/naqa-relief-of-king-amanitenmemide/',
+  },
+]
