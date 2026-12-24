@@ -22,12 +22,77 @@ export const CATARACTS = [
   { n: 6, y: 358 },
 ]
 
+/* Photos. Livius.org images are CC0 by Marjon Verburg (license shown on each Livius page; Hero saw it on the pages on 2026-12-23).
+ * `frame` is the display ratio (width / height). A frame that differs from the photo's own ratio lets the picture pan as you scroll.
+ * Captions and alt text are new draft copy for Hero's approval. */
+const CC0 = 'https://creativecommons.org/publicdomain/zero/1.0/'
+const LIV = { credit: 'Marjon Verburg, Livius.org', license: 'CC0', licenseUrl: CC0 }
+export const IMAGES = {
+  kerma: {
+    ...LIV,
+    src: '/media/kush/kerma-deffufa.webp',
+    w: 800,
+    h: 600,
+    frame: 1.5,
+    url: 'https://www.livius.org/pictures/sudan/dukki-gel-kerma-pnubs/dukki-gel-town-with-deffufa/',
+    alt: 'Low mud-brick walls of an excavated ancient town in sandy ground, with a huge, weathered mud-brick building rising in the background under a pale sky.',
+    cap: 'The ancient town at Kerma, with a deffufa, a huge mud-brick building, in the background.',
+  },
+  barkal: {
+    ...LIV,
+    src: '/media/kush/jebel-barkal.webp',
+    w: 600,
+    h: 800,
+    frame: 1.5,
+    url: 'https://www.livius.org/pictures/sudan/napata/gebel-barkal/gebel-barkal-the-sacred-mountain-with-temple-of-amun/',
+    alt: 'A tall, glowing orange sandstone mountain with a flat, steep face. At its foot stand the ruins of a temple, including two broken columns, and one small person kneels in the sand.',
+    cap: 'Jebel Barkal, the sacred mountain at Napata, with a temple of Amun at its foot.',
+  },
+  taharqa: {
+    ...LIV,
+    src: '/media/kush/taharqa-tombos.webp',
+    w: 600,
+    h: 450,
+    url: 'https://www.livius.org/pictures/sudan/tumbos/statue-taharqo',
+    alt: 'A large stone statue of a standing king lying on its back in the sand among boulders, with palm trees and the river in the distance.',
+    cap: 'Statue of King Taharqa (reigned about 690 to 664 BCE) at Tombos, Sudan.',
+  },
+  kings: {
+    ...LIV,
+    src: '/media/kush/napatan-kings-pnubs.webp',
+    w: 600,
+    h: 613,
+    url: 'https://www.livius.org/pictures/sudan/dukki-gel-kerma-pnubs/kerma-museum-pieces/pnubs-statues-of-napatan-kings/',
+    alt: 'Seven dark stone statues of Kushite kings of different sizes standing together in a museum room, each wearing a close-fitting crown or cap and a short kilt.',
+    cap: 'Statues of Napatan kings from Pnubs, in the Kerma Archaeological Museum, about 700 to 500 BCE.',
+  },
+  meroe: {
+    ...LIV,
+    src: '/media/kush/meroe-pyramids.webp',
+    w: 800,
+    h: 600,
+    frame: 1.5,
+    url: 'https://www.livius.org/pictures/sudan/meroe/meroe-northern-pyramids-3/',
+    alt: 'Two steep stone pyramids under a deep blue sky. The one at right has a broken top, and a small chapel with a doorway stands in front of it.',
+    cap: 'Pyramids in the northern cemetery at Meroë, each with a small chapel at its front.',
+  },
+  trade: {
+    src: '/media/kush/kush-trade-links.webp',
+    w: 1440,
+    h: 1656,
+    alt: 'Schematic map of Kush with arrows showing trade directions north along the Nile, east toward the Red Sea, and south and west toward the interior.',
+    cap: 'Schematic map. Trade directions only, not surveyed routes.',
+    credit: 'SoveU original',
+  },
+}
+
 export const ERAS = [
   {
     id: 'kerma',
     years: 'About 2450 to 1500 BCE',
     title: 'Kerma: a great kingdom in the south',
     nodes: ['kerma'],
+    imgs: ['kerma'],
     place: 'Around the Third Cataract, upstream of Egypt (Ancient Kemet, modern-day Egypt).',
     power: 'Kerma grew into a strong kingdom with its own kings, a walled capital and huge mud-brick buildings. Archaeologists count it among the first great states in inner Africa.',
     events: ['Egyptian texts already call the southern land Kush by the Middle Kingdom.', 'Kerma traded with Egypt and also fought it. By about 1500 BCE, Egypt had conquered it.'],
@@ -48,6 +113,8 @@ export const ERAS = [
     years: 'About 780 to 660 BCE',
     title: 'Napata: Kush rises, then rules Egypt',
     nodes: ['napata', 'thebes', 'memphis'],
+    imgs: ['barkal'],
+    band: ['taharqa', 'kings'],
     place: 'A new capital at Napata, beside Jebel Barkal, the sacred mountain.',
     power:
       'Kushite kings, Kashta and then Piye, extended their power north. Piye\u0027s army took Egypt by about 744 BCE (sources vary). Shabaka, Shebitku, Taharqa and Tantamani followed as the 25th Dynasty. They repaired temples and built in the Egyptian style.',
@@ -63,11 +130,7 @@ export const ERAS = [
     years: 'About 590 BCE to 350 CE',
     title: 'Meroë: a kingdom on its own terms',
     nodes: ['meroe', 'napata'],
-    img: {
-      src: '/media/kush/kush-trade-links.webp',
-      alt: 'Schematic map of Kush with arrows showing trade directions north along the Nile, east toward the Red Sea, and south and west toward the interior.',
-      cap: 'Schematic map. Trade directions only, not surveyed routes. SoveU original.',
-    },
+    imgs: ['meroe', 'trade'],
     place: 'The capital moved south to Meroë, between the Fifth and Sixth Cataracts, with grazing land, iron ore and routes to the Red Sea and the interior.',
     power: 'Kings and queens ruled. Kandake was the title of Meroë\u0027s royal women, and some queens ruled in their own right.',
     events: [
