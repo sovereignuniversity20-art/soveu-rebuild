@@ -304,6 +304,50 @@ export const ART = [
   },
 ]
 
+/* British Museum objects (Hero's own photos, cut out). Labels draft, facts checked against the British Museum, the Met, the ISAC (Chicago) and the Boston MFA. */
+const BM = '/media/kush/bm/'
+export const STATUES = [
+  {
+    id: 'senwosret',
+    t: 'Head of Senwosret III',
+    kind: 'Statue',
+    era: 'kerma',
+    views: [BM + 'senwosret-head.webp'],
+    when: 'About 1874 to 1855 BCE, Egypt\u0027s 12th Dynasty',
+    where: 'From Abydos, Egypt. Granite. The British Museum, London.',
+    what: 'The head of a king in the tall crown of Upper Egypt. Senwosret III fought at least four campaigns in Nubia and built a chain of mud-brick forts along the river.',
+    why: 'His forts and boundary stelae at Semna, near the Second Cataract, claim the river for Egypt. They also show how strong Nubia already was. Scholars link the forts to the rise of Kerma.',
+    license: 'Photo by Hero, taken at the British Museum',
+    url: 'https://www.metmuseum.org/art/collection/search/591230',
+  },
+  {
+    id: 'thutmose',
+    t: 'Statue of Thutmose III',
+    kind: 'Statue',
+    era: 'empire',
+    views: [BM + 'thutmose-iii.webp'],
+    when: 'About 1479 to 1425 BCE, Egypt\u0027s 18th Dynasty',
+    where: 'From Karnak, Egypt. Granite. The British Museum, London.',
+    what: 'A standing king in the white crown. Later kings put their own names on it.',
+    why: 'In his reign Egypt held Nubia as far as the Fourth Cataract. His victory stela at Jebel Barkal marks his southern boundary. That sacred mountain later becomes the heart of Kush.',
+    license: 'Photo by Hero, taken at the British Museum',
+    url: 'https://collections.mfa.org/objects/145121',
+  },
+  {
+    id: 'lion',
+    t: 'Lion of Amenhotep III, moved to Jebel Barkal',
+    kind: 'Statue',
+    era: 'napata',
+    views: [BM + 'amenhotep-lion.webp'],
+    when: 'About 1390 to 1352 BCE, then moved in the 3rd century BCE',
+    where: 'One of a pair, the Prudhoe lions. From Soleb, Nubia, to Jebel Barkal. Red granite. The British Museum, London.',
+    what: 'Amenhotep III had this lion made for his temple at Soleb in Nubia. Tutankhamun renewed it. Much later the Kushite king Amanislo moved the pair upriver to Jebel Barkal and carved his own names on the left paw.',
+    why: 'A Kushite king chose to collect and reuse Egypt\u0027s old monuments. Egypt once ruled Nubia. Then Kush carried Egypt\u0027s past home. Lord Prudhoe took the lions to London in the 1830s.',
+    license: 'Photo by Hero, taken at the British Museum',
+    url: 'https://www.britishmuseum.org/collection/object/Y_EA1',
+  },
+]
+
 /* Short summaries for the route slide: what happens, and what leads to the next chapter. DRAFT copy. */
 export const ROUTE = {
   kerma:

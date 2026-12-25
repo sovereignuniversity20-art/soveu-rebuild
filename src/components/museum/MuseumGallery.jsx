@@ -55,7 +55,7 @@ const TOUCH = typeof window !== 'undefined' && !!window.matchMedia?.('(hover: no
 const g = (u) => (GAL.has(u) ? '/media/museum/gal/' + u.replace('/media/museum/', '').replaceAll('/', '__') : u)
 
 /* Real carved frames (Midjourney), cut out and stretched around any picture with border-image. */
-const FR = {
+export const FR = {
   'square-chunky': { w: 1387, h: 1400, l: 402, t: 430, r: 397, b: 417 },
   round: { w: 1400, h: 1393, l: 331, t: 339, r: 329, b: 331 },
   'land-bleed': { w: 1400, h: 784, l: 229, t: 226, r: 227, b: 226 },
@@ -64,7 +64,7 @@ const FR = {
   'port-dark': { w: 1099, h: 1400, l: 269, t: 277, r: 272, b: 276 },
   'square-herring': { w: 1397, h: 1400, l: 373, t: 375, r: 374, b: 368 },
 }
-function PhotoFrame({ w, h, frame, round = false, children }) {
+export function PhotoFrame({ w, h, frame, round = false, children }) {
   const m = FR[frame]
   const avg = (m.l + m.r + m.t + m.b) / 4
   const k = round ? w / m.w : (0.15 * Math.min(w, h)) / avg

@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ART, IMAGES, INTRO } from '../../lib/kushData'
+import { ART, STATUES } from '../../lib/kushData'
+import { PhotoFrame } from './MuseumGallery'
 import KushPyramid from './KushPyramid'
 
-/* The Nubia and Kush showroom. Walk the room sideways; every display opens either a way to look at the object
- * (turn it, zoom in on it) or the matching stop of the story. DRAFT copy for Hero's approval. */
+/* The Nubia and Kush showroom: an open courtyard at night. Walk it sideways (drag, scroll, arrows). It holds objects only.
+ * Every object opens a close look, and from there its own chapter of the story. DRAFT copy for Hero's approval. */
 
 const GOLD = '#f0b24c'
 const serif = 'font-serif font-semibold leading-[1.05] tracking-tight'
-const art = (id) => ART.find((a) => a.id === id)
+const ALL = [...ART, ...STATUES]
+const art = (id) => ALL.find((a) => a.id === id)
 const story = (at) => `/museum/kush/story?at=${at}`
 
 /* Turn an object: drag sideways to move through its real photo views. One-view objects get a zoom lens instead. */
@@ -192,152 +194,473 @@ function PyramidViewer({ onClose, onStory }) {
   )
 }
 
-/* one display in the room */
-function Case({ children, label, sub, onOpen, cta = 'Look closely', tall, className = '' }) {
+const STANDS = {
+  'granite-front': { ar: 1294 / 330, feet: 0.1 },
+  'granite-angle': { ar: 1298 / 467, feet: 0.22 },
+  column: { ar: 292 / 1445, feet: 0.025 },
+  carved: { ar: 1143 / 270, feet: 0.1 },
+}
+const ERAS_ROOM = [
+  { id: 'kerma', name: 'Kerma', years: 'about 2450 to 1500 BCE' },
+  { id: 'empire', name: 'Egypt rules Nubia', years: 'about 1550 to 1070 BCE' },
+  { id: 'napata', name: 'Napata', years: 'about 780 to 663 BCE' },
+  { id: 'meroe', name: 'Meroë', years: 'about 590 BCE to 350 CE' },
+]
+/* in walking order: down the river, forward in time */
+const STATIONS = [
+  { id: 'plaque', kind: 'plaque', w: 400 },
+  { id: 'senwosret', kind: 'podium', era: 'kerma', stand: 'column', sw: 84, oh: 150, label: 'Senwosret III', sub: 'Egypt builds forts in Nubia', w: 330 },
+  { id: 'beaker', kind: 'case', era: 'kerma', oh: 125, label: 'Kerma beaker', sub: 'Black rim, red body', w: 300 },
+  { id: 'necklace', kind: 'case', era: 'kerma', oh: 150, label: 'Kerma necklace', sub: 'Blue-green beads', w: 300 },
+  { id: 'thutmose', kind: 'podium', era: 'empire', stand: 'granite-angle', sw: 230, oh: 330, label: 'Thutmose III', sub: 'Egypt holds Nubia to the Fourth Cataract', w: 380 },
+  { id: 'bowl', kind: 'case', era: 'empire', oh: 90, label: 'Kerma ware bowl', sub: 'Three views. Turn it.', w: 300 },
+  { id: 'lion', kind: 'podium', era: 'napata', stand: 'granite-front', sw: 380, oh: 195, label: 'Lion of Amenhotep III', sub: 'Moved to Jebel Barkal by a Kushite king', w: 470 },
+  { id: 'pyramid', kind: 'pyramid', era: 'meroe', label: 'A Meroë pyramid', sub: 'Turn it all the way around', w: 400 },
+  { id: 'relief', kind: 'wall', era: 'meroe', label: 'Tomb relief of a king', sub: 'Amanitenmemide, with Isis behind him', w: 400 },
+  { id: 'jar', kind: 'case', era: 'meroe', oh: 150, label: 'Meroitic jar', sub: 'A winged sun disc', w: 300 },
+  { id: 'cup', kind: 'case', era: 'meroe', oh: 100, label: 'Meroitic cup', sub: 'Four views. Turn it.', w: 340 },
+]
+let X = 90
+STATIONS.forEach((st) => {
+  st.x = X
+  X += st.w + 40
+})
+const WORLD = X + 60
+
+const rnd = (n) => {
+  const v = Math.sin(n * 127.1 + 311.7) * 43758.5453
+  return v - Math.floor(v)
+}
+const STARS = Array.from({ length: 90 }, (_, i) => ({ x: rnd(i) * 100, y: rnd(i + 200) * 58, s: 1 + rnd(i + 400) * 1.8, d: 2 + rnd(i + 600) * 4, o: 0.35 + rnd(i + 800) * 0.65 }))
+
+/* far pyramids and dunes, drawn as silhouettes. Midjourney layers in /media/kush/room/ draw on top when present. */
+function FarPyramids({ w }) {
+  const n = Math.ceil(w / 150)
   return (
-    <button
-      type="button"
-      onClick={onOpen}
-      aria-label={`${label}. ${cta}.`}
-      className={`group relative flex shrink-0 snap-center flex-col items-center justify-end text-center outline-none ${className}`}
-      style={{ width: 'min(78vw, 360px)', height: tall ? '66vh' : '60vh' }}
-    >
-      <span className="flex flex-1 items-end justify-center pb-2 transition-transform duration-500 group-hover:-translate-y-2 group-focus-visible:-translate-y-2">{children}</span>
-      <span className="relative w-full">
-        <span className="mx-auto block h-[14px] w-[86%] rounded-sm" style={{ background: 'linear-gradient(#5a4126,#2a1c0e)', boxShadow: '0 14px 26px rgba(0,0,0,.7)' }} />
-        <span className="mt-3 block font-serif text-lg font-semibold leading-tight text-[#f1e3c6]">{label}</span>
-        <span className="mt-1 block text-[13px] leading-snug text-[#f1e3c6]/70">{sub}</span>
-        <span className="mt-2 inline-flex min-h-[40px] items-center rounded-full px-4 text-[13px] font-semibold text-[#120b07] opacity-90 group-hover:opacity-100" style={{ background: GOLD }}>
-          {cta}
-        </span>
-      </span>
-    </button>
+    <svg width={w} height="150" viewBox={`0 0 ${w} 150`} className="absolute bottom-0 left-0" aria-hidden="true">
+      {Array.from({ length: n }, (_, i) => {
+        const x = i * 150 + rnd(i + 9) * 60
+        const bw = 44 + rnd(i + 3) * 34
+        const h = bw * 1.3
+        return <polygon key={i} points={`${x},150 ${x + bw},150 ${x + bw / 2},${150 - h}`} fill={i % 2 ? '#1b2a4d' : '#16233f'} />
+      })}
+    </svg>
+  )
+}
+function Dunes({ w, fill, amp, seed }) {
+  let d = `M0 120 `
+  for (let x = 0; x <= w; x += 40) d += `L${x} ${70 - Math.sin(x / 210 + seed) * amp - Math.sin(x / 90 + seed * 2) * amp * 0.3} `
+  d += `L${w} 140 L0 140 Z`
+  return (
+    <svg width={w} height="140" viewBox={`0 0 ${w} 140`} className="absolute bottom-0 left-0" aria-hidden="true">
+      <path d={d} fill={fill} />
+    </svg>
+  )
+}
+function Optional({ src, className, style }) {
+  const [ok, setOk] = useState(true)
+  if (!ok) return null
+  return <img src={src} alt="" aria-hidden="true" draggable={false} onError={() => setOk(false)} className={className} style={style} />
+}
+
+function Glow() {
+  return (
+    <span
+      className="pointer-events-none absolute left-1/2 -translate-x-1/2 mix-blend-screen"
+      style={{
+        bottom: '100%',
+        marginBottom: -30,
+        width: 300,
+        height: 420,
+        background: 'linear-gradient(rgba(255,214,150,.20), rgba(255,214,150,0) 92%)',
+        clipPath: 'polygon(42% 0, 58% 0, 100% 100%, 0 100%)',
+      }}
+      aria-hidden="true"
+    />
+  )
+}
+const Dot = () => (
+  <span
+    className="pointer-events-none absolute -top-5 left-1/2 z-10 h-3 w-3 -translate-x-1/2 rounded-full"
+    style={{ background: GOLD, boxShadow: '0 0 0 4px rgba(240,178,76,.28)', animation: 'kg-pulse 2s ease-in-out infinite' }}
+    aria-hidden="true"
+  />
+)
+
+function Stand({ name, w, children, oh }) {
+  const m = STANDS[name]
+  const sh = w / m.ar
+  const lift = sh * (1 - m.feet)
+  return (
+    <div className="relative" style={{ width: w, height: lift + oh }}>
+      <img src={`/media/museum/gal/stands__${name}.webp`} alt="" draggable={false} className="absolute bottom-0 left-0 select-none" style={{ width: w, height: sh }} />
+      <div className="absolute left-0 flex justify-center" style={{ width: w, bottom: lift - 6 }}>
+        {children}
+      </div>
+    </div>
   )
 }
 
-const Obj = ({ src, alt, h = 'h-[30vh] md:h-[34vh]' }) => (
-  <img src={src} alt={alt} draggable={false} className={`${h} w-auto max-w-full select-none object-contain drop-shadow-[0_22px_26px_rgba(0,0,0,.65)]`} />
-)
+function GlassCase({ item, oh, S }) {
+  const bw = 200 * S
+  const ch = (oh + 70) * S
+  return (
+    <div className="relative" style={{ width: bw }}>
+      <div className="relative" style={{ width: bw, height: ch }}>
+        <div className="absolute inset-x-[10%] bottom-0 h-[10px] rounded-sm" style={{ background: 'linear-gradient(#4b3825,#241709)' }} />
+        <img
+          src={item.views[0]}
+          alt=""
+          draggable={false}
+          className="absolute left-1/2 -translate-x-1/2 select-none object-contain drop-shadow-[0_12px_14px_rgba(0,0,0,.6)]"
+          style={{ bottom: 10, height: oh * S, maxWidth: '80%' }}
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            border: '1.5px solid rgba(190,220,255,.55)',
+            background: 'linear-gradient(115deg, rgba(160,200,255,.20) 0%, rgba(255,255,255,.03) 38%, rgba(160,200,255,.08) 60%, rgba(255,255,255,.18) 100%)',
+            boxShadow: 'inset 0 0 24px rgba(190,220,255,.18), 0 0 18px rgba(255,214,150,.10)',
+          }}
+        />
+        <div className="pointer-events-none absolute left-[14%] top-0 h-full w-[10%] -skew-x-12" style={{ background: 'linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,0))' }} />
+      </div>
+      <Stand name="carved" w={bw * 1.08} oh={0} />
+    </div>
+  )
+}
+
+function Station({ st, S, onLook, onPyr, onFocus }) {
+  const it = art(st.id)
+  const common = { onFocus: () => onFocus(st), className: 'group relative block text-left outline-none' }
+  let body = null
+  if (st.kind === 'podium') {
+    body = (
+      <button type="button" onClick={() => onLook(st.id)} aria-label={`${st.label}. Look closer.`} {...common}>
+        <Dot />
+        <Stand name={st.stand} w={st.sw * S} oh={st.oh * S}>
+          <img
+            src={it.views[0]}
+            alt=""
+            draggable={false}
+            className="select-none object-contain drop-shadow-[0_14px_16px_rgba(0,0,0,.6)] transition-transform duration-500 group-hover:-translate-y-1"
+            style={{ height: st.oh * S, maxWidth: 'none' }}
+          />
+        </Stand>
+      </button>
+    )
+  } else if (st.kind === 'case') {
+    body = (
+      <button type="button" onClick={() => onLook(st.id)} aria-label={`${st.label}. Look closer.`} {...common}>
+        <Dot />
+        <GlassCase item={it} oh={st.oh} S={S} />
+      </button>
+    )
+  } else if (st.kind === 'pyramid') {
+    const sw = 340 * S
+    const sh = sw / STANDS['granite-front'].ar
+    body = (
+      <button type="button" onClick={onPyr} aria-label="A Meroë pyramid, in 3D. Look closer." {...common}>
+        <Dot />
+        <div className="relative" style={{ width: sw, height: sh * 0.9 + 300 * S }}>
+          <img src="/media/museum/gal/stands__granite-front.webp" alt="" draggable={false} className="absolute bottom-0 left-0 select-none" style={{ width: sw, height: sh }} />
+          <div className="pointer-events-none absolute left-1/2 -translate-x-1/2" style={{ width: 300 * S, bottom: sh * 0.9 - 80 * S }}>
+            <KushPyramid size={175 * S} hint={false} />
+          </div>
+        </div>
+      </button>
+    )
+  } else if (st.kind === 'wall') {
+    const fw = 250 * S
+    const fh = 310 * S
+    body = (
+      <button type="button" onClick={() => onLook(st.id)} aria-label={`${st.label}. Look closer.`} {...common}>
+        <Dot />
+        <div className="relative" style={{ width: 330 * S, height: 400 * S }}>
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg,#4a3320,#6b4a2c 45%,#4a3320)', boxShadow: '0 20px 30px rgba(0,0,0,.6)' }} />
+          <div className="absolute inset-x-0 top-0 h-[14px]" style={{ background: 'linear-gradient(#c9a24b,#8a6a2c)' }} />
+          <div className="absolute inset-x-0 bottom-0 h-[10px] bg-[#241709]" />
+          <div className="absolute left-1/2 -translate-x-1/2" style={{ top: 38 * S }}>
+            <PhotoFrame w={fw} h={fh} frame="port-dark">
+              <div className="flex h-full w-full items-center justify-center" style={{ background: 'radial-gradient(ellipse at 50% 40%, #3b2a1a, #120b07)' }}>
+                <img src={it.views[0]} alt="" draggable={false} className="max-h-[92%] max-w-[92%] select-none object-contain" />
+              </div>
+            </PhotoFrame>
+          </div>
+        </div>
+      </button>
+    )
+  }
+  const label = (
+    <div className="pointer-events-none absolute left-1/2 top-full mt-3 -translate-x-1/2 text-center" style={{ width: Math.max(220, st.w) * S * 0.8 }}>
+      <p className="font-serif text-[15px] font-semibold leading-tight text-[#f6e9cd]" style={{ textShadow: '0 2px 8px #000' }}>
+        {st.label}
+      </p>
+      <p className="mt-0.5 text-[12px] leading-snug text-[#f1e3c6]/80" style={{ textShadow: '0 2px 8px #000' }}>
+        {st.sub}
+      </p>
+    </div>
+  )
+  return (
+    <>
+      <Glow />
+      <div className="relative">{body}</div>
+      {label}
+    </>
+  )
+}
 
 export default function KushGallery() {
   const navigate = useNavigate()
+  const root = useRef(null)
+  const cam = useRef({ x: 0, t: 0, max: 0, vw: 1000 })
+  const drag = useRef({ down: false, moved: false, sx: 0, lx: 0 })
   const [look, setLook] = useState(null)
   const [pyr, setPyr] = useState(false)
-  const scroller = useRef(null)
+  const [walked, setWalked] = useState(false)
+  const [dim, setDim] = useState({ w: window.innerWidth, h: window.innerHeight })
   const goStory = (at) => navigate(story(at))
   const open = look ? art(look) : null
-  const nudge = (d) => scroller.current?.scrollBy({ left: d * Math.min(window.innerWidth * 0.7, 380), behavior: 'smooth' })
+  const S = Math.max(0.6, Math.min(1.15, dim.h / 820))
+  const FLOOR = Math.round(dim.h * 0.23)
+  const maxCam = Math.max(0, WORLD * S - dim.w)
+  cam.current.max = maxCam
+  cam.current.vw = dim.w
+  const go = (t) => {
+    cam.current.t = Math.max(0, Math.min(cam.current.max, t))
+    if (cam.current.t > 20) setWalked(true)
+  }
 
   useEffect(() => {
     const ov = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    const rs = () => setDim({ w: window.innerWidth, h: window.innerHeight })
+    window.addEventListener('resize', rs)
+    let raf = 0
+    const tick = () => {
+      const c = cam.current
+      const d = c.t - c.x
+      if (Math.abs(d) > 0.2) {
+        c.x += d * 0.12
+        root.current?.style.setProperty('--cx', c.x.toFixed(1) + 'px')
+      }
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
     return () => {
       document.body.style.overflow = ov
+      window.removeEventListener('resize', rs)
+      cancelAnimationFrame(raf)
     }
   }, [])
-  const wheel = (e) => {
-    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) scroller.current?.scrollBy({ left: e.deltaY, behavior: 'auto' })
+  const busy = !!(look || pyr)
+  useEffect(() => {
+    const k = (e) => {
+      if (busy) return
+      if (e.key === 'ArrowRight') go(cam.current.t + 300)
+      else if (e.key === 'ArrowLeft') go(cam.current.t - 300)
+      else if (e.key === 'Escape') navigate('/museum')
+    }
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  })
+
+  const onWheel = (e) => {
+    if (busy) return
+    go(cam.current.t + (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY))
   }
+  const dn = (e) => {
+    if (busy) return
+    drag.current = { down: true, moved: false, sx: e.clientX, lx: e.clientX }
+  }
+  const mv = (e) => {
+    const d = drag.current
+    if (!d.down) return
+    if (!d.moved && Math.abs(e.clientX - d.sx) > 7) d.moved = true
+    if (d.moved) {
+      go(cam.current.t - (e.clientX - d.lx))
+      cam.current.x = cam.current.t + (cam.current.x - cam.current.t) * 0.4
+    }
+    d.lx = e.clientX
+  }
+  const up = () => {
+    const d = drag.current
+    d.down = false
+    if (d.moved) setTimeout(() => (d.moved = false), 60)
+  }
+  const focusSt = (st) => go(st.x * S + (st.w * S) / 2 - dim.w / 2)
+  const jump = (id) => {
+    const st = STATIONS.find((x) => x.era === id)
+    if (st) go(st.x * S - 40)
+  }
+
+  const layerW = (f) => dim.w + maxCam * f
+  const lay = (f) => ({ transform: `translate3d(calc(var(--cx, 0px) * ${-f}), 0, 0)`, willChange: 'transform' })
+  const eraStart = ERAS_ROOM.map((e) => ({ ...e, st: STATIONS.find((s) => s.era === e.id) }))
 
   return (
     <main
-      className="fixed inset-0 z-[30] overflow-hidden text-[#f1e3c6]"
-      style={{ background: 'linear-gradient(180deg,#0a0705 0%,#1a110a 55%,#2a1b0e 100%)' }}
-      aria-label="Nubia and Kush showroom"
-      onWheel={wheel}
+      ref={root}
+      className="fixed inset-0 z-[30] select-none overflow-hidden text-[#f1e3c6]"
+      style={{ background: 'linear-gradient(180deg,#040816 0%,#0b1630 38%,#1a2447 62%,#3a2a3a 76%,#120b07 100%)', touchAction: 'none', '--cx': '0px' }}
+      aria-label="Nubia and Kush courtyard"
+      onWheel={onWheel}
+      onPointerDown={dn}
+      onPointerMove={mv}
+      onPointerUp={up}
+      onPointerCancel={up}
+      onClickCapture={(e) => {
+        if (drag.current.moved) {
+          e.stopPropagation()
+          e.preventDefault()
+        }
+      }}
     >
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[62%]" style={{ background: 'radial-gradient(ellipse 60% 70% at 50% 0%, rgba(240,178,76,.18), transparent 70%)' }} />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[26%]" style={{ background: 'linear-gradient(#2c1d10,#0d0805)' }} />
+      <style>{`@keyframes kg-pulse{0%,100%{transform:translateX(-50%) scale(1);opacity:.95}50%{transform:translateX(-50%) scale(1.35);opacity:.55}}@keyframes kg-tw{0%,100%{opacity:var(--o)}50%{opacity:.15}}@keyframes kg-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}@media (prefers-reduced-motion: reduce){.kg-anim{animation:none!important}}`}</style>
 
-      <div className="absolute inset-x-0 top-0 z-10 px-4 pt-4 text-center" style={{ textShadow: '0 2px 14px #000' }}>
-        <h1 className="font-[family-name:var(--font-impact)] text-2xl uppercase tracking-[0.06em] md:text-3xl">Nubia and Kush</h1>
-        <p className="mt-1 text-sm text-[#efe3c9]">Walk the room sideways. Turn things, look closer, or step into the story.</p>
+      {/* the night sky */}
+      <Optional src="/media/kush/room/sky.webp" className="absolute inset-0 h-full w-full object-cover" />
+      <div className="pointer-events-none absolute inset-0" style={lay(0.015)}>
+        {STARS.map((s, i) => (
+          <span
+            key={i}
+            className="kg-anim absolute rounded-full bg-[#fff6e0]"
+            style={{ left: `${s.x}%`, top: `${s.y}%`, width: s.s, height: s.s, '--o': s.o, opacity: s.o, animation: `kg-tw ${s.d}s ease-in-out ${-i}s infinite` }}
+          />
+        ))}
+        <span
+          className="absolute rounded-full"
+          style={{ left: '72%', top: '11%', width: 54, height: 54, background: 'radial-gradient(circle at 38% 38%, #fffbe8, #e9dcb4 70%)', boxShadow: '0 0 46px 14px rgba(255,240,200,.28)' }}
+        />
       </div>
-
       <div
-        ref={scroller}
-        className="absolute inset-x-0 bottom-[88px] top-[78px] flex snap-x snap-proximity items-end gap-10 overflow-x-auto overflow-y-hidden px-[8vw] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:gap-16"
-        aria-label="The displays"
-      >
-        <section className="flex shrink-0 snap-center flex-col justify-center" style={{ width: 'min(86vw, 520px)', height: '66vh' }}>
-          <p className={`${serif} text-[clamp(2rem,5vw,3.8rem)]`}>
-            Kush ruled Egypt, raised more <span style={{ color: GOLD }}>pyramids</span> than Egypt, and wrote in its own script.
-          </p>
-          <p className="mt-4 text-[15px] leading-relaxed text-[#f1e3c6]/85">{INTRO}</p>
-          <Link to={story('open')} className="mt-5 inline-flex min-h-[48px] w-fit items-center rounded-full px-7 text-base font-semibold text-[#120b07]" style={{ background: GOLD }}>
-            Begin the story
-          </Link>
-        </section>
+        className="pointer-events-none absolute inset-x-0"
+        style={{ bottom: FLOOR + 60, height: 220, background: 'radial-gradient(ellipse 80% 100% at 50% 100%, rgba(214,130,90,.28), transparent 70%)' }}
+      />
 
-        <Case label="A Meroë pyramid, in 3D" sub="Turn it all the way around. Compare it with Giza." onOpen={() => setPyr(true)} cta="Turn it" tall>
-          <div className="pointer-events-none w-full">
-            <KushPyramid size={150} hint={false} />
+      {/* the pyramids of Meroë, far off */}
+      <div className="pointer-events-none absolute left-0" style={{ bottom: FLOOR + 40, ...lay(0.05) }}>
+        <div className="relative" style={{ width: layerW(0.05), height: 150 }}>
+          <FarPyramids w={layerW(0.05)} />
+        </div>
+      </div>
+      <div className="pointer-events-none absolute left-0" style={{ bottom: FLOOR + 10, ...lay(0.12) }}>
+        <div className="relative" style={{ width: layerW(0.12), height: 140 }}>
+          <Dunes w={layerW(0.12)} fill="#1d1830" amp={22} seed={1} />
+          <Optional src="/media/kush/room/dunes.webp" className="absolute bottom-0 left-0 h-full w-full object-cover object-bottom" />
+        </div>
+      </div>
+
+      {/* the colonnade, behind the displays */}
+      <div className="pointer-events-none absolute left-0" style={{ bottom: FLOOR, ...lay(0.5) }}>
+        <div className="relative" style={{ width: layerW(0.5), height: dim.h * 0.62 }}>
+          <div className="absolute inset-x-0 bottom-0" style={{ height: dim.h * 0.13, background: 'linear-gradient(#3b2b3a,#2a1d22)', borderTop: '3px solid #8a6a4a' }} />
+          {Array.from({ length: Math.ceil(layerW(0.5) / (300 * S)) + 1 }, (_, i) => (
+            <div key={i} className="absolute bottom-0" style={{ left: i * 300 * S, width: 44 * S, height: dim.h * 0.62 }}>
+              <div
+                className="absolute inset-x-0 bottom-0"
+                style={{ top: 22, background: 'linear-gradient(90deg,#2a1d2c 0%,#6d5242 38%,#8b6a52 52%,#4a3430 100%)', boxShadow: '0 0 30px rgba(0,0,0,.5)' }}
+              />
+              <div className="absolute -inset-x-[6px] top-0 h-[24px]" style={{ background: 'linear-gradient(#a98a62,#6a5038)' }} />
+              <div className="absolute -inset-x-[6px] bottom-0 h-[14px]" style={{ background: 'linear-gradient(#6a5038,#3a2a22)' }} />
+            </div>
+          ))}
+          <Optional src="/media/kush/room/colonnade.webp" className="absolute bottom-0 left-0 h-full w-full object-cover object-bottom" />
+        </div>
+      </div>
+
+      {/* the floor */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0"
+        style={{
+          height: FLOOR,
+          backgroundImage: 'repeating-linear-gradient(90deg, rgba(255,214,150,.07) 0 2px, transparent 2px 160px), linear-gradient(#3f2e20 0%, #24170f 60%, #120b07 100%)',
+          backgroundPositionX: 'calc(var(--cx, 0px) * -1)',
+          boxShadow: 'inset 0 4px 0 rgba(201,162,75,.4)',
+        }}
+      />
+
+      {/* the displays, walking speed */}
+      <div className="absolute left-0 top-0 h-full" style={{ width: WORLD * S, ...lay(1) }}>
+        {eraStart.map((e) => (
+          <div key={e.id} className="pointer-events-none absolute top-[50px] z-[5]" style={{ left: e.st.x * S - 170, width: 160 * S }}>
+            <div className="mx-auto h-[70px] w-[2px] bg-[#c9a24b]/70" style={{ height: 36 }} />
+            <div
+              className="px-3 pb-6 pt-3 text-center"
+              style={{ background: 'linear-gradient(#5a1f2a,#3a121b)', clipPath: 'polygon(0 0,100% 0,100% 86%,50% 100%,0 86%)', borderTop: '3px solid #c9a24b' }}
+            >
+              <p className="font-serif text-[17px] font-semibold leading-tight text-[#f6e9cd]">{e.name}</p>
+              <p className="mt-1 text-[11.5px] leading-snug text-[#f1e3c6]/85">{e.years}</p>
+            </div>
           </div>
-        </Case>
-
-        <Case label="Classic Kerma beaker" sub="Kerma, about 1800 BCE. Black rim, red body." onOpen={() => setLook('beaker')}>
-          <Obj src={art('beaker').views[0]} alt={art('beaker').t} />
-        </Case>
-        <Case label="Kerma necklace" sub="Blue-green beads from the first great Nubian kingdom." onOpen={() => setLook('necklace')} tall>
-          <Obj src={art('necklace').views[0]} alt={art('necklace').t} h="h-[40vh]" />
-        </Case>
-        <Case label="Kerma ware bowl" sub="Three views. Turn it." onOpen={() => setLook('bowl')} cta="Turn it">
-          <Obj src={art('bowl').views[0]} alt={art('bowl').t} />
-        </Case>
-
-        <Case label="The kings of Napata" sub="Statues of Napatan kings, found at Pnubs. Start of the 25th Dynasty story." onOpen={() => goStory('dynasty')} cta="Open the story" tall>
-          <Obj src="/media/kush/cut/kings.webp" alt={IMAGES.kings.alt} h="h-[40vh]" />
-        </Case>
-        <Case label="Jebel Barkal" sub="The sacred mountain at Napata. Where the kings were crowned." onOpen={() => goStory('napata')} cta="Open the story" tall>
-          <Obj src="/media/kush/cut/barkal.webp" alt={IMAGES.barkal.alt} h="h-[40vh]" />
-        </Case>
-
-        <Case label="Tomb relief of a king" sub="Amanitenmemide on his lion throne, with Isis behind him." onOpen={() => setLook('relief')} tall>
-          <Obj src={art('relief').views[0]} alt={art('relief').t} h="h-[40vh]" />
-        </Case>
-        <Case label="Meroitic jar" sub="A painted winged disc, Meroë style." onOpen={() => setLook('jar')}>
-          <Obj src={art('jar').views[0]} alt={art('jar').t} h="h-[36vh]" />
-        </Case>
-        <Case label="Meroitic cup" sub="Four views. Turn it." onOpen={() => setLook('cup')} cta="Turn it">
-          <Obj src={art('cup').views[0]} alt={art('cup').t} />
-        </Case>
-
-        <Case label="The pyramids of Meroë" sub="The kingdom that faced Rome and kept its independence." onOpen={() => goStory('meroe')} cta="Open the story" tall>
-          <Obj src="/media/kush/cut/meroe.webp" alt={IMAGES.meroe.alt} h="h-[34vh]" />
-        </Case>
-        <section className="flex shrink-0 snap-center flex-col justify-center pr-[8vw]" style={{ width: 'min(80vw, 420px)', height: '60vh' }}>
-          <p className={`${serif} text-[clamp(1.6rem,3.6vw,2.6rem)]`}>Who told this story, and who was left out?</p>
-          <Link to={story('erased')} className="mt-4 inline-flex min-h-[44px] w-fit items-center rounded-full border border-[#c9a24b]/60 px-6 text-sm">
-            How it was erased
-          </Link>
-          <Link to={story('lessons')} className="mt-3 inline-flex min-h-[44px] w-fit items-center rounded-full border border-[#c9a24b]/60 px-6 text-sm">
-            What we carry from it
-          </Link>
-        </section>
+        ))}
+        {STATIONS.map((st) => (
+          <div key={st.id} className="absolute" style={{ left: st.x * S, bottom: FLOOR - 14, width: st.w * S }}>
+            {st.kind === 'plaque' ? (
+              <div className="absolute bottom-0 left-0" style={{ width: st.w * S }}>
+                <h1 className="font-[family-name:var(--font-impact)] text-[clamp(2rem,6vw,3.4rem)] uppercase leading-none tracking-[0.04em]" style={{ textShadow: '0 3px 18px #000' }}>
+                  Nubia and Kush
+                </h1>
+                <p className="mt-3 max-w-[22ch] font-serif text-[19px] leading-snug" style={{ textShadow: '0 2px 10px #000' }}>
+                  Walk down the river, forward in time.
+                </p>
+                <p className="mt-3 max-w-[30ch] text-[13.5px] leading-snug text-[#f1e3c6]/85" style={{ textShadow: '0 2px 8px #000' }}>
+                  Tap any object to look closer. From there, each one opens its own chapter of the story.
+                </p>
+                <p className="mt-6 text-[13px]" style={{ color: GOLD }}>
+                  Drag sideways, scroll, or use the arrows to walk
+                </p>
+              </div>
+            ) : (
+              <div className="absolute bottom-0 left-1/2 -translate-x-1/2">
+                <Station st={st} S={S} onLook={setLook} onPyr={() => setPyr(true)} onFocus={focusSt} />
+                <span
+                  className="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-[50%]"
+                  style={{ bottom: -10, width: st.w * S * 0.7, height: 16, background: 'radial-gradient(ellipse, rgba(0,0,0,.65), transparent 70%)' }}
+                />
+              </div>
+            )}
+          </div>
+        ))}
       </div>
 
-      <div className="absolute bottom-5 left-4 z-10">
-        <Link to="/museum" className="inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/85 px-5 text-sm backdrop-blur">
-          Back to the hall
+      {/* instructions and controls: always on screen */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-center px-4 pt-3">
+        <p className="rounded-full bg-[#06091a]/70 px-4 py-2 text-center text-[13px] backdrop-blur">Drag sideways, scroll, or use the arrows to walk. Tap an object to look closer.</p>
+      </div>
+      {!walked && (
+        <div
+          className="kg-anim pointer-events-none absolute right-4 z-10 rounded-full px-4 py-2 text-sm font-semibold text-[#120b07]"
+          style={{ top: '46%', background: GOLD, animation: 'kg-nudge 1.6s ease-in-out infinite' }}
+        >
+          Walk this way ›
+        </div>
+      )}
+      <div className="absolute inset-x-0 bottom-3 z-10 flex items-center justify-between gap-2 px-3" onPointerDown={(e) => e.stopPropagation()}>
+        <Link to="/museum" className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/85 px-4 text-sm backdrop-blur">
+          <span className="hidden sm:inline">Back to the hall</span>
+          <span className="sm:hidden">Hall</span>
         </Link>
-      </div>
-      <div className="absolute bottom-5 right-4 z-10 flex gap-2">
-        <button
-          type="button"
-          onClick={() => nudge(-1)}
-          aria-label="Walk back"
-          className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/85 text-lg"
-        >
-          ‹
-        </button>
-        <button
-          type="button"
-          onClick={() => nudge(1)}
-          aria-label="Walk forward"
-          className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/85 text-lg"
-        >
-          ›
-        </button>
+        <div className="flex max-w-[46vw] sm:max-w-[52vw] gap-1.5 overflow-x-auto [scrollbar-width:none]" role="group" aria-label="Jump to a chapter of the room">
+          {ERAS_ROOM.map((e) => (
+            <button
+              key={e.id}
+              type="button"
+              onClick={() => jump(e.id)}
+              className="inline-flex min-h-[44px] shrink-0 items-center rounded-full border border-[#c9a24b]/45 bg-[#0c0b10]/85 px-3 text-[13px] backdrop-blur"
+            >
+              {e.name}
+            </button>
+          ))}
+        </div>
+        <div className="flex gap-1.5">
+          <button type="button" onClick={() => go(cam.current.t - 320)} aria-label="Walk back" className="h-[44px] w-[44px] rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/85 text-lg">
+            ‹
+          </button>
+          <button type="button" onClick={() => go(cam.current.t + 320)} aria-label="Walk forward" className="h-[44px] w-[44px] rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/85 text-lg">
+            ›
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>

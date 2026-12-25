@@ -2,8 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 
 /* A scaled model of a Meroë pyramid you can turn all the way around. Built from CSS 3D faces, no images needed.
  * Proportions: height 1.375 x base (a slope of about 70 degrees, the typical Meroitic angle). Small chapel on the east face. */
-const BRICK = (tone) =>
-  `repeating-linear-gradient(0deg, rgba(40,22,10,.55) 0 2px, transparent 2px 11px), repeating-linear-gradient(90deg, rgba(40,22,10,.35) 0 2px, transparent 2px 26px), linear-gradient(${tone}, ${tone})`
+/* Stone: optional Midjourney texture on top (public/media/kush/pyramid/face.webp, chapel.webp); if the files are missing the CSS stone shows. */
+const GRAIN =
+  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .13  0 0 0 0 .07  0 0 0 .55 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>\")"
+const BRICK = (tone, tex) =>
+  `${tex ? `url(/media/kush/pyramid/${tex}.webp) center/cover, ` : ''}${GRAIN}, repeating-linear-gradient(0deg, rgba(30,18,8,.5) 0 2px, transparent 2px 12px), repeating-linear-gradient(90deg, rgba(30,18,8,.22) 0 1px, transparent 1px 31px), linear-gradient(180deg, rgba(255,240,210,.18), rgba(0,0,0,.28)), linear-gradient(${tone}, ${tone})`
 
 function Face({ a, B, H, tone }) {
   const L = Math.sqrt(H * H + (B / 2) ** 2)
@@ -19,7 +22,7 @@ function Face({ a, B, H, tone }) {
         transformOrigin: '50% 100%',
         transform: `rotateY(${a}deg) translateZ(${B / 2}px) rotateX(${th}deg)`,
         clipPath: 'polygon(50% 0, 0 100%, 100% 100%)',
-        background: BRICK(tone),
+        background: BRICK(tone, 'face'),
         backfaceVisibility: 'hidden',
       }}
     />
@@ -99,14 +102,14 @@ export default function KushPyramid({ size = 190, className = '', hint = true })
             width: B * 2.2,
             height: B * 2.2,
             transform: 'rotateX(90deg)',
-            background: 'radial-gradient(circle, #8a5a30 0%, #5a3a1f 55%, rgba(30,18,10,0) 72%)',
+            background: 'radial-gradient(circle, rgba(0,0,0,.5) 0%, rgba(0,0,0,.28) 40%, rgba(0,0,0,0) 68%)',
           }}
         />
-        <Face a={0} B={B} H={H} tone="#c08350" />
-        <Face a={90} B={B} H={H} tone="#a56c3f" />
-        <Face a={180} B={B} H={H} tone="#7e4f2c" />
-        <Face a={270} B={B} H={H} tone="#b27646" />
-        <Box x={B / 2 + B * 0.1} w={B * 0.42} d={B * 0.2} h={B * 0.32} tone="#e6d2a4" />
+        <Face a={0} B={B} H={H} tone="#bfa27a" />
+        <Face a={90} B={B} H={H} tone="#9d8059" />
+        <Face a={180} B={B} H={H} tone="#7a6246" />
+        <Face a={270} B={B} H={H} tone="#ad9068" />
+        <Box x={B / 2 + B * 0.1} w={B * 0.42} d={B * 0.2} h={B * 0.3} tone="#a58b66" />
       </div>
       {hint && <p className="pointer-events-none absolute inset-x-0 bottom-0 text-center text-xs text-[#f1e3c6]/70">Drag to turn it all the way around</p>}
     </div>
