@@ -330,6 +330,29 @@ function GlassCase({ item, oh, S }) {
   )
 }
 
+/* a shallow pool around the pyramid's plinth: the pyramid shows in it, with slow ripples */
+function Pool({ S }) {
+  return (
+    <div
+      className="pointer-events-none absolute left-1/2 -translate-x-1/2 overflow-hidden rounded-[50%]"
+      style={{ top: '100%', marginTop: -34 * S, width: 470 * S, height: 130 * S, zIndex: 0 }}
+      aria-hidden="true"
+    >
+      <div
+        className="absolute inset-0"
+        style={{ background: 'radial-gradient(ellipse at 50% 30%, rgba(40,70,120,.75), rgba(10,20,45,.9) 70%)', boxShadow: 'inset 0 0 0 6px rgba(150,120,80,.55), inset 0 0 30px rgba(0,0,0,.7)' }}
+      />
+      {[0, 1, 2].map((i) => (
+        <span
+          key={i}
+          className="kg-anim absolute left-1/2 top-[34%] rounded-[50%] border border-[#bcd4ff]/40"
+          style={{ width: 40, height: 14, marginLeft: -20, animation: `kg-ripple 6s ease-out ${-i * 2}s infinite` }}
+        />
+      ))}
+    </div>
+  )
+}
+
 function Station({ st, S, onLook, onPyr, onFocus }) {
   const it = art(st.id)
   const common = { onFocus: () => onFocus(st), className: 'group relative block text-left outline-none' }
@@ -392,7 +415,10 @@ function Station({ st, S, onLook, onPyr, onFocus }) {
     )
   }
   const label = (
-    <div className="pointer-events-none absolute left-1/2 top-full mt-3 -translate-x-1/2 text-center" style={{ width: Math.max(220, st.w) * S * 0.8 }}>
+    <div
+      className="pointer-events-none absolute left-1/2 top-full z-[3] -translate-x-1/2 text-center"
+      style={{ width: Math.max(220, st.w) * S * 0.8, marginTop: st.kind === 'pyramid' ? 100 * S : 12 }}
+    >
       <p className="font-serif text-[15px] font-semibold leading-tight text-[#f6e9cd]" style={{ textShadow: '0 2px 8px #000' }}>
         {st.label}
       </p>
@@ -404,7 +430,13 @@ function Station({ st, S, onLook, onPyr, onFocus }) {
   return (
     <>
       <Glow />
-      <div className="relative">{body}</div>
+      {st.kind === 'pyramid' && <Pool S={S} />}
+      <div
+        className="relative"
+        style={{ WebkitBoxReflect: st.kind === 'pyramid' ? 'below 4px linear-gradient(transparent 35%, rgba(255,255,255,.5))' : 'below 2px linear-gradient(transparent 62%, rgba(255,255,255,.26))' }}
+      >
+        {body}
+      </div>
       {label}
     </>
   )
@@ -516,7 +548,7 @@ export default function KushGallery() {
         }
       }}
     >
-      <style>{`@keyframes kg-pulse{0%,100%{transform:translateX(-50%) scale(1);opacity:.95}50%{transform:translateX(-50%) scale(1.35);opacity:.55}}@keyframes kg-tw{0%,100%{opacity:var(--o)}50%{opacity:.15}}@keyframes kg-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}@media (prefers-reduced-motion: reduce){.kg-anim{animation:none!important}}`}</style>
+      <style>{`@keyframes kg-pulse{0%,100%{transform:translateX(-50%) scale(1);opacity:.95}50%{transform:translateX(-50%) scale(1.35);opacity:.55}}@keyframes kg-ripple{0%{transform:scale(1);opacity:.7}100%{transform:scale(14);opacity:0}}@keyframes kg-tw{0%,100%{opacity:var(--o)}50%{opacity:.15}}@keyframes kg-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}@media (prefers-reduced-motion: reduce){.kg-anim{animation:none!important}}`}</style>
 
       {/* the night sky */}
       <Optional src="/media/kush/room/sky.webp" className="absolute inset-0 h-full w-full object-cover" />
