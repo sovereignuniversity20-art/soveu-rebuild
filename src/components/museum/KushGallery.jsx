@@ -263,6 +263,26 @@ function Optional({ src, className, style }) {
   return <img src={src} alt="" aria-hidden="true" draggable={false} onError={() => setOk(false)} className={className} style={style} />
 }
 
+/* a wide picture repeated along a layer, every other copy mirrored so the seams match */
+function Tiled({ src, h, w, className = '' }) {
+  const [ar, setAr] = useState(0)
+  useEffect(() => {
+    const im = new Image()
+    im.onload = () => setAr(im.naturalWidth / im.naturalHeight)
+    im.src = src
+  }, [src])
+  if (!ar) return null
+  const tw = h * ar
+  const n = Math.ceil(w / tw) + 1
+  return (
+    <div className={`absolute bottom-0 left-0 overflow-hidden ${className}`} style={{ width: w, height: h }} aria-hidden="true">
+      {Array.from({ length: n }, (_, i) => (
+        <img key={i} src={src} alt="" draggable={false} className="absolute bottom-0" style={{ left: i * tw, width: tw + 1, height: h, transform: i % 2 ? 'scaleX(-1)' : undefined }} />
+      ))}
+    </div>
+  )
+}
+
 function Glow() {
   return (
     <span
@@ -415,10 +435,7 @@ function Station({ st, S, onLook, onPyr, onFocus }) {
     )
   }
   const label = (
-    <div
-      className="pointer-events-none absolute left-1/2 top-full z-[3] -translate-x-1/2 text-center"
-      style={{ width: Math.max(220, st.w) * S * 0.8, marginTop: st.kind === 'pyramid' ? 100 * S : 12 }}
-    >
+    <div className="pointer-events-none absolute left-1/2 top-full z-[3] -translate-x-1/2 text-center" style={{ width: Math.max(220, st.w) * S * 0.8, marginTop: st.kind === 'pyramid' ? 52 * S : 12 }}>
       <p className="font-serif text-[15px] font-semibold leading-tight text-[#f6e9cd]" style={{ textShadow: '0 2px 8px #000' }}>
         {st.label}
       </p>
@@ -551,7 +568,7 @@ export default function KushGallery() {
       <style>{`@keyframes kg-pulse{0%,100%{transform:translateX(-50%) scale(1);opacity:.95}50%{transform:translateX(-50%) scale(1.35);opacity:.55}}@keyframes kg-ripple{0%{transform:scale(1);opacity:.7}100%{transform:scale(14);opacity:0}}@keyframes kg-tw{0%,100%{opacity:var(--o)}50%{opacity:.15}}@keyframes kg-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}@media (prefers-reduced-motion: reduce){.kg-anim{animation:none!important}}`}</style>
 
       {/* the night sky */}
-      <Optional src="/media/kush/room/sky.webp" className="absolute inset-0 h-full w-full object-cover" />
+      <Optional src="/media/kush/room/sky.webp" className="absolute inset-0 h-full w-full object-cover object-top" />
       <div className="pointer-events-none absolute inset-0" style={lay(0.015)}>
         {STARS.map((s, i) => (
           <span
@@ -576,28 +593,17 @@ export default function KushGallery() {
           <FarPyramids w={layerW(0.05)} />
         </div>
       </div>
-      <div className="pointer-events-none absolute left-0" style={{ bottom: FLOOR + 10, ...lay(0.12) }}>
+      <div className="pointer-events-none absolute left-0" style={{ bottom: FLOOR + dim.h * 0.5 - 40, ...lay(0.12) }}>
         <div className="relative" style={{ width: layerW(0.12), height: 140 }}>
           <Dunes w={layerW(0.12)} fill="#1d1830" amp={22} seed={1} />
-          <Optional src="/media/kush/room/dunes.webp" className="absolute bottom-0 left-0 h-full w-full object-cover object-bottom" />
+          <Tiled src="/media/kush/room/dunes.webp" h={190} w={layerW(0.12)} />
         </div>
       </div>
 
       {/* the colonnade, behind the displays */}
       <div className="pointer-events-none absolute left-0" style={{ bottom: FLOOR, ...lay(0.5) }}>
-        <div className="relative" style={{ width: layerW(0.5), height: dim.h * 0.62 }}>
-          <div className="absolute inset-x-0 bottom-0" style={{ height: dim.h * 0.13, background: 'linear-gradient(#3b2b3a,#2a1d22)', borderTop: '3px solid #8a6a4a' }} />
-          {Array.from({ length: Math.ceil(layerW(0.5) / (300 * S)) + 1 }, (_, i) => (
-            <div key={i} className="absolute bottom-0" style={{ left: i * 300 * S, width: 44 * S, height: dim.h * 0.62 }}>
-              <div
-                className="absolute inset-x-0 bottom-0"
-                style={{ top: 22, background: 'linear-gradient(90deg,#2a1d2c 0%,#6d5242 38%,#8b6a52 52%,#4a3430 100%)', boxShadow: '0 0 30px rgba(0,0,0,.5)' }}
-              />
-              <div className="absolute -inset-x-[6px] top-0 h-[24px]" style={{ background: 'linear-gradient(#a98a62,#6a5038)' }} />
-              <div className="absolute -inset-x-[6px] bottom-0 h-[14px]" style={{ background: 'linear-gradient(#6a5038,#3a2a22)' }} />
-            </div>
-          ))}
-          <Optional src="/media/kush/room/colonnade.webp" className="absolute bottom-0 left-0 h-full w-full object-cover object-bottom" />
+        <div className="relative" style={{ width: layerW(0.5), height: dim.h * 0.5 }}>
+          <Tiled src="/media/kush/room/colonnade.webp" h={dim.h * 0.5} w={layerW(0.5)} />
         </div>
       </div>
 

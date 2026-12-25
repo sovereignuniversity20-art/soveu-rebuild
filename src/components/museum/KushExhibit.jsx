@@ -391,6 +391,16 @@ const PEOPLES = [
   },
 ]
 
+/* an AI-made illustration, always labeled as art */
+function Scene({ src, alt, caption, className = '' }) {
+  return (
+    <figure className={className}>
+      <img src={src} alt={alt} loading="lazy" className="w-full rounded-xl border object-cover" style={{ borderColor: `${GOLD}55`, maxHeight: '44vh' }} />
+      <figcaption className="mt-2 text-xs text-[#f1e3c6]/65">{caption}</figcaption>
+    </figure>
+  )
+}
+
 function Empire() {
   const e = era('empire')
   return (
@@ -401,6 +411,12 @@ function Empire() {
           Egypt pushed its border <Gold>south</Gold>.
         </H>
         <Lede className="mt-6 max-w-2xl" text={e.power} />
+        <Scene
+          className="mt-8"
+          src="/media/kush/scenes/fortress.webp"
+          alt="A painting of a mud-brick fortress with tall towers on a rocky bank of the Nile, with sailing boats below"
+          caption="Illustration, made with AI by Hero. It shows the kind of mud-brick fortress Egypt built along the Nile in Nubia, not one specific site."
+        />
         <div className="mt-8 grid gap-8 md:grid-cols-[1fr_1fr]">
           <div className="space-y-3 text-[15px] leading-relaxed text-[#f1e3c6]/85">
             {e.events.map((t) => (
@@ -409,6 +425,12 @@ function Empire() {
           </div>
           <Pull who="Egyptian royal texts, about Kush">{e.record.split('.')[0]}.</Pull>
         </div>
+        <Scene
+          className="mt-10"
+          src="/media/kush/scenes/caravan.webp"
+          alt="A painting of a caravan of loaded pack animals walking along a river beneath tall sandstone cliffs"
+          caption="Illustration, made with AI by Hero. Gold, ivory, ebony and incense moved north along the river through Nubia, which is part of why Egypt wanted to control it."
+        />
         <p className="mt-10 border-t pt-5 text-[15px] text-[#f1e3c6]/80" style={{ borderColor: `${GOLD}44` }}>
           Next: who were the two sides of this border? The next slide looks at the people.
         </p>
@@ -443,6 +465,12 @@ function Peoples() {
             </button>
           ))}
         </div>
+        <Scene
+          className="mt-6"
+          src="/media/kush/scenes/two-sides.webp"
+          alt="A painting of two men at sunset on a river bank, one an archer with a quiver and one in a long robe"
+          caption="Illustration, made with AI by Hero. Two neighbors on one river: an archer and an official. It is an imagined scene, not a portrait of real people."
+        />
         <div aria-live="polite" className="mt-5 min-h-[12rem]">
           <AnimatePresence mode="wait">
             <motion.div key={on.k} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="border-l-4 pl-5" style={{ borderColor: GOLD }}>
