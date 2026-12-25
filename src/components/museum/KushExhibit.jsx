@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
-import { ART, ERAS, ERASURES, GIFTS, IMAGES, LESSONS } from '../../lib/kushData'
+import { ART, BECAUSE, CATARACTS, ERAS, ERASURES, GIFTS, IMAGES, INTRO, LESSONS, PLACES, ROUTE } from '../../lib/kushData'
 
 /* Kush exhibit as a deck, built on the Cosmos rules: one idea per screen, giant type, cut-out objects with the words
  * shaped around them, a different layout each chapter, one small gesture per stop. DRAFT: all copy awaits Hero's approval. */
@@ -127,6 +127,18 @@ function Voice({ text }) {
   )
 }
 
+/* years, plus the link back to the chapter before (exhibit rule 7) */
+const Years = ({ e }) => (
+  <div className="mb-3">
+    <p className="text-sm text-[#f1e3c6]/70">{e.years}</p>
+    {BECAUSE[e.id] ? (
+      <p className="mt-1 inline-block max-w-md rounded-full border px-3 py-1 text-[13px] italic text-[#f1e3c6]/85" style={{ borderColor: `${GOLD}55` }}>
+        {BECAUSE[e.id]}
+      </p>
+    ) : null}
+  </div>
+)
+
 const Page = ({ children, className = '' }) => (
   <div className={`relative h-full w-full overflow-y-auto overflow-x-hidden ${className}`} style={{ background: INK }}>
     {children}
@@ -141,41 +153,181 @@ function Open({ onNext }) {
       <div className="absolute inset-0" style={{ background: 'radial-gradient(120% 80% at 70% 0%, #1d3f66 0%, #2b2a3c 38%, #4a2a17 72%, #120b07 100%)' }} />
       <Ghost className="-left-[4vw] top-[2vh] text-[34vw]">KUSH</Ghost>
       <Cut src="/media/kush/cut/meroe.webp" alt={IMAGES.meroe.alt} className="absolute bottom-0 right-[-8vw] w-[118vw] max-w-none md:right-[-2vw] md:w-[66vw]" from={90} depth={18} />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#120b07]/85 via-[#120b07]/25 to-transparent md:from-[#120b07]/70" />
-      <div className="relative z-10 flex h-full min-h-[560px] flex-col justify-start px-6 pt-[9vh] md:px-14 md:pt-[11vh]">
-        <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }} className={`${serif} max-w-[13ch] text-[clamp(2.4rem,7vw,6.2rem)]`}>
+      <div className="absolute inset-0 bg-gradient-to-r from-[#120b07]/95 via-[#120b07]/70 to-[#120b07]/10 md:from-[#120b07]/92 md:via-[#120b07]/55" />
+      <div className="relative z-10 flex h-full min-h-[560px] flex-col justify-start overflow-y-auto px-6 pt-[6vh] md:w-[56%] md:px-14 md:pt-[8vh]">
+        <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }} className={`${serif} max-w-[15ch] text-[clamp(2rem,5.2vw,4.6rem)]`}>
           Kush ruled Egypt, raised more <Gold>pyramids</Gold> than Egypt, and wrote in its own script.
         </motion.h1>
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 1 }} className="mt-6 max-w-md text-base text-[#f1e3c6]/85 md:text-lg">
-          Nubia and Kush, along the Nile in what is now Sudan and southern Egypt. About four thousand years, six chapters.
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 1 }} className="mt-4 max-w-md text-[14px] leading-relaxed text-[#f1e3c6]/95 md:text-[15px]">
+          {INTRO}
         </motion.p>
-        <button type="button" onClick={onNext} className="mt-7 inline-flex min-h-[48px] w-fit items-center rounded-full px-7 text-base font-semibold text-[#120b07]" style={{ background: GOLD }}>
+        <button type="button" onClick={onNext} className="mt-6 inline-flex min-h-[48px] w-fit items-center rounded-full px-7 text-base font-semibold text-[#120b07]" style={{ background: GOLD }}>
           Begin the river
         </button>
-        <Credit img={IMAGES.meroe} className="absolute bottom-3 left-6 md:left-14" />
+        <Credit img={IMAGES.meroe} className="mt-5 pb-4" />
       </div>
     </Page>
   )
 }
 
-/* route grid: tiles in alternating heights, tap to jump */
-function Route({ jump }) {
+/* A vertical Nile, north at the top. The pins move down the river as each period is opened. */
+const rx = (y) => 70 + 20 * Math.sin(y / 36)
+function RiverMap({ active }) {
+  const nodes = active ? ERAS.find((e) => e.id === active).nodes.map((id) => PLACES.find((p) => p.id === id)) : []
+  const ys = nodes.map((n) => n.y)
+  const lo = ys.length ? Math.min(...ys) - 8 : 0
+  const hi = ys.length ? Math.max(...ys) + 8 : 0
+  const pts = (a, b) => {
+    const out = []
+    for (let y = a; y <= b; y += 4) out.push(`${rx(y).toFixed(1)},${y}`)
+    return out.join(' ')
+  }
+  const lead = nodes[0]
+  return (
+    <svg viewBox="0 0 150 420" className="h-full w-full" role="img" aria-label="A map of the Nile running north to south, with the places of the chapter lit up">
+      <rect x="0" y="0" width="150" height="104" fill="#1c3b2c" opacity=".55" />
+      <rect x="0" y="104" width="150" height="316" fill="#4a2a17" opacity=".5" />
+      <text x="6" y="14" fontSize="7.5" fill="#f1e3c6" opacity=".8">
+        Egypt (Ancient Kemet)
+      </text>
+      <text x="6" y="116" fontSize="7.5" fill="#f1e3c6" opacity=".8">
+        Nubia and Kush
+      </text>
+      <polyline points={pts(0, 420)} fill="none" stroke="#3f86c4" strokeWidth="6" strokeLinecap="round" opacity=".85" />
+      {ys.length > 0 && (
+        <motion.polyline
+          key={active}
+          points={pts(Math.max(0, lo), Math.min(420, hi))}
+          fill="none"
+          stroke={GOLD}
+          strokeWidth="3.5"
+          strokeLinecap="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.9 }}
+        />
+      )}
+      {CATARACTS.map((c) => (
+        <g key={c.n}>
+          <line x1={rx(c.y) - 10} x2={rx(c.y) + 10} y1={c.y} y2={c.y} stroke="#f1e3c6" strokeWidth="1.2" opacity=".55" />
+          <text x={rx(c.y) + 12} y={c.y + 3} fontSize="6" fill="#f1e3c6" opacity=".55">{`Cataract ${c.n}`}</text>
+        </g>
+      ))}
+      {PLACES.map((p, i) => {
+        const on = nodes.some((n) => n.id === p.id)
+        const left = i % 2 === 0
+        return (
+          <g key={p.id}>
+            <circle cx={rx(p.y)} cy={p.y} r={on ? 5 : 3} fill={on ? GOLD : '#f1e3c6'} opacity={on ? 1 : 0.6} />
+            {on && (
+              <motion.circle cx={rx(p.y)} cy={p.y} r="5" fill="none" stroke={GOLD} strokeWidth="1.5" animate={{ r: [5, 13], opacity: [0.9, 0] }} transition={{ duration: 1.6, repeat: Infinity }} />
+            )}
+            <text
+              x={left ? rx(p.y) - 9 : rx(p.y) + 9}
+              y={p.y + 3}
+              textAnchor={left ? 'end' : 'start'}
+              fontSize={on ? 8.5 : 7}
+              fontWeight={on ? 700 : 400}
+              fill={on ? GOLD : '#f1e3c6'}
+              opacity={on ? 1 : 0.8}
+            >
+              {p.name}
+            </text>
+          </g>
+        )
+      })}
+      {lead && (
+        <motion.g animate={{ x: rx(lead.y), y: lead.y }} initial={false} transition={{ type: 'spring', stiffness: 70, damping: 16 }}>
+          <path d="M-9 -3 L9 -3 L6 4 L-6 4 Z" fill="#f1e3c6" stroke="#120b07" strokeWidth="1" />
+          <path d="M0 -3 L0 -14 L8 -4 Z" fill={GOLD} />
+        </motion.g>
+      )}
+    </svg>
+  )
+}
+
+/* Slide 2. You have to open each period, one by one. Each opens a short summary and moves the pins down the river. */
+function Route({ jump, setLock }) {
+  const [seen, setSeen] = useState([])
+  const [cur, setCur] = useState(null)
+  const done = seen.length === ERAS.length
+  useEffect(() => {
+    setLock?.(!done)
+    return () => setLock?.(false)
+  }, [done, setLock])
+  const pick = (id) => {
+    setCur(id)
+    setSeen((v) => (v.includes(id) ? v : [...v, id]))
+  }
+  const e = cur ? ERAS.find((x) => x.id === cur) : null
   return (
     <Page>
-      <div className="px-5 pb-8 pt-8 md:px-12 md:pt-12">
-        <H className="max-w-[18ch]">
-          Follow the <Gold>river</Gold> south, and forward in time.
-        </H>
-        <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-6">
-          {ERAS.map((e, i) => (
-            <button key={e.id} type="button" onClick={() => jump(e.id)} className={`group text-left ${i % 2 ? 'translate-y-6 md:translate-y-12' : ''}`}>
-              <span className={`${impact} block text-[clamp(2.4rem,6vw,4.6rem)] leading-none`} style={{ WebkitTextStroke: `1.5px ${GOLD}`, color: 'transparent' }}>
-                {e.years.match(/\d{3,4}/)?.[0]}
-              </span>
-              <span className="mt-2 block font-serif text-lg font-semibold leading-tight text-[#f1e3c6] group-hover:text-[#f0b24c] md:text-xl">{e.title.split(':')[0]}</span>
-              <span className="mt-1 block text-xs text-[#f1e3c6]/60">{e.years}</span>
+      <div className="grid min-h-full grid-cols-[34%_1fr] gap-3 px-3 py-5 md:grid-cols-[300px_1fr] md:gap-10 md:px-12 md:py-8">
+        <div className="sticky top-2 h-[calc(100dvh-64px-2.5rem)] max-h-[640px] self-start">
+          <RiverMap active={cur} />
+        </div>
+        <div>
+          <H className="max-w-[16ch] !text-[clamp(1.8rem,5vw,4.2rem)]">
+            Follow the <Gold>river</Gold>, one period at a time.
+          </H>
+          <p className="mt-3 max-w-xl text-sm text-[#f1e3c6]/80 md:text-base">Open all six. Each one moves you down the Nile, and each one grows out of the one before.</p>
+          <ol className="mt-5 grid gap-2 md:grid-cols-2">
+            {ERAS.map((x, i) => {
+              const on = cur === x.id
+              return (
+                <li key={x.id}>
+                  <button
+                    type="button"
+                    onClick={() => pick(x.id)}
+                    aria-pressed={on}
+                    className="flex min-h-[56px] w-full items-center gap-3 rounded-[22px_8px_22px_8px] border px-4 py-2 text-left"
+                    style={{ borderColor: on ? GOLD : `${GOLD}44`, background: on ? 'rgba(240,178,76,.14)' : 'transparent' }}
+                  >
+                    <span className={`${impact} text-3xl leading-none`} style={{ WebkitTextStroke: `1px ${GOLD}`, color: seen.includes(x.id) ? GOLD : 'transparent' }}>
+                      {i + 1}
+                    </span>
+                    <span>
+                      <span className="block font-serif text-lg font-semibold leading-tight">{x.title.split(':')[0]}</span>
+                      <span className="block text-xs text-[#f1e3c6]/65">{x.years}</span>
+                    </span>
+                  </button>
+                </li>
+              )
+            })}
+          </ol>
+          <div aria-live="polite" className="mt-5 min-h-[9rem]">
+            <AnimatePresence mode="wait">
+              {e ? (
+                <motion.div
+                  key={e.id}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.35 }}
+                  className="border-l-4 pl-4"
+                  style={{ borderColor: GOLD }}
+                >
+                  <p className="font-serif text-xl font-semibold" style={{ color: GOLD }}>
+                    {e.title}
+                  </p>
+                  <p className="mt-2 max-w-xl font-serif text-[1.05rem] leading-relaxed">{ROUTE[e.id]}</p>
+                </motion.div>
+              ) : (
+                <p className="text-sm italic text-[#f1e3c6]/60">Pick the first one to start down the river.</p>
+              )}
+            </AnimatePresence>
+          </div>
+          {done && (
+            <button
+              type="button"
+              onClick={() => jump('kerma')}
+              className="mt-4 inline-flex min-h-[48px] items-center rounded-full px-7 text-base font-semibold text-[#120b07]"
+              style={{ background: GOLD }}
+            >
+              Start at Kerma
             </button>
-          ))}
+          )}
+          {!done && <p className="mt-3 text-xs text-[#f1e3c6]/60">{`${seen.length} of ${ERAS.length} opened`}</p>}
         </div>
       </div>
     </Page>
@@ -198,7 +350,7 @@ function Kerma() {
         style={{ WebkitMaskImage: mask, maskImage: mask, objectPosition: '50% 40%' }}
       />
       <div className="relative z-10 flex min-h-full flex-col justify-end px-6 pb-10 pt-[46vh] md:px-14 md:pt-[52vh]">
-        <p className="mb-2 text-sm text-[#f1e3c6]/70">{e.years}</p>
+        <Years e={e} />
         <H className="max-w-[16ch]">
           A great kingdom in the <Gold>south</Gold>
         </H>
@@ -217,25 +369,82 @@ function Kerma() {
   )
 }
 
+/* Slide 4 context: who the two peoples were. DRAFT copy, needs Hero's approval. Sources are named in each card. */
+const PEOPLES = [
+  {
+    k: 'Nubians',
+    head: 'Nubians were Africans of the upper Nile, and Egyptians drew them that way.',
+    body: 'Egyptian tomb paintings show Nubians with skin from dark red-brown to black, tight curls or tufted hair, and their own dress. The same paintings also show Nubians in Egyptian clothes, serving as soldiers, police and officials. Egypt called them different. They also lived next door, traded, married and worked across the border.',
+    src: 'Source: University of Chicago Institute for the Study of Ancient Cultures, on the tomb of Huy, viceroy of Nubia under Tutankhamun.',
+  },
+  {
+    k: 'Egyptians',
+    head: 'Egypt was never one look, and it was never closed.',
+    body: 'Egypt sat where Africa meets Southwest Asia, and people came and went for thousands of years: Nubians to the south, Libyans to the west, and people from the Near East. Egypt was also ruled by outsiders, including Kush itself. So its people were varied. Calling Egyptians simply "mixed because of conquest" is too simple, and the science does not say that.',
+    src: 'Source: Schuenemann et al., 2017, Nature Communications. One study, 151 mummies from one town in Middle Egypt.',
+  },
+  {
+    k: 'What DNA says',
+    head: 'The DNA so far is a small window, not the whole story.',
+    body: 'In 2017 scientists read DNA from 151 mummies from Abusir el-Meleq in Middle Egypt, dated about 1400 BCE to 400 CE. They were most closely related to people of the ancient Near East, and showed little change across centuries of rule by outsiders. Modern Egyptians carry more ancestry from sub-Saharan Africa than those mummies did. The samples are from one place and mostly late, so they cannot speak for Upper Egypt or for the time of the Kerma wars. More ancient genomes are needed.',
+    src: 'Sources: Schuenemann et al., 2017; Morez Jacobs et al., Nature, 2025, on one Old Kingdom genome.',
+  },
+]
+
 function Empire() {
   const e = era('empire')
+  const [k, setK] = useState(null)
+  const on = PEOPLES.find((x) => x.k === k)
   return (
     <Page>
       <Ghost className="-left-[3vw] bottom-[-2vh] text-[36vw]">1550</Ghost>
-      <div className="relative z-10 grid min-h-full gap-8 px-6 py-10 md:grid-cols-[1.4fr_1fr] md:items-center md:px-14">
-        <div>
-          <p className="mb-2 text-sm text-[#f1e3c6]/70">{e.years}</p>
-          <H>
-            Egypt pushed its border <Gold>south</Gold>.
-          </H>
-          <Lede className="mt-6 max-w-xl" text={e.power} />
+      <div className="relative z-10 px-6 py-10 md:px-14">
+        <div className="grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-center">
+          <div>
+            <Years e={e} />
+            <H>
+              Egypt pushed its border <Gold>south</Gold>.
+            </H>
+            <Lede className="mt-6 max-w-xl" text={e.power} />
+          </div>
+          <div className="space-y-7 md:translate-y-4">
+            <Pull who="Egyptian royal texts, about Kush">{e.record.split('.')[0]}.</Pull>
+            <div className="space-y-2 text-[15px] text-[#f1e3c6]/85">
+              {e.events.map((t) => (
+                <p key={t}>{t}</p>
+              ))}
+            </div>
+          </div>
         </div>
-        <div className="space-y-7 md:translate-y-8">
-          <Pull who="Egyptian royal texts, about Kush">{e.record.split('.')[0]}.</Pull>
-          <div className="space-y-2 text-[15px] text-[#f1e3c6]/85">
-            {e.events.map((t) => (
-              <p key={t}>{t}</p>
+        <div className="mt-10 max-w-3xl">
+          <p className="font-serif text-xl font-semibold" style={{ color: GOLD }}>
+            Who were the two sides? Pick one.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2" role="tablist">
+            {PEOPLES.map((x) => (
+              <button
+                key={x.k}
+                type="button"
+                role="tab"
+                aria-selected={k === x.k}
+                onClick={() => setK(x.k)}
+                className="min-h-[44px] rounded-full border px-5 text-sm font-semibold"
+                style={{ borderColor: k === x.k ? GOLD : `${GOLD}55`, background: k === x.k ? GOLD : 'transparent', color: k === x.k ? '#120b07' : '#f1e3c6' }}
+              >
+                {x.k}
+              </button>
             ))}
+          </div>
+          <div aria-live="polite" className="mt-4 min-h-[8rem]">
+            <AnimatePresence mode="wait">
+              {on && (
+                <motion.div key={on.k} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="border-l-4 pl-4" style={{ borderColor: GOLD }}>
+                  <p className="font-serif text-lg font-semibold leading-snug">{on.head}</p>
+                  <p className="mt-2 text-[15px] leading-relaxed text-[#f1e3c6]/90">{on.body}</p>
+                  <p className="mt-2 text-xs text-[#f1e3c6]/60">{on.src}</p>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
       </div>
@@ -251,7 +460,7 @@ function Napata() {
       <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg,#1b2d4a 0%,#3a2a2a 35%,#1a0f09 80%)' }} />
       <Ghost className="left-[-1vw] top-[44%] text-[24vw]">NAPATA</Ghost>
       <div className="relative z-10 min-h-full px-6 py-8 md:px-14 md:py-10">
-        <p className="mb-2 text-sm text-[#f1e3c6]/70">{e.years}</p>
+        <Years e={e} />
         <H>
           Jebel Barkal, the <Gold>sacred mountain</Gold>
         </H>
@@ -344,7 +553,7 @@ function Meroe() {
       />
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#120b07]/70 md:bg-gradient-to-r md:from-[#120b07]/75 md:via-transparent md:to-transparent" />
       <div className="relative z-10 min-h-full px-6 py-8 md:max-w-[48%] md:px-14 md:py-10">
-        <p className="mb-2 text-sm text-[#f1e3c6]/70">{e.years}</p>
+        <Years e={e} />
         <H>
           A kingdom on its <Gold>own terms</Gold>
         </H>
@@ -426,7 +635,7 @@ function After() {
       <Ghost className="left-[-2vw] top-[3vh] text-[28vw]">350</Ghost>
       <div className="relative z-10 grid min-h-full gap-8 px-6 py-10 md:grid-cols-[1fr_1.3fr] md:items-end md:px-14">
         <div className="md:pb-10">
-          <p className="mb-2 text-sm text-[#f1e3c6]/70">{e.years}</p>
+          <Years e={e} />
           <H>
             Three <Gold>kingdoms</Gold> take its place.
           </H>
@@ -457,7 +666,7 @@ function Modern() {
       <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg,#120b07 0%,#0e2438 55%,#143a5c 100%)' }} />
       <Ghost className="right-[-2vw] top-[2vh] text-[28vw]">1960</Ghost>
       <div className="relative z-10 min-h-full px-6 py-9 md:px-14 md:py-12">
-        <p className="mb-2 text-sm text-[#f1e3c6]/70">{e.years}</p>
+        <Years e={e} />
         <H className="max-w-[16ch]">
           The monuments were saved. The villages went <Gold>under</Gold>.
         </H>
@@ -484,7 +693,7 @@ function ArtCard({ a }) {
     <article className="w-[78vw] max-w-[360px] shrink-0 snap-center md:w-[320px]">
       <div className="relative flex h-[34vh] items-end justify-center md:h-[40vh]">
         <img
-          src={`/media/kush/art/${a.file}`}
+          src={a.views[0]}
           alt={a.t}
           onLoad={() => setOk(true)}
           onError={() => setOk(false)}
@@ -501,6 +710,7 @@ function ArtCard({ a }) {
       </div>
       <h3 className="mt-3 font-serif text-xl font-semibold leading-tight">{a.t}</h3>
       <p className="text-sm text-[#f0b24c]">{a.when}</p>
+      <p className="mt-1 text-sm leading-snug text-[#f1e3c6]/90">{a.why}</p>
       <p className="mt-1 text-xs text-[#f1e3c6]/70">{a.where}</p>
       <p className="mt-1 text-[11px] text-[#f1e3c6]/55">{a.license}</p>
       <a href={a.url} target="_blank" rel="noreferrer" className="mt-2 inline-flex min-h-[44px] items-center text-sm underline decoration-[#f0b24c]/60 underline-offset-4">
@@ -652,20 +862,28 @@ const ERA_AT = { kerma: 'kerma', empire: 'empire', napata: 'napata', meroe: 'mer
 
 export default function KushExhibit() {
   const navigate = useNavigate()
-  const [i, setI] = useState(0)
-  const [shown, setShown] = useState(0)
+  const [params] = useSearchParams()
+  const startAt = Math.max(
+    0,
+    SLIDES.findIndex((s) => s.id === params.get('at'))
+  )
+  const [i, setI] = useState(startAt)
+  const [shown, setShown] = useState(startAt)
+  const [locked, setLocked] = useState(false)
   const [dim, setDim] = useState(false)
   const root = useRef(null)
-  const goto = useCallback((n) => setI(Math.min(SLIDES.length - 1, Math.max(0, n))), [])
+  const lockRef = useRef(false)
+  lockRef.current = locked
+  const goto = useCallback((n) => setI((cur) => (n > cur && SLIDES[cur].id === 'route' && lockRef.current ? cur : Math.min(SLIDES.length - 1, Math.max(0, n)))), [])
   const jump = useCallback(
     (id) =>
-      goto(
+      setI(
         Math.max(
           0,
-          SLIDES.findIndex((s) => s.id === ERA_AT[id])
+          SLIDES.findIndex((s) => s.id === (ERA_AT[id] || id))
         )
       ),
-    [goto]
+    []
   )
 
   useEffect(() => {
@@ -696,7 +914,7 @@ export default function KushExhibit() {
     if (e.target.closest?.('input,textarea,select')) return
     if (e.key === 'ArrowRight') goto(i + 1)
     else if (e.key === 'ArrowLeft') goto(i - 1)
-    else if (e.key === 'Escape') navigate('/museum')
+    else if (e.key === 'Escape') navigate('/museum/kush')
   }
   useEffect(() => {
     const h = (e) => keyRef.current(e)
@@ -738,11 +956,16 @@ export default function KushExhibit() {
     >
       <div className="absolute inset-x-0 top-0 bottom-[64px] overflow-hidden">
         <div className="h-full w-full" style={{ opacity: dim ? 0 : 1, transition: 'opacity .34s ease' }}>
-          <C key={cur.id} onNext={() => goto(i + 1)} jump={jump} />
+          <C key={cur.id} onNext={() => goto(i + 1)} jump={jump} setLock={setLocked} />
         </div>
       </div>
       <div className="absolute inset-x-0 bottom-0 z-10 flex h-[64px] items-center gap-3 border-t border-[#f0b24c]/25 bg-[#0b0705]/95 px-3 md:px-6">
-        <button type="button" onClick={() => navigate('/museum')} className="inline-flex min-h-[44px] shrink-0 items-center rounded-full border border-[#c9a24b]/55 px-4 text-sm hover:bg-white/5">
+        <button
+          type="button"
+          onClick={() => navigate('/museum/kush')}
+          aria-label="Back to the showroom"
+          className="inline-flex min-h-[44px] shrink-0 items-center rounded-full border border-[#c9a24b]/55 px-4 text-sm hover:bg-white/5"
+        >
           Back
         </button>
         <div className="min-w-0 flex-1">
@@ -763,7 +986,7 @@ export default function KushExhibit() {
         <button
           type="button"
           onClick={() => goto(i + 1)}
-          disabled={i === SLIDES.length - 1}
+          disabled={i === SLIDES.length - 1 || (locked && SLIDES[i].id === 'route')}
           aria-label="Next"
           className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border border-[#c9a24b]/55 text-lg disabled:opacity-30"
         >

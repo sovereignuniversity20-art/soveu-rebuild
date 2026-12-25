@@ -219,67 +219,112 @@ export const VERIFY = [
   'Ta-Seti "Land of the Bow": confirm with a second source.',
 ]
 
-/* Objects and tomb art. Files go in public/media/kush/art/<file> (Hero downloads, Claude converts to WebP).
- * The card shows its picture only once the file exists. Every card links to the real object. Draft captions for Hero's approval. */
+/* Objects and tomb art. Cut-outs live in public/media/kush/art/. `views` are real photo views of one object (the showroom turntable);
+ * `era` is the chapter it belongs to. Every label says what it is, where it was found and why it matters to the story (exhibit rule 7).
+ * All label copy is DRAFT for Hero's approval. */
+const A = '/media/kush/art/'
 export const ART = [
   {
     id: 'beaker',
-    file: 'kerma-beaker.webp',
     t: 'Classic Kerma beaker',
-    when: 'About 1802 to 1640 BCE',
-    where: 'Found at Abydos, Egypt. The Metropolitan Museum of Art.',
     kind: 'Pottery',
-    license: 'CC0, Met Open Access',
+    era: 'kerma',
+    views: [A + 'kerma-beaker.webp'],
+    when: 'About 1802 to 1640 BCE',
+    where: 'Found at Abydos, Egypt. The Metropolitan Museum of Art, New York.',
+    what: 'A thin-walled drinking cup, black at the rim and red below. Kerma potters polished it by hand and controlled the kiln to get the two colors.',
+    why: 'It shows how skilled Kerma\u0027s makers were. It was found in Egypt, so Kerma pottery reached Egypt, long before Egypt conquered Kerma.',
+    license: 'Public domain, Met Open Access',
     url: 'https://www.metmuseum.org/art/collection/search/545772',
   },
   {
     id: 'bowl',
-    file: 'kerma-bowl.webp',
     t: 'Kerma ware bowl',
-    when: 'About 1580 to 1458 BCE',
-    where: 'The Metropolitan Museum of Art.',
     kind: 'Pottery',
-    license: 'CC0, Met Open Access',
+    era: 'empire',
+    views: [A + 'kerma-bowl-1.webp', A + 'kerma-bowl-2.webp', A + 'kerma-bowl-3.webp'],
+    when: 'About 1580 to 1458 BCE',
+    where: 'The Metropolitan Museum of Art, New York.',
+    what: 'A bowl in the same black-topped red style as the beaker. Turn it to see the red base and the black interior.',
+    why: 'It dates to the years when Egypt was taking over Kerma\u0027s land. Kerma\u0027s pottery tradition did not stop when its kings fell.',
+    license: 'Public domain, Met Open Access',
     url: 'https://www.metmuseum.org/art/collection/search/546967',
   },
   {
     id: 'necklace',
-    file: 'kerma-necklace.webp',
     t: 'Kerma necklace',
+    kind: 'Jewelry',
+    era: 'kerma',
+    views: [A + 'kerma-necklace.webp'],
     when: 'About 1700 to 1550 BCE',
     where: 'Museum of Fine Arts, Boston. Photo: Jona Lendering, Livius.org.',
-    kind: 'Jewelry',
+    what: 'A string of blue-green beads with a pendant, made in the Kerma kingdom.',
+    why: 'The MFA in Boston holds the largest Nubian collection outside Sudan. Much of Kerma\u0027s story now sits in museums far from where it was found.',
     license: 'CC0, Livius.org',
     url: 'https://www.livius.org/pictures/sudan/dukki-gel-kerma-pnubs/kerma-museum-pieces/kerma-necklace/',
   },
   {
     id: 'cup',
-    file: 'faras-cup.webp',
     t: 'Meroitic cup with geometric decoration',
-    when: '1st to 3rd century CE',
-    where: 'From Faras, Lower Nubia. The Metropolitan Museum of Art.',
     kind: 'Pottery',
-    license: 'CC0, Met Open Access',
+    era: 'meroe',
+    views: [A + 'faras-cup-1.webp', A + 'faras-cup-2.webp', A + 'faras-cup-3.webp', A + 'faras-cup-4.webp'],
+    when: '1st to 3rd century CE',
+    where: 'From Faras, Lower Nubia. The Metropolitan Museum of Art, New York.',
+    what: 'A hand-painted cup with a band of red ovals between dark lines.',
+    why: 'After Meroë and Rome settled their border, Lower Nubia grew prosperous. Cemeteries of this time hold pottery, glass, jewelry and metalwork like this.',
+    license: 'Public domain, Met Open Access',
     url: 'https://www.metmuseum.org/art/collection/search/552298',
   },
   {
     id: 'jar',
-    file: 'meroitic-jar.webp',
     t: 'Meroitic jar',
+    kind: 'Pottery',
+    era: 'meroe',
+    views: [A + 'meroitic-jar.webp'],
     when: 'Meroitic period',
     where: 'Royal Museums of Art and History, Brussels. Photo: Jona Lendering, Livius.org.',
-    kind: 'Pottery',
+    what: 'A large round jar painted in red and brown with a winged sun disc.',
+    why: 'Meroë borrowed images from Egypt and painted them on its own pottery. This is Kush as a culture of its own, not a copy.',
     license: 'CC0, Livius.org',
-    url: 'https://test.livius.org/pictures/sudan/meroe/meroe-museum-pieces/meroitic-jar',
+    url: 'https://www.livius.org/pictures/sudan/meroe/meroe-museum-pieces/meroitic-jar',
   },
   {
     id: 'relief',
-    file: 'amanitenmemide-relief.webp',
     t: 'Tomb relief of King Amanitenmemide',
+    kind: 'Tomb art',
+    era: 'meroe',
+    views: [A + 'amanitenmemide-relief.webp'],
     when: 'About 1 to 50 CE',
     where: 'From Naqa. Neues Museum, Berlin. Photo: Jona Lendering, Livius.org.',
-    kind: 'Tomb art',
+    what: 'A carved wall from a king\u0027s tomb chapel. The king sits on a lion throne in royal dress, and the goddess Isis spreads her winged arms behind him.',
+    why: 'Meroë\u0027s kings were buried under pyramids with a chapel on one side. Reliefs like this show the dead king receiving offerings in the afterlife.',
     license: 'CC0, Livius.org',
     url: 'https://www.livius.org/pictures/sudan/naqa/naqa-relief-of-king-amanitenmemide/',
   },
 ]
+
+/* Short summaries for the route slide: what happens, and what leads to the next chapter. DRAFT copy. */
+export const ROUTE = {
+  kerma:
+    'About 2450 BCE a kingdom grows at Kerma, near the Third Cataract, upriver from Egypt. It has kings, a walled capital and huge mud-brick buildings. Egypt becomes its rival and, by about 1500 BCE, its conqueror. That conquest opens the next chapter.',
+  empire:
+    'From about 1550 BCE Egypt rules Nubia, with forts, temples and gold mines run by a viceroy. Nubians serve in Egypt\u0027s armies and Nubian and Egyptian customs blend. When Egypt weakens around 1070 BCE, Nubia is free to build its own state again.',
+  napata:
+    'About 780 BCE the kings of Napata, beside the sacred mountain Jebel Barkal, turn the tables. They march north and rule Egypt as the 25th Dynasty. Assyria drives them out around 663 BCE, and the kings retreat south to rebuild.',
+  meroe: 'From about 590 BCE the capital moves south to Meroë. Kings and queens build pyramids, work iron, write in Meroitic script and face Rome in a war. The kingdom fades by about 350 CE.',
+  after:
+    'After Kush, three Nubian kingdoms rise, turn Christian and write in Old Nubian. One of them, Makuria, keeps a treaty with Egypt\u0027s Muslim rulers for about six centuries, then fades by the 1500s.',
+  modern: 'In the 1800s outsiders dig up and carry off Nubia\u0027s past. In the 1960s a new dam floods Lower Nubia. The monuments are moved. The villages are lost.',
+}
+/* The link back to the chapter before. DRAFT copy. */
+export const BECAUSE = {
+  kerma: 'The story starts upriver from Egypt.',
+  empire: 'Kerma fell to Egypt about 1500 BCE. Now Egypt rules all of Nubia.',
+  napata: 'Egypt lost its hold on the south about 1070 BCE. Three centuries later, Nubia\u0027s kings rise.',
+  meroe: 'Assyria pushed the Kushite kings out of Egypt. They kept ruling in the south and moved the capital to Meroë.',
+  after: 'Kush ended about 350 CE. Three kingdoms took its place.',
+  modern: 'The Nubian kingdoms faded by the 1500s. Centuries later, outsiders arrive to dig, and then to dam the river.',
+}
+export const INTRO =
+  'Nubia is the stretch of the Nile valley south of Egypt, from Aswan to Khartoum. Kush is the name Egyptians gave the kingdoms that rose there. For almost 4,000 years, Nubians built cities, mined gold, ruled Egypt, raised pyramids and wrote in their own script. Outsiders told most of the story. This exhibit follows six chapters down the river, and each one explains how it grew out of the last.'

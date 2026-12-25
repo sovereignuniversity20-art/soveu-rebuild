@@ -23,6 +23,8 @@ const DOORS = [
     h: 500,
     plaque: 214,
     open: true,
+    to: '/museum/cosmos',
+    minutes: 5,
     note: 'Content note: discusses slavery.',
   },
   {
@@ -63,6 +65,8 @@ const DOORS = [
     w: 260,
     h: 480,
     plaque: 210,
+    to: '/museum/kush',
+    minutes: 10,
   },
 ]
 
@@ -151,7 +155,7 @@ function PhoneHall() {
     scroller.current?.scrollTo({ left: cs[i] - scroller.current.clientWidth / 2, behavior: 'smooth' })
   }
   const enter = (door) => {
-    if (door.id === 'cosmos') fadeThrough(() => navigate('/museum/cosmos'))
+    if (door.to) fadeThrough(() => navigate(door.to))
   }
 
   return (
@@ -213,7 +217,7 @@ function PhoneHall() {
           >
             <div className="relative flex items-end" style={{ height: `${P_FLOOR + 0.8}%`, gap, paddingLeft: pad, paddingRight: pad }}>
               {DOORS.map((door, i) => {
-                const open = door.id === 'cosmos'
+                const open = !!door.to
                 const c = CHIP[door.rating]
                 const { w, h } = dims[i]
                 const state = open ? (scholar ? 'Open now' : 'Preview open') : 'Coming soon'

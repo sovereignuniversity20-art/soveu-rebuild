@@ -151,7 +151,7 @@ export function Wall({ side, back }) {
   )
 }
 
-function Door({ door, side, z, open, onOpen, label }) {
+function Door({ door, side, z, open, onOpen, label, innerRef }) {
   const dh = DOOR_H
   const dw = Math.round(dh * door.imgRatio)
   const fw = dw + 28
@@ -164,6 +164,7 @@ function Door({ door, side, z, open, onOpen, label }) {
       type={clickable ? 'button' : undefined}
       role={clickable ? undefined : 'img'}
       aria-label={label}
+      ref={innerRef}
       onClick={onOpen}
       className="ah-door"
       style={{
@@ -173,9 +174,7 @@ function Door({ door, side, z, open, onOpen, label }) {
         width: fw,
         height: fh,
         transformOrigin: '0 0',
-        transform: left
-          ? `translate3d(${-HW + 3}px, ${FLOOR - dh}px, ${-z + fw / 2}px) rotateY(90deg)`
-          : `translate3d(${HW - 3}px, ${FLOOR - dh}px, ${-z - fw / 2}px) rotateY(-90deg)`,
+        transform: left ? `translate3d(${-HW + 3}px, ${FLOOR - dh}px, ${-z + fw / 2}px) rotateY(90deg)` : `translate3d(${HW - 3}px, ${FLOOR - dh}px, ${-z - fw / 2}px) rotateY(-90deg)`,
         padding: 11,
         background: 'linear-gradient(#3a2a1b, #1d130b)',
         border: '3px solid #c9a24b',
@@ -206,6 +205,8 @@ export default function AisleHall({ doors }) {
   const scene = useRef(null)
   const bar = useRef(null)
   const signs = useRef({})
+  const doorEls = useRef({})
+  const hits = useRef({})
   const slider = useRef(null)
   const target = useRef(0)
   const cur = useRef(0)
@@ -259,6 +260,26 @@ export default function AisleHall({ doors }) {
         const dist = st.z - cur.current
         const o = clamp((1150 - dist) / 350, 0, 1) * clamp((dist + 400) / 300, 0, 1)
         for (const id of st.ids) if (signs.current[id]) signs.current[id].style.opacity = o.toFixed(3)
+      }
+      for (const id of Object.keys(doorEls.current)) {
+        const el = doorEls.current[id]
+        const h = hits.current[id]
+        if (!el || !h) continue
+        const r = el.getBoundingClientRect()
+        const x0 = Math.max(r.left, 0)
+        const x1 = Math.min(r.right, window.innerWidth)
+        const y0 = Math.max(r.top, 0)
+        const y1 = Math.min(r.bottom, window.innerHeight)
+        const big = r.width > 6000 || r.height > 6000
+        if (x1 - x0 < 8 || y1 - y0 < 8 || big) {
+          h.style.display = 'none'
+        } else {
+          h.style.display = 'block'
+          h.style.left = x0 + 'px'
+          h.style.top = y0 + 'px'
+          h.style.width = x1 - x0 + 'px'
+          h.style.height = y1 - y0 + 'px'
+        }
       }
       if (slider.current) slider.current.style.transform = `translateZ(${-Math.floor(cur.current / STEP) * STEP}px)`
       if (bar.current) bar.current.style.width = `${(cur.current / CAM_MAX) * 100}%`
@@ -338,12 +359,13 @@ export default function AisleHall({ doors }) {
   const pick = (d) => {
     setQ('')
     setFocus(false)
-    if (d.id === 'cosmos') return fadeThrough(() => navigate('/museum/cosmos'))
+    if (d.to) return openDoor(d.id)
     const st = stops.find((x) => x.ids.includes(d.id))
     if (st) go(restAt(st))
   }
-  const openCosmos = () => fadeThrough(() => navigate('/museum/cosmos'))
-  const stateOf = (d) => (d.id === 'cosmos' ? (scholar ? 'About 5 minutes. Open now' : 'Preview open. Free account for the full tour') : 'Coming soon')
+  const openDoor = (id) => fadeThrough(() => navigate(byId[id]?.to || '/museum'))
+  const openCosmos = () => openDoor('cosmos')
+  const stateOf = (d) => (d.to ? (scholar ? `${d.minutes || 5} minutes. Open now` : 'Preview open. Free account for the full tour') : 'Coming soon')
   const persp = Math.round(Math.max(vh * 1.15, vw * 0.64))
   // the near end of the wall must be off screen yet short of the camera plane, even after it jumps ahead by STEP
   const back = Math.round(clamp(persp * (1 - (2 * HW) / vw) + 40, 480, persp - STEP - 60))
@@ -463,15 +485,27 @@ export default function AisleHall({ doors }) {
                 door={d}
                 side="L"
                 z={stops[i].z}
-                open={id === 'cosmos'}
-                onOpen={id === 'cosmos' ? openCosmos : undefined}
-                label={id === 'cosmos' ? 'Enter The Melanated Cosmos' : `${d.name}. Coming soon.`}
+                open={!!d.to}
+                innerRef={(el) => (doorEls.current[id] = el)}
+                onOpen={d.to ? () => openDoor(id) : undefined}
+                label={d.to ? `Enter ${d.name}` : `${d.name}. Coming soon.`}
               />
             ) : null
           })}
           {['medicine', 'kush'].map((id, i) => {
             const d = byId[id]
-            return d ? <Door key={id} door={d} side="R" z={stops[i].z} open={false} label={`${d.name}. Coming soon.`} /> : null
+            return d ? (
+              <Door
+                key={id}
+                door={d}
+                side="R"
+                z={stops[i].z}
+                open={!!d.to}
+                innerRef={(el) => (doorEls.current[id] = el)}
+                onOpen={d.to ? () => openDoor(id) : undefined}
+                label={d.to ? `Enter ${d.name}` : `${d.name}. Coming soon.`}
+              />
+            ) : null
           })}
 
           {/* hanging signs that face you */}
@@ -491,10 +525,10 @@ export default function AisleHall({ doors }) {
                     top: CEIL,
                     width: 240,
                     transform: `translateZ(${-s.z + 40}px)`,
-                    pointerEvents: id === 'cosmos' ? 'auto' : 'none',
-                    cursor: id === 'cosmos' ? 'pointer' : 'default',
+                    pointerEvents: d.to ? 'auto' : 'none',
+                    cursor: d.to ? 'pointer' : 'default',
                   }}
-                  onClick={id === 'cosmos' ? openCosmos : undefined}
+                  onClick={d.to ? () => openDoor(id) : undefined}
                 >
                   <span style={{ position: 'absolute', left: 30, top: 0, width: 2, height: 64, background: '#8a7340' }} />
                   <span style={{ position: 'absolute', right: 30, top: 0, width: 2, height: 64, background: '#8a7340' }} />
@@ -507,6 +541,21 @@ export default function AisleHall({ doors }) {
           )}
         </div>
       </div>
+
+      {/* click targets in screen space: an active door can be opened from anywhere you can see any part of it */}
+      {doors
+        .filter((d) => d.to)
+        .map((d) => (
+          <button
+            key={'hit' + d.id}
+            type="button"
+            ref={(el) => (hits.current[d.id] = el)}
+            onClick={() => openDoor(d.id)}
+            aria-label={`Enter ${d.name}`}
+            className="absolute z-[5] cursor-pointer bg-transparent outline-none focus-visible:ring-4 focus-visible:ring-[#e9bd6a]"
+            style={{ display: 'none', touchAction: 'none' }}
+          />
+        ))}
 
       {/* drifting gold dust and a vignette, in screen space */}
       <div
@@ -567,7 +616,7 @@ export default function AisleHall({ doors }) {
                           {d.rating}
                         </span>
                         <span className="flex-1">{d.name}</span>
-                        <span className="text-xs text-[#d8cbb0]">{d.id === 'cosmos' ? 'Enter' : 'Coming soon'}</span>
+                        <span className="text-xs text-[#d8cbb0]">{d.to ? 'Enter' : 'Coming soon'}</span>
                       </button>
                     </li>
                   ))}
@@ -593,8 +642,12 @@ export default function AisleHall({ doors }) {
             ↑
           </button>
         </div>
-        <button type="button" onClick={openCosmos} className="inline-flex min-h-[44px] items-center rounded-full bg-[#e9bd6a] px-5 text-sm font-semibold text-[#1a1208] shadow-lg">
-          Enter The Melanated Cosmos
+        <button
+          type="button"
+          onClick={() => openDoor(near === 1 ? 'kush' : 'cosmos')}
+          className="inline-flex min-h-[44px] items-center rounded-full bg-[#e9bd6a] px-5 text-sm font-semibold text-[#1a1208] shadow-lg"
+        >
+          {near === 1 ? 'Enter Nubia and Kush' : 'Enter The Melanated Cosmos'}
         </button>
       </div>
 
