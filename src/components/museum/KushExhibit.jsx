@@ -140,7 +140,7 @@ const Years = ({ e }) => (
 )
 
 const Page = ({ children, className = '' }) => (
-  <div className={`relative h-full w-full overflow-y-auto overflow-x-hidden ${className}`} style={{ background: INK }}>
+  <div data-page className={`relative h-full w-full overflow-y-auto overflow-x-hidden ${className}`} style={{ background: INK }}>
     {children}
   </div>
 )
@@ -393,59 +393,64 @@ const PEOPLES = [
 
 function Empire() {
   const e = era('empire')
-  const [k, setK] = useState(null)
+  return (
+    <Page>
+      <div className="relative z-10 mx-auto max-w-5xl px-6 py-10 md:px-14">
+        <Years e={e} />
+        <H className="max-w-[18ch]">
+          Egypt pushed its border <Gold>south</Gold>.
+        </H>
+        <Lede className="mt-6 max-w-2xl" text={e.power} />
+        <div className="mt-8 grid gap-8 md:grid-cols-[1fr_1fr]">
+          <div className="space-y-3 text-[15px] leading-relaxed text-[#f1e3c6]/85">
+            {e.events.map((t) => (
+              <p key={t}>{t}</p>
+            ))}
+          </div>
+          <Pull who="Egyptian royal texts, about Kush">{e.record.split('.')[0]}.</Pull>
+        </div>
+        <p className="mt-10 border-t pt-5 text-[15px] text-[#f1e3c6]/80" style={{ borderColor: `${GOLD}44` }}>
+          Next: who were the two sides of this border? The next slide looks at the people.
+        </p>
+      </div>
+    </Page>
+  )
+}
+
+function Peoples() {
+  const [k, setK] = useState('Nubians')
   const on = PEOPLES.find((x) => x.k === k)
   return (
     <Page>
-      <Ghost className="-left-[3vw] bottom-[-2vh] text-[36vw]">1550</Ghost>
-      <div className="relative z-10 px-6 py-10 md:px-14">
-        <div className="grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-center">
-          <div>
-            <Years e={e} />
-            <H>
-              Egypt pushed its border <Gold>south</Gold>.
-            </H>
-            <Lede className="mt-6 max-w-xl" text={e.power} />
-          </div>
-          <div className="space-y-7 md:translate-y-4">
-            <Pull who="Egyptian royal texts, about Kush">{e.record.split('.')[0]}.</Pull>
-            <div className="space-y-2 text-[15px] text-[#f1e3c6]/85">
-              {e.events.map((t) => (
-                <p key={t}>{t}</p>
-              ))}
-            </div>
-          </div>
+      <div className="relative z-10 mx-auto max-w-4xl px-6 py-10 md:px-14">
+        <p className="text-sm text-[#f1e3c6]/70">Under Egyptian rule, about 1550 to 1070 BCE</p>
+        <H className="max-w-[18ch]">
+          Who were the <Gold>two sides</Gold>?
+        </H>
+        <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#f1e3c6]/85">Two peoples shared one river for thousands of years. Tap each one to read what the evidence shows.</p>
+        <div className="mt-6 flex flex-wrap gap-2" role="tablist">
+          {PEOPLES.map((x) => (
+            <button
+              key={x.k}
+              type="button"
+              role="tab"
+              aria-selected={k === x.k}
+              onClick={() => setK(x.k)}
+              className="min-h-[44px] rounded-full border px-5 text-sm font-semibold"
+              style={{ borderColor: k === x.k ? GOLD : `${GOLD}55`, background: k === x.k ? GOLD : 'transparent', color: k === x.k ? '#120b07' : '#f1e3c6' }}
+            >
+              {x.k}
+            </button>
+          ))}
         </div>
-        <div className="mt-10 max-w-3xl">
-          <p className="font-serif text-xl font-semibold" style={{ color: GOLD }}>
-            Who were the two sides? Pick one.
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2" role="tablist">
-            {PEOPLES.map((x) => (
-              <button
-                key={x.k}
-                type="button"
-                role="tab"
-                aria-selected={k === x.k}
-                onClick={() => setK(x.k)}
-                className="min-h-[44px] rounded-full border px-5 text-sm font-semibold"
-                style={{ borderColor: k === x.k ? GOLD : `${GOLD}55`, background: k === x.k ? GOLD : 'transparent', color: k === x.k ? '#120b07' : '#f1e3c6' }}
-              >
-                {x.k}
-              </button>
-            ))}
-          </div>
-          <div aria-live="polite" className="mt-4 min-h-[8rem]">
-            <AnimatePresence mode="wait">
-              {on && (
-                <motion.div key={on.k} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="border-l-4 pl-4" style={{ borderColor: GOLD }}>
-                  <p className="font-serif text-lg font-semibold leading-snug">{on.head}</p>
-                  <p className="mt-2 text-[15px] leading-relaxed text-[#f1e3c6]/90">{on.body}</p>
-                  <p className="mt-2 text-xs text-[#f1e3c6]/60">{on.src}</p>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+        <div aria-live="polite" className="mt-5 min-h-[12rem]">
+          <AnimatePresence mode="wait">
+            <motion.div key={on.k} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="border-l-4 pl-5" style={{ borderColor: GOLD }}>
+              <p className="font-serif text-xl font-semibold leading-snug">{on.head}</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-[#f1e3c6]/90">{on.body}</p>
+              <p className="mt-3 text-xs text-[#f1e3c6]/60">{on.src}</p>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </Page>
@@ -455,26 +460,35 @@ function Empire() {
 /* Jebel Barkal cut-out: the words wrap its outline (CSS shape-outside, from the picture's own transparency) */
 function Napata() {
   const e = era('napata')
+  const fade = 'linear-gradient(to right, #000 78%, transparent 100%)'
   return (
     <Page>
       <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg,#1b2d4a 0%,#3a2a2a 35%,#1a0f09 80%)' }} />
-      <Ghost className="left-[-1vw] top-[44%] text-[24vw]">NAPATA</Ghost>
-      <div className="relative z-10 min-h-full px-6 py-8 md:px-14 md:py-10">
-        <Years e={e} />
-        <H>
-          Jebel Barkal, the <Gold>sacred mountain</Gold>
-        </H>
-        <img
-          src="/media/kush/cut/barkal.webp"
-          alt={IMAGES.barkal.alt}
-          draggable={false}
-          className="pointer-events-none float-right -mr-6 mb-3 ml-3 h-auto w-[62%] max-w-[560px] select-none drop-shadow-[0_24px_40px_rgba(0,0,0,.6)] md:-mr-14 md:ml-8 md:w-[46%]"
-          style={{ shapeOutside: 'url(/media/kush/cut/barkal.webp)', shapeImageThreshold: 0.3, shapeMargin: '18px' }}
-        />
-        <Lede className="mt-5" text={e.place} />
-        <p className="mt-4 text-[15px] leading-relaxed text-[#f1e3c6]/85">{e.power}</p>
-        <Voice text={e.record} />
-        <Credit img={IMAGES.barkal} className="clear-both pt-4" />
+      <div className="relative z-10 flex min-h-full flex-col">
+        <div className="px-6 pt-8 md:px-14 md:pt-10">
+          <Years e={e} />
+          <H>
+            Jebel Barkal, the <Gold>sacred mountain</Gold>
+          </H>
+        </div>
+        <div className="mt-4 flex flex-1 flex-col md:grid md:grid-cols-[46%_1fr] md:items-stretch">
+          <div className="order-2 md:order-1 md:self-end">
+            {/* the picture's flat sides sit on the page's left edge and bottom edge */}
+            <img
+              src="/media/kush/cut/barkal.webp"
+              alt={IMAGES.barkal.alt}
+              draggable={false}
+              className="pointer-events-none block h-auto w-[78%] max-w-[560px] select-none drop-shadow-[0_24px_40px_rgba(0,0,0,.6)] md:max-h-[46vh] md:w-auto md:max-w-full"
+              style={{ WebkitMaskImage: fade, maskImage: fade }}
+            />
+          </div>
+          <div className="order-1 px-6 pb-8 md:order-2 md:self-center md:px-14 md:pb-6">
+            <Lede text={e.place} />
+            <p className="mt-4 text-[15px] leading-relaxed text-[#f1e3c6]/85">{e.power}</p>
+            <Voice text={e.record} />
+            <Credit img={IMAGES.barkal} className="pt-4" />
+          </div>
+        </div>
       </div>
     </Page>
   )
@@ -482,56 +496,43 @@ function Napata() {
 
 function Dynasty() {
   const e = era('napata')
-  const [k, setK] = useState('Taharqa')
-  const OPTS = [
-    ['Taharqa', 'Statue of Taharqa'],
-    ['Kings', 'Statues of Napatan kings'],
-  ]
   const mask = 'radial-gradient(ellipse 70% 70% at 50% 50%, #000 40%, transparent 100%)'
   return (
     <Page>
-      <Ghost className="right-[-1vw] top-0 text-[26vw]">25</Ghost>
-      <div className="relative z-10 flex min-h-full flex-col px-6 py-8 md:px-14 md:py-10">
-        <H className="max-w-[14ch]">
+      <div className="relative z-10 mx-auto flex min-h-full max-w-6xl flex-col px-6 py-8 md:px-14 md:py-10">
+        <H className="max-w-[16ch]">
           The 25th <Gold>Dynasty</Gold>
         </H>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {OPTS.map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => setK(id)}
-              className={`min-h-[44px] rounded-full border px-4 font-serif text-lg ${k === id ? 'text-[#120b07]' : 'text-[#f1e3c6]'}`}
-              style={{ borderColor: GOLD, background: k === id ? GOLD : 'transparent' }}
-            >
-              {label}
-            </button>
-          ))}
+        <p className="mt-3 max-w-xl text-[15px] text-[#f1e3c6]/80">Kings from Napata ruled all of Egypt as well as Kush. Here are two of the people who did it.</p>
+        <div className="mt-6 grid items-end gap-6 md:grid-cols-2">
+          <figure>
+            <img
+              src="/media/kush/cut/kings.webp"
+              alt={IMAGES.kings.alt}
+              draggable={false}
+              className="mx-auto max-h-[34vh] w-auto max-w-full select-none object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,.6)] md:max-h-[44vh]"
+            />
+            <figcaption className="mt-2 text-center text-sm text-[#f1e3c6]/75">{IMAGES.kings.cap}</figcaption>
+            <Credit img={IMAGES.kings} className="mt-1 text-center" />
+          </figure>
+          <figure>
+            <img
+              src={IMAGES.taharqa.src}
+              alt={IMAGES.taharqa.alt}
+              draggable={false}
+              className="mx-auto max-h-[34vh] w-auto max-w-full select-none object-contain md:max-h-[44vh]"
+              style={{ WebkitMaskImage: mask, maskImage: mask }}
+            />
+            <figcaption className="mt-2 text-center text-sm text-[#f1e3c6]/75">{IMAGES.taharqa.cap}</figcaption>
+            <Credit img={IMAGES.taharqa} className="mt-1 text-center" />
+          </figure>
         </div>
-        <p className="mt-3 max-w-md text-sm text-[#f1e3c6]/70">{IMAGES[k === 'Taharqa' ? 'taharqa' : 'kings'].cap}</p>
-        <div className="mt-4 grid flex-1 items-end gap-6 md:grid-cols-[1fr_1.1fr]">
-          <div className="space-y-3 pb-4 text-[15px] leading-relaxed text-[#f1e3c6]/85">
-            {e.events.map((t) => (
-              <p key={t}>{t}</p>
-            ))}
-          </div>
-          <div className="relative">
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={k === 'Taharqa' ? 'tah' : 'kings'}
-                src={k === 'Taharqa' ? IMAGES.taharqa.src : '/media/kush/cut/kings.webp'}
-                alt={k === 'Taharqa' ? IMAGES.taharqa.alt : IMAGES.kings.alt}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.5 }}
-                draggable={false}
-                className="mx-auto max-h-[44vh] w-auto max-w-full select-none object-contain md:max-h-[58vh]"
-                style={k === 'Taharqa' ? { WebkitMaskImage: mask, maskImage: mask } : { filter: 'drop-shadow(0 24px 30px rgba(0,0,0,.6))' }}
-              />
-            </AnimatePresence>
-            <Credit img={k === 'Taharqa' ? IMAGES.taharqa : IMAGES.kings} className="mt-1 text-center" />
-          </div>
+        <div className="mt-8 grid gap-4 text-[15px] leading-relaxed text-[#f1e3c6]/85 md:grid-cols-3">
+          {e.events.map((t) => (
+            <p key={t} className="border-t pt-3" style={{ borderColor: `${GOLD}44` }}>
+              {t}
+            </p>
+          ))}
         </div>
       </div>
     </Page>
@@ -847,6 +848,7 @@ const SLIDES = [
   { id: 'route', n: 'The route', C: Route },
   { id: 'kerma', n: 'Kerma', C: Kerma },
   { id: 'empire', n: 'Under Egyptian rule', C: Empire },
+  { id: 'peoples', n: 'Two peoples, one river', C: Peoples },
   { id: 'napata', n: 'Napata', C: Napata },
   { id: 'dynasty', n: 'The 25th Dynasty', C: Dynasty },
   { id: 'meroe', n: 'Meroë', C: Meroe },
@@ -871,6 +873,7 @@ export default function KushExhibit() {
   const [shown, setShown] = useState(startAt)
   const [locked, setLocked] = useState(false)
   const [dim, setDim] = useState(false)
+  const [cue, setCue] = useState(false)
   const root = useRef(null)
   const lockRef = useRef(false)
   lockRef.current = locked
@@ -908,6 +911,24 @@ export default function KushExhibit() {
       document.body.style.overflow = prev
     }
   }, [])
+
+  /* tell the viewer to scroll whenever a slide runs past the screen (never assume they know) */
+  useEffect(() => {
+    setCue(false)
+    let el = null
+    let t = 0
+    const onScroll = () => el && el.scrollTop > 30 && setCue(false)
+    t = window.setTimeout(() => {
+      el = root.current?.querySelector('[data-page]')
+      if (!el) return
+      if (el.scrollHeight - el.clientHeight > 60 && el.scrollTop < 30) setCue(true)
+      el.addEventListener('scroll', onScroll, { passive: true })
+    }, 900)
+    return () => {
+      window.clearTimeout(t)
+      el?.removeEventListener('scroll', onScroll)
+    }
+  }, [shown])
 
   const keyRef = useRef(null)
   keyRef.current = (e) => {
@@ -959,6 +980,19 @@ export default function KushExhibit() {
           <C key={cur.id} onNext={() => goto(i + 1)} jump={jump} setLock={setLocked} />
         </div>
       </div>
+      {cue && (
+        <button
+          type="button"
+          data-noswipe
+          onClick={() => root.current?.querySelector('[data-page]')?.scrollBy({ top: window.innerHeight * 0.6, behavior: 'smooth' })}
+          className="absolute bottom-[78px] left-1/2 z-20 inline-flex whitespace-nowrap min-h-[44px] items-center gap-2 rounded-full px-5 text-sm font-semibold text-[#120b07] shadow-xl"
+          style={{ background: GOLD, animation: 'kx-bob 1.8s ease-in-out infinite' }}
+        >
+          Scroll down for more
+          <span aria-hidden="true">↓</span>
+        </button>
+      )}
+      <style>{'@keyframes kx-bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}'}</style>
       <div className="absolute inset-x-0 bottom-0 z-10 flex h-[64px] items-center gap-3 border-t border-[#f0b24c]/25 bg-[#0b0705]/95 px-3 md:px-6">
         <button
           type="button"

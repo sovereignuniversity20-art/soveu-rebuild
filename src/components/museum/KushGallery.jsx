@@ -281,7 +281,7 @@ function Glow() {
 }
 const Dot = () => (
   <span
-    className="pointer-events-none absolute -top-5 left-1/2 z-10 h-3 w-3 -translate-x-1/2 rounded-full"
+    className="pointer-events-none absolute -top-5 left-1/2 z-10 h-3 w-3 rounded-full"
     style={{ background: GOLD, boxShadow: '0 0 0 4px rgba(240,178,76,.28)', animation: 'kg-pulse 2s ease-in-out infinite' }}
     aria-hidden="true"
   />
