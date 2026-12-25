@@ -52,7 +52,7 @@ function Credit({ img, className = '' }) {
   return (
     <p className={`text-[11px] leading-snug text-[#f1e3c6]/60 ${className}`}>
       <a href={img.url} target="_blank" rel="noreferrer" className="underline decoration-[#f0b24c]/50 underline-offset-2">
-        Photo: {img.credit}
+        {img.kind || 'Photo'}: {img.credit}
       </a>
       {img.license ? (
         <>
@@ -334,6 +334,16 @@ function Route({ jump, setLock }) {
   )
 }
 
+function Figure({ img, className = '', imgClass = '' }) {
+  return (
+    <figure className={className}>
+      <img src={img.src} alt={img.alt} loading="lazy" draggable={false} className={`w-full rounded-xl border object-cover ${imgClass}`} style={{ borderColor: `${GOLD}55` }} />
+      <figcaption className="mt-2 text-sm text-[#f1e3c6]/75">{img.cap}</figcaption>
+      <Credit img={img} className="mt-1" />
+    </figure>
+  )
+}
+
 function Kerma() {
   const e = era('kerma')
   const mask = 'linear-gradient(to bottom, transparent 0, #000 22%, #000 70%, transparent 100%)'
@@ -364,6 +374,7 @@ function Kerma() {
           </div>
         </div>
         <Credit img={IMAGES.kerma} className="mt-4" />
+        <Figure img={IMAGES.deffufa} className="mt-8 max-w-2xl" imgClass="max-h-[50vh]" />
       </div>
     </Page>
   )
@@ -515,6 +526,7 @@ function Napata() {
             <p className="mt-4 text-[15px] leading-relaxed text-[#f1e3c6]/85">{e.power}</p>
             <Voice text={e.record} />
             <Credit img={IMAGES.barkal} className="pt-4" />
+            <Figure img={IMAGES.ram} className="mt-6 max-w-sm" imgClass="max-h-[30vh]" />
           </div>
         </div>
       </div>
@@ -562,6 +574,11 @@ function Dynasty() {
             </p>
           ))}
         </div>
+        <figure className="mt-8 max-w-xl">
+          <img src={IMAGES.piye.src} alt={IMAGES.piye.alt} loading="lazy" draggable={false} className="w-full rounded-xl bg-[#f1e3c6] p-3" />
+          <figcaption className="mt-2 text-sm text-[#f1e3c6]/75">{IMAGES.piye.cap}</figcaption>
+          <Credit img={IMAGES.piye} className="mt-1" />
+        </figure>
       </div>
     </Page>
   )

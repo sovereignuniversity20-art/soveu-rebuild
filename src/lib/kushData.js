@@ -28,6 +28,34 @@ export const CATARACTS = [
 const CC0 = 'https://creativecommons.org/publicdomain/zero/1.0/'
 const LIV = { credit: 'Marjon Verburg, Livius.org', license: 'CC0', licenseUrl: CC0 }
 export const IMAGES = {
+  deffufa: {
+    credit: 'Walter Callens, via World History Encyclopedia, resized',
+    license: 'CC BY',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0',
+    src: '/media/kush/kerma-western-deffufa.webp',
+    url: 'https://www.worldhistory.org/image/1111/western-deffufa-temple-kerma/',
+    alt: 'A huge, weathered mud-brick building with two tall ruined towers rises above low excavated walls in sandy ground under a blue sky with thin clouds.',
+    cap: 'The Western Deffufa at Kerma, a mud-brick temple. The building seen today dates from after about 1750 BCE.',
+  },
+  ram: {
+    credit: 'Bertramz, Wikimedia Commons, resized',
+    license: 'CC BY 3.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
+    src: '/media/kush/barkal-ram.webp',
+    url: 'https://commons.wikimedia.org/wiki/File:Ram_Amun_Tempel_Barkal.jpg',
+    alt: 'A weathered granite ram statue, lying down, in the sand in front of a temple site, with palm trees far behind.',
+    cap: 'A ram statue in front of the temple of Amun at Jebel Barkal. The ram was Amun\u0027s sacred animal.',
+  },
+  piye: {
+    kind: 'Drawing',
+    credit: 'Auguste Mariette (1821 to 1881), Wikimedia Commons',
+    license: 'Public domain',
+    licenseUrl: 'https://commons.wikimedia.org/wiki/File:Stele_Piye_submission_Mariette.jpg',
+    src: '/media/kush/piye-stele-mariette.webp',
+    url: 'https://commons.wikimedia.org/wiki/File:Stele_Piye_submission_Mariette.jpg',
+    alt: 'A black-and-white line drawing of the top of a stone stele. Egyptian figures stand before a horse, and three figures bow low below them, above lines of hieroglyphs.',
+    cap: 'Drawing of the top of King Piye\u0027s victory stele, found at Jebel Barkal. Rulers from the Egyptian Delta bring tribute, including a horse. The stele is now in the Cairo Museum.',
+  },
   kerma: {
     ...LIV,
     src: '/media/kush/kerma-deffufa.webp',

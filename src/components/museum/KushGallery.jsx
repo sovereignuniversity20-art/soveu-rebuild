@@ -565,7 +565,7 @@ export default function KushGallery() {
         }
       }}
     >
-      <style>{`@keyframes kg-pulse{0%,100%{transform:translateX(-50%) scale(1);opacity:.95}50%{transform:translateX(-50%) scale(1.35);opacity:.55}}@keyframes kg-ripple{0%{transform:scale(1);opacity:.7}100%{transform:scale(14);opacity:0}}@keyframes kg-tw{0%,100%{opacity:var(--o)}50%{opacity:.15}}@keyframes kg-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}@media (prefers-reduced-motion: reduce){.kg-anim{animation:none!important}}`}</style>
+      <style>{`@keyframes kg-pulse{0%,100%{transform:translateX(-50%) scale(1);opacity:.95}50%{transform:translateX(-50%) scale(1.35);opacity:.55}}@keyframes kg-ripple{0%{transform:scale(1);opacity:.7}100%{transform:scale(14);opacity:0}}@keyframes kg-sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}@keyframes kg-tw{0%,100%{opacity:var(--o)}50%{opacity:.15}}@keyframes kg-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}@media (prefers-reduced-motion: reduce){.kg-anim{animation:none!important}}`}</style>
 
       {/* the night sky */}
       <Optional src="/media/kush/room/sky.webp" className="absolute inset-0 h-full w-full object-cover object-top" />
@@ -660,6 +660,28 @@ export default function KushGallery() {
             )}
           </div>
         ))}
+      </div>
+
+      {/* hanging lanterns, close to the viewer: they drift a little faster than the displays */}
+      <div className="pointer-events-none absolute left-0 top-0 z-[5] overflow-visible" style={lay(1.25)} aria-hidden="true">
+        {Array.from({ length: Math.ceil(layerW(1.25) / (560 * S)) }, (_, i) => {
+          const a = i % 2 === 0
+          const sc = [0.5, 0.42, 0.58, 0.46][i % 4]
+          const w = (a ? 200 : 180) * sc * S
+          return (
+            <div
+              key={i}
+              className="kg-anim absolute top-0"
+              style={{ left: 260 * S + i * 560 * S, width: w, transformOrigin: '50% 0', animation: `kg-sway ${5 + (i % 3)}s ease-in-out ${-i * 1.7}s infinite` }}
+            >
+              <span
+                className="absolute left-1/2 rounded-full mix-blend-screen"
+                style={{ top: '62%', width: w * 3.2, height: w * 3.2, marginLeft: -w * 1.6, marginTop: -w * 1.2, background: 'radial-gradient(circle, rgba(255,190,110,.32), transparent 65%)' }}
+              />
+              <img src={`/media/kush/room/lantern-${a ? 'a' : 'b'}.webp`} alt="" draggable={false} className="relative block w-full" style={{ marginTop: -(110 + (i % 3) * 40) * S }} />
+            </div>
+          )
+        })}
       </div>
 
       {/* instructions and controls: always on screen */}
