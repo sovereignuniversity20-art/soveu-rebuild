@@ -789,6 +789,7 @@ function Art() {
 const giftPic = (t) => {
   if (t === 'Pyramids') return <Figure img={IMAGES.meroe} className="w-full" imgClass="max-h-[30vh] md:max-h-[44vh]" />
   if (t === 'Statecraft') return <Figure img={IMAGES.taharqa} className="w-full" imgClass="max-h-[30vh] md:max-h-[44vh]" />
+  if (t === 'Writing') return <Figure img={IMAGES.meroitic} className="w-full" imgClass="max-h-[34vh] object-contain bg-white md:max-h-[52vh]" />
   if (t === 'Archery')
     return (
       <Scene
@@ -802,10 +803,7 @@ const giftPic = (t) => {
 }
 /* Pictures we may not copy (CC BY-SA or non-commercial) are linked, not hosted. DRAFT wording for Hero's approval. */
 const GIFT_LINKS = {
-  Writing: [
-    ['The Hamadab stela, British Museum (EA1650): 45 lines of Meroitic cursive naming Queen Amanirenas', 'https://www.britishmuseum.org/collection/object/Y_EA1650'],
-    ['A chart of the Meroitic signs, Wikimedia Commons', 'https://commons.wikimedia.org/wiki/File:Meroitic.png'],
-  ],
+  Writing: [['The Hamadab stela, British Museum (EA1650): 45 lines of Meroitic cursive naming Queen Amanirenas', 'https://www.britishmuseum.org/collection/object/Y_EA1650']],
   'Women in power': [
     ['Queen Amanishakheto, a later kandake, between the goddess Amesemi and the god Apedemak, stele in Munich', 'https://commons.wikimedia.org/wiki/File:Relief_Amanishakheto_Munich.JPG'],
   ],

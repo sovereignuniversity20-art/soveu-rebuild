@@ -28,6 +28,18 @@ export const CATARACTS = [
 const CC0 = 'https://creativecommons.org/publicdomain/zero/1.0/'
 const LIV = { credit: 'Marjon Verburg, Livius.org', license: 'CC0', licenseUrl: CC0 }
 export const IMAGES = {
+  meroitic: {
+    kind: 'Chart',
+    credit: 'Wikimedia Commons, 2008 version',
+    license: 'Public domain',
+    licenseUrl: 'https://commons.wikimedia.org/wiki/File:Meroitic.png',
+    url: 'https://commons.wikimedia.org/wiki/File:Meroitic.png',
+    src: '/media/kush/scenes/meroitic-chart.webp',
+    w: 1400,
+    h: 1753,
+    alt: 'A chart of the Meroitic alphabet in two columns. Each row shows a sign in the cursive form, the same sign in the carved hieroglyph form, and the sound it stands for.',
+    cap: 'The Meroitic signs, in cursive and in carved form, next to the sounds they stand for.',
+  },
   deffufa: {
     credit: 'Walter Callens, via World History Encyclopedia, resized',
     license: 'CC BY',
