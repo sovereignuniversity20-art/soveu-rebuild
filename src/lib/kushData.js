@@ -205,7 +205,10 @@ export const ERAS = [
 export const GIFTS = [
   { t: 'Writing', d: 'Kush built its own script, Meroitic, with 23 signs in two forms. Three of its letters lived on in Old Nubian.' },
   { t: 'Pyramids', d: 'More pyramids stand in Sudan than in Egypt. They are smaller and steeper, and the burial chambers lie beneath them.' },
-  { t: 'Iron', d: 'Meroë was a major iron-making center for over a thousand years. How far its influence spread is still studied and debated.' },
+  {
+    t: 'Iron',
+    d: 'Meroë left enormous heaps of iron slag, and its smiths smelted iron very efficiently. When and how much is still being studied, and other parts of Africa had iron centers of their own.',
+  },
   { t: 'Women in power', d: 'Kandake queens, like Amanirenas, ruled in their own right and led armies.' },
   { t: 'Statecraft', d: 'Kush governed Egypt as the 25th Dynasty, held off Rome in a war, and negotiated a lasting peace.' },
   { t: 'Archery', d: 'Egyptians called Nubia Ta-Seti, the Land of the Bow, because of its famous archers.' },

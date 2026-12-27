@@ -800,10 +800,39 @@ const giftPic = (t) => {
     )
   return null
 }
+/* Pictures we may not copy (CC BY-SA or non-commercial) are linked, not hosted. DRAFT wording for Hero's approval. */
+const GIFT_LINKS = {
+  Writing: [
+    ['The Hamadab stela, British Museum (EA1650): 45 lines of Meroitic cursive naming Queen Amanirenas', 'https://www.britishmuseum.org/collection/object/Y_EA1650'],
+    ['A chart of the Meroitic signs, Wikimedia Commons', 'https://commons.wikimedia.org/wiki/File:Meroitic.png'],
+  ],
+  'Women in power': [
+    ['Queen Amanishakheto, a later kandake, between the goddess Amesemi and the god Apedemak, stele in Munich', 'https://commons.wikimedia.org/wiki/File:Relief_Amanishakheto_Munich.JPG'],
+  ],
+}
+function GiftLinks({ t }) {
+  const links = GIFT_LINKS[t]
+  if (!links) return null
+  return (
+    <div className="rounded-xl border p-4" style={{ borderColor: `${GOLD}55`, background: 'rgba(240,178,76,.06)' }}>
+      <p className="text-sm text-[#f1e3c6]/80">See it where it is kept. These pictures are not ours to copy, so we link to them.</p>
+      <ul className="mt-2 space-y-1">
+        {links.map(([n, u]) => (
+          <li key={u}>
+            <a href={u} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center text-[15px] underline decoration-[#f0b24c]/60 underline-offset-2">
+              {n}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
 function Gifts() {
   const [g, setG] = useState(GIFTS[0])
   const sizes = ['text-[clamp(2.2rem,8vw,6rem)]', 'text-[clamp(1.8rem,5.4vw,4rem)]', 'text-[clamp(2rem,6.4vw,4.8rem)]']
-  const pic = giftPic(g.t)
+  const pic = giftPic(g.t) || <GiftLinks t={g.t} />
+  const hasPic = !!(giftPic(g.t) || GIFT_LINKS[g.t])
   return (
     <Page>
       <div className="relative z-10 mx-auto flex min-h-full max-w-6xl flex-col justify-center px-6 py-8 md:px-14">
@@ -816,11 +845,11 @@ function Gifts() {
           ))}
         </div>
         <AnimatePresence mode="wait">
-          <motion.div key={g.t} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className={`mt-5 grid gap-5 ${pic ? 'md:grid-cols-2 md:items-center' : ''}`}>
+          <motion.div key={g.t} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className={`mt-5 grid gap-5 ${hasPic ? 'md:grid-cols-2 md:items-center' : ''}`}>
             <p className="border-l-4 pl-5 font-serif text-[clamp(1.15rem,2.2vw,1.7rem)] leading-snug" style={{ borderColor: GOLD }}>
               {g.d}
             </p>
-            {pic}
+            {hasPic ? pic : null}
           </motion.div>
         </AnimatePresence>
       </div>
