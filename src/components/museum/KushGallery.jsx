@@ -748,7 +748,7 @@ export default function KushGallery() {
             .filter((e) => off === 0 || e.st.x * S < dim.w + 200)
             .map((e) => (
               <div key={e.id + off} className="pointer-events-none absolute z-[5]" style={{ top: ceilH - 14, left: e.st.x * S - 170 + off, width: 160 * S }}>
-                <div className="mx-auto h-[70px] w-[2px] bg-[#c9a24b]/70" style={{ height: 36 }} />
+                <div className="mx-auto w-[2px] bg-[#c9a24b]/70" style={{ height: 110 }} />
                 <div
                   className="px-3 pb-6 pt-3 text-center"
                   style={{ background: 'linear-gradient(#5a1f2a,#3a121b)', clipPath: 'polygon(0 0,100% 0,100% 86%,50% 100%,0 86%)', borderTop: '3px solid #c9a24b' }}

@@ -38,6 +38,7 @@ function LockedStrip({ game }) {
 
 function Player({ game, canPlay, authLoading, onClose }) {
   const [loading, setLoading] = useState(true)
+  const [intro, setIntro] = useState(!!game.intro)
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onKey)
@@ -56,6 +57,21 @@ function Player({ game, canPlay, authLoading, onClose }) {
         <span className="truncate pl-3 font-serif text-sm text-[var(--color-paper)]/85 md:text-base">{game.title}</span>
       </div>
       <div className="relative flex-1">
+        {intro && !authLoading && (
+          <div className="absolute inset-0 z-20 flex items-center justify-center overflow-y-auto bg-[var(--color-onyx)] p-6">
+            <div className="max-w-md text-center">
+              <p className="font-serif text-2xl font-semibold text-[var(--color-paper)]">What is a stele?</p>
+              {game.intro.map((t) => (
+                <p key={t} className="mt-3 font-serif text-base leading-relaxed text-[var(--color-paper)]/85">
+                  {t}
+                </p>
+              ))}
+              <button type="button" onClick={() => setIntro(false)} className="mt-6 min-h-[44px] rounded-full bg-[var(--color-gold)] px-8 text-sm font-semibold text-[var(--color-ink-on-gold)]">
+                {canPlay ? 'Start the game' : 'Continue'}
+              </button>
+            </div>
+          </div>
+        )}
         {(authLoading || loading) && (
           <div className="absolute inset-0 z-10 flex items-center justify-center bg-[var(--color-onyx)]">
             <span className="font-serif text-xs uppercase tracking-widest text-[var(--color-paper)]/40">Loading&hellip;</span>

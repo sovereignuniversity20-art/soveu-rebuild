@@ -239,7 +239,7 @@ export default function ArcadeHall({ onPlay }) {
   }, [go, nudge])
 
   useEffect(() => {
-    const t = setTimeout(() => setHint(false), 9000)
+    const t = setTimeout(() => setHint(false), 30000)
     return () => clearTimeout(t)
   }, [])
 
@@ -455,9 +455,23 @@ export default function ArcadeHall({ onPlay }) {
 
       <div className="absolute inset-x-0 z-10 flex flex-col items-center gap-2 px-3" style={{ bottom: 18 }}>
         {hint && (
-          <p className="ar-pulse rounded-full border border-[#c9a24b]/60 bg-[#0c0b10]/85 px-4 py-2 text-center text-sm backdrop-blur" style={{ animation: 'ar-pulse 1.8s ease-in-out infinite' }}>
-            Scroll, drag, or press the up arrow to walk forward
-          </p>
+          <div role="dialog" aria-label="How to move around the arcade" className="mb-2 w-full max-w-sm rounded-2xl border border-[#c9a24b]/60 bg-[#0c0b10]/92 p-4 text-center backdrop-blur">
+            <p className="font-serif text-lg font-semibold text-[#f6e9cd]">Welcome to the Arcade</p>
+            <ul className="mt-2 space-y-1 text-left text-sm leading-snug text-[#f1e3c6]/90">
+              <li>
+                <b>Walk down the hall:</b> swipe up, scroll down, or tap the up arrow at the bottom. Swipe down, scroll up or tap the down arrow to walk back.
+              </li>
+              <li>
+                <b>Jump to a shelf:</b> tap Strategy, Cards and Tiles, Mind or Adventure below.
+              </li>
+              <li>
+                <b>Play:</b> tap a game screen. Use the search bar to find a game by name.
+              </li>
+            </ul>
+            <button type="button" onClick={() => setHint(false)} className="mt-3 min-h-[44px] rounded-full bg-[#e9bd6a] px-6 text-sm font-semibold text-[#120b07]">
+              Got it
+            </button>
+          </div>
         )}
         <div className="flex flex-wrap justify-center gap-1.5">
           {AISLES.map((a) => (
