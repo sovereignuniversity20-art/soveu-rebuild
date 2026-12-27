@@ -785,15 +785,30 @@ function Art() {
   )
 }
 
-/* gifts: sized words, tap to hear each one */
+/* gifts: sized words, tap one to see it and read it. DRAFT captions for Hero's approval. Terms without a picture yet show only their words. */
+const giftPic = (t) => {
+  if (t === 'Pyramids') return <Figure img={IMAGES.meroe} className="w-full" imgClass="max-h-[30vh] md:max-h-[44vh]" />
+  if (t === 'Statecraft') return <Figure img={IMAGES.taharqa} className="w-full" imgClass="max-h-[30vh] md:max-h-[44vh]" />
+  if (t === 'Archery')
+    return (
+      <Scene
+        src="/media/kush/scenes/archers.webp"
+        alt="Two figures stand on a river bank at sunset, one with a spear and one with a bow and a quiver of arrows, looking out over calm water and palm trees."
+        caption="Art made with Midjourney for SoveU, an imagined scene of two Nubian archers by the Nile. It is art, not a record."
+        className="w-full"
+      />
+    )
+  return null
+}
 function Gifts() {
   const [g, setG] = useState(GIFTS[0])
-  const sizes = ['text-[clamp(2.6rem,9vw,7rem)]', 'text-[clamp(2rem,6vw,4.6rem)]', 'text-[clamp(2.2rem,7vw,5.4rem)]']
+  const sizes = ['text-[clamp(2.2rem,8vw,6rem)]', 'text-[clamp(1.8rem,5.4vw,4rem)]', 'text-[clamp(2rem,6.4vw,4.8rem)]']
+  const pic = giftPic(g.t)
   return (
     <Page>
-      <div className="relative z-10 flex min-h-full flex-col justify-center px-6 py-10 md:px-14">
-        <p className="mb-3 text-sm text-[#f1e3c6]/70">What Kush gave the world</p>
-        <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
+      <div className="relative z-10 mx-auto flex min-h-full max-w-6xl flex-col justify-center px-6 py-8 md:px-14">
+        <p className="mb-3 text-sm text-[#f1e3c6]/70">What Kush gave the world. Tap a word to see and read it.</p>
+        <div className="flex flex-wrap items-baseline gap-x-6 gap-y-0">
           {GIFTS.map((x, i) => (
             <button key={x.t} type="button" onClick={() => setG(x)} className={`${serif} ${sizes[i % 3]} min-h-[44px] text-left`} style={{ color: g.t === x.t ? GOLD : 'rgba(241,227,198,.55)' }}>
               {x.t}
@@ -801,16 +816,12 @@ function Gifts() {
           ))}
         </div>
         <AnimatePresence mode="wait">
-          <motion.p
-            key={g.t}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            className="mt-7 max-w-xl border-l-4 pl-5 font-serif text-[clamp(1.2rem,2.4vw,1.8rem)] leading-snug"
-            style={{ borderColor: GOLD }}
-          >
-            {g.d}
-          </motion.p>
+          <motion.div key={g.t} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className={`mt-5 grid gap-5 ${pic ? 'md:grid-cols-2 md:items-center' : ''}`}>
+            <p className="border-l-4 pl-5 font-serif text-[clamp(1.15rem,2.2vw,1.7rem)] leading-snug" style={{ borderColor: GOLD }}>
+              {g.d}
+            </p>
+            {pic}
+          </motion.div>
         </AnimatePresence>
       </div>
     </Page>

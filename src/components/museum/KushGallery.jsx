@@ -767,15 +767,17 @@ export default function KushGallery() {
                   <h1 className="font-[family-name:var(--font-impact)] text-[clamp(2rem,6vw,3.4rem)] uppercase leading-none tracking-[0.04em]" style={{ textShadow: '0 3px 18px #000' }}>
                     Nubia and Kush
                   </h1>
-                  <p className="mt-3 max-w-[22ch] font-serif text-[19px] leading-snug" style={{ textShadow: '0 2px 10px #000' }}>
-                    Walk down the river, forward in time.
-                  </p>
-                  <p className="mt-3 max-w-[30ch] text-[13.5px] leading-snug text-[#f1e3c6]/85" style={{ textShadow: '0 2px 8px #000' }}>
-                    Tap any object to look closer. From there, each one opens its own chapter of the story.
-                  </p>
-                  <p className="mt-6 text-[13px]" style={{ color: GOLD }}>
-                    Drag sideways, scroll, or use the arrows to walk
-                  </p>
+                  <div className="mt-3 max-w-[300px] rounded-2xl bg-[#06091a]/75 px-4 py-3 backdrop-blur">
+                    <p className="max-w-[22ch] font-serif text-[19px] leading-snug" style={{ textShadow: '0 2px 10px #000' }}>
+                      Walk down the river, forward in time.
+                    </p>
+                    <p className="mt-3 max-w-[30ch] text-[13.5px] leading-snug text-[#f1e3c6]/85" style={{ textShadow: '0 2px 8px #000' }}>
+                      Tap any object to look closer. From there, each one opens its own chapter of the story.
+                    </p>
+                    <p className="mt-6 text-[13px]" style={{ color: GOLD }}>
+                      Drag sideways, scroll, or use the arrows to walk. The hall is a circle: keep going and you return here.
+                    </p>
+                  </div>
                 </div>
               ) : (
                 <div className="absolute bottom-0 left-1/2 -translate-x-1/2">
@@ -795,9 +797,6 @@ export default function KushGallery() {
       <div className="pointer-events-none absolute inset-0 z-[6]" style={{ background: 'linear-gradient(90deg, rgba(0,0,0,.6), transparent 18%, transparent 82%, rgba(0,0,0,.6))' }} />
 
       {/* instructions and controls: always on screen */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-center px-4 pt-3">
-        <p className="rounded-full bg-[#06091a]/70 px-4 py-2 text-center text-[13px] backdrop-blur">Drag, scroll or use the arrows to walk. The hall is a circle: keep going and you return here.</p>
-      </div>
       {!walked && (
         <div
           className="kg-anim pointer-events-none absolute right-4 z-10 rounded-full px-4 py-2 text-sm font-semibold text-[#120b07]"
@@ -806,15 +805,6 @@ export default function KushGallery() {
           Walk this way ›
         </div>
       )}
-      <div className="pointer-events-none absolute right-3 top-[88px] z-10 sm:top-[52px] flex flex-col items-center gap-1 rounded-2xl bg-[#06091a]/70 px-2 py-2 backdrop-blur" aria-hidden="true">
-        <div className="relative h-[46px] w-[46px] rounded-full border border-[#c9a24b]/70">
-          <span className="absolute left-1/2 top-[-4px] h-[7px] w-[2px] -translate-x-1/2" style={{ background: GOLD }} />
-          <span className="absolute inset-0" style={{ transform: 'rotate(var(--ang, 0deg))' }}>
-            <span className="absolute left-1/2 top-[3px] h-[8px] w-[8px] -translate-x-1/2 rounded-full" style={{ background: GOLD, boxShadow: '0 0 8px 2px rgba(240,178,76,.6)' }} />
-          </span>
-        </div>
-        <span className="text-[10.5px] leading-none text-[#f1e3c6]/85">You are here</span>
-      </div>
       <div className="absolute inset-x-0 bottom-3 z-10 flex items-center justify-between gap-2 px-3" onPointerDown={(e) => e.stopPropagation()}>
         <Link to="/museum" className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/85 px-4 text-sm backdrop-blur">
           <span className="hidden sm:inline">Back to the hall</span>
