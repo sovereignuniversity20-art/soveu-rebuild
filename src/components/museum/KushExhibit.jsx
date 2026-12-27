@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
+import { AFRICA, MAP } from '../../lib/kushMapData'
 import { ART, BECAUSE, CATARACTS, ERAS, ERASURES, GIFTS, IMAGES, INTRO, LESSONS, PLACES, ROUTE } from '../../lib/kushData'
 
 /* Kush exhibit as a deck, built on the Cosmos rules: one idea per screen, giant type, cut-out objects with the words
@@ -147,6 +148,72 @@ const Page = ({ children, className = '' }) => (
 
 /* ---------- slides ---------- */
 
+/* where in the world: a zoomed map of the Nile valley with a small Africa map showing the same region. DRAFT caption for Hero's approval. */
+function KushMap({ className = '' }) {
+  const { W, H, countries, river, places, lakeFrom, lakeTo, labels } = MAP
+  const line = (a, b) =>
+    river
+      .slice(a, b + 1)
+      .map((q) => q.join(','))
+      .join(' ')
+  const nubia = line(0, lakeTo)
+  const lake = line(lakeFrom, lakeTo)
+  const halo = { paintOrder: 'stroke', stroke: '#0b1522', strokeWidth: 3, strokeLinejoin: 'round' }
+  const pin = (name, dx, anchor) => (
+    <g key={name}>
+      <circle cx={places[name][0]} cy={places[name][1]} r="3.5" fill={GOLD} stroke="#120b07" strokeWidth="1.2" />
+      <text x={places[name][0] + dx} y={places[name][1] + 4} textAnchor={anchor} fontSize="12.5" fontWeight="600" fill="#f6ead0" style={halo}>
+        {name}
+      </text>
+    </g>
+  )
+  const label = (txt, x, y) => (
+    <text x={x} y={y} textAnchor="middle" fontSize="12" letterSpacing="3" fill="#f1e3c6" fillOpacity=".5" style={halo}>
+      {txt}
+    </text>
+  )
+  return (
+    <figure className={`${className} md:rounded-2xl md:bg-[#0a0f18]/75 md:p-3 md:backdrop-blur`}>
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label="A map of northeast Africa. A gold band follows the Nile from Aswan in southern Egypt south to Khartoum in Sudan. A small map of all of Africa in the top left shows where this region sits on the continent."
+        className="w-full rounded-xl border"
+        style={{ borderColor: `${GOLD}55`, background: '#0d1b2c' }}
+      >
+        {countries.map((c) => (
+          <path key={c.n} d={c.d} fill="#3b2d20" stroke="#6b5539" strokeWidth=".7" />
+        ))}
+        <polyline points={nubia} fill="none" stroke={GOLD} strokeOpacity=".2" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round" />
+        <polyline points={line(0, river.length - 1)} fill="none" stroke="#7fb6e6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <polyline points={lake} fill="none" stroke="#4f9bde" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+        {label('EGYPT', labels.egypt[0], labels.egypt[1])}
+        {label('SUDAN', labels.sudan[0], labels.sudan[1])}
+        <text x={labels.lake[0]} y={labels.lake[1]} textAnchor="start" fontSize="11" fill="#9ccbf0" style={halo}>
+          Lake Nasser
+        </text>
+        {pin('Aswan', 9, 'start')}
+        {pin('Wadi Halfa', -9, 'end')}
+        {pin('Kerma', -9, 'end')}
+        {pin('Napata', 9, 'start')}
+        {pin('Meroë', 9, 'start')}
+        {pin('Khartoum', 9, 'start')}
+        <g transform="translate(8 8)">
+          <rect x="0" y="0" width={AFRICA.W + 8} height={AFRICA.H + 8} rx="8" fill="#0d1b2c" fillOpacity=".92" stroke={`${GOLD}88`} />
+          <g transform="translate(4 4)">
+            <path d={AFRICA.d} fill="#4a3a28" stroke="#6b5539" strokeWidth=".4" />
+            <rect x={AFRICA.box[0]} y={AFRICA.box[1]} width={AFRICA.box[2]} height={AFRICA.box[3]} fill={GOLD} fillOpacity=".35" stroke={GOLD} strokeWidth="1.5" />
+          </g>
+        </g>
+      </svg>
+      <figcaption className="mt-2 text-sm text-[#f1e3c6]/80">
+        The gold band is Nubia, the Nile valley from Aswan to Khartoum. Blue is Lake Nasser, made by the Aswan High Dam. River route simplified.
+      </figcaption>
+      <p className="mt-1 text-[11px] text-[#f1e3c6]/55">Map data: Natural Earth, public domain.</p>
+    </figure>
+  )
+}
+
 function Open({ onNext }) {
   return (
     <Page>
@@ -164,8 +231,10 @@ function Open({ onNext }) {
         <button type="button" onClick={onNext} className="mt-6 inline-flex min-h-[48px] w-fit items-center rounded-full px-7 text-base font-semibold text-[#120b07]" style={{ background: GOLD }}>
           Begin the river
         </button>
+        <KushMap className="mt-6 w-full max-w-[340px] md:hidden" />
         <Credit img={IMAGES.meroe} className="mt-5 pb-4" />
       </div>
+      <KushMap className="absolute right-[3vw] top-[6vh] z-10 hidden w-[27vw] max-w-[360px] md:block" />
     </Page>
   )
 }
