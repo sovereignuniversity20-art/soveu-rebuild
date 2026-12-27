@@ -136,6 +136,103 @@ function Viewer({ item, onClose, onStory }) {
   )
 }
 
+/* DRAFT copy for Hero's approval. Every claim is from the sources listed at the bottom of the panel. */
+const WEALTH = [
+  {
+    h: 'What Nubia had',
+    t: 'Nubia sat on gold fields in its deserts, on the Nile road between inner Africa and the north, and on grazing land for great herds of cattle. Ancient Kemet (modern-day Egypt) wanted its gold, ivory, ebony, incense, ostrich feathers and animal skins, and had wanted them since the Old Kingdom. Some scholars think the name Nubia comes from the Egyptian word for gold, though that is not certain.',
+  },
+  {
+    h: 'How Kerma held the road',
+    t: 'Kerma stood where river and desert routes met, so its rulers could watch the goods pass and set the terms. Some archaeologists think they used their gold as leverage. Kerma grew strong enough to rival Kemet, and traded at Thebes beside the Hyksos until Ahmose drove the Hyksos out and marched south.',
+  },
+  {
+    h: 'What Kemet took',
+    t: 'After about 1500 BCE the New Kingdom ruled Nubia directly. A viceroy called the King\u2019s Son of Kush governed it, watched over the gold lands and collected the yearly inw, a word usually translated as tribute. Huy, viceroy under Tutankhamun, had the parade of gold rings, ivory and ebony painted on his tomb wall. Scholars also record captives and enslaved people moving north from Nubia. The gold fields were harsh: a stela of Ramesses II near Wadi Allaqi tells of digging a well for the gold laborers.',
+  },
+  {
+    h: 'How Kemet told it',
+    t: 'Egyptian art shows Nubians kneeling with gifts, and Egyptian texts call Kush wretched. That is the view of the rulers, and some scholars now read that word more carefully. Nubian elites lived inside that rule in more than one way. Prince Hekanefer is painted in Nubian dress in Huy\u2019s tomb, yet his own tomb is in the Egyptian style. Scholar Stuart Tyson Smith finds that open rebellion was rare and that a new blended Nubian identity grew.',
+  },
+  {
+    h: 'How Kush took its power back',
+    t: 'When the New Kingdom fell, Kush ruled itself again, and its kings later ruled Kemet as the 25th Dynasty. At Meroë, Kush grew rich from iron, farming and trade, with routes to the Red Sea, and it supplied elephants to Kemet\u2019s Ptolemaic rulers. In 23 BCE a Kushite attack on Roman Egypt brought a Roman invasion, and a treaty in 22 BCE, made in the time of Queen Amanirenas, ended the war.',
+  },
+  {
+    h: 'What scholars still argue about',
+    t: 'Tribute can mean a gift, a tax or a trade. Egyptian texts call it tribute, but most of the Meroitic language cannot yet be read, so Kush has left less writing to answer them. How much was fair exchange and how much was force is still debated, and Kemet\u2019s version is simply easier to find than Nubia\u2019s.',
+  },
+]
+const WEALTH_SOURCES = [
+  ['OpenStax, The Kingdom of Kush', 'https://openstax.org/books/world-history-volume-1/pages/9-3-the-kingdom-of-kush'],
+  ['World History Encyclopedia, Kush', 'https://www.worldhistory.org/kush/'],
+  ['World History Encyclopedia, Meroë', 'https://www.worldhistory.org/meroe/'],
+  ['Klemm, Klemm and Murr, Gold of the Pharaohs', 'https://personal.utdallas.edu/~rjstern/egypt/PDFs/CE Desert/KlemmAU.JAES01.pdf'],
+  ['Wadi Allaqi', 'https://www.Wikipedia.org/wiki/Wadi_Allaqi'],
+  ['Amenhotep called Huy', 'https://en.wikipedia.org/wiki/Amenhotep_called_Huy'],
+  ['Institute for the Study of Ancient Cultures, Egyptians see Nubians as subjects', 'https://isac.uchicago.edu/node/2812'],
+  ['Stuart Tyson Smith, The Nubian Experience of Egyptian Domination', 'https://academic.oup.com/edited-volume/35472/chapter/303801883'],
+  ['Meroë, Wikipedia', 'https://en.wikipedia.com/wiki/Meroe'],
+]
+function WealthViewer({ onClose, onStory }) {
+  useEffect(() => {
+    const k = (e) => e.key === 'Escape' && onClose()
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  }, [onClose])
+  return (
+    <div className="fixed inset-0 z-[90] overflow-y-auto bg-[#0b0705] text-[#f1e3c6]" role="dialog" aria-modal="true" aria-label="Nubia and the Wealth of Africa">
+      <div className="mx-auto max-w-3xl px-5 py-6 md:px-8">
+        <p className="text-sm" style={{ color: GOLD }}>
+          Draft for approval
+        </p>
+        <h2 className={`${serif} mt-1 text-[clamp(1.9rem,4.6vw,3rem)]`}>Nubia and the Wealth of Africa</h2>
+        <p className="mt-3 text-[15px] leading-relaxed">
+          For thousands of years gold, ivory, ebony, incense, cattle and people moved north up the Nile from Nubia and the lands beyond it. Who gained from that wealth depends on who is telling the
+          story, so here are the sides.
+        </p>
+        <figure className="mt-5">
+          <img
+            src="/media/kush/scenes/river-trade.webp"
+            alt="An imagined scene of pack animals carrying baskets along a sandstone cliff beside the Nile."
+            className="w-full rounded-lg"
+            style={{ maxHeight: '44vh', objectFit: 'cover' }}
+          />
+          <figcaption className="mt-1 text-[12.5px] text-[#f1e3c6]/70">Art made with Midjourney for SoveU. An imagined river road, not a photograph or a record.</figcaption>
+        </figure>
+        {WEALTH.map((w) => (
+          <section key={w.h} className="mt-6">
+            <h3 className="font-serif text-xl font-semibold" style={{ color: '#f6e9cd' }}>
+              {w.h}
+            </h3>
+            <p className="mt-1 text-[15px] leading-relaxed">{w.t}</p>
+          </section>
+        ))}
+        <details className="mt-8 text-[13px] text-[#f1e3c6]/80">
+          <summary className="min-h-[44px] cursor-pointer py-2">Sources</summary>
+          <ul className="list-disc space-y-1 pl-5">
+            {WEALTH_SOURCES.map(([n, u]) => (
+              <li key={u}>
+                <a href={u} target="_blank" rel="noopener noreferrer" className="underline">
+                  {n}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+        <div className="mt-6 flex flex-wrap gap-3 pb-8">
+          <button type="button" onClick={() => onStory('empire')} className="inline-flex min-h-[44px] items-center rounded-full px-6 text-sm font-semibold text-[#120b07]" style={{ background: GOLD }}>
+            See it in the story
+          </button>
+          <button type="button" onClick={onClose} className="inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/60 px-5 text-sm">
+            Back to the room
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function PyramidViewer({ onClose, onStory }) {
   useEffect(() => {
     const k = (e) => e.key === 'Escape' && onClose()
@@ -212,6 +309,7 @@ const STATIONS = [
   { id: 'senwosret', kind: 'podium', era: 'kerma', stand: 'column', sw: 84, oh: 150, label: 'Senwosret III', sub: 'Egypt builds forts in Nubia', w: 330 },
   { id: 'beaker', kind: 'case', era: 'kerma', oh: 125, label: 'Kerma beaker', sub: 'Black rim, red body', w: 300 },
   { id: 'necklace', kind: 'case', era: 'kerma', oh: 150, label: 'Kerma necklace', sub: 'Blue-green beads', w: 300 },
+  { id: 'wealth', kind: 'mural', era: 'empire', label: 'Nubia and the Wealth of Africa', sub: 'Who held it, who took it. Tap to read.', w: 520 },
   { id: 'thutmose', kind: 'podium', era: 'empire', stand: 'granite-angle', sw: 230, oh: 330, label: 'Thutmose III', sub: 'Egypt holds Nubia to the Fourth Cataract', w: 380 },
   { id: 'bowl', kind: 'case', era: 'empire', oh: 90, label: 'Kerma ware bowl', sub: 'Three views. Turn it.', w: 300 },
   { id: 'lion', kind: 'podium', era: 'napata', stand: 'granite-front', sw: 380, oh: 195, label: 'Lion of Amenhotep III', sub: 'Moved to Jebel Barkal by a Kushite king', w: 470 },
@@ -340,7 +438,7 @@ function GlassCase({ item, oh, S }) {
   )
 }
 
-function Station({ st, S, onLook, onPyr, onFocus }) {
+function Station({ st, S, onLook, onPyr, onWealth, onFocus }) {
   const it = art(st.id)
   const common = { onFocus: () => onFocus(st), className: 'group relative block text-left outline-none' }
   let body = null
@@ -378,6 +476,45 @@ function Station({ st, S, onLook, onPyr, onFocus }) {
             <KushPyramid size={175 * S} hint={false} />
           </div>
         </Pillar>
+      </button>
+    )
+  } else if (st.kind === 'mural') {
+    const gw = 440 * S
+    const post = 38 * S
+    const lint = 60 * S
+    const gh = lint + 270 * S
+    body = (
+      <button type="button" onClick={onWealth} aria-label="Nubia and the Wealth of Africa. Read the story." {...common}>
+        <Dot />
+        <div className="relative" style={{ width: gw, height: gh }}>
+          <div
+            className="absolute inset-y-0 left-0"
+            style={{ width: post, background: 'repeating-linear-gradient(90deg, #6a5336 0 5px, #b09468 5px 12px, #8a6f49 12px 18px)', boxShadow: 'inset 0 0 18px rgba(0,0,0,.5)' }}
+          />
+          <div
+            className="absolute inset-y-0 right-0"
+            style={{ width: post, background: 'repeating-linear-gradient(90deg, #6a5336 0 5px, #b09468 5px 12px, #8a6f49 12px 18px)', boxShadow: 'inset 0 0 18px rgba(0,0,0,.5)' }}
+          />
+          <img
+            src="/media/kush/scenes/river-trade.webp"
+            alt=""
+            draggable={false}
+            className="absolute select-none object-cover"
+            style={{ left: post, right: post, top: lint, bottom: 0, width: gw - post * 2, height: gh - lint, boxShadow: 'inset 0 0 30px #000' }}
+          />
+          <div className="absolute inset-0" style={{ left: post, right: post, top: lint, boxShadow: 'inset 0 0 28px rgba(0,0,0,.55), inset 0 0 0 3px rgba(201,162,75,.55)' }} />
+          <div
+            className="absolute inset-x-[-3%] top-0 flex items-center justify-center rounded-[2px]"
+            style={{ height: lint, background: 'linear-gradient(#d2b88a,#8a6f49)', borderBottom: '4px solid #4d3a24', boxShadow: '0 4px 10px rgba(0,0,0,.5)' }}
+          >
+            <p
+              className="px-2 text-center font-serif font-semibold uppercase leading-tight tracking-[0.12em]"
+              style={{ fontSize: 13 * S, color: '#3a2812', textShadow: '0 1px 0 rgba(255,240,200,.55)' }}
+            >
+              Nubia and the Wealth of Africa
+            </p>
+          </div>
+        </div>
       </button>
     )
   } else if (st.kind === 'wall') {
@@ -424,6 +561,7 @@ export default function KushGallery() {
   const drag = useRef({ down: false, moved: false, sx: 0, lx: 0 })
   const [look, setLook] = useState(null)
   const [pyr, setPyr] = useState(false)
+  const [wealth, setWealth] = useState(false)
   const [walked, setWalked] = useState(false)
   const [dim, setDim] = useState({ w: window.innerWidth, h: window.innerHeight })
   const goStory = (at) => navigate(story(at))
@@ -469,7 +607,7 @@ export default function KushGallery() {
       cancelAnimationFrame(raf)
     }
   }, [])
-  const busy = !!(look || pyr)
+  const busy = !!(look || pyr || wealth)
   useEffect(() => {
     const k = (e) => {
       if (busy) return
@@ -641,7 +779,7 @@ export default function KushGallery() {
                 </div>
               ) : (
                 <div className="absolute bottom-0 left-1/2 -translate-x-1/2">
-                  <Station st={st} S={S} onLook={setLook} onPyr={() => setPyr(true)} onFocus={focusSt} />
+                  <Station st={st} S={S} onLook={setLook} onPyr={() => setPyr(true)} onWealth={() => setWealth(true)} onFocus={focusSt} />
                   <span
                     className="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-[50%]"
                     style={{ bottom: -10, width: st.w * S * 0.7, height: 16, background: 'radial-gradient(ellipse, rgba(0,0,0,.65), transparent 70%)' }}
@@ -708,6 +846,11 @@ export default function KushGallery() {
         {open && (
           <motion.div key="v" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <Viewer item={open} onClose={() => setLook(null)} onStory={goStory} />
+          </motion.div>
+        )}
+        {wealth && (
+          <motion.div key="w" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <WealthViewer onClose={() => setWealth(false)} onStory={goStory} />
           </motion.div>
         )}
         {pyr && (
