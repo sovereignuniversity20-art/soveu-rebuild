@@ -40,6 +40,42 @@ export const IMAGES = {
     alt: 'A chart of the Meroitic alphabet in two columns. Each row shows a sign in the cursive form, the same sign in the carved hieroglyph form, and the sound it stands for.',
     cap: 'The Meroitic signs, in cursive and in carved form, next to the sounds they stand for.',
   },
+  huy1: {
+    credit: 'Museo Egizio photographic archive, C00069, 1905 to 1914',
+    license: 'CC0',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    src: '/media/kush/scenes/huy-1.webp',
+    url: 'https://archiviofotografico.museoegizio.it/en/archive/theban-region/qurnet-murai/tt40-tomb-of-amenhotep-huy/',
+    alt: 'A black and white photograph of a wall painting: five Nubian men in profile with feathers in their hair, hoop earrings and spotted kilts.',
+    cap: 'Nubian men in the tomb of Huy, Thebes.',
+  },
+  huy2: {
+    credit: 'Museo Egizio photographic archive, C00102, 1905 to 1914',
+    license: 'CC0',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    src: '/media/kush/scenes/huy-2.webp',
+    url: 'https://archiviofotografico.museoegizio.it/en/archive/theban-region/qurnet-murai/tt40-tomb-of-amenhotep-huy/',
+    alt: 'A black and white photograph of a wall painting: a Nubian figure in profile with a feathered headband, a hoop earring and a broad collar, beside a tall plume.',
+    cap: 'A Nubian figure with a feathered headband, hoop earring and collar.',
+  },
+  huy3: {
+    credit: 'Museo Egizio photographic archive, C00159, 1905 to 1914',
+    license: 'CC0',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    src: '/media/kush/scenes/huy-3.webp',
+    url: 'https://archiviofotografico.museoegizio.it/en/archive/theban-region/qurnet-murai/tt40-tomb-of-amenhotep-huy/',
+    alt: 'A black and white photograph of a wall painting: five Nubians in long robes carry trays of gold rings in a line.',
+    cap: 'Five Nubians bring tribute, including trays of gold rings.',
+  },
+  huy4: {
+    credit: 'Museo Egizio photographic archive, C00165, 1905 to 1914',
+    license: 'CC0',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    src: '/media/kush/scenes/huy-4.webp',
+    url: 'https://archiviofotografico.museoegizio.it/en/archive/theban-region/qurnet-murai/tt40-tomb-of-amenhotep-huy/',
+    alt: 'A black and white photograph of a wall painting: two Nubians with feathered headbands carry gold rings toward the viceroy, with a large drum and an animal below.',
+    cap: 'Two Nubians bring tribute to the viceroy of Kush.',
+  },
   deffufa: {
     credit: 'Walter Callens, via World History Encyclopedia, resized',
     license: 'CC BY',
@@ -266,12 +302,12 @@ export const ERASURES = [
 ]
 
 export const LESSONS = [
-  'Ask who wrote the record, and who was left out of it.',
-  'A style is not an origin. Ask who made it, and where it was found.',
-  'Silence is not absence. It is often a decision.',
-  'A society can learn an empire\u0027s tools and still rebuild power on its own terms.',
-  'When we save the monuments, we must save the people who belong to them.',
-  'Keep the record open, and keep it in the hands of the community it belongs to.',
+  'Ask who wrote the record, and who is missing from it.',
+  'Looking Egyptian does not mean made by Egypt. Ask who made it and where it was found.',
+  'When a story is missing, someone may have left it out on purpose.',
+  'Kush learned from Egypt and still built its own kingdom, with its own writing, queens and pyramids.',
+  'Saving old temples is not enough. The people who lived beside them matter too.',
+  'Keep the record open, and keep it in the hands of the people it belongs to.',
 ]
 
 /* The kandakes slide. DRAFT copy for Hero's approval. */

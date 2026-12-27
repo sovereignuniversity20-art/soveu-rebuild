@@ -93,10 +93,6 @@ export const GAMES = [
     slug: 'black-stele',
     title: 'The Black Stele Protocol',
     blurb: 'Rebuild the past of Nubia from fragmented records. Question what was erased.',
-    intro: [
-      'A stele (STEE-lee) is an upright stone slab carved with writing or pictures. Kings and temples raised them to record laws, victories and gifts, so the story would last.',
-      'Piye\u0027s Victory Stele, at Jebel Barkal, is one from Kush. Many steles were broken, moved or carved over. In this game you rebuild a broken Black Stele of Nubia from fragments of records, and ask what was erased.',
-    ],
     embed: 'self',
     url: '/arcade/blackstele/',
   },

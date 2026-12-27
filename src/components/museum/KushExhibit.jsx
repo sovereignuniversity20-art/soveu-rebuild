@@ -578,12 +578,19 @@ function Peoples() {
           </AnimatePresence>
         </div>
         {k === 'Nubians' && (
-          <LinkCard
-            className="mt-4"
-            note="See the tomb paintings of Nubians bringing tribute to Egypt in the tomb of Huy (TT 40). Pictures from this tomb are on their way. Until then, see them where they are kept."
-            links={PEOPLE_LINKS}
-          />
+          <div className="mt-5">
+            <p className="text-sm text-[#f1e3c6]/80">
+              Photographs of the paintings in the tomb of Huy, viceroy of Nubia under Tutankhamun. The photographs are black and white and were taken between 1905 and 1914. In the colored paintings,
+              the Nubian men&rsquo;s skin runs from dark red-brown to black.
+            </p>
+            <div className="mt-3 grid gap-4 sm:grid-cols-2">
+              {['huy1', 'huy2', 'huy3', 'huy4'].map((n) => (
+                <Figure key={n} img={IMAGES[n]} className="w-full" imgClass="aspect-[4/3] object-cover" />
+              ))}
+            </div>
+          </div>
         )}
+        {k === 'Nubians' && <LinkCard className="mt-4" note="See more of the tomb of Huy (TT 40) where it is kept." links={PEOPLE_LINKS} />}
       </div>
     </Page>
   )
@@ -1070,7 +1077,7 @@ function Lessons() {
       <Ghost className="left-[-2vw] bottom-[-4vh] text-[34vw]">KUSH</Ghost>
       <div className="relative z-10 min-h-full px-6 py-9 md:px-14 md:py-12">
         <H>
-          What we <Gold>carry</Gold> from it
+          What this story <Gold>teaches</Gold>
         </H>
         <ol className="mt-6 max-w-3xl space-y-4">
           {LESSONS.map((l, i) => (
@@ -1086,9 +1093,21 @@ function Lessons() {
             </motion.li>
           ))}
         </ol>
-        <Link to="/arcade" className="mt-8 inline-flex min-h-[48px] items-center rounded-full px-7 text-base font-semibold text-[#120b07]" style={{ background: GOLD }}>
-          Play the games
-        </Link>
+        <div className="mt-10 max-w-2xl rounded-2xl border p-5" style={{ borderColor: `${GOLD}55`, background: 'rgba(240,178,76,.06)' }}>
+          <p className="font-serif text-xl font-semibold" style={{ color: GOLD }}>
+            What is a stele?
+          </p>
+          <p className="mt-2 text-[15px] leading-relaxed text-[#f1e3c6]/90">
+            A stele (STEE-lee) is an upright stone slab carved with writing or pictures. Kings and temples raised them to record laws, victories and gifts, so the story would last. Piye&rsquo;s
+            Victory Stele at Jebel Barkal is one from Kush. Many steles were broken, moved or carved over, and that is one way stories get lost.
+          </p>
+          <p className="mt-2 text-[15px] leading-relaxed text-[#f1e3c6]/90">
+            In our game, The Black Stele Protocol, you rebuild a broken stele of Nubia from scattered records, and ask what was erased.
+          </p>
+          <a href="/arcade/blackstele/" className="mt-4 inline-flex min-h-[48px] items-center rounded-full px-7 text-base font-semibold text-[#120b07]" style={{ background: GOLD }}>
+            Play a game to learn more
+          </a>
+        </div>
       </div>
     </Page>
   )
