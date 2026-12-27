@@ -790,6 +790,15 @@ const giftPic = (t) => {
   if (t === 'Pyramids') return <Figure img={IMAGES.meroe} className="w-full" imgClass="max-h-[30vh] md:max-h-[44vh]" />
   if (t === 'Statecraft') return <Figure img={IMAGES.taharqa} className="w-full" imgClass="max-h-[30vh] md:max-h-[44vh]" />
   if (t === 'Writing') return <Figure img={IMAGES.meroitic} className="w-full" imgClass="max-h-[34vh] object-contain bg-white md:max-h-[52vh]" />
+  if (t === 'Iron')
+    return (
+      <Scene
+        src="/media/kush/scenes/ironworkers.webp"
+        alt="At dusk, two ironworkers tend a tall clay furnace. Bright molten slag runs out of an opening at its base onto the sand. Black slag mounds and a small pyramid stand in the distance under an orange sky."
+        caption="Art made with Midjourney for SoveU, an imagined scene of ironworkers at Meroë. It is art, not a record."
+        className="w-full"
+      />
+    )
   if (t === 'Archery')
     return (
       <Scene
