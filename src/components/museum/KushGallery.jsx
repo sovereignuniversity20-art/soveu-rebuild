@@ -198,7 +198,7 @@ function WealthViewer({ onClose, onStory }) {
             className="w-full rounded-lg"
             style={{ maxHeight: '44vh', objectFit: 'cover' }}
           />
-          <figcaption className="mt-1 text-[12.5px] text-[#f1e3c6]/70">Art made with Midjourney for SoveU. An imagined river road, not a photograph or a record.</figcaption>
+          <figcaption className="mt-1 text-[12.5px] text-[#f1e3c6]/70">AI-assisted art by SoveU, made with Midjourney. An imagined river road, not a photograph or a record.</figcaption>
         </figure>
         {WEALTH.map((w) => (
           <section key={w.h} className="mt-6">

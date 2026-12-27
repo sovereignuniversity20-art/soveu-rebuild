@@ -157,10 +157,15 @@ export const ERAS = [
     band: ['taharqa', 'kings'],
     place: 'A new capital at Napata, beside Jebel Barkal, the sacred mountain.',
     power:
-      'Kushite kings, Kashta and then Piye, extended their power north. Piye\u0027s army took Egypt by about 744 BCE (sources vary). Shabaka, Shebitku, Taharqa and Tantamani followed as the 25th Dynasty. They repaired temples and built in the Egyptian style.',
+      'Around 750 BCE the kings of Napata turned north. Kashta ruled from Napata and brought Upper Egypt under his control, as far as Elephantine and Thebes. At Thebes he placed his daughter Amenirdis as heir to the God\u0027s Wife of Amun, one of the most powerful priestly offices in Egypt.',
+    more: [
+      'His son Piye went further. Piye became king about 744 BCE. When Tefnakht of Sais began taking cities in the north, Piye sent his army down the river. Sources date this campaign to between about 739 and 728 BCE.',
+      'Piye\u0027s Victory Stele, carved at Jebel Barkal, tells of river battles and sieges. It presents the war as a holy war for the god Amun. Piye accepted the surrender of the northern rulers, let many of them keep their local power, and returned to Napata.',
+      'Shabaka, Shebitku, Taharqa and Tantamani followed him as the 25th Dynasty. They repaired temples and built in the Egyptian style.',
+    ],
     events: [
       'The 25th Dynasty ruled Egypt for roughly 75 to 100 years, depending on the source.',
-      'Kushite kings built the first pyramids in Nubia, starting at el-Kurru in the 700s BCE.',
+      'Kushite kings built the first pyramids in Nubia, starting at el-Kurru in the 700s BCE. Piye\u0027s pyramid there is the first with a known owner.',
       'Assyrian armies took Memphis in 671 BCE and Thebes in 663 BCE (dates differ by source). The Kushites withdrew south.',
     ],
     record: 'The Kushite kings wrote in Egyptian, so later readers often assumed Egypt, not Kush, had made their monuments.',
@@ -172,7 +177,7 @@ export const ERAS = [
     nodes: ['meroe', 'napata'],
     imgs: ['meroe', 'trade'],
     place: 'The capital moved south to Meroë, between the Fifth and Sixth Cataracts, with grazing land, iron ore and routes to the Red Sea and the interior.',
-    power: 'Kings and queens ruled. Kandake was the title of Meroë\u0027s royal women, and some queens ruled in their own right.',
+    power: 'Queens reigned here in their own name. The title for these women was kandake, and it reached Greek and Roman writers as Candace. Tap the next slide to meet them.',
     events: [
       'About 590 BCE: the Egyptian king Psamtik II attacked Napata, and the capital moved to Meroë. Some scholars see a gradual shift.',
       'In the 3rd century BCE, Kush began writing its own language in Meroitic script, in two forms.',
@@ -192,7 +197,7 @@ export const ERAS = [
     power: 'About 350 CE, pressure from Aksum to the east, from the Noba people and from others ended the kingdom of Kush. Historians do not agree on the exact cause.',
     events: [
       'In the 500s CE, the Nubian kingdoms became Christian and wrote in Old Nubian, a script built from Greek letters plus three Meroitic ones.',
-      'In 652 CE, Makuria and Egypt\u0027s Muslim rulers signed the Baqt, a treaty that kept the peace for about six centuries. It included a yearly exchange of goods and enslaved people, which is part of the story too.',
+      'In 652 CE, Makuria and Egypt\u0027s Muslim rulers signed the Baqt, a treaty that kept the peace for about six centuries. It included a yearly exchange of goods and enslaved people.',
       'By the 1500s, Makuria was gone. Lower Nubia came under the Ottomans, and the south under the Funj Sultanate.',
     ],
     record: 'Nubian Christian writing survives, but much of the medieval story is told by Arabic and Egyptian writers.',
@@ -209,6 +214,24 @@ export const ERAS = [
       '1909 to 1911: Francis Griffith worked out the sound values of the Meroitic signs.',
       'The Aswan dams raised the water and moved Nubian villagers in 1902, 1912 and 1933, and again in the 1960s.',
       '1960 to 1980: a UNESCO campaign moved 22 ancient monuments out of the flood zone. Tens of thousands of Nubian people lost their villages too.',
+    ],
+    chapters: [
+      {
+        h: 'Taken',
+        t: 'In 1834 Giuseppe Ferlini, an Italian treasure hunter, took apart the pyramid of Queen Amanishakheto at Meroë from the top down. He found her gold and silver jewelry and sold it in Europe. Today about a third is in Munich and the rest is in Berlin.',
+      },
+      {
+        h: 'Read',
+        t: 'Francis Llewellyn Griffith, an Oxford Egyptologist, studied Meroitic inscriptions found at Karanog and Shablul and worked out the sound values of the signs, published in 1911. He also led Oxford digs at Faras and Sanam from 1910. We can read the sounds of Meroitic. We still cannot read most of its meaning.',
+      },
+      {
+        h: 'Flooded',
+        t: 'The first Aswan dam opened in 1902 and was raised in 1912 and again in 1933. Each time the water rose, more of Lower Nubia went under, including the island of Philae. The High Dam, built in the 1960s, made Lake Nasser, about 500 km long, and drowned the rest of Lower Nubia.',
+      },
+      {
+        h: 'Moved',
+        t: 'A UNESCO campaign cut apart and rebuilt ancient temples on higher ground. Egypt gave four temples to the countries that helped: Debod to Spain, Taffa to the Netherlands, Dendur to the United States and Ellesiya to Italy. The Nubian people who lived there were moved too: about 50,000 in Egypt were resettled near Kom Ombo, and Sudanese Nubians were moved about 800 km away to Khashm el-Girba. Estimates of the total run from about 50,000 to over 100,000 people.',
+      },
     ],
     record: 'Temples were rescued with a worldwide campaign. The living Nubian communities got far less. Nubia\u0027s heritage has often not been treated as Nubian.',
   },
@@ -251,15 +274,56 @@ export const LESSONS = [
   'Keep the record open, and keep it in the hands of the community it belongs to.',
 ]
 
+/* The kandakes slide. DRAFT copy for Hero's approval. */
+export const KANDAKES = {
+  years: 'About 170 BCE to 320 CE',
+  title: 'The kandakes',
+  nodes: ['meroe'],
+  place: 'Kandake (Candace in Greek and Latin) could mean queen mother, queen regent or royal woman. From about 170 BCE it was also used for a queen who reigned herself.',
+  power: 'By one count at least ten queens ruled Kush in their own right between about 260 BCE and 320 CE. Meroitic art shows them as large, strong figures, often alone.',
+  queens: [
+    {
+      k: 'The title',
+      h: 'What kandake meant',
+      t: 'The word was a title, not a name. Greek and Roman writers heard it as Candace and sometimes took it for one woman\u0027s name. Kush\u0027s own records show many women who held it, as queen mothers, regents and ruling queens.',
+    },
+    {
+      k: 'Shanakdakhete',
+      h: 'The first ruling queen we can name',
+      t: 'Shanakdakhete reigned about 170 BCE. She is the first known queen to rule Kush in her own right, and her reign set a pattern that later queens followed.',
+    },
+    {
+      k: 'Amanirenas',
+      h: 'The queen who faced Rome',
+      t: 'In 25 BCE Amanirenas led Kush against Roman Egypt. Her army took Syene (Aswan), Elephantine and Philae and carried off bronze statues of the emperor Augustus. The Roman governor Petronius struck back and sacked Napata, but the Kushites kept fighting. The Greek writer Strabo called her a masculine woman, blind in one eye. Envoys met Augustus on the island of Samos, and a peace followed about 21 to 20 BCE with no tribute imposed. Most historians read this as a Kushite success. A bronze head of Augustus was later found buried under a temple stairway at Meroë, and it is now in the British Museum.',
+    },
+    {
+      k: 'Amanishakheto',
+      h: 'The queen under the tallest pyramid',
+      t: 'Amanishakheto reigned around the turn of the era and was buried in pyramid N6 at Meroë, the tallest in the northern cemetery. Her stele in the temple of Amun at Naga shows her beside two gods. Her pyramid held a royal treasure: gold armlets, rings with the ram head of Amun, and a gold collar. In 1834 Giuseppe Ferlini tore the pyramid down to reach it, and the jewelry was carried to Europe. It is now in Munich and Berlin, not in Sudan.',
+    },
+    {
+      k: 'Amanitore',
+      h: 'The queen who built',
+      t: 'Amanitore reigned in the first century CE. She built at Naga and Musawwarat, and her pyramid at Meroë is N1.',
+    },
+  ],
+  record:
+    'Meroitic can be read aloud, but most of its meaning is lost. What we know of the kandakes comes from their monuments, their tombs, a few inscriptions and the words of Greek and Roman writers.',
+}
+
 export const VERIFY = [
   'Egyptian texts calling Kush "wretched" (common translation, one phrase needs a cited example).',
-  'Piye took Egypt "by about 744 BCE" and the 25th Dynasty length (75 to 100 years): sources disagree.',
+  'Piye became king about 744 BCE (sources give 752 to 744). His Egypt campaign is dated between about 739 and 728 BCE, and the 25th Dynasty length (75 to 100 years) also differs by source: say so on the slide.',
+  'Kashta: his daughter Amenirdis as heir to the God\u0027s Wife of Amun (some sources call her Piye\u0027s sister, so Kashta\u0027s daughter either way): confirm with one more source.',
+  'Kandakes: "at least ten ruling queens, 260 BCE to 320 CE" and Shanakdakhete about 170 BCE come from one source each: confirm. The Strabo wording and the 21 to 20 BCE Samos treaty date also need a second source. Amanitore\u0027s pyramid (N1) and her building at Naga and Musawwarat: confirm.',
+  'Nubian resettlement: 50,000 near Kom Ombo and the 800 km move to Khashm el-Girba are from the UNESCO and WHC pages; the overall total varies by source.',
   'Reisner "Ethiopian" wording: confirm against the Saudi Aramco World article PDF Hero supplied.',
-  'Ferlini 1834 and which pyramid (Amanishakheto, N6): confirm with a second source.',
+  'Ferlini 1834 and pyramid N6: now confirmed by Berlin State Museums, Munich museum and a Heidelberg paper. One source says the jewelry came from the chamber below the pyramid, not inside it as Ferlini claimed.',
   'The claim that iron-working did not spread from Meroë: confirm with a current source.',
   '"Many historians call it a Kushite success" (Roman war): sources say so, but it should be cited.',
   'Tens of thousands of Nubians displaced in the 1960s: get an exact, cited figure.',
-  'Ta-Seti "Land of the Bow": confirm with a second source.',
+  'Ta-Seti "Land of the Bow": now confirmed by the University of Chicago Institute for the Study of Ancient Cultures and two encyclopedias. Done.',
 ]
 
 /* Objects and tomb art. Cut-outs live in public/media/kush/art/. `views` are real photo views of one object (the showroom turntable);
@@ -402,7 +466,8 @@ export const ROUTE = {
   meroe: 'From about 590 BCE the capital moves south to Meroë. Kings and queens build pyramids, work iron, write in Meroitic script and face Rome in a war. The kingdom fades by about 350 CE.',
   after:
     'After Kush, three Nubian kingdoms rise, turn Christian and write in Old Nubian. One of them, Makuria, keeps a treaty with Egypt\u0027s Muslim rulers for about six centuries, then fades by the 1500s.',
-  modern: 'In the 1800s outsiders dig up and carry off Nubia\u0027s past. In the 1960s a new dam floods Lower Nubia. The monuments are moved. The villages are lost.',
+  modern:
+    'In the 1800s outsiders dig up and carry off Nubia\u0027s past. In the 1960s a new dam floods Lower Nubia. Many temples are cut apart and rebuilt on higher ground, and four are given to other countries. The villages are drowned, and tens of thousands of Nubians are resettled away from the river.',
 }
 /* The link back to the chapter before. DRAFT copy. */
 export const BECAUSE = {

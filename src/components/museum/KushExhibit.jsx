@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 import { AFRICA, MAP } from '../../lib/kushMapData'
-import { ART, BECAUSE, CATARACTS, ERAS, ERASURES, GIFTS, IMAGES, INTRO, LESSONS, PLACES, ROUTE } from '../../lib/kushData'
+import { ART, BECAUSE, CATARACTS, ERAS, ERASURES, GIFTS, IMAGES, INTRO, KANDAKES, LESSONS, PLACES, ROUTE } from '../../lib/kushData'
 
 /* Kush exhibit as a deck, built on the Cosmos rules: one idea per screen, giant type, cut-out objects with the words
  * shaped around them, a different layout each chapter, one small gesture per stop. DRAFT: all copy awaits Hero's approval. */
@@ -454,7 +454,7 @@ const PEOPLES = [
   {
     k: 'Nubians',
     head: 'Nubians were Africans of the upper Nile, and Egyptians drew them that way.',
-    body: 'Egyptian tomb paintings show Nubians with skin from dark red-brown to black, tight curls or tufted hair, and their own dress. The same paintings also show Nubians in Egyptian clothes, serving as soldiers, police and officials. Egypt called them different. They also lived next door, traded, married and worked across the border.',
+    body: 'Egyptian tomb paintings show Nubians with skin from dark red-brown to black, tight curls or tufted hair, and their own dress. The same paintings also show Nubians in Egyptian clothes, serving as soldiers, police and officials. Egyptian art and texts treated Nubians as outsiders. In daily life the two peoples were neighbors who traded, married and worked on both sides of the border.',
     src: 'Source: University of Chicago Institute for the Study of Ancient Cultures, on the tomb of Huy, viceroy of Nubia under Tutankhamun.',
   },
   {
@@ -495,7 +495,7 @@ function Empire() {
           className="mt-8"
           src="/media/kush/scenes/fortress.webp"
           alt="A painting of a mud-brick fortress with tall towers on a rocky bank of the Nile, with sailing boats below"
-          caption="Illustration, made with AI by Hero. It shows the kind of mud-brick fortress Egypt built along the Nile in Nubia, not one specific site."
+          caption="AI-assisted art by SoveU, made with Midjourney. It shows the kind of mud-brick fortress Egypt built along the Nile in Nubia, not one specific site, and is art, not a record."
         />
         <div className="mt-8 grid gap-8 md:grid-cols-[1fr_1fr]">
           <div className="space-y-3 text-[15px] leading-relaxed text-[#f1e3c6]/85">
@@ -509,7 +509,7 @@ function Empire() {
           className="mt-10"
           src="/media/kush/scenes/caravan.webp"
           alt="A painting of a caravan of loaded pack animals walking along a river beneath tall sandstone cliffs"
-          caption="Illustration, made with AI by Hero. Gold, ivory, ebony and incense moved north along the river through Nubia, which is part of why Egypt wanted to control it."
+          caption="AI-assisted art by SoveU, made with Midjourney. Gold, ivory, ebony and incense moved north along the river through Nubia, which is part of why Egypt wanted to control it. It is art, not a record."
         />
         <p className="mt-10 border-t pt-5 text-[15px] text-[#f1e3c6]/80" style={{ borderColor: `${GOLD}44` }}>
           Next: who were the two sides of this border? The next slide looks at the people.
@@ -519,6 +519,23 @@ function Empire() {
   )
 }
 
+const PEOPLE_LINKS = [
+  [
+    'Photos of the wall scenes in the tomb of Huy showing Nubians bringing tribute, Museo Egizio archive (CC0)',
+    'https://archiviofotografico.museoegizio.it/en/archive/theban-region/qurnet-murai/tt40-tomb-of-amenhotep-huy/',
+  ],
+  ['The tomb paintings explained, University of Chicago Institute for the Study of Ancient Cultures', 'https://isac.uchicago.edu/node/2812'],
+]
+const KURRU_LINKS = [
+  ['The pyramids of Kashta, Piye and Shabaka at el-Kurru, photos on Vici.org (Livius.org)', 'https://vici.org/vici/55740'],
+  ['El-Kurru, the site and its pyramids, University of Michigan Kelsey Museum', 'https://exhibitions.kelsey.lsa.umich.edu/graffiti-el-kurru/site.php'],
+]
+const MODERN_LINKS = [
+  ['The Ferlini treasure of Queen Amanishakheto, Munich State Museum of Egyptian Art', 'https://smaek.de/en/grand-tour/nubien-sudan-alter-orient/'],
+  ['Oxford excavations in Nubia led by Griffith, Griffith Institute', 'https://egyptartefacts.griffith.ox.ac.uk/resources/university-oxford-excavations-nubia'],
+  ['Photos of the first Aswan dam and the flooding of Lower Nubia, Kelsey Museum', 'https://exhibitions.kelsey.lsa.umich.edu/galleries/Exhibits/AncientNubia/PhotoIntro.html'],
+  ['Philae before and after the dams, Swansea University Egypt Centre', 'https://egypt.swan.ac.uk/?p=371'],
+]
 function Peoples() {
   const [k, setK] = useState('Nubians')
   const on = PEOPLES.find((x) => x.k === k)
@@ -549,7 +566,7 @@ function Peoples() {
           className="mt-6"
           src="/media/kush/scenes/two-sides.webp"
           alt="A painting of two men at sunset on a river bank, one an archer with a quiver and one in a long robe"
-          caption="Illustration, made with AI by Hero. Two neighbors on one river: an archer and an official. It is an imagined scene, not a portrait of real people."
+          caption="AI-assisted art by SoveU, made with Midjourney. Two neighbors on one river: an archer and an official. It is an imagined scene, not a portrait of real people."
         />
         <div aria-live="polite" className="mt-5 min-h-[12rem]">
           <AnimatePresence mode="wait">
@@ -560,6 +577,13 @@ function Peoples() {
             </motion.div>
           </AnimatePresence>
         </div>
+        {k === 'Nubians' && (
+          <LinkCard
+            className="mt-4"
+            note="See the tomb paintings of Nubians bringing tribute to Egypt in the tomb of Huy (TT 40). Pictures from this tomb are on their way. Until then, see them where they are kept."
+            links={PEOPLE_LINKS}
+          />
+        )}
       </div>
     </Page>
   )
@@ -593,6 +617,11 @@ function Napata() {
           <div className="order-1 px-6 pb-8 md:order-2 md:self-center md:px-14 md:pb-6">
             <Lede text={e.place} />
             <p className="mt-4 text-[15px] leading-relaxed text-[#f1e3c6]/85">{e.power}</p>
+            {e.more.map((t) => (
+              <p key={t} className="mt-3 text-[15px] leading-relaxed text-[#f1e3c6]/85">
+                {t}
+              </p>
+            ))}
             <Voice text={e.record} />
             <Credit img={IMAGES.barkal} className="pt-4" />
             <Figure img={IMAGES.ram} className="mt-6 max-w-sm" imgClass="max-h-[30vh]" />
@@ -643,6 +672,7 @@ function Dynasty() {
             </p>
           ))}
         </div>
+        <LinkCard className="mt-8 max-w-xl" note="The first pyramids in Nubia stand at el-Kurru. Pictures of them are on their way. Until then, see them where they are kept." links={KURRU_LINKS} />
         <figure className="mt-8 max-w-xl">
           <img src={IMAGES.piye.src} alt={IMAGES.piye.alt} loading="lazy" draggable={false} className="w-full rounded-xl bg-[#f1e3c6] p-3" />
           <figcaption className="mt-2 text-sm text-[#f1e3c6]/75">{IMAGES.piye.cap}</figcaption>
@@ -689,7 +719,11 @@ function Meroe() {
 const DEBATES = [
   {
     q: 'When did Piye take Egypt?',
-    a: ['About 744 BCE, in the account used here.', 'Other sources put the conquest later in the 700s BCE.', 'The 25th Dynasty is given as 75 to 100 years, depending on the source.'],
+    a: [
+      'Piye became king about 744 BCE in the account used here, and some sources say 752.',
+      'His campaign into Egypt is dated between about 739 and 728 BCE.',
+      'The 25th Dynasty is given as 75 to 100 years, depending on the source.',
+    ],
   },
   {
     q: 'Did iron-working spread from Meroë to all of Africa?',
@@ -701,6 +735,50 @@ const DEBATES = [
   },
   { q: 'Why did Kush end, about 350 CE?', a: ['Pressure from Aksum to the east.', 'Pressure from the Noba people and others.', 'Historians do not agree on the exact cause.'] },
 ]
+function Kandakes() {
+  const e = KANDAKES
+  const [k, setK] = useState(e.queens[2].k)
+  const on = e.queens.find((x) => x.k === k)
+  return (
+    <Page>
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg,#2a1230 0%,#4a2418 55%,#120b07 100%)' }} />
+      <div className="relative z-10 mx-auto max-w-4xl px-6 py-10 md:px-14">
+        <Years e={e} />
+        <H>
+          The <Gold>kandakes</Gold>
+        </H>
+        <Lede className="mt-4" text={e.place} />
+        <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#f1e3c6]/85">{e.power}</p>
+        <div className="mt-6 flex flex-wrap gap-2" role="tablist">
+          {e.queens.map((x) => (
+            <button
+              key={x.k}
+              type="button"
+              role="tab"
+              aria-selected={k === x.k}
+              onClick={() => setK(x.k)}
+              className="min-h-[44px] rounded-full border px-5 text-sm font-semibold"
+              style={{ borderColor: k === x.k ? GOLD : `${GOLD}55`, background: k === x.k ? GOLD : 'transparent', color: k === x.k ? '#120b07' : '#f1e3c6' }}
+            >
+              {x.k}
+            </button>
+          ))}
+        </div>
+        <div aria-live="polite" className="mt-5 min-h-[14rem]">
+          <AnimatePresence mode="wait">
+            <motion.div key={on.k} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="border-l-4 pl-5" style={{ borderColor: GOLD }}>
+              <p className="font-serif text-xl font-semibold leading-snug">{on.h}</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-[#f1e3c6]/90">{on.t}</p>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+        <Voice text={e.record} />
+        <LinkCard className="mt-5" links={[...GIFT_LINKS['Women in power'], ...GIFT_LINKS.Writing]} />
+      </div>
+    </Page>
+  )
+}
+
 function Debate() {
   const [i, setI] = useState(0)
   const d = DEBATES[i]
@@ -796,6 +874,17 @@ function Modern() {
             ))}
           </div>
         </div>
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          {e.chapters.map((c) => (
+            <div key={c.h} className="rounded-xl border p-4" style={{ borderColor: `${GOLD}44`, background: 'rgba(10,15,24,.55)' }}>
+              <p className="font-serif text-xl font-semibold" style={{ color: GOLD }}>
+                {c.h}
+              </p>
+              <p className="mt-2 text-[15px] leading-relaxed text-[#f1e3c6]/88">{c.t}</p>
+            </div>
+          ))}
+        </div>
+        <LinkCard className="mt-6 max-w-2xl" note="See the story where it is kept. Pictures of the dams and the flooding are on their way. Until then, see them here." links={MODERN_LINKS} />
       </div>
     </Page>
   )
@@ -864,7 +953,7 @@ const giftPic = (t) => {
       <Scene
         src="/media/kush/scenes/ironworkers.webp"
         alt="At dusk, two ironworkers tend a tall clay furnace. Bright molten slag runs out of an opening at its base onto the sand. Black slag mounds and a small pyramid stand in the distance under an orange sky."
-        caption="Art made with Midjourney for SoveU, an imagined scene of ironworkers at Meroë. It is art, not a record."
+        caption="AI-assisted art by SoveU, made with Midjourney. An imagined scene of ironworkers at Meroë. It is art, not a record."
         className="w-full"
       />
     )
@@ -873,7 +962,7 @@ const giftPic = (t) => {
       <Scene
         src="/media/kush/scenes/archers.webp"
         alt="Two figures stand on a river bank at sunset, one with a spear and one with a bow and a quiver of arrows, looking out over calm water and palm trees."
-        caption="Art made with Midjourney for SoveU, an imagined scene of two Nubian archers by the Nile. It is art, not a record."
+        caption="AI-assisted art by SoveU, made with Midjourney. An imagined scene of two Nubian archers by the Nile. It is art, not a record."
         className="w-full"
       />
     )
@@ -887,11 +976,13 @@ const GIFT_LINKS = {
   ],
 }
 function GiftLinks({ t }) {
-  const links = GIFT_LINKS[t]
+  return <LinkCard links={GIFT_LINKS[t]} />
+}
+function LinkCard({ links, note = 'See it where it is kept. These pictures are not ours to copy, so we link to them.', className = '' }) {
   if (!links) return null
   return (
-    <div className="rounded-xl border p-4" style={{ borderColor: `${GOLD}55`, background: 'rgba(240,178,76,.06)' }}>
-      <p className="text-sm text-[#f1e3c6]/80">See it where it is kept. These pictures are not ours to copy, so we link to them.</p>
+    <div className={`rounded-xl border p-4 ${className}`} style={{ borderColor: `${GOLD}55`, background: 'rgba(240,178,76,.06)' }}>
+      <p className="text-sm text-[#f1e3c6]/80">{note}</p>
       <ul className="mt-2 space-y-1">
         {links.map(([n, u]) => (
           <li key={u}>
@@ -1013,6 +1104,7 @@ const SLIDES = [
   { id: 'napata', n: 'Napata', C: Napata },
   { id: 'dynasty', n: 'The 25th Dynasty', C: Dynasty },
   { id: 'meroe', n: 'Meroë', C: Meroe },
+  { id: 'kandakes', n: 'The kandakes', C: Kandakes },
   { id: 'debate', n: 'Where scholars disagree', C: Debate },
   { id: 'after', n: 'After Meroë', C: After },
   { id: 'modern', n: 'The dam', C: Modern },
