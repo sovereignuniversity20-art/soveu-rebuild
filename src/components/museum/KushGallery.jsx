@@ -306,7 +306,7 @@ function Pillar({ cw, ch, oh, children }) {
   )
 }
 /* column width and height for each object, small and even so the objects are the stars of the room */
-const COL = { senwosret: [110, 190], thutmose: [230, 150], lion: [260, 140], pyramid: [240, 150], relief: [250, 150] }
+const COL = { senwosret: [110, 190], thutmose: [230, 150], lion: [310, 140], pyramid: [290, 150], relief: [250, 150] }
 const colOf = (st, S) => {
   const [w, h] = COL[st.id] || [190, 170]
   return { cw: w * S, ch: h * S }
@@ -512,7 +512,7 @@ export default function KushGallery() {
 
   const lay = (f) => ({ transform: `translate3d(calc(var(--cx, 0px) * ${-f}), 0, 0)`, willChange: 'transform' })
   const eraStart = ERAS_ROOM.map((e) => ({ ...e, st: STATIONS.find((s) => s.era === e.id) }))
-  const wallH = dim.h * 0.4
+  const wallH = dim.h * 0.62
   const ceilH = dim.h - FLOOR - wallH
   const PW = P * 0.5 // one lap of the back wall
   const PC = P * 0.8 // one lap of the ceiling and its lanterns

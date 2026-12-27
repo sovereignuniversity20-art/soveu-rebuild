@@ -29,19 +29,65 @@ function Face({ a, B, H, tone }) {
   )
 }
 
+/* the offering chapel: a small stone porch against the east face, with a doorway. Walls stand on the ground and meet at the corners. */
 function Box({ x, w, d, h, tone }) {
-  const side = (t, style) => <div style={{ position: 'absolute', background: tone, ...style, transform: t, backfaceVisibility: 'hidden' }} />
+  const bg = BRICK(tone, 'chapel')
+  const wall = (wd, a, dist, bright, kids) => (
+    <div
+      style={{
+        position: 'absolute',
+        left: -wd / 2,
+        top: -h,
+        width: wd,
+        height: h,
+        transformOrigin: '50% 100%',
+        transform: `rotateY(${a}deg) translateZ(${dist}px)`,
+        background: bg,
+        filter: `brightness(${bright})`,
+        backfaceVisibility: 'hidden',
+      }}
+    >
+      {kids}
+    </div>
+  )
   return (
     <div style={{ position: 'absolute', left: 0, top: 0, transformStyle: 'preserve-3d', transform: `translate3d(${x}px,0,0)` }}>
-      {side(`translate3d(${-d / 2}px,${-h}px,${w / 2}px)`, { width: d, height: h, filter: 'brightness(.95)' })}
-      {side(`translate3d(${-d / 2}px,${-h}px,${-w / 2}px) rotateY(180deg)`, { width: d, height: h, filter: 'brightness(.7)' })}
-      {side(`translate3d(${d / 2}px,${-h}px,${-w / 2}px) rotateY(90deg)`, {
-        width: w,
-        height: h,
-        filter: 'brightness(1.05)',
-        background: tone,
-      })}
-      {side(`translate3d(${-d / 2}px,${-h}px,${w / 2}px) rotateX(90deg)`, { width: d, height: w, transformOrigin: '0 0', filter: 'brightness(1.1)' })}
+      {wall(d, 0, w / 2, 0.95)}
+      {wall(d, 180, w / 2, 0.7)}
+      {wall(
+        w,
+        90,
+        d / 2,
+        1.05,
+        <>
+          <div
+            style={{
+              position: 'absolute',
+              left: '32%',
+              width: '36%',
+              bottom: 0,
+              height: '66%',
+              background: 'linear-gradient(#0d0804,#241709)',
+              borderRadius: '40% 40% 0 0 / 18% 18% 0 0',
+              boxShadow: 'inset 0 0 8px #000',
+            }}
+          />
+          <div style={{ position: 'absolute', left: '26%', width: '48%', top: '12%', height: '6%', background: 'rgba(60,40,20,.55)' }} />
+        </>
+      )}
+      <div
+        style={{
+          position: 'absolute',
+          left: -d / 2,
+          top: -w / 2,
+          width: d,
+          height: w,
+          transformOrigin: '50% 50%',
+          transform: `translate3d(0,${-h}px,0) rotateX(90deg)`,
+          background: bg,
+          filter: 'brightness(1.12)',
+        }}
+      />
     </div>
   )
 }
@@ -109,7 +155,7 @@ export default function KushPyramid({ size = 190, className = '', hint = true })
         <Face a={90} B={B} H={H} tone="#9d8059" />
         <Face a={180} B={B} H={H} tone="#7a6246" />
         <Face a={270} B={B} H={H} tone="#ad9068" />
-        <Box x={B / 2 + B * 0.1} w={B * 0.42} d={B * 0.2} h={B * 0.3} tone="#a58b66" />
+        <Box x={B * 0.5} w={B * 0.46} d={B * 0.26} h={B * 0.3} tone="#a58b66" />
       </div>
       {hint && <p className="pointer-events-none absolute inset-x-0 bottom-0 text-center text-xs text-[#f1e3c6]/70">Drag to turn it all the way around</p>}
     </div>
