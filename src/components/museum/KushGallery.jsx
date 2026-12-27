@@ -231,40 +231,9 @@ const rnd = (n) => {
   const v = Math.sin(n * 127.1 + 311.7) * 43758.5453
   return v - Math.floor(v)
 }
-const STARS = Array.from({ length: 90 }, (_, i) => ({ x: rnd(i) * 100, y: rnd(i + 200) * 58, s: 1 + rnd(i + 400) * 1.8, d: 2 + rnd(i + 600) * 4, o: 0.35 + rnd(i + 800) * 0.65 }))
 
-/* far pyramids and dunes, drawn as silhouettes. Midjourney layers in /media/kush/room/ draw on top when present. */
-function FarPyramids({ w }) {
-  const n = Math.ceil(w / 150)
-  return (
-    <svg width={w} height="150" viewBox={`0 0 ${w} 150`} className="absolute bottom-0 left-0" aria-hidden="true">
-      {Array.from({ length: n }, (_, i) => {
-        const x = i * 150 + rnd(i + 9) * 60
-        const bw = 44 + rnd(i + 3) * 34
-        const h = bw * 1.3
-        return <polygon key={i} points={`${x},150 ${x + bw},150 ${x + bw / 2},${150 - h}`} fill={i % 2 ? '#1b2a4d' : '#16233f'} />
-      })}
-    </svg>
-  )
-}
-function Dunes({ w, fill, amp, seed }) {
-  let d = `M0 120 `
-  for (let x = 0; x <= w; x += 40) d += `L${x} ${70 - Math.sin(x / 210 + seed) * amp - Math.sin(x / 90 + seed * 2) * amp * 0.3} `
-  d += `L${w} 140 L0 140 Z`
-  return (
-    <svg width={w} height="140" viewBox={`0 0 ${w} 140`} className="absolute bottom-0 left-0" aria-hidden="true">
-      <path d={d} fill={fill} />
-    </svg>
-  )
-}
-function Optional({ src, className, style }) {
-  const [ok, setOk] = useState(true)
-  if (!ok) return null
-  return <img src={src} alt="" aria-hidden="true" draggable={false} onError={() => setOk(false)} className={className} style={style} />
-}
-
-/* a wide picture repeated along a layer, every other copy mirrored so the seams match */
-function Tiled({ src, h, w, className = '' }) {
+/* a wide picture repeated along a looping layer. One loop holds m tiles (m is even, every other one mirrored), so the end meets the start. */
+function Tiled({ src, h, period, view }) {
   const [ar, setAr] = useState(0)
   useEffect(() => {
     const im = new Image()
@@ -272,10 +241,11 @@ function Tiled({ src, h, w, className = '' }) {
     im.src = src
   }, [src])
   if (!ar) return null
-  const tw = h * ar
-  const n = Math.ceil(w / tw) + 1
+  const m = Math.max(2, 2 * Math.round(period / (h * ar) / 2))
+  const tw = period / m
+  const n = m + Math.ceil(view / tw) + 1
   return (
-    <div className={`absolute bottom-0 left-0 overflow-hidden ${className}`} style={{ width: w, height: h }} aria-hidden="true">
+    <div className="absolute bottom-0 left-0 overflow-hidden" style={{ width: period + view, height: h }} aria-hidden="true">
       {Array.from({ length: n }, (_, i) => (
         <img key={i} src={src} alt="" draggable={false} className="absolute bottom-0" style={{ left: i * tw, width: tw + 1, height: h, transform: i % 2 ? 'scaleX(-1)' : undefined }} />
       ))}
@@ -307,18 +277,39 @@ const Dot = () => (
   />
 )
 
-function Stand({ name, w, children, oh }) {
-  const m = STANDS[name]
-  const sh = w / m.ar
-  const lift = sh * (1 - m.feet)
+/* a short sandstone column: the object stands on its capital, centered */
+function Pillar({ cw, ch, oh, children }) {
+  const cap = Math.max(14, ch * 0.11)
+  const base = Math.max(14, ch * 0.1)
   return (
-    <div className="relative" style={{ width: w, height: lift + oh }}>
-      <img src={`/media/museum/gal/stands__${name}.webp`} alt="" draggable={false} className="absolute bottom-0 left-0 select-none" style={{ width: w, height: sh }} />
-      <div className="absolute left-0 flex justify-center" style={{ width: w, bottom: lift - 6 }}>
+    <div className="relative" style={{ width: cw, height: ch + oh }}>
+      <div className="absolute bottom-0 left-0" style={{ width: cw, height: ch }}>
+        <div className="absolute inset-x-[-5%] bottom-0 rounded-[2px]" style={{ height: base, background: 'linear-gradient(#a38860,#5c4730)', borderTop: '2px solid rgba(255,225,170,.4)' }} />
+        <div
+          className="absolute inset-x-[7%]"
+          style={{
+            top: cap,
+            bottom: base,
+            background: 'repeating-linear-gradient(90deg, #6a5336 0 5px, #b09468 5px 12px, #8a6f49 12px 18px, #5b452c 18px 22px)',
+            boxShadow: 'inset 0 0 22px rgba(0,0,0,.5), inset 10px 0 14px rgba(255,214,150,.12)',
+          }}
+        />
+        <div
+          className="absolute inset-x-[-8%] top-0 rounded-[2px]"
+          style={{ height: cap, background: 'linear-gradient(#d2b88a,#8a6f49)', borderBottom: '3px solid #4d3a24', boxShadow: '0 4px 8px rgba(0,0,0,.45)' }}
+        />
+      </div>
+      <div className="absolute left-0 flex justify-center" style={{ width: cw, bottom: ch - 2 }}>
         {children}
       </div>
     </div>
   )
+}
+/* column width and height for each object, small and even so the objects are the stars of the room */
+const COL = { senwosret: [110, 190], thutmose: [230, 150], lion: [260, 140], pyramid: [240, 150], relief: [250, 150] }
+const colOf = (st, S) => {
+  const [w, h] = COL[st.id] || [190, 170]
+  return { cw: w * S, ch: h * S }
 }
 
 function GlassCase({ item, oh, S }) {
@@ -345,30 +336,6 @@ function GlassCase({ item, oh, S }) {
         />
         <div className="pointer-events-none absolute left-[14%] top-0 h-full w-[10%] -skew-x-12" style={{ background: 'linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,0))' }} />
       </div>
-      <Stand name="carved" w={bw * 1.08} oh={0} />
-    </div>
-  )
-}
-
-/* a shallow pool around the pyramid's plinth: the pyramid shows in it, with slow ripples */
-function Pool({ S }) {
-  return (
-    <div
-      className="pointer-events-none absolute left-1/2 -translate-x-1/2 overflow-hidden rounded-[50%]"
-      style={{ top: '100%', marginTop: -34 * S, width: 470 * S, height: 130 * S, zIndex: 0 }}
-      aria-hidden="true"
-    >
-      <div
-        className="absolute inset-0"
-        style={{ background: 'radial-gradient(ellipse at 50% 30%, rgba(40,70,120,.75), rgba(10,20,45,.9) 70%)', boxShadow: 'inset 0 0 0 6px rgba(150,120,80,.55), inset 0 0 30px rgba(0,0,0,.7)' }}
-      />
-      {[0, 1, 2].map((i) => (
-        <span
-          key={i}
-          className="kg-anim absolute left-1/2 top-[34%] rounded-[50%] border border-[#bcd4ff]/40"
-          style={{ width: 40, height: 14, marginLeft: -20, animation: `kg-ripple 6s ease-out ${-i * 2}s infinite` }}
-        />
-      ))}
     </div>
   )
 }
@@ -377,65 +344,60 @@ function Station({ st, S, onLook, onPyr, onFocus }) {
   const it = art(st.id)
   const common = { onFocus: () => onFocus(st), className: 'group relative block text-left outline-none' }
   let body = null
+  const { cw, ch } = colOf(st, S)
   if (st.kind === 'podium') {
     body = (
       <button type="button" onClick={() => onLook(st.id)} aria-label={`${st.label}. Look closer.`} {...common}>
         <Dot />
-        <Stand name={st.stand} w={st.sw * S} oh={st.oh * S}>
+        <Pillar cw={cw} ch={ch} oh={st.oh * S}>
           <img
             src={it.views[0]}
             alt=""
             draggable={false}
-            className="select-none object-contain drop-shadow-[0_14px_16px_rgba(0,0,0,.6)] transition-transform duration-500 group-hover:-translate-y-1"
+            className="shrink-0 select-none object-contain drop-shadow-[0_14px_16px_rgba(0,0,0,.6)] transition-transform duration-500 group-hover:-translate-y-1"
             style={{ height: st.oh * S, maxWidth: 'none' }}
           />
-        </Stand>
+        </Pillar>
       </button>
     )
   } else if (st.kind === 'case') {
     body = (
       <button type="button" onClick={() => onLook(st.id)} aria-label={`${st.label}. Look closer.`} {...common}>
         <Dot />
-        <GlassCase item={it} oh={st.oh} S={S} />
+        <Pillar cw={cw} ch={ch} oh={(st.oh + 70) * S}>
+          <GlassCase item={it} oh={st.oh} S={S} />
+        </Pillar>
       </button>
     )
   } else if (st.kind === 'pyramid') {
-    const sw = 340 * S
-    const sh = sw / STANDS['granite-front'].ar
     body = (
       <button type="button" onClick={onPyr} aria-label="A Meroë pyramid, in 3D. Look closer." {...common}>
         <Dot />
-        <div className="relative" style={{ width: sw, height: sh * 0.9 + 300 * S }}>
-          <img src="/media/museum/gal/stands__granite-front.webp" alt="" draggable={false} className="absolute bottom-0 left-0 select-none" style={{ width: sw, height: sh }} />
-          <div className="pointer-events-none absolute left-1/2 -translate-x-1/2" style={{ width: 300 * S, bottom: sh * 0.9 - 80 * S }}>
+        <Pillar cw={cw} ch={ch} oh={210 * S}>
+          <div className="pointer-events-none shrink-0" style={{ width: 300 * S, marginBottom: -34 * S, marginTop: 0 }}>
             <KushPyramid size={175 * S} hint={false} />
           </div>
-        </div>
+        </Pillar>
       </button>
     )
   } else if (st.kind === 'wall') {
-    const fw = 250 * S
-    const fh = 310 * S
     body = (
       <button type="button" onClick={() => onLook(st.id)} aria-label={`${st.label}. Look closer.`} {...common}>
         <Dot />
-        <div className="relative" style={{ width: 330 * S, height: 400 * S }}>
-          <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg,#4a3320,#6b4a2c 45%,#4a3320)', boxShadow: '0 20px 30px rgba(0,0,0,.6)' }} />
-          <div className="absolute inset-x-0 top-0 h-[14px]" style={{ background: 'linear-gradient(#c9a24b,#8a6a2c)' }} />
-          <div className="absolute inset-x-0 bottom-0 h-[10px] bg-[#241709]" />
-          <div className="absolute left-1/2 -translate-x-1/2" style={{ top: 38 * S }}>
-            <PhotoFrame w={fw} h={fh} frame="port-dark">
+        <Pillar cw={cw} ch={ch} oh={270 * S}>
+          <div className="shrink-0">
+            <PhotoFrame w={220 * S} h={270 * S} frame="port-dark">
               <div className="flex h-full w-full items-center justify-center" style={{ background: 'radial-gradient(ellipse at 50% 40%, #3b2a1a, #120b07)' }}>
                 <img src={it.views[0]} alt="" draggable={false} className="max-h-[92%] max-w-[92%] select-none object-contain" />
               </div>
             </PhotoFrame>
           </div>
-        </div>
+        </Pillar>
       </button>
     )
   }
   const label = (
-    <div className="pointer-events-none absolute left-1/2 top-full z-[3] -translate-x-1/2 text-center" style={{ width: Math.max(220, st.w) * S * 0.8, marginTop: st.kind === 'pyramid' ? 52 * S : 12 }}>
+    <div className="pointer-events-none absolute left-1/2 top-full z-[3] -translate-x-1/2 text-center" style={{ width: Math.max(220, st.w) * S * 0.8, marginTop: 12 }}>
       <p className="font-serif text-[15px] font-semibold leading-tight text-[#f6e9cd]" style={{ textShadow: '0 2px 8px #000' }}>
         {st.label}
       </p>
@@ -447,11 +409,7 @@ function Station({ st, S, onLook, onPyr, onFocus }) {
   return (
     <>
       <Glow />
-      {st.kind === 'pyramid' && <Pool S={S} />}
-      <div
-        className="relative"
-        style={{ WebkitBoxReflect: st.kind === 'pyramid' ? 'below 4px linear-gradient(transparent 35%, rgba(255,255,255,.5))' : 'below 2px linear-gradient(transparent 62%, rgba(255,255,255,.26))' }}
-      >
+      <div className="relative" style={{ WebkitBoxReflect: 'below 2px linear-gradient(transparent 62%, rgba(255,255,255,.22))' }}>
         {body}
       </div>
       {label}
@@ -462,7 +420,7 @@ function Station({ st, S, onLook, onPyr, onFocus }) {
 export default function KushGallery() {
   const navigate = useNavigate()
   const root = useRef(null)
-  const cam = useRef({ x: 0, t: 0, max: 0, vw: 1000 })
+  const cam = useRef({ x: 0, t: 0, P: 3000 })
   const drag = useRef({ down: false, moved: false, sx: 0, lx: 0 })
   const [look, setLook] = useState(null)
   const [pyr, setPyr] = useState(false)
@@ -472,13 +430,15 @@ export default function KushGallery() {
   const open = look ? art(look) : null
   const S = Math.max(0.6, Math.min(1.15, dim.h / 820))
   const FLOOR = Math.round(dim.h * 0.23)
-  const maxCam = Math.max(0, WORLD * S - dim.w)
-  cam.current.max = maxCam
-  cam.current.vw = dim.w
+  /* the room is a ring: P is the length of one full lap, rounded so the floor pattern closes */
+  const P = Math.max(dim.w + 400, Math.round((WORLD * S) / 160) * 160)
+  cam.current.P = P
+  const wrapX = (x) => ((x % P) + P) % P
   const go = (t) => {
-    cam.current.t = Math.max(0, Math.min(cam.current.max, t))
-    if (cam.current.t > 20) setWalked(true)
+    cam.current.t = t
+    if (Math.abs(t) > 20) setWalked(true)
   }
+  const near = (target) => target + Math.round((cam.current.t - target) / P) * P
 
   useEffect(() => {
     const ov = document.body.style.overflow
@@ -491,7 +451,14 @@ export default function KushGallery() {
       const d = c.t - c.x
       if (Math.abs(d) > 0.2) {
         c.x += d * 0.12
-        root.current?.style.setProperty('--cx', c.x.toFixed(1) + 'px')
+        if (Math.abs(c.t) > c.P * 3) {
+          const k = Math.round(c.t / c.P) * c.P
+          c.t -= k
+          c.x -= k
+        }
+        const w = ((c.x % c.P) + c.P) % c.P
+        root.current?.style.setProperty('--cx', w.toFixed(1) + 'px')
+        root.current?.style.setProperty('--ang', ((w / c.P) * 360).toFixed(1) + 'deg')
       }
       raf = requestAnimationFrame(tick)
     }
@@ -537,21 +504,29 @@ export default function KushGallery() {
     d.down = false
     if (d.moved) setTimeout(() => (d.moved = false), 60)
   }
-  const focusSt = (st) => go(st.x * S + (st.w * S) / 2 - dim.w / 2)
+  const focusSt = (st) => go(near(st.x * S + (st.w * S) / 2 - dim.w / 2))
   const jump = (id) => {
     const st = STATIONS.find((x) => x.era === id)
-    if (st) go(st.x * S - 40)
+    if (st) go(near(st.x * S - 40))
   }
 
-  const layerW = (f) => dim.w + maxCam * f
   const lay = (f) => ({ transform: `translate3d(calc(var(--cx, 0px) * ${-f}), 0, 0)`, willChange: 'transform' })
   const eraStart = ERAS_ROOM.map((e) => ({ ...e, st: STATIONS.find((s) => s.era === e.id) }))
+  const wallH = dim.h * 0.4
+  const ceilH = dim.h - FLOOR - wallH
+  const PW = P * 0.5 // one lap of the back wall
+  const PC = P * 0.8 // one lap of the ceiling and its lanterns
+  const lanternN = Math.max(3, Math.round(PC / (520 * S)))
+  const lanternGap = PC / lanternN
+  const beamGap = PC / Math.max(2, Math.round(PC / (360 * S)))
+  const floorGap = P / Math.round(P / 160)
+  const copies = [0, P]
 
   return (
     <main
       ref={root}
       className="fixed inset-0 z-[30] select-none overflow-hidden text-[#f1e3c6]"
-      style={{ background: 'linear-gradient(180deg,#040816 0%,#0b1630 38%,#1a2447 62%,#3a2a3a 76%,#120b07 100%)', touchAction: 'none', '--cx': '0px' }}
+      style={{ background: 'linear-gradient(180deg,#040816 0%,#0b1630 38%,#1a2447 62%,#3a2a3a 76%,#120b07 100%)', touchAction: 'none', '--cx': '0px', '--ang': '0deg' }}
       aria-label="Nubia and Kush courtyard"
       onWheel={onWheel}
       onPointerDown={dn}
@@ -567,126 +542,123 @@ export default function KushGallery() {
     >
       <style>{`@keyframes kg-pulse{0%,100%{transform:translateX(-50%) scale(1);opacity:.95}50%{transform:translateX(-50%) scale(1.35);opacity:.55}}@keyframes kg-ripple{0%{transform:scale(1);opacity:.7}100%{transform:scale(14);opacity:0}}@keyframes kg-sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}@keyframes kg-tw{0%,100%{opacity:var(--o)}50%{opacity:.15}}@keyframes kg-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}@media (prefers-reduced-motion: reduce){.kg-anim{animation:none!important}}`}</style>
 
-      {/* the night sky */}
-      <Optional src="/media/kush/room/sky.webp" className="absolute inset-0 h-full w-full object-cover object-top" />
-      <div className="pointer-events-none absolute inset-0" style={lay(0.015)}>
-        {STARS.map((s, i) => (
-          <span
-            key={i}
-            className="kg-anim absolute rounded-full bg-[#fff6e0]"
-            style={{ left: `${s.x}%`, top: `${s.y}%`, width: s.s, height: s.s, '--o': s.o, opacity: s.o, animation: `kg-tw ${s.d}s ease-in-out ${-i}s infinite` }}
-          />
-        ))}
-        <span
-          className="absolute rounded-full"
-          style={{ left: '72%', top: '11%', width: 54, height: 54, background: 'radial-gradient(circle at 38% 38%, #fffbe8, #e9dcb4 70%)', boxShadow: '0 0 46px 14px rgba(255,240,200,.28)' }}
-        />
-      </div>
-      <div
-        className="pointer-events-none absolute inset-x-0"
-        style={{ bottom: FLOOR + 60, height: 220, background: 'radial-gradient(ellipse 80% 100% at 50% 100%, rgba(214,130,90,.28), transparent 70%)' }}
-      />
-
-      {/* the pyramids of Meroë, far off */}
-      <div className="pointer-events-none absolute left-0" style={{ bottom: FLOOR + 40, ...lay(0.05) }}>
-        <div className="relative" style={{ width: layerW(0.05), height: 150 }}>
-          <FarPyramids w={layerW(0.05)} />
-        </div>
-      </div>
-      <div className="pointer-events-none absolute left-0" style={{ bottom: FLOOR + dim.h * 0.5 - 40, ...lay(0.12) }}>
-        <div className="relative" style={{ width: layerW(0.12), height: 140 }}>
-          <Dunes w={layerW(0.12)} fill="#1d1830" amp={22} seed={1} />
-          <Tiled src="/media/kush/room/dunes.webp" h={190} w={layerW(0.12)} />
-        </div>
-      </div>
-
-      {/* the colonnade, behind the displays */}
+      {/* the back wall of the round hall */}
       <div className="pointer-events-none absolute left-0" style={{ bottom: FLOOR, ...lay(0.5) }}>
-        <div className="relative" style={{ width: layerW(0.5), height: dim.h * 0.5 }}>
-          <Tiled src="/media/kush/room/colonnade.webp" h={dim.h * 0.5} w={layerW(0.5)} />
+        <div className="relative" style={{ width: PW + dim.w, height: wallH }}>
+          <Tiled src="/media/kush/room/colonnade.webp" h={wallH} period={PW} view={dim.w} />
         </div>
       </div>
+
+      {/* the ceiling: dark timber beams, with a lit edge. Nothing of the sky shows over the wall. */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0"
+        style={{
+          height: ceilH,
+          backgroundImage: `repeating-linear-gradient(90deg, rgba(0,0,0,.55) 0 ${14 * S}px, rgba(255,200,130,.05) ${14 * S}px ${beamGap * 0.5}px, transparent ${beamGap * 0.5}px ${beamGap}px), linear-gradient(#070509 0%, #170f0a 70%, #2a1b10 100%)`,
+          backgroundPositionX: 'calc(var(--cx, 0px) * -0.8)',
+          boxShadow: '0 -1px 0 #000, 0 3px 0 rgba(201,162,75,.65), 0 16px 26px rgba(0,0,0,.65)',
+        }}
+      />
+      <div className="pointer-events-none absolute inset-x-0" style={{ top: ceilH - 10 * S, height: 12 * S, background: 'linear-gradient(#5a4326,#2a1b0d)', borderBottom: '2px solid #c9a24b' }} />
 
       {/* the floor */}
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0"
         style={{
           height: FLOOR,
-          backgroundImage: 'repeating-linear-gradient(90deg, rgba(255,214,150,.07) 0 2px, transparent 2px 160px), linear-gradient(#3f2e20 0%, #24170f 60%, #120b07 100%)',
+          backgroundImage: `repeating-linear-gradient(90deg, rgba(255,214,150,.07) 0 2px, transparent 2px ${floorGap}px), linear-gradient(#3f2e20 0%, #24170f 60%, #120b07 100%)`,
           backgroundPositionX: 'calc(var(--cx, 0px) * -1)',
           boxShadow: 'inset 0 4px 0 rgba(201,162,75,.4)',
         }}
       />
 
-      {/* the displays, walking speed */}
-      <div className="absolute left-0 top-0 h-full" style={{ width: WORLD * S, ...lay(1) }}>
-        {eraStart.map((e) => (
-          <div key={e.id} className="pointer-events-none absolute top-[50px] z-[5]" style={{ left: e.st.x * S - 170, width: 160 * S }}>
-            <div className="mx-auto h-[70px] w-[2px] bg-[#c9a24b]/70" style={{ height: 36 }} />
-            <div
-              className="px-3 pb-6 pt-3 text-center"
-              style={{ background: 'linear-gradient(#5a1f2a,#3a121b)', clipPath: 'polygon(0 0,100% 0,100% 86%,50% 100%,0 86%)', borderTop: '3px solid #c9a24b' }}
-            >
-              <p className="font-serif text-[17px] font-semibold leading-tight text-[#f6e9cd]">{e.name}</p>
-              <p className="mt-1 text-[11.5px] leading-snug text-[#f1e3c6]/85">{e.years}</p>
-            </div>
-          </div>
-        ))}
-        {STATIONS.map((st) => (
-          <div key={st.id} className="absolute" style={{ left: st.x * S, bottom: FLOOR - 14, width: st.w * S }}>
-            {st.kind === 'plaque' ? (
-              <div className="absolute bottom-0 left-0" style={{ width: st.w * S }}>
-                <h1 className="font-[family-name:var(--font-impact)] text-[clamp(2rem,6vw,3.4rem)] uppercase leading-none tracking-[0.04em]" style={{ textShadow: '0 3px 18px #000' }}>
-                  Nubia and Kush
-                </h1>
-                <p className="mt-3 max-w-[22ch] font-serif text-[19px] leading-snug" style={{ textShadow: '0 2px 10px #000' }}>
-                  Walk down the river, forward in time.
-                </p>
-                <p className="mt-3 max-w-[30ch] text-[13.5px] leading-snug text-[#f1e3c6]/85" style={{ textShadow: '0 2px 8px #000' }}>
-                  Tap any object to look closer. From there, each one opens its own chapter of the story.
-                </p>
-                <p className="mt-6 text-[13px]" style={{ color: GOLD }}>
-                  Drag sideways, scroll, or use the arrows to walk
-                </p>
-              </div>
-            ) : (
-              <div className="absolute bottom-0 left-1/2 -translate-x-1/2">
-                <Station st={st} S={S} onLook={setLook} onPyr={() => setPyr(true)} onFocus={focusSt} />
-                <span
-                  className="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-[50%]"
-                  style={{ bottom: -10, width: st.w * S * 0.7, height: 16, background: 'radial-gradient(ellipse, rgba(0,0,0,.65), transparent 70%)' }}
-                />
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-
-      {/* hanging lanterns, close to the viewer: they drift a little faster than the displays */}
-      <div className="pointer-events-none absolute left-0 top-0 z-[5] overflow-visible" style={lay(1.25)} aria-hidden="true">
-        {Array.from({ length: Math.ceil(layerW(1.25) / (560 * S)) }, (_, i) => {
-          const a = i % 2 === 0
-          const sc = [0.5, 0.42, 0.58, 0.46][i % 4]
-          const w = (a ? 200 : 180) * sc * S
+      {/* hanging lanterns: they hang from the ceiling beams, behind the objects */}
+      <div className="pointer-events-none absolute left-0 top-0" style={lay(0.8)} aria-hidden="true">
+        {Array.from({ length: lanternN + Math.ceil(dim.w / lanternGap) + 1 }, (_, i) => {
+          const j = i % lanternN
+          const a = j % 2 === 0
+          const w = (a ? 200 : 180) * [0.5, 0.42, 0.56, 0.46][j % 4] * S
+          const h = w * (a ? 721 / 200 : 852 / 180)
+          const drop = ceilH + [34, 70, 20, 56][j % 4] * S
           return (
             <div
               key={i}
               className="kg-anim absolute top-0"
-              style={{ left: 260 * S + i * 560 * S, width: w, transformOrigin: '50% 0', animation: `kg-sway ${5 + (i % 3)}s ease-in-out ${-i * 1.7}s infinite` }}
+              style={{ left: 120 * S + i * lanternGap, width: w, transformOrigin: '50% 0', animation: `kg-sway ${5 + (j % 3)}s ease-in-out ${-j * 1.7}s infinite` }}
             >
               <span
                 className="absolute left-1/2 rounded-full mix-blend-screen"
-                style={{ top: '62%', width: w * 3.2, height: w * 3.2, marginLeft: -w * 1.6, marginTop: -w * 1.2, background: 'radial-gradient(circle, rgba(255,190,110,.32), transparent 65%)' }}
+                style={{
+                  top: drop - h * 0.34,
+                  width: w * 3.4,
+                  height: w * 3.4,
+                  marginLeft: -w * 1.7,
+                  marginTop: -w * 1.2,
+                  background: 'radial-gradient(circle, rgba(255,190,110,.34), transparent 65%)',
+                }}
               />
-              <img src={`/media/kush/room/lantern-${a ? 'a' : 'b'}.webp`} alt="" draggable={false} className="relative block w-full" style={{ marginTop: -(110 + (i % 3) * 40) * S }} />
+              <img src={`/media/kush/room/lantern-${a ? 'a' : 'b'}.webp`} alt="" draggable={false} className="relative block w-full" style={{ marginTop: drop - h }} />
             </div>
           )
         })}
       </div>
 
+      {/* the displays, walking speed */}
+      <div className="absolute left-0 top-0 h-full" style={{ width: P + dim.w, ...lay(1) }}>
+        {copies.flatMap((off) =>
+          eraStart
+            .filter((e) => off === 0 || e.st.x * S < dim.w + 200)
+            .map((e) => (
+              <div key={e.id + off} className="pointer-events-none absolute z-[5]" style={{ top: ceilH - 14, left: e.st.x * S - 170 + off, width: 160 * S }}>
+                <div className="mx-auto h-[70px] w-[2px] bg-[#c9a24b]/70" style={{ height: 36 }} />
+                <div
+                  className="px-3 pb-6 pt-3 text-center"
+                  style={{ background: 'linear-gradient(#5a1f2a,#3a121b)', clipPath: 'polygon(0 0,100% 0,100% 86%,50% 100%,0 86%)', borderTop: '3px solid #c9a24b' }}
+                >
+                  <p className="font-serif text-[17px] font-semibold leading-tight text-[#f6e9cd]">{e.name}</p>
+                  <p className="mt-1 text-[11.5px] leading-snug text-[#f1e3c6]/85">{e.years}</p>
+                </div>
+              </div>
+            ))
+        )}
+        {copies.flatMap((off) =>
+          STATIONS.filter((st) => off === 0 || st.x * S < dim.w + 100).map((st) => (
+            <div key={st.id + off} className="absolute" style={{ left: st.x * S + off, bottom: FLOOR - 14, width: st.w * S }}>
+              {st.kind === 'plaque' ? (
+                <div className="absolute bottom-0 left-0" style={{ width: st.w * S }}>
+                  <h1 className="font-[family-name:var(--font-impact)] text-[clamp(2rem,6vw,3.4rem)] uppercase leading-none tracking-[0.04em]" style={{ textShadow: '0 3px 18px #000' }}>
+                    Nubia and Kush
+                  </h1>
+                  <p className="mt-3 max-w-[22ch] font-serif text-[19px] leading-snug" style={{ textShadow: '0 2px 10px #000' }}>
+                    Walk down the river, forward in time.
+                  </p>
+                  <p className="mt-3 max-w-[30ch] text-[13.5px] leading-snug text-[#f1e3c6]/85" style={{ textShadow: '0 2px 8px #000' }}>
+                    Tap any object to look closer. From there, each one opens its own chapter of the story.
+                  </p>
+                  <p className="mt-6 text-[13px]" style={{ color: GOLD }}>
+                    Drag sideways, scroll, or use the arrows to walk
+                  </p>
+                </div>
+              ) : (
+                <div className="absolute bottom-0 left-1/2 -translate-x-1/2">
+                  <Station st={st} S={S} onLook={setLook} onPyr={() => setPyr(true)} onFocus={focusSt} />
+                  <span
+                    className="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-[50%]"
+                    style={{ bottom: -10, width: st.w * S * 0.7, height: 16, background: 'radial-gradient(ellipse, rgba(0,0,0,.65), transparent 70%)' }}
+                  />
+                </div>
+              )}
+            </div>
+          ))
+        )}
+      </div>
+
+      {/* the round hall: the corners fall into shadow */}
+      <div className="pointer-events-none absolute inset-0 z-[6]" style={{ background: 'linear-gradient(90deg, rgba(0,0,0,.6), transparent 18%, transparent 82%, rgba(0,0,0,.6))' }} />
+
       {/* instructions and controls: always on screen */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-center px-4 pt-3">
-        <p className="rounded-full bg-[#06091a]/70 px-4 py-2 text-center text-[13px] backdrop-blur">Drag sideways, scroll, or use the arrows to walk. Tap an object to look closer.</p>
+        <p className="rounded-full bg-[#06091a]/70 px-4 py-2 text-center text-[13px] backdrop-blur">Drag, scroll or use the arrows to walk. The hall is a circle: keep going and you return here.</p>
       </div>
       {!walked && (
         <div
@@ -696,6 +668,15 @@ export default function KushGallery() {
           Walk this way ›
         </div>
       )}
+      <div className="pointer-events-none absolute right-3 top-[88px] z-10 sm:top-[52px] flex flex-col items-center gap-1 rounded-2xl bg-[#06091a]/70 px-2 py-2 backdrop-blur" aria-hidden="true">
+        <div className="relative h-[46px] w-[46px] rounded-full border border-[#c9a24b]/70">
+          <span className="absolute left-1/2 top-[-4px] h-[7px] w-[2px] -translate-x-1/2" style={{ background: GOLD }} />
+          <span className="absolute inset-0" style={{ transform: 'rotate(var(--ang, 0deg))' }}>
+            <span className="absolute left-1/2 top-[3px] h-[8px] w-[8px] -translate-x-1/2 rounded-full" style={{ background: GOLD, boxShadow: '0 0 8px 2px rgba(240,178,76,.6)' }} />
+          </span>
+        </div>
+        <span className="text-[10.5px] leading-none text-[#f1e3c6]/85">You are here</span>
+      </div>
       <div className="absolute inset-x-0 bottom-3 z-10 flex items-center justify-between gap-2 px-3" onPointerDown={(e) => e.stopPropagation()}>
         <Link to="/museum" className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/85 px-4 text-sm backdrop-blur">
           <span className="hidden sm:inline">Back to the hall</span>
