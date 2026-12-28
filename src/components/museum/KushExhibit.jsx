@@ -184,7 +184,7 @@ function KushMap({ className = '' }) {
         {countries.map((c) => (
           <path key={c.n} d={c.d} fill="#3b2d20" stroke="#6b5539" strokeWidth=".7" />
         ))}
-        <polyline points={nubia} fill="none" stroke={GOLD} strokeOpacity=".2" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round" />
+        <polyline points={nubia} fill="none" stroke={GOLD} strokeOpacity=".8" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" />
         <polyline points={line(0, river.length - 1)} fill="none" stroke="#7fb6e6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         <polyline points={lake} fill="none" stroke="#4f9bde" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
         {label('EGYPT', labels.egypt[0], labels.egypt[1])}
@@ -679,7 +679,11 @@ function Dynasty() {
             </p>
           ))}
         </div>
-        <LinkCard className="mt-8 max-w-xl" note="The first pyramids in Nubia stand at el-Kurru. Pictures of them are on their way. Until then, see them where they are kept." links={KURRU_LINKS} />
+        <div className="mt-8 grid max-w-2xl gap-6 sm:grid-cols-2">
+          <Figure img={IMAGES.nuri} imgClass="aspect-[4/3]" />
+          <Figure img={IMAGES.anubis} imgClass="aspect-[3/4]" />
+        </div>
+        <LinkCard className="mt-6 max-w-xl" note="The first pyramids in Nubia were built at el-Kurru in the 700s BCE. To see them, visit the places that keep their photos." links={KURRU_LINKS} />
         <figure className="mt-8 max-w-xl">
           <img src={IMAGES.piye.src} alt={IMAGES.piye.alt} loading="lazy" draggable={false} className="w-full rounded-xl bg-[#f1e3c6] p-3" />
           <figcaption className="mt-2 text-sm text-[#f1e3c6]/75">{IMAGES.piye.cap}</figcaption>
