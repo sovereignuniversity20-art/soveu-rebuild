@@ -491,6 +491,10 @@ function Empire() {
           Egypt pushed its border <Gold>south</Gold>.
         </H>
         <Lede className="mt-6 max-w-2xl" text={e.power} />
+        <p className="mt-5 max-w-2xl rounded-xl border p-4 text-[15px] leading-relaxed text-[#f1e3c6]/90" style={{ borderColor: `${GOLD}55`, background: 'rgba(240,178,76,.06)' }}>
+          <strong style={{ color: GOLD }}>What is a viceroy?</strong> A viceroy is a governor who rules a region for a king. Egypt&rsquo;s viceroy of Nubia carried the title &ldquo;King&rsquo;s Son of
+          Kush,&rdquo; though he was usually not the king&rsquo;s real son. He ran the forts, temples and gold mines for the pharaoh.
+        </p>
         <Scene
           className="mt-8"
           src="/media/kush/scenes/fortress.webp"
@@ -711,7 +715,7 @@ function Meroe() {
       <div className="relative z-10 min-h-full px-6 py-8 md:max-w-[48%] md:px-14 md:py-10">
         <Years e={e} />
         <H>
-          A kingdom on its <Gold>own terms</Gold>
+          Where <Gold>queens</Gold> ruled
         </H>
         <Lede className="mt-5" text={e.power} />
         <ul className="mt-5 space-y-3 text-[15px] leading-relaxed text-[#f1e3c6]/90">
@@ -745,6 +749,15 @@ const DEBATES = [
     ],
   },
   { q: 'Why did Kush end, about 350 CE?', a: ['Pressure from Aksum to the east.', 'Pressure from the Noba people and others.', 'Historians do not agree on the exact cause.'] },
+]
+const KANDAKE_ART_LINKS = [
+  ['Queen Amanishakheto\u2019s gold jewelry: an upper-arm ring with the ram-headed god Amun, Berlin Egyptian Museum', 'https://smb.museum-digital.de/object/536'],
+  ['Queen Amanishakheto\u2019s gold lotus pendant, Berlin Egyptian Museum', 'https://smb.museum-digital.de/object/964'],
+  [
+    'Queen Amanitore and King Natakamani on the Lion Temple pylon at Naqa, 1850s drawing by Lepsius, New York Public Library (public domain in the US)',
+    'https://digitalcollections.nypl.org/items/510d47d9-5adc-a3d9-e040-e00a18064a99',
+  ],
+  ['Amanitore in monumental art, background article', 'https://en.wikipedia.org/wiki/Monumental_depictions_of_Amanitore'],
 ]
 function Kandakes() {
   const e = KANDAKES
@@ -784,7 +797,15 @@ function Kandakes() {
           </AnimatePresence>
         </div>
         <Voice text={e.record} />
-        <LinkCard className="mt-5" links={[...GIFT_LINKS['Women in power'], ...GIFT_LINKS.Writing]} />
+        <LinkCard
+          className="mt-5"
+          note="Pictures of the kandakes and their world are on their way. Until then, see them where they are kept. These pictures are not ours to copy, so we link to them."
+          links={[...KANDAKE_ART_LINKS, ...GIFT_LINKS['Women in power'], ...GIFT_LINKS.Writing]}
+        />
+        <p className="mt-8 border-t pt-5 text-[15px] leading-relaxed text-[#f1e3c6]/85" style={{ borderColor: `${GOLD}44` }}>
+          The kandakes ruled a kingdom with deep roots. Seven centuries before Amanirenas, kings from Napata marched north and ruled Egypt too. Next we step back in time to meet the first of them,
+          Piye.
+        </p>
       </div>
     </Page>
   )
@@ -797,6 +818,12 @@ function Debate() {
     <Page>
       <Ghost className="right-[-3vw] bottom-[-3vh] text-[40vw]">?</Ghost>
       <div className="relative z-10 flex min-h-full flex-col justify-center px-6 py-10 md:px-14">
+        {i === 0 && (
+          <div className="mb-5 max-w-2xl rounded-xl border p-4 text-[15px] leading-relaxed text-[#f1e3c6]/90" style={{ borderColor: `${GOLD}55`, background: 'rgba(240,178,76,.06)' }}>
+            <strong style={{ color: GOLD }}>Why Piye matters.</strong> Piye was the Kushite king who began the 25th Dynasty, when kings from Kush ruled Egypt as well. His Victory Stele, found at Jebel
+            Barkal, tells the campaign from the Kushite side. His pyramid at el-Kurru is the first in Nubia with a known owner.
+          </div>
+        )}
         <p className="text-sm text-[#f1e3c6]/70">Where scholars disagree</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {DEBATES.map((x, n) => (
@@ -1041,9 +1068,12 @@ function Erased() {
     <Page>
       <Ghost className="right-[-2vw] top-[-2vh] text-[24vw]">WHO</Ghost>
       <div className="relative z-10 min-h-full px-6 py-9 md:px-14 md:py-12">
-        <H className="max-w-[16ch]">
-          How the story was <Gold>erased</Gold>
+        <H className="max-w-[20ch]">
+          Why is this story not more <Gold>widely known</Gold>?
         </H>
+        <p className="mt-3 font-serif text-xl italic" style={{ color: GOLD }}>
+          How was this story erased?
+        </p>
         <ul className="mt-6 max-w-3xl divide-y divide-[#f0b24c]/25">
           {ERASURES.map((x, i) => (
             <li key={x.t}>

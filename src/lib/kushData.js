@@ -231,7 +231,7 @@ export const ERAS = [
   {
     id: 'meroe',
     years: 'About 590 BCE to 350 CE',
-    title: 'Meroë: a kingdom on its own terms',
+    title: 'Meroë: where queens ruled',
     nodes: ['meroe', 'napata'],
     imgs: ['meroe', 'trade'],
     place: 'The capital moved south to Meroë, between the Fifth and Sixth Cataracts, with grazing land, iron ore and routes to the Red Sea and the interior.',
