@@ -169,6 +169,7 @@ function AuthProvider({ children }) {
     profile,
     loading,
     isAdmin: profile?.is_admin ?? false,
+    isStaff: !!(profile?.is_admin || profile?.is_moderator),
     tier: profile?.tier ?? null,
     // Vault saving is for The Rooted Collective and The Vanguard (Hero,
     // 2026-12-02: no vault data for the free tier). The database enforces

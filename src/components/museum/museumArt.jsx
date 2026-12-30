@@ -357,3 +357,16 @@ export function CarvedFrame({ w, h, src, alt, thickness = 30 }) {
     </svg>
   )
 }
+
+/* Scholar Hall door: a plain white door, clean and minimal (2026-12-29). */
+export function WhiteDoorArt() {
+  return (
+    <svg viewBox="0 0 260 480" width="100%" height="100%" aria-hidden="true" style={{ display: 'block' }}>
+      <rect width="260" height="480" fill="#f6f5f1" />
+      <rect x="22" y="24" width="216" height="432" fill="#ffffff" stroke="#d9d6cc" strokeWidth="2" />
+      <rect x="44" y="48" width="172" height="170" fill="none" stroke="#e4e1d8" strokeWidth="2" />
+      <rect x="44" y="244" width="172" height="190" fill="none" stroke="#e4e1d8" strokeWidth="2" />
+      <circle cx="198" cy="244" r="7" fill="#b8a15a" />
+    </svg>
+  )
+}

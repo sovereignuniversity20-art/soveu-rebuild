@@ -4,7 +4,7 @@ import { useAuth } from '../../lib/AuthContext'
 import { useBlackFade } from '../../lib/BlackFadeContext'
 import NavArrow from '../ui/NavArrow'
 import AisleHall from './AisleHall'
-import { CosmosDoorArt, StuddedDoorArt, LatticeDoorArt, StarDoorArt } from './museumArt'
+import { CosmosDoorArt, StuddedDoorArt, LatticeDoorArt, StarDoorArt, WhiteDoorArt } from './museumArt'
 
 /* The Museum hallway. On a computer it is a real walk down a stone aisle (AisleHall); on a phone it is a hall you walk sideways, built like the classroom hallway (PhoneHall).
  * Signed-out visitors can step into the Cosmos for a preview; a free Origins account opens every stop. */
@@ -67,6 +67,18 @@ const DOORS = [
     plaque: 210,
     to: '/museum/kush',
     minutes: 10,
+  },
+  {
+    id: 'scholar-hall',
+    name: 'Scholar Hall',
+    short: 'Scholar Hall',
+    rating: 'E',
+    ratingWord: 'All ages',
+    Art: WhiteDoorArt,
+    w: 260,
+    h: 480,
+    plaque: 150,
+    to: '/museum/scholar-hall',
   },
 ]
 

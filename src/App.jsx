@@ -25,6 +25,8 @@ import AuthTransitionOverlay from './components/auth/AuthTransitionOverlay'
 import BackToTop from './components/BackToTop'
 import Hub from './components/Hub'
 import AdminAnnouncements from './components/admin/AdminAnnouncements'
+import AdminModeration from './components/admin/AdminModeration'
+import ScholarHall from './components/scholarhall/ScholarHall'
 import ClassroomDoors from './components/classroom/ClassroomDoors'
 import ClassDetail from './components/classroom/ClassDetail'
 import ModulePage from './components/classroom/ModulePage'
@@ -134,6 +136,7 @@ function App() {
                 <Route path="/hub" element={<Hub />} />
                 {/* Admin: the campus Announcements board (2026-12-12). */}
                 <Route path="/admin/announcements" element={<AdminAnnouncements />} />
+                <Route path="/admin/moderation" element={<AdminModeration />} />
                 {/* Classroom (build order step 6, ported 2026-11-27 from the
                  * parked mockup artifact). Doors -> a class's module list ->
                  * a single module's reading surface. */}
@@ -156,6 +159,7 @@ function App() {
                 <Route path="/library/:room" element={<LibraryRoom />} />
                 <Route path="/museum" element={<MuseumHall />} />
                 <Route path="/museum/cosmos" element={<MuseumGallery />} />
+                <Route path="/museum/scholar-hall" element={<ScholarHall />} />
                 <Route path="/museum/kush" element={<KushGallery />} />
                 <Route path="/museum/kush/story" element={<KushExhibit />} />
                 <Route path="/museum/sky" element={<SkyEclipseTest />} />
