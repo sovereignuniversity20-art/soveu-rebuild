@@ -1,4 +1,4 @@
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 
 // No footer in the classroom hallway or inside a classroom (Hero,
 // 2026-12-08): those pages are places to stand in, not pages to scroll.
@@ -17,6 +17,9 @@ export default function Footer() {
         <span className="text-xs tracking-[0.08em] text-[var(--color-titanium)]">SOVEREIGN UNIVERSITY</span>
         {/* Tagline added 2026-11-25 per Hero's direct request. */}
         <span className="font-display text-sm italic text-[var(--color-gold)]">Sovereignty Begins with Freedom of Thought</span>
+        <Link to="/community-map" className="inline-flex min-h-[44px] items-center text-sm text-[var(--color-gold)] underline underline-offset-2">
+          Community Globe
+        </Link>
         {/* Real footer links (FAQ, Privacy, Donate, contact) land in step 9. */}
       </div>
     </footer>

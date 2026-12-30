@@ -118,6 +118,8 @@ function Palms({ still }) {
   )
 }
 
+import CommunityMapPromo from './community/CommunityMapPromo'
+
 export default function Hub() {
   const still = usePrefersReducedMotion()
   // Every data-parallax="campus" layer (sky, clouds, palms) moves at its own
@@ -135,6 +137,9 @@ export default function Hub() {
       </div>
       <div className="relative mt-4 md:mt-2">
         <CampusMap tiles={TILES} />
+      </div>
+      <div className="relative z-10 mx-auto mt-8 max-w-md">
+        <CommunityMapPromo />
       </div>
     </div>
   )

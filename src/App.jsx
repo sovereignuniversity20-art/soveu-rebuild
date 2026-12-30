@@ -6,6 +6,7 @@ import KushExhibit from './components/museum/KushExhibit'
 import KushGallery from './components/museum/KushGallery'
 import LibraryHall from './components/library/LibraryHall'
 import LibraryRoom from './components/library/LibraryRoom'
+const CommunityMapPage = lazy(() => import('./components/community/CommunityMapPage'))
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
@@ -143,6 +144,14 @@ function App() {
                  * no tier gate, per Hero's call during planning. */}
                 <Route path="/arcade" element={<ArcadePage />} />
                 {/* Library atrium (2026-12-17). First slice: three rooms, all "Coming soon". Nothing links here yet. */}
+                <Route
+                  path="/community-map"
+                  element={
+                    <Suspense fallback={null}>
+                      <CommunityMapPage />
+                    </Suspense>
+                  }
+                />
                 <Route path="/library" element={<LibraryHall />} />
                 <Route path="/library/:room" element={<LibraryRoom />} />
                 <Route path="/museum" element={<MuseumHall />} />

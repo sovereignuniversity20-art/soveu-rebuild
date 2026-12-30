@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useBlackFade } from '../../lib/BlackFadeContext'
 import { supabase } from '../../lib/supabase'
@@ -83,6 +83,8 @@ function Sheet({ item, onOpen }) {
   )
 }
 
+const CommunityGlobe = lazy(() => import('../community/CommunityGlobe'))
+
 export default function MapRoom() {
   const navigate = useNavigate()
   const { fadeThrough } = useBlackFade()
@@ -91,6 +93,7 @@ export default function MapRoom() {
   const [flt, setFlt] = useState(EMPTY_FILTER)
   const [open, setOpen] = useState(null)
   const [view, setView] = useState(null)
+  const [globe, setGlobe] = useState(false)
   const [wide, setWide] = useState(() => typeof window !== 'undefined' && window.innerWidth >= 700)
   const alive = useRef(true)
   const room = useRef(null)
@@ -253,14 +256,22 @@ export default function MapRoom() {
           />
         </div>
       ))}
-      <img
-        src="/media/library/rooms/layers/globe.webp"
-        alt=""
-        draggable="false"
-        className="pointer-events-none absolute max-w-none select-none"
-        aria-hidden="true"
+      <button
+        type="button"
+        onClick={() => setGlobe(true)}
+        aria-label="Open the Community Globe"
+        className="absolute z-[12] cursor-pointer border-0 bg-transparent p-0"
         style={{ right: '-4%', bottom: '-7%', width: wide ? '26vw' : '56vw', transform: 'translate3d(calc(var(--px,0) * -48px), calc(var(--py,0) * -16px), 0)', willChange: 'transform' }}
-      />
+      >
+        <img src="/media/library/rooms/layers/globe.webp" alt="" draggable="false" className="block h-auto w-full max-w-none select-none" />
+      </button>
+      <button
+        type="button"
+        onClick={() => setGlobe(true)}
+        className="absolute bottom-5 left-1/2 z-[20] inline-flex min-h-[44px] -translate-x-1/2 items-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/85 px-5 text-sm backdrop-blur hover:bg-[#0c0b10]"
+      >
+        Community Globe
+      </button>
       <div className="pointer-events-none absolute inset-0" aria-hidden="true" style={{ background: 'radial-gradient(ellipse at 50% 55%, transparent 40%, rgba(0,0,0,0.65) 100%)' }} />
       <div className="pointer-events-none absolute inset-x-0 top-5 z-10 text-center" style={{ textShadow: '0 2px 14px #000' }}>
         <h1 className="font-[family-name:var(--font-impact)] text-3xl uppercase tracking-[0.06em] md:text-4xl">Map Room</h1>
@@ -327,6 +338,11 @@ export default function MapRoom() {
         />
       )}
       {view && <Viewer item={view} onClose={() => setView(null)} />}
+      {globe && (
+        <Suspense fallback={<div className="fixed inset-0 z-[60] grid place-items-center bg-[#0a0f18] text-[#f1e6cf]">Opening the globe</div>}>
+          <CommunityGlobe onClose={() => setGlobe(false)} closeLabel="Back to the Map Room" />
+        </Suspense>
+      )}
     </main>
   )
 }
