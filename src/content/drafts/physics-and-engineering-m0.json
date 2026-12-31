@@ -15,6 +15,28 @@
     },
     "blocks": [
       {
+        "type": "parallaxcover",
+        "src": "/media/physics/covers/physics-00-full.webp",
+        "alt": "A young scholar holds up a glass prism. A thin beam of light splits into a spectrum across her coat, inside a glowing ring against a field of stars.",
+        "caption": "AI-assisted art by SoveU, made with Midjourney. An imagined scholar testing light with a prism. Art, not a record.",
+        "hotspots": [
+          {
+            "x": 0.25,
+            "y": 0.27,
+            "label": "Prism",
+            "title": "A prism bends light",
+            "text": "White light is a mix of colors. A prism bends each color by a different amount, so the light spreads into a spectrum. People learned this by testing it, again and again, and writing down what happened."
+          },
+          {
+            "x": 0.66,
+            "y": 0.7,
+            "label": "Star\ncoat",
+            "title": "Who draws the sky?",
+            "text": "Constellations are patterns that people chose to see in the stars. Peoples around the world drew different ones, and tracked the sky to plan farming, sailing and calendars. Whose sky maps get taught is part of this module."
+          }
+        ]
+      },
+      {
         "type": "meta",
         "identity": "Today you think like a **systems explorer**: someone who asks how things work, checks the evidence, and sees how the parts connect.",
         "minutes": "About 50 minutes. Explore Further adds 15 minutes.",

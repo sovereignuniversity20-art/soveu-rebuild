@@ -42,6 +42,13 @@ def write(order, title, cover, blocks, status):
 B = []
 add = B.append
 
+add({"type": "parallaxcover", "src": "/media/physics/covers/physics-01-full.webp", "alt": "A young scholar stands in a night field under the Milky Way. A wind turbine rises behind him and a teal arc of electricity glows between his open hands.",
+     "caption": "AI-assisted art by SoveU, made with Midjourney. An imagined scholar with wind energy and electricity. Art, not a record.",
+     "accent": "#4fe0c8",
+     "hotspots": [
+         {"x": 0.31, "y": 0.21, "label": "Wind\nturbine", "title": "Wind turns into electricity", "text": "Moving air has kinetic energy. It pushes the blades around, and a generator inside turns that spinning motion into electrical energy."},
+         {"x": 0.51, "y": 0.66, "label": "Electric\narc", "title": "Energy on the move", "text": "Electric charge in motion carries energy. A spark is energy jumping through the air. This glowing arc is art, not a photograph of a real lab."},
+         {"x": 0.49, "y": 0.50, "label": "Circuit", "title": "A circuit is a path", "text": "A circuit is a closed path that lets electric charge flow. That is how energy reaches a light, a motor or a phone."}]})
 add({"type": "meta", "identity": "Today you think like an **energy detective**: someone who follows energy from where it starts, through everything it changes, to where it ends up.",
      "minutes": "About 55 minutes. Explore Further adds 15 minutes.",
      "realWorld": "Where does the energy in your phone, your lunch and your lights come from, and who gets to have it?",
