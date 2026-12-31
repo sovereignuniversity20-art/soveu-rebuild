@@ -112,6 +112,22 @@ export const ROOM_THEMES = {
     },
     motes: ['#c9b6ff', '#c9b6ff', '#8fe6ff'],
   },
+  'physics-and-engineering': {
+    // Takes over the Odyssey room (2026-12-31, Hero): the curved projection wall with
+    // pods and a live star field. Technology Odyssey is on the back burner.
+    scene: 'odyssey',
+    symbol: '/media/rooms/adinkra-nkyinkyim.svg',
+    palette: {
+      glow: '#b69cff',
+      glowSoft: 'rgba(170, 130, 255, 0.32)',
+      accent: '#7fe3ff',
+      cover: '#1d1446',
+      coverDeep: '#0b0722',
+      foil: '#d9b46a',
+      stars: true,
+    },
+    motes: ['#c9b6ff', '#c9b6ff', '#8fe6ff'],
+  },
   'roots-and-resilience': {
     // Earth palette: deep brown, forest green, sun gold. Centerpiece: a
     // baobab with open roots over a soil profile (Hero's art, 2026-12-12).

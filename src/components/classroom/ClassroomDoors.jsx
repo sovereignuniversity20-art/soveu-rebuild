@@ -4,6 +4,8 @@ import { useNavigate } from 'react-router-dom'
 import { fetchClasses, splitClassTitle } from '../../lib/classroom'
 import { useBlackFade } from '../../lib/BlackFadeContext'
 import { roomThemeFor } from './room/roomThemes'
+
+const BACK_BURNER = new Set(['soveu-odyssey-ai-ar-vr'])
 import NavArrow from '../ui/NavArrow'
 
 /**
@@ -107,7 +109,8 @@ export default function ClassroomDoors() {
     setError(null)
     fetchClasses()
       .then((data) => {
-        if (active) setClasses(data)
+        // Classes on the back burner (2026-12-31, Hero): kept in the database, not shown as doors yet.
+        if (active) setClasses(data.filter((k) => !BACK_BURNER.has(k.slug)))
       })
       .catch((err) => {
         if (active) setError(err.message)

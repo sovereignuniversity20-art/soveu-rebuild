@@ -1,0 +1,155 @@
+"""Builds the Physics and Engineering class, Module 1 draft (Energy).
+Based on Hero's physics pack, Module 1, with these fixes (see claude/soveu-physics-module-1-draft.md):
+ - Energy is not a force, so the title no longer says "force of life".
+ - Forms of energy regrouped into moving and stored energy, with other forms shown as ways energy shows up.
+ - Energy vs power example fixed (same job, different time) and given units (joule, watt).
+ - No webhook, no learner names or emails, no voice input, Portfolio not Vault.
+ - Real, checked people: Lewis Latimer, William Kamkwamba.
+Writes src/content/drafts/physics-and-engineering-m1.json. All copy is NEW and awaits Hero's approval."""
+import json
+import re
+
+SLUG = "physics-and-engineering"
+LAYERS = {"foundations": "Core", "explorer": "Explore Further", "foundationsHint": "The main ideas, with lots of visuals", "explorerHint": "More detail and harder questions"}
+PROSE = {"paragraph", "deepdive", "callout", "career", "meta", "vocab", "quiz", "sources", "reflection"}
+
+
+def plain(x):
+    if isinstance(x, str):
+        return x.replace("**", "")
+    if isinstance(x, list):
+        return [plain(i) for i in x]
+    if isinstance(x, dict):
+        return {k: plain(v) for k, v in x.items()}
+    return x
+
+
+def write(order, title, cover, blocks, status):
+    blocks = [b if b["type"] in PROSE else plain(b) for b in blocks]
+    d = {"_status": status, "classSlug": SLUG, "moduleOrder": order, "title": title, "whiteboard": None, "coverArt": cover,
+         "body": {"showLayerToggle": True, "layerLabels": LAYERS, "blocks": blocks}}
+    s = json.dumps(d, ensure_ascii=False, indent=2)
+    for bad in ["—", "–", "--"]:
+        assert bad not in s, (order, bad)
+    assert not re.search(r"\bstudent", s, re.I), "student"
+    assert "food pyramid" not in s.lower() and "myplate" not in s.lower() and "dairy" not in s.lower()
+    assert "pk.eyJ" not in s and "hook.us2.make.com" not in s
+    assert "vault" not in s.lower(), "say Portfolio"
+    open(f"src/content/drafts/{SLUG}-m{order}.json", "w").write(s)
+    print(f"m{order}:", len(blocks), "blocks")
+
+
+B = []
+add = B.append
+
+add({"type": "meta", "identity": "Today you think like an **energy detective**: someone who follows energy from where it starts, through everything it changes, to where it ends up.",
+     "minutes": "About 55 minutes. Explore Further adds 15 minutes.",
+     "realWorld": "Where does the energy in your phone, your lunch and your lights come from, and who gets to have it?",
+     "softSkills": ["Systems thinking", "Fair testing", "Explaining with numbers"],
+     "career": "Energy engineer, featuring William Kamkwamba and Lewis Latimer"})
+add({"type": "callout", "variant": "ritual", "title": "Learn your way",
+     "text": "Use your device's read aloud, make the text bigger, or turn on reduced motion in your settings. Switch between Core and Explore Further at the top any time."})
+
+# ------------------------------------------------------------ engage
+add({"type": "phase", "phase": "engage", "minutes": "6 min", "title": "Follow the energy"})
+add({"type": "paragraph", "text": "Energy is what makes things move, heat up, light up, grow and change. Nothing happens without it.\n\nLook at your hand. The energy that lets you move it started somewhere. Can you trace it back?"})
+add({"type": "orderreveal", "prompt": "Put these in the order the energy travels, from where it starts to where it shows up. Use the arrows to move them.",
+     "items": ["Sun", "Plants", "Food", "People", "Movement"], "button": "Show me",
+     "revealTitle": "Sun, plants, food, people, movement.",
+     "reveal": "Sunlight gives plants energy. Plants store it as food. Your body uses that food to move. Most of the energy you use to run, think and grow began as sunlight. A little more of it ends up as heat that warms the air around you."})
+add({"type": "reflection", "promptId": "phys-m1-trace", "prompt": "Pick one thing you did today, like walking, charging a phone or eating lunch. Where do you think its energy came from?", "hint": "Try to go back at least two steps.", "placeholder": "The energy came from..."})
+
+# ------------------------------------------------------------ explore
+add({"type": "phase", "phase": "explore", "minutes": "10 min", "title": "The energy flow map"})
+add({"type": "paragraph", "text": "Tap each part of the map to see how energy moves through it."})
+add({"type": "flipcards", "title": "Energy flows through systems", "prompt": "Tap each card.", "cards": [
+    {"front": "Sun", "back": "The Sun sends out light and heat. Almost all the energy that moves through life on Earth starts here."},
+    {"front": "Plants", "back": "Plants catch sunlight and use it to make sugars. That stores the Sun's energy in a form animals can eat."},
+    {"front": "Food", "back": "Food holds stored chemical energy. Your body releases it when it breaks the food down."},
+    {"front": "People", "back": "Your body turns food energy into movement, heat and the energy your brain uses to think."},
+    {"front": "Machines", "back": "Machines use energy too: electricity, fuel or wind and water. Like your body, they turn it into motion, light and heat."}]})
+
+# ------------------------------------------------------------ explain
+add({"type": "phase", "phase": "explain", "minutes": "15 min", "title": "What is energy?"})
+add({"type": "paragraph", "text": "**Energy is the ability to cause change.** When something moves, heats up, lights up, grows or changes, energy is involved.\n\nEnergy is not a force and it is not a substance you can hold. It is a number scientists use to keep track of what a system can do."})
+add({"type": "callout", "variant": "remember", "title": "Two big families",
+     "text": "**Moving energy** is called kinetic energy. **Stored energy** is called potential energy: a stretched rubber band, a ball at the top of a hill, the chemical energy in food. Energy shows up in many other ways too, like light, heat, sound and electricity. Energy can change from one way to another."})
+add({"type": "flipcards", "title": "Many ways energy shows up", "prompt": "Tap each card for an example.", "cards": [
+    {"front": "Kinetic (motion)", "back": "A rolling ball or a running person. Faster and heavier means more kinetic energy."},
+    {"front": "Gravitational (stored)", "back": "A book on a high shelf. It can fall, so it has stored energy."},
+    {"front": "Elastic (stored)", "back": "A stretched rubber band or a bent bow, ready to spring back."},
+    {"front": "Chemical (stored)", "back": "Food, batteries and fuel hold energy in their chemical bonds."},
+    {"front": "Thermal (heat)", "back": "Hot things have particles that jiggle faster. A bowl of hot soup has more thermal energy than the same soup cold."},
+    {"front": "Light (radiant)", "back": "Sunlight, a flame and a screen all send out light energy."},
+    {"front": "Sound", "back": "A drum makes air vibrate. The moving air carries the sound energy to your ears."},
+    {"front": "Electrical", "back": "Moving charges in a wire carry energy to lights, phones and motors."},
+    {"front": "Nuclear", "back": "The Sun shines because its core turns tiny amounts of matter into huge amounts of energy."}]})
+add({"type": "heading", "text": "Energy and power are not the same"})
+add({"type": "paragraph", "text": "**Energy** is how much change something can cause. **Power** is how fast energy is used or moved.\n\nImagine climbing one flight of stairs. You need the same amount of energy whether you walk or run. When you run, you do it in less time, so you use more **power**.\n\n**Power = energy ÷ time**"})
+add({"type": "vocab", "terms": [
+    {"term": "Joule (J)", "meaning": "The unit scientists use to measure energy."},
+    {"term": "Watt (W)", "meaning": "The unit for power. One watt is one joule of energy used every second."},
+    {"term": "Kinetic energy", "meaning": "Energy of motion."},
+    {"term": "Potential energy", "meaning": "Stored energy, ready to cause change."},
+    {"term": "Conservation of energy", "meaning": "Energy is never created or destroyed. It only changes form or moves."}]})
+add({"type": "deepdive", "layer": "explorer", "title": "Explore Further: try the power math",
+     "text": "A small light uses 600 joules of energy in 10 seconds. Its power is 600 ÷ 10 = **60 watts**.\n\nNow a harder one: a 100 watt device runs for one hour. One hour is 3,600 seconds, so it uses 100 × 3,600 = **360,000 joules**. That is why your electric bill uses a bigger unit, the kilowatt hour (1,000 watts used for one hour).\n\nWhy does this matter? Two devices can use the same energy but need different power. A strong power supply is needed when energy has to be delivered fast."})
+add({"type": "heading", "text": "Energy is never lost"})
+add({"type": "paragraph", "text": "Energy does not disappear. It only changes form or moves somewhere else. This is the **Law of Conservation of Energy**.\n\nSun to plants to food to people. Electricity to light and heat. Chemical energy in a battery to motion in a toy car.\n\nIf energy never disappears, why does a bouncing ball stop? Its motion energy spreads out as tiny amounts of heat in the ball, the floor and the air. It is not gone, but it is spread out and hard to use again."})
+add({"type": "orderreveal", "prompt": "Put the path of energy in a school day lunch in order, from start to end.", "items": ["Sunlight", "Plants make food", "Your body uses the food", "You move and think", "Heat spreads to the air"], "button": "Show me",
+     "revealTitle": "Energy never works alone.", "reveal": "Energy moves through a chain of systems. At each step some of it becomes heat that spreads into the environment. When one part of the system changes, the others are affected."})
+
+# ------------------------------------------------------------ elaborate (people, culture, access)
+add({"type": "phase", "phase": "lab", "minutes": "10 min", "title": "People who worked with energy"})
+add({"type": "paragraph", "text": "People have always found ways to catch, move and use energy. Tap each card and ask: **Where did the energy come from? Where did it go? Who got to use it?**"})
+add({"type": "flipcards", "title": "Energy inventors", "prompt": "Tap each card.", "cards": [
+    {"front": "Lewis Latimer (United States)", "back": "Born in 1848, Latimer was an inventor and patent draftsman. Early light bulb filaments burned out fast. In 1882 he patented a process for making carbon filaments, which helped make electric light long lasting and affordable."},
+    {"front": "William Kamkwamba (Malawi)", "back": "In 2002, at age 14, he built a wind turbine from scrap and a design he found in a library book called Using Energy. It powered lights in his family's home. At the time only about 2 out of every 100 Malawians had electricity."}]})
+add({"type": "paragraph", "text": "Many communities around the world have also tracked energy cycles for a very long time: farmers who time planting by the seasons, the rains and the Sun, and peoples who have used controlled fire to care for land. These are practices of understanding energy in relationship with the land. We learn from them, and we also test ideas with evidence, like in Module 0."})
+add({"type": "heading", "text": "Who gets energy?"})
+add({"type": "paragraph", "text": "Energy powers phones, homes, hospitals, refrigerators and schools. But not everyone has equal access. Some communities lack reliable electricity, safe cooking and heating, or clean water systems. Energy access shapes health, learning and opportunity."})
+add({"type": "choicepoll", "title": "Poll", "promptId": "phys-m1-access", "prompt": "Why does it matter who has reliable energy?",
+     "options": ["It affects health and safety", "It affects learning and jobs", "It affects all of these", "Not sure"],
+     "responses": {"It affects health and safety": "Yes. Hospitals, refrigerated medicine and safe heating all depend on energy. There is more, too.",
+                   "It affects learning and jobs": "Yes. Light to read at night and power for tools and computers matter. There is more, too.",
+                   "It affects all of these": "Yes. Energy access touches health, learning, work and safety, all at once.",
+                   "Not sure": "That is fair. Think about one day without power. What would change?"}})
+add({"type": "reflection", "promptId": "phys-m1-access-reflection", "prompt": "Who has reliable energy in your community? Who might not? What would you want to know to find out?", "placeholder": "In my community..."})
+
+# ------------------------------------------------------------ lab
+add({"type": "phase", "phase": "ledger", "minutes": "15 min", "title": "Test energy yourself"})
+add({"type": "paragraph", "text": "Scientists studying energy change one variable, measure what happens, compare the results and look for patterns. You will try a home lab using the fair test moves from Module 0."})
+add({"type": "callout", "variant": "think", "title": "Home lab: stored energy to motion",
+     "text": "You need a ruler or tape measure, a rubber band and a small light object like a paper ball or an eraser.\n\n1. Hook the rubber band over a pencil or the edge of a book.\n2. Stretch it back a small distance and let go, always aiming at an empty wall or the floor.\n3. Measure how far the object travels.\n4. Change **only one thing**: how far you stretch the band. Try three distances.\n5. Record your results and look for a pattern."})
+add({"type": "callout", "variant": "remember", "title": "Stay safe",
+     "text": "Never aim at a person or a pet. Do this with an adult nearby if you are under 18, and wear eye protection if you have it. Use light objects only."})
+add({"type": "reflection", "promptId": "phys-m1-lab", "prompt": "What did you change, what did you measure, and what happened? Which kind of energy turned into which?", "hint": "Elastic stored energy turns into kinetic energy, and some becomes heat and sound.", "placeholder": "I changed... I measured... I noticed..."})
+
+# ------------------------------------------------------------ express
+add({"type": "phase", "phase": "express", "minutes": "8 min", "title": "Systems snapshot"})
+add({"type": "reflection", "promptId": "phys-m1-chain", "prompt": "Finish the sentence: Because energy comes from ____, it affects ____, which leads to ____.", "placeholder": "Because energy comes from..."})
+add({"type": "reflection", "promptId": "phys-m1-leverage", "prompt": "Finish the sentence: The best way to improve an energy system is ____ because ____.", "placeholder": "The best way to improve an energy system is..."})
+add({"type": "callout", "variant": "remember", "title": "Your answers stay private",
+     "text": "Your answers are saved on this device only. Nothing is sent anywhere, and you never need to use your real name."})
+
+# ------------------------------------------------------------ empower
+add({"type": "phase", "phase": "empower", "minutes": "5 min, plus time at home", "title": "Bring it home"})
+add({"type": "reflection", "promptId": "phys-m1-home", "prompt": "Find three things at home that use energy. For each, what kind of energy goes in and what comes out? Where does the extra heat go?", "placeholder": "A lamp: electrical energy goes in. Light and heat come out..."})
+add({"type": "career", "role": "Energy engineer", "text": "**Energy engineers** design ways to make, store and move energy safely and fairly, from solar panels to wind turbines to batteries. **William Kamkwamba** built his first wind turbine as a teenager and later studied at Dartmouth College. **Lewis Latimer** helped make electric light practical. What energy problem in your community would you want to solve?"})
+
+# ------------------------------------------------------------ check
+add({"type": "phase", "phase": "check", "title": "Check your thinking"})
+add({"type": "quiz", "promptId": "phys-m1-quick-check", "title": "Quick check", "questions": [
+    {"q": "What is energy?", "options": ["The ability to cause change", "A kind of force", "Something that disappears when used", "Only electricity"], "answer": 0, "explain": "Energy is the ability to cause change. It is not a force, and it is not only electricity."},
+    {"q": "Which is an example of stored (potential) energy?", "options": ["A rolling ball", "A stretched rubber band", "A running person", "A moving car"], "answer": 1, "explain": "A stretched rubber band stores energy that is ready to be released."},
+    {"q": "Two people climb the same stairs. One runs and one walks. What is different?", "options": ["Only the one who runs uses energy", "The one who runs uses more power", "They use different stairs", "Nothing is different"], "answer": 1, "explain": "The energy to climb the stairs is about the same. Running does it in less time, so it takes more power."},
+    {"q": "A device uses 300 joules in 10 seconds. What is its power?", "options": ["3 watts", "30 watts", "300 watts", "3,000 watts"], "answer": 1, "explain": "Power equals energy divided by time. 300 ÷ 10 = 30 watts."},
+    {"q": "Why does energy access matter?", "options": ["It affects health, learning and opportunity", "It only matters for phones", "It does not affect communities", "It only matters in cities"], "answer": 0, "explain": "Reliable energy supports hospitals, schools, food storage, light and jobs."}]})
+add({"type": "sources", "items": [
+    {"label": "TED, William Kamkwamba speaker profile", "url": "https://www.ted.com/speakers/william_kamkwamba.html"},
+    {"label": "Design Observer, The Doers Club: William Kamkwamba and Bryan Mealer", "url": "https://designobserver.com/the-doers-club/"},
+    {"label": "Lemelson-MIT, Lewis Latimer", "url": "https://lemelson.mit.edu/resources/lewis-latimer"},
+    {"label": "Thomas A. Edison Papers, Rutgers: Latimer patent 252,386 (January 17, 1882)", "url": "https://edisondigital.rutgers.edu/document/PAT252386"}]})
+
+write(1, "Energy: What Makes Things Change", None, B,
+      "DRAFT for Hero's approval (2026-12-31). Not in Supabase yet. VERIFY before launch: cultural energy paragraph (add specific sources), the nuclear and Sun statement, thermal definition wording, home lab safety text. Cover art needed. Haya iron furnace story held for a later module (needs source check).")

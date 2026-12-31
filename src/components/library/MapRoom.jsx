@@ -268,10 +268,11 @@ export default function MapRoom() {
           className="block h-auto w-full max-w-none select-none transition-[filter] duration-300 group-hover:[filter:drop-shadow(0_0_22px_rgba(240,178,76,0.85))_brightness(1.12)] group-focus-visible:[filter:drop-shadow(0_0_22px_rgba(240,178,76,0.85))_brightness(1.12)]"
         />
         <span
-          className="pointer-events-none absolute left-[40%] top-[34%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0c0b10]/70 px-3 py-1 font-[family-name:var(--font-impact)] text-[clamp(0.8rem,2.6vw,1.25rem)] uppercase tracking-[0.08em] text-[#f6e7c3] transition-colors duration-300 group-hover:bg-[#1a1208]/85 group-hover:text-[#f0b24c]"
+          className="pointer-events-none absolute left-[51%] top-[38%] flex w-[40%] -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-2xl bg-[#0c0b10]/70 px-2 py-1.5 text-center font-[family-name:var(--font-impact)] text-[clamp(0.85rem,3.4vw,1.3rem)] uppercase leading-tight tracking-[0.08em] text-[#f6e7c3] transition-colors duration-300 group-hover:bg-[#1a1208]/85 group-hover:text-[#f0b24c]"
           style={{ textShadow: '0 1px 8px #000' }}
         >
-          Community Globe
+          <span>Community</span>
+          <span>Globe</span>
         </span>
       </button>
       <div className="pointer-events-none absolute inset-0" aria-hidden="true" style={{ background: 'radial-gradient(ellipse at 50% 55%, transparent 40%, rgba(0,0,0,0.65) 100%)' }} />
