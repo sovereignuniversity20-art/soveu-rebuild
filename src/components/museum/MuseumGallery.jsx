@@ -563,20 +563,22 @@ export default function MuseumGallery() {
     return () => cancelAnimationFrame(raf)
   }, [loading])
 
-  /* Walking by hand. Drag or swipe from left to right to go on to the next work. */
+  /* Walking by hand. Drag or swipe from right to left to go on to the next work. */
   useEffect(() => {
     const el = scene.current
     if (!el) return
     const s = st.current
     const pxPerDeg = () => PX_PER_DEG * scale * (P / NEAR) * 0.88
-    const snap = () => {
-      const near = WORKS.reduce((b, w, i) => (circ(w.phi, s.target) < circ(WORKS[b].phi, s.target) ? i : b), 0)
+    const nearest = () => WORKS.reduce((b, w, i) => (circ(w.phi, s.target) < circ(WORKS[b].phi, s.target) ? i : b), 0)
+    // forced: a short flick still moves one work, in the direction of the swipe
+    const snap = (forced) => {
+      const near = forced ?? nearest()
       setIdx(near)
       s.target += ((((WORKS[near].phi - s.target) % 360) + 540) % 360) - 180
     }
     const down = (e) => {
       if (e.button > 0) return
-      s.drag = { x: e.clientX, theta: s.target }
+      s.drag = { x: e.clientX, theta: s.target, start: nearest() }
       s.moved = false
     }
     const move = (e) => {
@@ -592,11 +594,16 @@ export default function MuseumGallery() {
       if (!s.drag) return
       const dx = e.clientX - s.drag.x
       if (Math.abs(dx) > 6) s.moved = true
-      if (s.moved) s.target = s.drag.theta + dx / pxPerDeg()
+      if (s.moved) s.target = s.drag.theta - dx / pxPerDeg()
     }
     const up = (e) => {
-      if (s.drag && s.moved) snap()
-      else if (s.drag && e.target && el.contains(e.target)) {
+      if (s.drag && s.moved) {
+        // Swipe right to left goes on to the next work; left to right goes back.
+        const dxTot = e.clientX - s.drag.x
+        let forced
+        if (nearest() === s.drag.start && Math.abs(dxTot) > 40) forced = wrapIdx(s.drag.start + (dxTot < 0 ? 1 : -1))
+        snap(forced)
+      } else if (s.drag && e.target && el.contains(e.target)) {
         // A tap on the work in the middle of the room opens it. Touch screens do not click 3D objects reliably.
         const r = el.getBoundingClientRect()
         const fx = (e.clientX - r.left) / r.width
@@ -624,7 +631,7 @@ export default function MuseumGallery() {
       el.removeEventListener('wheel', wheel)
       window.clearTimeout(wheelTimer)
     }
-  }, [scale, loading])
+  }, [scale, loading, artReady])
 
   useEffect(() => {
     if (busy) return
@@ -948,9 +955,9 @@ export default function MuseumGallery() {
       <div className="pointer-events-none absolute inset-x-0 top-3 z-10 text-center md:top-4" style={{ textShadow: '0 2px 14px #000' }}>
         <h1 className="font-[family-name:var(--font-impact)] text-2xl uppercase tracking-[0.06em] md:text-3xl">The Melanated Cosmos</h1>
         <p className="mt-1 px-6 text-sm leading-snug text-[#efe3c9]">
-          Swipe left to right,
+          Swipe, scroll or use arrow keys
           <br />
-          scroll or use the arrow keys to walk the room.
+          to walk the room.
           <br />
           Tap a work to open it.
         </p>
