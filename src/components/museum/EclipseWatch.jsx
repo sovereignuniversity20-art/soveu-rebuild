@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 /**
@@ -7,6 +7,8 @@ import { Link } from 'react-router-dom'
  * Facts from NASA eclipse pages (Espenak) and Space.com; times are UTC and are
  * marked VERIFY in the project doc until checked again closer to launch.
  * No audio, no names, no data collected. The Moon slider is the only interaction.
+ * 2026-12-31: parallax sky behind the page, moon and ring images, and "pull to eclipse": the
+ * slider darkens the whole page and brings out the stars. Image credit lines are DRAFT copy.
  */
 
 // Greatest eclipse about 16:00 UTC on 2027-02-06 (10:00 am Central).
@@ -26,8 +28,7 @@ function useCountdown() {
 }
 
 /* The Moon is a little smaller than the Sun in the sky this time, so a ring of Sun is left. */
-function EclipseDiagram() {
-  const [pos, setPos] = useState(-60)
+function EclipseDiagram({ pos, setPos }) {
   const sun = 90
   const moon = Math.round(sun * 0.93)
   const offset = Math.abs(pos)
@@ -40,23 +41,34 @@ function EclipseDiagram() {
         ? 'The Moon is starting to cover the Sun.'
         : 'The Moon is just beside the Sun.'
   return (
-    <div className="rounded-2xl border border-[#d9a441]/35 bg-black/40 p-4 md:p-6">
-      <svg viewBox="-200 -120 400 240" role="img" aria-label={label} className="mx-auto block w-full max-w-xl">
-        <defs>
-          <radialGradient id="sunglow">
-            <stop offset="55%" stopColor="#f6c660" />
-            <stop offset="100%" stopColor="#f0a030" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <circle r={sun + 26} fill="url(#sunglow)" opacity={ring ? 0.9 : 0.5} />
-        <circle r={sun} fill="#f6c660" />
-        <circle cx={pos * 1.9} r={moon} fill="#05060c" stroke="#05060c" strokeWidth="1" />
-      </svg>
+    <div className="relative overflow-hidden rounded-2xl border border-[#d9a441]/35 bg-black/40 p-4 md:p-6">
+      {/* the real-looking ring glows up behind the picture as the Moon reaches the middle */}
+      <div className="relative">
+        <img
+          src="/media/museum/sky/shadow.webp"
+          alt=""
+          aria-hidden="true"
+          draggable="false"
+          className="pointer-events-none absolute left-1/2 top-1/2 w-[120%] max-w-none -translate-x-1/2 -translate-y-1/2 mix-blend-screen transition-opacity duration-300"
+          style={{ opacity: Math.max(0, 1 - offset / 40) * 0.85 }}
+        />
+        <svg viewBox="-200 -120 400 240" role="img" aria-label={label} className="relative mx-auto block w-full max-w-xl">
+          <defs>
+            <radialGradient id="sunglow">
+              <stop offset="55%" stopColor="#f6c660" />
+              <stop offset="100%" stopColor="#f0a030" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <circle r={sun + 26} fill="url(#sunglow)" opacity={ring ? 0.9 : 0.5} />
+          <circle r={sun} fill="#f6c660" />
+          <circle cx={pos * 1.9} r={moon} fill="#05060c" stroke="#05060c" strokeWidth="1" />
+        </svg>
+      </div>
       <p className="mt-3 min-h-[3rem] text-center text-[15px] leading-snug text-[#f1e6cf]" aria-live="polite">
         {label}
       </p>
       <label className="mt-2 block text-center text-sm text-[#f1e6cf]/80">
-        Slide the Moon across the Sun
+        Pull the Moon across the Sun and watch the sky change
         <input
           type="range"
           min="-60"
@@ -68,6 +80,15 @@ function EclipseDiagram() {
           aria-label="Move the Moon across the Sun"
         />
       </label>
+      <div className="mt-3 flex justify-center">
+        <button
+          type="button"
+          onClick={() => setPos(0)}
+          className="min-h-[44px] rounded-full border border-[#c9a24b]/55 px-5 text-sm transition hover:border-[#f0b24c] hover:text-[#f0b24c] hover:shadow-[0_0_14px_rgba(240,178,76,0.5)]"
+        >
+          Jump to the ring
+        </button>
+      </div>
       <p className="mt-3 text-center text-[12px] text-[#f1e6cf]/60">A picture to play with, not to scale.</p>
     </div>
   )
@@ -81,28 +102,106 @@ const QUESTIONS = [
   'What would you want to measure if you were standing in Ghana that day?',
 ]
 
+/* Sky behind the page: fixed layers that drift with scroll and pointer. Pulling the Moon darkens it and brings out the stars. */
+function SkyBackdrop({ dark, rootRef }) {
+  return (
+    <div ref={rootRef} className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true" style={{ '--sy': 0, '--px': 0, '--py': 0 }}>
+      <div
+        className="absolute inset-[-6%] bg-cover bg-center"
+        style={{
+          backgroundImage: 'url(/media/museum/sky/sky-night.webp)',
+          opacity: 0.25 + dark * 0.55,
+          transform: 'translate3d(calc(var(--px) * -10px), calc(var(--sy) * -0.04px + var(--py) * -10px), 0)',
+        }}
+      />
+      <div
+        className="eclipse-drift absolute inset-[-8%] bg-cover bg-center mix-blend-screen"
+        style={{
+          backgroundImage: 'url(/media/museum/sky/stardust.webp)',
+          opacity: 0.35 + dark * 0.65,
+          transform: 'translate3d(calc(var(--px) * -26px), calc(var(--sy) * -0.1px + var(--py) * -26px), 0)',
+        }}
+      />
+      <div className="absolute inset-0 transition-opacity duration-300" style={{ background: 'radial-gradient(ellipse at 50% 18%, rgba(240,178,76,0.22), transparent 60%)', opacity: 1 - dark }} />
+      <div className="absolute inset-0 bg-black transition-opacity duration-300" style={{ opacity: 0.35 + dark * 0.4 }} />
+    </div>
+  )
+}
+
 export default function EclipseWatch() {
   const left = useCountdown()
+  const [pos, setPos] = useState(-60)
+  const root = useRef(null)
+  // 0 when the Moon is beside the Sun, 1 when it is in front of the middle
+  const offset = Math.abs(pos) * 1.9
+  const dark = Math.max(0, Math.min(1, 1 - offset / 150))
+  useEffect(() => {
+    const el = root.current
+    if (!el || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined
+    let raf = 0
+    const set = (k, v) => el.style.setProperty(k, v)
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(() => ((raf = 0), set('--sy', String(window.scrollY))))
+    }
+    const onMove = (e) => {
+      set('--px', ((e.clientX / window.innerWidth - 0.5) * 2).toFixed(3))
+      set('--py', ((e.clientY / window.innerHeight - 0.5) * 2).toFixed(3))
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('pointermove', onMove)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('pointermove', onMove)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [])
   return (
-    <main className="min-h-[100svh] bg-[#05060c] px-5 pb-16 pt-8 text-[#f1e6cf] md:px-14">
-      <div className="mx-auto max-w-3xl">
-        <Link to="/museum/cosmos" className="inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/55 px-5 text-sm transition hover:border-[#f0b24c] hover:text-[#f0b24c] hover:shadow-[0_0_14px_rgba(240,178,76,0.5)]">
+    <main className="relative min-h-[100svh] overflow-x-clip bg-[#05060c] px-5 pb-16 pt-8 text-[#f1e6cf] md:px-14">
+      <style>{`
+        @keyframes eclipse-drift { from { background-position: 0% 50% } to { background-position: 100% 50% } }
+        @keyframes eclipse-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+        .eclipse-drift { animation: eclipse-drift 120s linear infinite alternate }
+        .eclipse-float { animation: eclipse-float 9s ease-in-out infinite }
+        @media (prefers-reduced-motion: reduce) { .eclipse-drift, .eclipse-float { animation: none } }
+      `}</style>
+      <SkyBackdrop dark={dark} rootRef={root} />
+      <div className="relative mx-auto max-w-3xl">
+        <Link
+          to="/museum/cosmos"
+          className="inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/55 px-5 text-sm transition hover:border-[#f0b24c] hover:text-[#f0b24c] hover:shadow-[0_0_14px_rgba(240,178,76,0.5)]"
+        >
           Back to the Sky Room
         </Link>
 
-        <h1 className="mt-6 font-serif text-[clamp(2.2rem,7vw,4.2rem)] font-semibold leading-[1.02]">Eclipse Watch</h1>
+        <div className="relative mt-6">
+          {/* a drifting Moon and a ring of fire sit beside the title; they are pictures, not buttons */}
+          <img
+            src="/media/museum/sky/moon.webp"
+            alt=""
+            aria-hidden="true"
+            draggable="false"
+            className="eclipse-float pointer-events-none absolute -right-4 -top-3 w-[34%] max-w-[190px] rounded-full opacity-90 mix-blend-screen"
+          />
+          <h1 className="relative font-serif text-[clamp(2.2rem,7vw,4.2rem)] font-semibold leading-[1.02]">Eclipse Watch</h1>
+        </div>
         <p className="mt-3 text-lg text-[#f0b24c]">Saturday, February 6, 2027</p>
         <p className="mt-4 text-[17px] leading-relaxed">
           A “ring of fire” eclipse crosses South America and ends over West Africa. It passes over Ghana, Togo, Benin, Nigeria and Côte d’Ivoire. People in the United States will not see it, so we
           will watch together online.
         </p>
         {left && (
-          <p className="mt-4 text-[15px] text-[#f1e6cf]/85" aria-live="polite">
-            About {left.days} days and {left.hours} hours to go. The biggest moment is around 10:00 am Central.
-          </p>
+          <div className="mt-5" aria-live="polite">
+            <p className="flex items-baseline gap-2 font-serif text-[#f0b24c]">
+              <span className="text-5xl font-semibold leading-none drop-shadow-[0_0_18px_rgba(240,178,76,0.6)]">{left.days}</span>
+              <span className="text-lg">days</span>
+              <span className="ml-2 text-5xl font-semibold leading-none drop-shadow-[0_0_18px_rgba(240,178,76,0.6)]">{left.hours}</span>
+              <span className="text-lg">hours to go</span>
+            </p>
+            <p className="mt-2 text-[15px] text-[#f1e6cf]/85">The biggest moment is around 10:00 am Central.</p>
+          </div>
         )}
 
-        <section className="mt-8 rounded-2xl border-2 border-[#f0b24c] bg-[#1a1208] p-5" aria-labelledby="safe">
+        <section className="mt-8 rounded-2xl border-2 border-[#f0b24c] bg-[#1a1208]/95 p-5" aria-labelledby="safe">
           <h2 id="safe" className="font-serif text-2xl font-semibold text-[#f0b24c]">
             Stay safe first
           </h2>
@@ -123,7 +222,7 @@ export default function EclipseWatch() {
             This time the Moon is a little too far from Earth to cover the whole Sun. It covers about 93 out of every 100 parts of the Sun’s width, and a bright ring is left around it.
           </p>
           <div className="mt-4">
-            <EclipseDiagram />
+            <EclipseDiagram pos={pos} setPos={setPos} />
           </div>
         </section>
 
@@ -132,9 +231,23 @@ export default function EclipseWatch() {
             Where can people see it?
           </h2>
           <p className="mt-3 text-[17px] leading-relaxed">The ring can be seen from these places, if the sky is clear:</p>
-          <ul className="mt-3 flex flex-wrap gap-2">
+          <figure className="mt-4">
+            <img
+              src="/media/museum/sky/ghana-scene.webp"
+              alt="A large radio telescope dish beside a red dirt road under the Milky Way in Ghana, at night."
+              loading="lazy"
+              className="w-full rounded-2xl border border-[#d9a441]/35"
+            />
+            <figcaption className="mt-1 text-xs text-[#f1e6cf]/65">
+              AI-assisted art by SoveU, made with Midjourney. An imagined night sky over a radio telescope in Ghana. Art, not a photograph.
+            </figcaption>
+          </figure>
+          <ul className="mt-4 flex flex-wrap gap-2">
             {WHERE.map((w) => (
-              <li key={w} className="rounded-full border border-[#c9a24b]/50 px-3 py-1 text-[15px]">
+              <li
+                key={w}
+                className="rounded-full border border-[#c9a24b]/50 bg-black/40 px-3 py-1 text-[15px] transition hover:border-[#f0b24c] hover:text-[#f0b24c] hover:shadow-[0_0_14px_rgba(240,178,76,0.5)]"
+              >
                 {w}
               </li>
             ))}
