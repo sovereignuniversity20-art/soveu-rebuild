@@ -142,5 +142,5 @@ add({"type": "sources", "items": [
     {"label": "Smithsonian National Air and Space Museum, Time and Navigation: Albert Einstein and GPS", "url": "https://timeandnavigation.si.edu/multimedia-asset/albert-einstein"},
     {"label": "Penn State, GEOG 862: The Satellite Clock", "url": "https://www.e-education.psu.edu/geog862/node/1714"}]})
 
-write(0, "What Is Science, and Who Gets to Define It?", None, B,
+write(0, "What Is Science, and Who Gets to Define It?", "/media/physics/covers/physics-00.jpg", B,
       "DRAFT built from Hero's approved Module 0 copy (2026-12-30). Not in Supabase until previewed. Held out: the time machine case file, waiting on the creator's reply. Sources block lists only the two checked sources (GPS). VERIFY and add sources before launch: Lalibela, Horace King, Banneker and Johnson details, Wadi al-Jarf logbook, Great Zimbabwe wording; cover art still needed.")

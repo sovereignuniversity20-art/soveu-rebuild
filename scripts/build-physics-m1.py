@@ -151,5 +151,5 @@ add({"type": "sources", "items": [
     {"label": "Lemelson-MIT, Lewis Latimer", "url": "https://lemelson.mit.edu/resources/lewis-latimer"},
     {"label": "Thomas A. Edison Papers, Rutgers: Latimer patent 252,386 (January 17, 1882)", "url": "https://edisondigital.rutgers.edu/document/PAT252386"}]})
 
-write(1, "Energy: What Makes Things Change", None, B,
+write(1, "Energy: What Makes Things Change", "/media/physics/covers/physics-01.jpg", B,
       "DRAFT for Hero's approval (2026-12-31). Not in Supabase yet. VERIFY before launch: cultural energy paragraph (add specific sources), the nuclear and Sun statement, thermal definition wording, home lab safety text. Cover art needed. Haya iron furnace story held for a later module (needs source check).")
