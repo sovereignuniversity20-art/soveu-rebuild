@@ -140,9 +140,7 @@ add({"type": "quiz", "promptId": "phys-m0-quick-check", "title": "Quick check", 
     {"q": "Which would you trust more?", "options": ["A story nobody can check", "A measurement anyone can repeat", "Whatever is most popular", "Whatever sounds most exciting"], "answer": 1, "explain": "A measurement others can repeat is stronger evidence than a story that cannot be checked."}]})
 add({"type": "sources", "items": [
     {"label": "Smithsonian National Air and Space Museum, Time and Navigation: Albert Einstein and GPS", "url": "https://timeandnavigation.si.edu/multimedia-asset/albert-einstein"},
-    {"label": "Penn State, GEOG 862: The Satellite Clock", "url": "https://www.e-education.psu.edu/geog862/node/1714"},
-    {"label": "The Metropolitan Museum of Art, Heilbrunn Timeline of Art History: Lalibela", "url": "https://www.metmuseum.org/toah/hd/lali/hd_lali.htm"},
-    {"label": "NASA, Katherine Johnson biography", "url": "https://www.nasa.gov/people/katherine-johnson/"}]})
+    {"label": "Penn State, GEOG 862: The Satellite Clock", "url": "https://www.e-education.psu.edu/geog862/node/1714"}]})
 
 write(0, "What Is Science, and Who Gets to Define It?", None, B,
-      "DRAFT built from Hero's approved Module 0 copy (2026-12-30). Not in Supabase until previewed. Held out: the time machine case file, waiting on the creator's reply. VERIFY before launch: Lalibela, Horace King, Banneker and Johnson details, Wadi al-Jarf logbook, Great Zimbabwe wording; cover art still needed.")
+      "DRAFT built from Hero's approved Module 0 copy (2026-12-30). Not in Supabase until previewed. Held out: the time machine case file, waiting on the creator's reply. Sources block lists only the two checked sources (GPS). VERIFY and add sources before launch: Lalibela, Horace King, Banneker and Johnson details, Wadi al-Jarf logbook, Great Zimbabwe wording; cover art still needed.")

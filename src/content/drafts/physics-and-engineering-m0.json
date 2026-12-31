@@ -1,5 +1,5 @@
 {
-  "_status": "DRAFT built from Hero's approved Module 0 copy (2026-12-30). Not in Supabase until previewed. Held out: the time machine case file, waiting on the creator's reply. VERIFY before launch: Lalibela, Horace King, Banneker and Johnson details, Wadi al-Jarf logbook, Great Zimbabwe wording; cover art still needed.",
+  "_status": "DRAFT built from Hero's approved Module 0 copy (2026-12-30). Not in Supabase until previewed. Held out: the time machine case file, waiting on the creator's reply. Sources block lists only the two checked sources (GPS). VERIFY and add sources before launch: Lalibela, Horace King, Banneker and Johnson details, Wadi al-Jarf logbook, Great Zimbabwe wording; cover art still needed.",
   "classSlug": "physics-and-engineering",
   "moduleOrder": 0,
   "title": "What Is Science, and Who Gets to Define It?",
@@ -394,14 +394,6 @@
           {
             "label": "Penn State, GEOG 862: The Satellite Clock",
             "url": "https://www.e-education.psu.edu/geog862/node/1714"
-          },
-          {
-            "label": "The Metropolitan Museum of Art, Heilbrunn Timeline of Art History: Lalibela",
-            "url": "https://www.metmuseum.org/toah/hd/lali/hd_lali.htm"
-          },
-          {
-            "label": "NASA, Katherine Johnson biography",
-            "url": "https://www.nasa.gov/people/katherine-johnson/"
           }
         ]
       }
