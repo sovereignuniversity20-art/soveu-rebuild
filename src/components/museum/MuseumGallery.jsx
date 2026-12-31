@@ -667,7 +667,11 @@ export default function MuseumGallery() {
         @media (prefers-reduced-motion: reduce) { .mg-dust, .mg-glow { animation: none !important; opacity: .4 } }
       `}</style>
 
-      <div ref={scene} className="absolute inset-0 touch-pan-y select-none" style={{ perspective: P, perspectiveOrigin: '50% 46%', cursor: 'grab', display: busy ? 'none' : undefined }}>
+      <div
+        ref={scene}
+        className="absolute inset-0 touch-pan-y select-none"
+        style={{ perspective: P, perspectiveOrigin: '50% 46%', cursor: 'grab', display: busy ? 'none' : undefined, top: 'clamp(36px, 6vh, 64px)' }}
+      >
         <div className="absolute left-1/2 h-0 w-0" style={{ top: 'calc(50% - 6px)', transformStyle: 'preserve-3d' }}>
           <div style={{ transformStyle: 'preserve-3d', transform: `scale(${scale})` }}>
             <div ref={world} style={{ transformStyle: 'preserve-3d' }}>
@@ -943,7 +947,13 @@ export default function MuseumGallery() {
 
       <div className="pointer-events-none absolute inset-x-0 top-3 z-10 text-center md:top-4" style={{ textShadow: '0 2px 14px #000' }}>
         <h1 className="font-[family-name:var(--font-impact)] text-2xl uppercase tracking-[0.06em] md:text-3xl">The Melanated Cosmos</h1>
-        <p className="mt-1 text-sm text-[#efe3c9]">Swipe left to right, scroll or use the arrow keys to walk the room. Tap a work to open it.</p>
+        <p className="mt-1 px-6 text-sm leading-snug text-[#efe3c9]">
+          Swipe left to right,
+          <br />
+          scroll or use the arrow keys to walk the room.
+          <br />
+          Tap a work to open it.
+        </p>
       </div>
 
       {/* A hover balloon on a computer; a small button on touch screens, where there is no hover. */}
