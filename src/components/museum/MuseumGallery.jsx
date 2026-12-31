@@ -970,6 +970,9 @@ export default function MuseumGallery() {
         <Link to="/museum" className="inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/85 px-5 text-sm backdrop-blur">
           Back to the hall
         </Link>
+        <Link to="/museum/cosmos/eclipse-watch" className="inline-flex min-h-[44px] items-center rounded-full border border-[#f0b24c]/70 bg-[#1a1208]/90 px-5 text-sm text-[#f0b24c] backdrop-blur">
+          Eclipse Watch
+        </Link>
       </div>
 
       <div className="absolute bottom-5 right-4 z-10 flex gap-2">

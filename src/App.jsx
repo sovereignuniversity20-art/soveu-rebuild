@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import SkyEclipseTest from './components/museum/SkyEclipseTest'
+import EclipseWatch from './components/museum/EclipseWatch'
 import MuseumHall from './components/museum/MuseumHall'
 import MuseumGallery from './components/museum/MuseumGallery'
 import KushExhibit from './components/museum/KushExhibit'
@@ -159,6 +160,7 @@ function App() {
                 <Route path="/library/:room" element={<LibraryRoom />} />
                 <Route path="/museum" element={<MuseumHall />} />
                 <Route path="/museum/cosmos" element={<MuseumGallery />} />
+                <Route path="/museum/cosmos/eclipse-watch" element={<EclipseWatch />} />
                 <Route path="/museum/scholar-hall" element={<ScholarHall />} />
                 <Route path="/museum/kush" element={<KushGallery />} />
                 <Route path="/museum/kush/story" element={<KushExhibit />} />
