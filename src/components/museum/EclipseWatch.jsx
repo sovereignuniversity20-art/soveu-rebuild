@@ -75,25 +75,6 @@ function EclipseDiagram() {
 
 const WHERE = ['Chile', 'Argentina', 'Uruguay', 'Brazil (coast)', 'Côte d’Ivoire', 'Ghana', 'Togo', 'Benin', 'Nigeria']
 
-const LESSONS = [
-  {
-    t: 'Shadows and size',
-    quick: 'Make a pinhole viewer and see how a small object can hide a big one.',
-    deep: 'Compare how big the Sun and Moon look. The Sun is much bigger but much farther away.',
-  },
-  {
-    t: 'Why a ring?',
-    quick: 'The Moon can be a little farther away, so it looks a little smaller.',
-    deep: 'The Moon’s path is an oval. This eclipse comes a few days after the Moon’s farthest point from Earth.',
-  },
-  {
-    t: 'People who watched',
-    quick: 'People have kept sky records for thousands of years.',
-    deep: 'Visit the Sky Room stops on Dendera in Ancient Kemet (modern-day Egypt) and the star manuals of Timbuktu.',
-  },
-  { t: 'Can we predict it?', quick: 'Yes. Eclipses come in repeating patterns.', deep: 'Scientists use patterns like the saros cycle, about 18 years, to predict eclipses.' },
-]
-
 const QUESTIONS = [
   'Why does the Moon cover the Sun so exactly, but not always completely?',
   'How could people long ago notice a pattern in eclipses?',
@@ -105,7 +86,7 @@ export default function EclipseWatch() {
   return (
     <main className="min-h-[100svh] bg-[#05060c] px-5 pb-16 pt-8 text-[#f1e6cf] md:px-14">
       <div className="mx-auto max-w-3xl">
-        <Link to="/museum/cosmos" className="inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/55 px-5 text-sm">
+        <Link to="/museum/cosmos" className="inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/55 px-5 text-sm transition hover:border-[#f0b24c] hover:text-[#f0b24c] hover:shadow-[0_0_14px_rgba(240,178,76,0.5)]">
           Back to the Sky Room
         </Link>
 
@@ -165,35 +146,26 @@ export default function EclipseWatch() {
 
         <section className="mt-10" aria-labelledby="class">
           <h2 id="class" className="font-serif text-3xl font-semibold">
-            Eclipse and the Sky: a short class
+            Keep learning
           </h2>
-          <p className="mt-3 text-[17px] leading-relaxed">Four short lessons for all ages. Start with the quick look, then go deeper if you like.</p>
-          <ol className="mt-4 space-y-3">
-            {LESSONS.map((l, i) => (
-              <li key={l.t} className="rounded-2xl border border-[#d9a441]/30 bg-black/40 p-4">
-                <h3 className="font-serif text-xl font-semibold">
-                  Lesson {i + 1}: {l.t}
-                </h3>
-                <p className="mt-2 text-[16px]">
-                  <strong className="font-semibold">Quick look.</strong> {l.quick}
-                </p>
-                <p className="mt-1 text-[16px] text-[#f1e6cf]/85">
-                  <strong className="font-semibold">Go deeper.</strong> {l.deep}
-                </p>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-4 text-[16px]">
-            Keep exploring in the{' '}
-            <Link to="/museum/cosmos" className="underline underline-offset-4">
-              Sky Room
-            </Link>
-            , then try the{' '}
-            <Link to="/classroom" className="underline underline-offset-4">
-              physics class
-            </Link>
-            .
+          <p className="mt-3 text-[17px] leading-relaxed">
+            People have watched and recorded the sky for thousands of years. Our astronomy class, The Ancient Astronomer’s Almanac, follows them from Ancient Kemet (modern-day Egypt) to Timbuktu to
+            today.
           </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Link
+              to="/classroom/ancient-astrologers-almanac"
+              className="inline-flex min-h-[44px] items-center rounded-full bg-[#f0b24c] px-5 text-sm font-semibold text-[#120d04] transition hover:brightness-110 hover:shadow-[0_0_18px_rgba(240,178,76,0.7)]"
+            >
+              Open the Almanac class
+            </Link>
+            <Link
+              to="/museum/cosmos"
+              className="inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/55 px-5 text-sm transition hover:border-[#f0b24c] hover:text-[#f0b24c] hover:shadow-[0_0_14px_rgba(240,178,76,0.5)]"
+            >
+              Visit the Sky Room
+            </Link>
+          </div>
         </section>
 
         <section className="mt-10" aria-labelledby="q">
