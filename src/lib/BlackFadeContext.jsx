@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useLayoutEffect, useRef, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 
 const BlackFadeContext = createContext(undefined)
@@ -163,6 +163,12 @@ function BlackFadeProvider({ children }) {
       } catch {
         /* private mode: play it in full */
       }
+      // 2026-12-31 (Hero: door animation drags): the doorway glide plays only the first
+      // time each building is entered in a visit; after that, the regular fade like the rest of the site.
+      if (quick) {
+        fadeThrough(go)
+        return
+      }
       fadeTimers.current.forEach(clearTimeout)
       inFlight.current = true
       pendingGo.current = go
@@ -199,6 +205,16 @@ function BlackFadeProvider({ children }) {
     ]
   }, [])
 
+  // Click, tap, Escape, Enter or Space skips the glide (2026-12-31).
+  useEffect(() => {
+    if (!door) return
+    const onKey = (e) => {
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') finishDoor()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [door, finishDoor])
+
   // Play the glide once the doorway image is ready.
   const playDoor = useCallback(() => {
     const img = doorImg.current
@@ -207,7 +223,7 @@ function BlackFadeProvider({ children }) {
       finishDoor()
       return
     }
-    const T = door.quick ? 1900 : 4600
+    const T = 2700
     const opts = { duration: T, fill: 'forwards' }
     /* A slow, ambient walk up to the door. The whole front of the building and its
      * doorway stay in view first, the view drifts closer, and only at the end does it
@@ -293,7 +309,10 @@ function BlackFadeProvider({ children }) {
         </div>
       )}
       {door && (
-        <div className="fixed inset-0 z-[149] overflow-hidden bg-black" aria-hidden="true">
+        <div className="fixed inset-0 z-[149] cursor-pointer overflow-hidden bg-black" onClick={() => finishDoor()}>
+          <span className="pointer-events-none absolute inset-x-0 bottom-6 z-10 text-center font-[family-name:var(--font-impact)] text-xs uppercase tracking-[0.2em] text-[#f6e7c3]/70">
+            Tap to skip
+          </span>
           <img
             ref={doorImg}
             src={door.src}
