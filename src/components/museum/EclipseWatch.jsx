@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import ParallaxCover from '../classroom/ParallaxCover'
 
 /**
  * Eclipse Watch (2026-12-31): a Sky Room page for the annular solar eclipse of
@@ -92,6 +93,23 @@ function EclipseDiagram({ pos, setPos }) {
       <p className="mt-3 text-center text-[12px] text-[#f1e6cf]/60">A picture to play with, not to scale.</p>
     </div>
   )
+}
+
+const ECLIPSE_ART = {
+  src: '/media/museum/sky/eclipse-scholar.webp',
+  alt: 'An imagined scholar looks up toward the camera. Behind her head, a dark disc, the Moon, sits in front of the Sun, and a thin bright rim of sunlight glows around its edge against a field of stars.',
+  caption: 'An imagined scholar under an eclipse. In our real ring eclipse, a bright ring of Sun will show all the way around the Moon.',
+  credit: 'AI-assisted art by SoveU, made with Midjourney. Art, not a record.',
+  hotspots: [
+    { x: 0.2, y: 0.45, label: 'The Moon', title: 'The Moon steps in front', text: 'In an eclipse the Moon passes between Earth and the Sun and its shadow falls on a path across Earth.' },
+    {
+      x: 0.86,
+      y: 0.62,
+      label: "Sun's\nglow",
+      title: 'Light around the edge',
+      text: 'The bright rim is sunlight still reaching us around the Moon. In a ring eclipse it forms a full ring. Never look at it without proper solar eclipse glasses.',
+    },
+  ],
 }
 
 const WHERE = ['Chile', 'Argentina', 'Uruguay', 'Brazil (coast)', 'Côte d’Ivoire', 'Ghana', 'Togo', 'Benin', 'Nigeria']
@@ -223,6 +241,9 @@ export default function EclipseWatch() {
           </p>
           <div className="mt-4">
             <EclipseDiagram pos={pos} setPos={setPos} />
+          </div>
+          <div className="mt-8">
+            <ParallaxCover block={ECLIPSE_ART} />
           </div>
         </section>
 

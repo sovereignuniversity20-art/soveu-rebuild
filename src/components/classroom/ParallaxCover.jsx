@@ -127,7 +127,7 @@ export default function ParallaxCover({ block }) {
         />
         <div className="pointer-events-none absolute inset-0 z-[4]" style={{ background: 'radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,0.55) 100%)' }} />
         {hotspots.length > 0 && open == null && (
-          <span className="pointer-events-none absolute inset-x-0 bottom-2 z-[5] text-center text-[0.7rem] uppercase tracking-[0.18em] text-[#f6e7c3]/80" style={{ textShadow: '0 1px 6px #000' }}>
+          <span className="pointer-events-none absolute inset-x-0 top-2 z-[5] text-center text-[0.7rem] uppercase tracking-[0.18em] text-[#f6e7c3]/80" style={{ textShadow: '0 1px 6px #000' }}>
             Tap a glowing label
           </span>
         )}

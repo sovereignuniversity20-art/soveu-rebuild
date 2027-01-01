@@ -94,6 +94,43 @@
         "title": "Explore like a scientist"
       },
       {
+        "type": "parallaxcover",
+        "src": "/media/physics/m0/five-moves.webp",
+        "alt": "An imagined scholar sits at a dark workbench under a night sky. In front of her are a magnifying lens, a balance scale, a seedling in a jar, a lamp and an open notebook, with thin lines of light joining them.",
+        "caption": "An imagined scholar at her workbench, with tools for looking closely, measuring, testing and recording.",
+        "credit": "AI-assisted art by SoveU, made with Midjourney. Art, not a record.",
+        "hotspots": [
+          {
+            "x": 0.2,
+            "y": 0.74,
+            "label": "Look\nclosely",
+            "title": "Observe",
+            "text": "Science starts with noticing. A lens helps you see details you would miss, and a good question often starts with something you noticed."
+          },
+          {
+            "x": 0.67,
+            "y": 0.73,
+            "label": "Measure",
+            "title": "Measure",
+            "text": "Measuring turns \"it seems heavier\" into something anyone can check. A balance compares weights fairly."
+          },
+          {
+            "x": 0.89,
+            "y": 0.66,
+            "label": "Test",
+            "title": "Test one thing at a time",
+            "text": "To find out if music helps a plant grow, keep the light, water and soil the same, and change only the music."
+          },
+          {
+            "x": 0.5,
+            "y": 0.9,
+            "label": "Record",
+            "title": "Write it down",
+            "text": "Write down what happened, even when it is not what you hoped. Records let other people check your work."
+          }
+        ]
+      },
+      {
         "type": "paragraph",
         "text": "Science starts with a question: Why does sound travel? Why does fire rise? Why do the stars move across the sky? People have asked questions like these for thousands of years and answered them by watching closely, testing, and passing knowledge on."
       },
@@ -271,6 +308,29 @@
       {
         "type": "heading",
         "text": "Time really does bend, in measured ways"
+      },
+      {
+        "type": "parallaxcover",
+        "src": "/media/physics/m0/gps-clocks.webp",
+        "alt": "An imagined scholar stands in a dark field at night holding two pocket clocks in open hands. A satellite high above sends a thin line of light down toward him, inside a ring of light.",
+        "caption": "An imagined scholar comparing two clocks, with a GPS satellite overhead.",
+        "credit": "AI-assisted art by SoveU, made with Midjourney. Art, not a record.",
+        "hotspots": [
+          {
+            "x": 0.5,
+            "y": 0.07,
+            "label": "GPS\nsatellite",
+            "title": "Clocks in orbit",
+            "text": "GPS satellites carry atomic clocks. Because of their speed and the weaker gravity far above Earth, those clocks need a correction of about 38 millionths of a second per day, or map apps would slowly drift."
+          },
+          {
+            "x": 0.36,
+            "y": 0.71,
+            "label": "Pocket\nclock",
+            "title": "Two clocks, two rates",
+            "text": "Two clocks that start together can end up slightly apart if one moves faster or sits where gravity is weaker. The difference is tiny, but GPS is sensitive enough to need the fix."
+          }
+        ]
       },
       {
         "type": "paragraph",

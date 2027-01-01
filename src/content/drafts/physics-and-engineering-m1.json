@@ -100,6 +100,51 @@
         "title": "The energy flow map"
       },
       {
+        "type": "parallaxcover",
+        "src": "/media/physics/m1/energy-flow-map.webp",
+        "alt": "Two imagined scholars lean over a round table-top model at night. Glowing teal lines of light run like rivers between a small house, a lit bulb, a wind turbine and a battery. A satellite and a ring of light hang in the starry sky behind them.",
+        "caption": "Two imagined scholars with a model of an energy system. The glowing lines show energy moving from place to place.",
+        "credit": "AI-assisted art by SoveU, made with Midjourney. Art, not a record.",
+        "hotspots": [
+          {
+            "x": 0.52,
+            "y": 0.74,
+            "label": "Wind\nturbine",
+            "title": "Wind to electricity",
+            "text": "Moving air has kinetic energy. It pushes the blades around, and a generator inside turns that spinning motion into electrical energy."
+          },
+          {
+            "x": 0.24,
+            "y": 0.73,
+            "label": "Light",
+            "title": "Electricity to light",
+            "text": "When electrical energy reaches a bulb, it changes into light and a little heat. Follow the energy: where did it start, and where does it end up?"
+          },
+          {
+            "x": 0.72,
+            "y": 0.8,
+            "label": "Battery",
+            "title": "Energy in storage",
+            "text": "A battery stores energy in chemical form until someone needs it. Storing energy is how a system keeps going when the wind is calm."
+          },
+          {
+            "x": 0.15,
+            "y": 0.88,
+            "label": "Home",
+            "title": "Where people use it",
+            "text": "Energy ends up where people live and work. Who gets it, and who does not, is part of this lesson."
+          },
+          {
+            "x": 0.55,
+            "y": 0.91,
+            "label": "Energy\npaths",
+            "title": "Follow the path",
+            "text": "Energy moves along paths. Trace one line on the map from its start to where it ends."
+          }
+        ],
+        "accent": "#4fe0c8"
+      },
+      {
         "type": "paragraph",
         "text": "Tap each part of the map to see how energy moves through it."
       },
@@ -135,6 +180,37 @@
         "phase": "explain",
         "minutes": "15 min",
         "title": "What is energy?"
+      },
+      {
+        "type": "parallaxcover",
+        "src": "/media/physics/m1/energy-engineer.webp",
+        "alt": "A close portrait of an imagined scholar inside a glowing teal ring. His dark coat is embroidered with a tiny wind turbine, a house and glowing circuit lines, and a small gold sun sits on his forehead.",
+        "caption": "An imagined energy engineer. His coat carries a map of an energy system.",
+        "credit": "AI-assisted art by SoveU, made with Midjourney. Art, not a record.",
+        "hotspots": [
+          {
+            "x": 0.49,
+            "y": 0.26,
+            "label": "Sun",
+            "title": "Light from the Sun",
+            "text": "Sunlight is a source of energy for plants, for the weather and wind, and for solar panels."
+          },
+          {
+            "x": 0.49,
+            "y": 0.84,
+            "label": "Wind\nturbine",
+            "title": "Catching the wind",
+            "text": "A turbine turns wind into electrical energy. Energy engineers design ways to make, store and move energy safely and fairly."
+          },
+          {
+            "x": 0.78,
+            "y": 0.72,
+            "label": "Circuit",
+            "title": "A path for charge",
+            "text": "A circuit is a closed path that lets electric charge flow, so energy can reach a light, a motor or a phone."
+          }
+        ],
+        "accent": "#4fe0c8"
       },
       {
         "type": "paragraph",
@@ -259,6 +335,31 @@
       {
         "type": "paragraph",
         "text": "People have always found ways to catch, move and use energy. Tap each card and ask: **Where did the energy come from? Where did it go? Who got to use it?**"
+      },
+      {
+        "type": "image",
+        "src": "/media/physics/m1/kamkwamba-windmill.webp",
+        "alt": "A tall wooden windmill with four wooden blades and a bicycle wheel at the top, standing in a red dirt yard beside a thatched house in Malawi, with people nearby.",
+        "caption": "William Kamkwamba's old windmill in Malawi, built from wood and scrap parts, including a bicycle wheel.",
+        "credit": {
+          "text": "Photo by Erik (HASH) Hersman, via Wikimedia Commons.",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "licenseLabel": "CC BY 2.0",
+          "adapted": "Resized"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/media/physics/m1/latimer-patent-252386.webp",
+        "panel": true,
+        "narrow": true,
+        "alt": "The first page of United States patent number 252,386, Process of Manufacturing Carbons, by L. H. Latimer, patented January 17, 1882. It shows three line drawings of a carbonizing box and the blanks inside it.",
+        "caption": "Lewis Latimer's patent for a better way to make carbon filaments for electric lamps, January 17, 1882. The drawings show the box where the filaments were heated.",
+        "credit": {
+          "text": "United States Patent Office, 1882. Public domain, per the Thomas A. Edison Papers at Rutgers.",
+          "sourceUrl": "https://edisondigital.rutgers.edu/document/PAT252386",
+          "sourceLabel": "Edison Papers record"
+        }
       },
       {
         "type": "flipcards",
