@@ -32,7 +32,7 @@ const norm = (s) =>
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
 
-export default function CommunityGlobe({ onClose, closeLabel = 'Close' }) {
+export default function CommunityGlobe({ onClose, closeLabel = 'Close', underNav = false }) {
   const wrap = useRef(null)
   const canvas = useRef(null)
   const rot = useRef([-20, -12])
@@ -312,10 +312,10 @@ export default function CommunityGlobe({ onClose, closeLabel = 'Close' }) {
   const mineCity = mine && byId ? byId.get(mine) : null
 
   return (
-    <div className="fixed inset-0 z-[60] flex flex-col bg-[#0a0f18] text-[#f1e6cf]" role="dialog" aria-label="Community globe">
+    <div className={`fixed flex flex-col bg-[#0a0f18] text-[#f1e6cf] ${underNav ? 'inset-x-0 bottom-0 top-[84px] z-30' : 'inset-0 z-[60]'}`} role="dialog" aria-label="Community globe">
       <header className="flex items-center justify-between gap-3 px-4 py-3">
         {onClose ? (
-          <button type="button" onClick={onClose} className="inline-flex min-h-[44px] items-center rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/80 px-5 text-sm">
+          <button type="button" onClick={onClose} className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/80 px-5 text-sm">
             {closeLabel}
           </button>
         ) : (
