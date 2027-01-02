@@ -385,6 +385,10 @@
             "x": 0.5,
             "y": 0.07,
             "label": "GPS\nsatellite",
+            "panel": {
+              "side": "left",
+              "top": 0.1
+            },
             "title": "Clocks in orbit",
             "text": "GPS satellites carry atomic clocks. Because of their speed and the weaker gravity far above Earth, those clocks need a correction of about 38 millionths of a second per day, or map apps would slowly drift."
           },
@@ -392,6 +396,10 @@
             "x": 0.36,
             "y": 0.71,
             "label": "Pocket\nclock",
+            "panel": {
+              "side": "right",
+              "top": 0.16
+            },
             "title": "Two clocks, two rates",
             "text": "Two clocks that start together can end up slightly apart if one moves faster or sits where gravity is weaker. The difference is tiny, but GPS is sensitive enough to need the fix."
           }

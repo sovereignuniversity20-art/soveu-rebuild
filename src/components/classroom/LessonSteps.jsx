@@ -48,12 +48,21 @@ export function splitIntoSteps(blocks) {
   return steps
 }
 
+// A page refresh keeps the step you were on; every other way into a module starts at step 1.
+// The flag is used once, by the first module shown after the browser reloads the page.
+let restoreOnReload = typeof performance !== 'undefined' && performance.getEntriesByType?.('navigation')?.[0]?.type === 'reload'
+
 export default function LessonSteps({ blocks, layer, where }) {
   const steps = useMemo(() => splitIntoSteps(blocks), [blocks])
   const stepKey = `soveu_lesson_step_${where?.classSlug}_${where?.moduleOrder}`
   const [view, setView] = useState(() => readStorage(VIEW_KEY, 'steps'))
-  // Every visit to a module starts at step 1 (Hero, 2027-01-01). The step is still saved, but never restored on entry.
-  const [index, setIndex] = useState(0)
+  // Entering a module starts at step 1 (Hero, 2027-01-01). Refreshing the page returns to the same step (Hero, 2027-01-02).
+  const [index, setIndex] = useState(() => {
+    if (!restoreOnReload) return 0
+    restoreOnReload = false
+    const saved = parseInt(readStorage(stepKey, '0'), 10)
+    return Number.isInteger(saved) && saved > 0 && saved < steps.length ? saved : 0
+  })
   const topRef = useRef(null)
   const firstRender = useRef(true)
 
@@ -84,8 +93,7 @@ export default function LessonSteps({ blocks, layer, where }) {
 
   const prev = steps[index - 1]
   const next = steps[index + 1]
-  const btn =
-    'inline-flex items-center gap-2 rounded-sm px-5 py-3 text-sm transition-colors disabled:opacity-40'
+  const btn = 'inline-flex items-center gap-2 rounded-sm px-5 py-3 text-sm transition-colors disabled:opacity-40'
 
   return (
     <div ref={topRef} className="scroll-mt-24">
@@ -107,11 +115,7 @@ export default function LessonSteps({ blocks, layer, where }) {
               aria-label={`Step ${i + 1}: ${s.label}`}
               aria-current={i === index ? 'step' : undefined}
               className={`block h-2 w-full rounded-full transition-colors ${
-                i === index
-                  ? 'bg-[var(--color-gold)]'
-                  : i < index
-                    ? 'bg-[var(--color-gold)]/45'
-                    : 'bg-[var(--color-titanium)]/25 hover:bg-[var(--color-titanium)]/45'
+                i === index ? 'bg-[var(--color-gold)]' : i < index ? 'bg-[var(--color-gold)]/45' : 'bg-[var(--color-titanium)]/25 hover:bg-[var(--color-titanium)]/45'
               }`}
             />
           </li>
@@ -134,11 +138,7 @@ export default function LessonSteps({ blocks, layer, where }) {
           Back
         </button>
         {next && (
-          <button
-            type="button"
-            onClick={() => setIndex(index + 1)}
-            className={`${btn} bg-[var(--color-gold)] font-medium text-[var(--color-ink-on-gold)] hover:bg-[var(--color-gold-bright)]`}
-          >
+          <button type="button" onClick={() => setIndex(index + 1)} className={`${btn} bg-[var(--color-gold)] font-medium text-[var(--color-ink-on-gold)] hover:bg-[var(--color-gold-bright)]`}>
             Next: {next.label}
           </button>
         )}

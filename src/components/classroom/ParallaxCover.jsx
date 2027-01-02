@@ -63,6 +63,8 @@ export default function ParallaxCover({ block, Inline }) {
 
   const active = open != null ? hotspots[open] : null
   const bleed = !!(block.bleed || block.cover)
+  // the fade under overlaid text follows the page color, so it is dark in dark mode and light (with charcoal text) in light reading mode
+  const fade = (a) => `color-mix(in srgb, var(--color-onyx) ${Math.round(a * 100)}%, transparent)`
 
   return (
     <figure className={bleed ? 'relative left-1/2 w-screen -translate-x-1/2' : `mx-auto w-full ${block.wide ? 'max-w-3xl' : 'max-w-sm'}`}>
@@ -143,8 +145,8 @@ export default function ParallaxCover({ block, Inline }) {
           style={{
             background: bleed
               ? 'linear-gradient(to bottom, rgba(9,12,20,.55) 0%, rgba(9,12,20,0) 20%, rgba(9,12,20,0) ' +
-                (block.overlay ? '38%, rgba(9,12,20,.62) 62%, rgba(9,12,20,.86) 80%, rgba(9,12,20,.96) 93%' : '78%, rgba(9,12,20,.9) 96%') +
-                ', rgb(9,12,20) 100%)'
+                (block.overlay ? `60%, ${fade(0.5)} 78%, ${fade(0.86)} 90%, ${fade(0.97)} 96%` : '78%, rgba(9,12,20,.9) 96%') +
+                (block.overlay ? `, ${fade(1)} 100%)` : ', rgb(9,12,20) 100%)')
               : 'radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,0.55) 100%)',
           }}
         />
@@ -175,6 +177,24 @@ export default function ParallaxCover({ block, Inline }) {
             )}
           </div>
         )}
+        {bleed && active?.panel && (
+          <div
+            key={open}
+            role="status"
+            className="absolute z-[7] rounded-sm border-l-[3px] border-[var(--color-gold)] py-2 pl-3 pr-2.5 text-left backdrop-blur-[3px]"
+            style={{
+              background: 'color-mix(in srgb, var(--color-onyx) 84%, transparent)',
+              [active.panel.side === 'right' ? 'right' : 'left']: '3%',
+              top: `${(active.panel.top ?? 0.1) * 100}%`,
+              width: '39%',
+              maxHeight: '78%',
+              overflowY: 'auto',
+            }}
+          >
+            <p className="font-[family-name:var(--font-impact)] text-[clamp(0.78rem,3.2vw,1rem)] uppercase leading-tight tracking-[0.06em] text-[var(--color-gold-bright)]">{active.title}</p>
+            <p className="mt-1 text-[clamp(0.68rem,2.9vw,0.86rem)] leading-snug text-[var(--color-paper)]">{active.text}</p>
+          </div>
+        )}
         {hotspots.length > 0 && open == null && !block.cover && (
           <span className="pointer-events-none absolute inset-x-0 top-2 z-[5] text-center text-[0.7rem] uppercase tracking-[0.18em] text-[#f6e7c3]/80" style={{ textShadow: '0 1px 6px #000' }}>
             Tap a dot
@@ -185,13 +205,13 @@ export default function ParallaxCover({ block, Inline }) {
         <div className="pointer-events-none relative z-[6] mx-auto -mt-14 max-w-3xl px-5">
           <p
             className="text-[18px] leading-[1.65] text-[var(--color-paper)] first-letter:float-left first-letter:mr-2 first-letter:mt-1 first-letter:font-[family-name:var(--font-impact)] first-letter:text-[4rem] first-letter:leading-[0.8] first-letter:text-[var(--dc)]"
-            style={{ '--dc': accent, textShadow: '0 1px 3px rgba(0,0,0,.9), 0 2px 16px rgba(0,0,0,.9)' }}
+            style={{ '--dc': accent, textShadow: '0 1px 3px var(--color-onyx), 0 2px 16px var(--color-onyx)' }}
           >
             <Inline text={block.overlay} />
           </p>
         </div>
       )}
-      {active && (
+      {active && !(bleed && active.panel) && (
         <div className={`mt-3 border-l-[3px] border-[var(--color-gold)] bg-transparent py-1 pl-4 text-left ${bleed ? 'mx-auto max-w-3xl px-5' : ''}`} role="status">
           <p className="font-[family-name:var(--font-impact)] text-sm uppercase tracking-[0.08em] text-[var(--color-gold-bright)]">{active.title}</p>
           <p className="mt-1 text-sm leading-relaxed text-[var(--color-paper)]/90">{active.text}</p>
