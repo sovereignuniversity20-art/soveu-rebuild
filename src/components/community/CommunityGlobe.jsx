@@ -72,10 +72,10 @@ export default function CommunityGlobe({ onClose, closeLabel = 'Close', underNav
       .rpc('get_map_pins')
       .then(({ data, error }) => {
         if (!live) return
-        if (error) setErr('The pins could not load right now. You can still look around the globe.')
+        if (error) setErr('Pins could not load right now.')
         setPins(error ? [] : data || [])
       })
-      .catch(() => live && (setPins([]), setErr('The pins could not load right now. You can still look around the globe.')))
+      .catch(() => live && (setPins([]), setErr('Pins could not load right now.')))
     return () => {
       live = false
     }
@@ -354,11 +354,11 @@ export default function CommunityGlobe({ onClose, closeLabel = 'Close', underNav
         <p className="pointer-events-none absolute inset-x-0 top-1 text-center text-xs text-[#f1e6cf]/70">Drag to turn the globe. Pinch or scroll to zoom.</p>
       </div>
 
-      <section className="relative z-10 max-h-[52%] overflow-y-auto border-t border-[#c9a24b]/30 bg-[#0c0b10]/95 px-4 py-4 md:px-8">
+      <section className="relative z-10 max-h-[52%] overflow-y-auto border-t border-[#c9a24b]/30 bg-[#0c0b10]/90 px-4 py-2 md:px-8">
         <div className="mx-auto max-w-2xl">
           {!panel ? (
-            <>
-              <p className="text-lg">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-0">
+              <p className="text-[15px]">
                 {pins === null ? (
                   'Loading the pins'
                 ) : total === 0 ? (
@@ -370,20 +370,20 @@ export default function CommunityGlobe({ onClose, closeLabel = 'Close', underNav
                 )}
               </p>
               {mineCity ? (
-                <div className="mt-3 flex flex-wrap items-center gap-3">
-                  <p className="text-[15px]">You are on the map from {place(mineCity)}.</p>
-                  <button type="button" onClick={() => flyTo(mineCity)} className="min-h-[44px] rounded-full border border-[#c9a24b]/60 px-4 text-sm">
+                <>
+                  <span className="text-sm text-[#f1e6cf]/80">You are on the map from {place(mineCity)}.</span>
+                  <button type="button" onClick={() => flyTo(mineCity)} className="min-h-[44px] whitespace-nowrap rounded-full border border-[#c9a24b]/60 px-4 text-sm">
                     Find my pin
                   </button>
-                </div>
+                </>
               ) : (
-                <button type="button" onClick={() => setPanel(true)} className="mt-3 min-h-[48px] rounded-full px-6 font-semibold text-[#120b07]" style={{ background: GOLD }}>
+                <button type="button" onClick={() => setPanel(true)} className="min-h-[44px] whitespace-nowrap rounded-full px-5 text-sm font-semibold text-[#120b07]" style={{ background: GOLD }}>
                   Add my city
                 </button>
               )}
               {top.length > 0 && (
-                <details className="mt-4 text-[15px]">
-                  <summary className="min-h-[44px] cursor-pointer py-2">Where scholars are (text list)</summary>
+                <details className="text-sm">
+                  <summary className="flex min-h-[44px] cursor-pointer items-center underline decoration-[#f0b24c]/40 underline-offset-2">Where scholars are</summary>
                   <ul className="mt-1 space-y-1">
                     {top.map((x) => (
                       <li key={x.c[0]}>
@@ -395,7 +395,12 @@ export default function CommunityGlobe({ onClose, closeLabel = 'Close', underNav
                   </ul>
                 </details>
               )}
-            </>
+              {err && (
+                <span role="status" className="text-xs text-[#ffb59a]">
+                  {err}
+                </span>
+              )}
+            </div>
           ) : (
             <div>
               <label htmlFor="city-q" className="block text-lg font-semibold">
@@ -466,12 +471,12 @@ export default function CommunityGlobe({ onClose, closeLabel = 'Close', underNav
               </button>
             </div>
           )}
-          {err && (
+          {panel && err && (
             <p role="status" className="mt-3 text-sm text-[#ffb59a]">
               {err}
             </p>
           )}
-          <p className="mt-4 text-[11px] leading-snug text-[#f1e6cf]/55">Map: Natural Earth, public domain. Cities: GeoNames, CC BY 4.0. Pins are counts per city only, rounded to about 1 km.</p>
+          <p className="mt-0.5 text-[11px] leading-snug text-[#f1e6cf]/55">Map: Natural Earth, public domain. Cities: GeoNames, CC BY 4.0. Pins are counts per city only, rounded to about 1 km.</p>
         </div>
       </section>
     </div>
