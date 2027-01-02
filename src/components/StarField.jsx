@@ -61,7 +61,7 @@ export default function StarField() {
   )
 
   return (
-    <div className="pointer-events-none fixed inset-0 overflow-hidden">
+    <div className="soveu-starfield pointer-events-none fixed inset-0 overflow-hidden">
       <style>{`
         @keyframes soveu-twinkle-far { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.3; } }
         @keyframes soveu-twinkle-near { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.55; } }

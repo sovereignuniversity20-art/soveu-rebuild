@@ -423,3 +423,20 @@ body {
     animation: none;
   }
 }
+
+/* Phone scroll smoothness (2026-01-01, Hero: the signed-out home scroll was choppy again on mobile).
+ * A fixed full-screen layer with mix-blend-mode makes Safari re-blend the whole screen on every
+ * scroll frame, and the site-wide starfield runs ~100 twinkle animations behind it. On touch
+ * screens the grain (5% opacity) is dropped and the stars hold still. While the arrival gate is
+ * the whole page, the starfield is fully covered by the scene, so it is not drawn at all. */
+@media (pointer: coarse) {
+  .soveu-grain {
+    display: none;
+  }
+  .soveu-starfield * {
+    animation: none !important;
+  }
+}
+html[data-gate='closed'] .soveu-starfield {
+  display: none;
+}

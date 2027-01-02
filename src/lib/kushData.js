@@ -496,7 +496,7 @@ export const STATUES = [
     what: 'A standing king in the white crown. Later kings put their own names on it.',
     why: 'In his reign Egypt held Nubia as far as the Fourth Cataract. His victory stela at Jebel Barkal marks his southern boundary. That sacred mountain later becomes the heart of Kush.',
     license: 'Photo by Hero, taken at the British Museum',
-    url: 'https://collections.mfa.org/objects/145121',
+    url: 'https://www.britishmuseum.org/collection/object/Y_EA61',
   },
   {
     id: 'lion',
