@@ -19,6 +19,7 @@ import { BalanceSim, CabbageLab, NpkMatch, NutrientExplorer, PhSlider, Runoff, S
 import { Germination, GrowthSim, LifeCycles, PlantParts, Photosynthesis, Pollination, Transpiration, WaterRoots } from './roots/RootsPlants'
 import { Credit, FIT_IMG, GlowFigure, HotspotsBlock, SystemsBlock, VideoBlock } from './MediaBlocks'
 import ParallaxCover from './ParallaxCover'
+import Editorial from './Editorial'
 import ReflexArc from './ReflexArc'
 import AirPath from './AirPath'
 import FoodPath from './FoodPath'
@@ -1069,6 +1070,8 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <SystemWeb key={key} block={block} where={where} />
           case 'parallaxcover':
             return <ParallaxCover key={key} block={block} />
+          case 'editorial':
+            return <Editorial key={key} block={block} Inline={Inline} />
           case 'image':
             return (
               <figure key={key} className={block.small ? 'mx-auto max-w-[13rem]' : block.narrow ? 'mx-auto max-w-sm' : undefined}>

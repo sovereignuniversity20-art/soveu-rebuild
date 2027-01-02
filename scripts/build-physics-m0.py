@@ -53,8 +53,17 @@ add({"type": "callout", "variant": "ritual", "title": "Learn your way",
 
 # ------------------------------------------------------------ engage
 add({"type": "phase", "phase": "engage", "minutes": "6 min", "title": "How do we know?"})
-add({"type": "image", "src": "/media/physics/m0/sirius-hubble.webp", "alt": "A Hubble Space Telescope photo of Sirius, a blinding blue-white star with four long spikes of light crossing it. A tiny faint dot sits below and to the left of it.", "caption": "Sirius, the brightest star in our night sky, photographed by the Hubble Space Telescope. The tiny dot at the lower left is its companion star, Sirius B. You cannot see it with your eyes. How do we know it is there?", "credit": {"text": "Photo: NASA, ESA, H. Bond (STScI) and M. Barstow (University of Leicester). Hubble Space Telescope."}})
-add({"type": "paragraph", "text": "Physics is how we figure out how the universe moves, changes and connects. From planets to atoms, it asks one big question: **how do we know?**\n\nHere is a claim a friend might make: *plants grow faster when you play music for them.* Is it true?"})
+add({"type": "editorial", "layout": "wrap", "src": "/media/physics/m0/sirius-hubble.webp",
+     "alt": "A Hubble Space Telescope photo of Sirius, a blinding blue-white star with four long spikes of light crossing it. A tiny faint dot sits below and to the left of it.",
+     "kicker": "Step 1 \u00b7 Engage", "headline": "How do we know?",
+     "deck": "Some things are too faint, too far or too small to see. Scientists found them anyway.",
+     "paragraphs": [
+       "In 1844 the astronomer Friedrich Bessel watched Sirius, the brightest star in our night sky, and saw it wobble. He reasoned that something unseen was pulling on it. Nearly twenty years later, a telescope finally showed the hidden companion.",
+       "Physics is how we figure out how the universe moves, changes and connects. From planets to atoms, it asks one big question: **how do we know?**",
+       "Here is a claim a friend might make: *plants grow faster when you play music for them.* Is it true?"],
+     "pull": "Seeing is not the only way to know.",
+     "note": {"x": 0.276, "y": 0.762, "text": "Sirius B, the companion star. Next to Sirius's glare it is far too faint for your eyes. It was first seen in 1862, and the Hubble Space Telescope can separate the two."},
+     "credit": {"text": "Photo: NASA, ESA, H. Bond (STScI) and M. Barstow (University of Leicester). Hubble Space Telescope."}, "accent": "#8fb4ff"})
 add({"type": "choicepoll", "title": "Gut check", "promptId": "phys-m0-poll", "prompt": "Plants grow faster with music. What do you think?",
      "options": ["I think it is true", "I think it is not true", "I would need to test it"],
      "responses": {"I think it is true": "That is a fine starting idea. A good scientist asks next: how would we check?",

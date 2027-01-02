@@ -69,20 +69,40 @@
         "title": "Follow the energy"
       },
       {
-        "type": "image",
+        "type": "editorial",
+        "layout": "bleed",
         "src": "/media/physics/m1/kamkwamba-windmill.webp",
         "alt": "A tall wooden windmill with four wooden blades and a bicycle wheel at the top, standing in a red dirt yard beside a thatched house in Malawi, with people nearby.",
-        "caption": "William Kamkwamba's old windmill in Malawi, built from wood and scrap parts, including a bicycle wheel. Where did the energy come from, and where does it go?",
+        "kicker": "Step 1 · Engage",
+        "headline": "He built power from scrap",
+        "caption": "William Kamkwamba's old windmill in Malawi, built from wood and scrap parts, including a bicycle wheel.",
+        "deck": "Where did the energy come from, and where does it go?",
+        "stats": [
+          {
+            "n": "14",
+            "label": "his age when he built it"
+          },
+          {
+            "n": "2002",
+            "label": "the year, in Malawi"
+          },
+          {
+            "n": "2 in 100",
+            "label": "Malawians had electricity then"
+          }
+        ],
+        "paragraphs": [
+          "In 2002, at age 14, William Kamkwamba built a wind turbine from scrap and a design he found in a library book called *Using Energy*. It powered lights in his family's home.",
+          "Energy is what makes things move, heat up, light up, grow and change. Nothing happens without it. Look at your hand. The energy that lets you move it started somewhere. Can you trace it back?"
+        ],
+        "pull": "Nothing happens without energy.",
         "credit": {
-          "text": "Photo by Erik (HASH) Hersman, via Wikimedia Commons.",
+          "text": "Photo by Erik (HASH) Hersman, via Wikimedia Commons",
           "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
           "licenseLabel": "CC BY 2.0",
           "adapted": "Resized"
-        }
-      },
-      {
-        "type": "paragraph",
-        "text": "Energy is what makes things move, heat up, light up, grow and change. Nothing happens without it.\n\nLook at your hand. The energy that lets you move it started somewhere. Can you trace it back?"
+        },
+        "accent": "#f0b24c"
       },
       {
         "type": "orderreveal",
