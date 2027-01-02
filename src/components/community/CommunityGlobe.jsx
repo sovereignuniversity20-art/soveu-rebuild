@@ -3,6 +3,7 @@ import { geoOrthographic, geoPath, geoGraticule10, geoDistance } from 'd3-geo'
 import { feature, mesh } from 'topojson-client'
 import topo from 'world-atlas/countries-110m.json'
 import { supabase } from '../../lib/supabase'
+import GlobeBackdrop from './GlobeBackdrop'
 
 /*
  * Community globe. Privacy by design (DRAFT, needs legal review before wide launch to children):
@@ -36,6 +37,7 @@ export default function CommunityGlobe({ onClose, closeLabel = 'Close', underNav
   const wrap = useRef(null)
   const canvas = useRef(null)
   const rot = useRef([-20, -12])
+  const backdrop = useRef(null)
   const zoom = useRef(1)
   const drag = useRef(null)
   const ptrs = useRef(new Map())
@@ -160,6 +162,16 @@ export default function CommunityGlobe({ onClose, closeLabel = 'Close', underNav
         .scale(R)
         .rotate([rot.current[0], rot.current[1], 0])
       ctx.clearRect(0, 0, w, h)
+      backdrop.current?.update(rot.current[0], rot.current[1])
+      // atmosphere glow
+      const halo = ctx.createRadialGradient(w / 2, h / 2, R * 0.96, w / 2, h / 2, R * 1.22)
+      halo.addColorStop(0, 'rgba(90,170,210,.38)')
+      halo.addColorStop(0.35, 'rgba(70,120,200,.14)')
+      halo.addColorStop(1, 'rgba(70,120,200,0)')
+      ctx.fillStyle = halo
+      ctx.beginPath()
+      ctx.arc(w / 2, h / 2, R * 1.22, 0, 6.283)
+      ctx.fill()
       // sea
       ctx.beginPath()
       path({ type: 'Sphere' })
@@ -195,9 +207,10 @@ export default function CommunityGlobe({ onClose, closeLabel = 'Close', underNav
         const xy = proj(ll)
         if (!xy) return
         const r = 3 + Math.min(9, Math.log2(n + 1) * 1.6)
+        const pulse = reduce ? 0 : (Math.sin(t / 700 + ll[0]) + 1) / 2
         ctx.beginPath()
-        ctx.arc(xy[0], xy[1], r + 5, 0, 6.283)
-        ctx.fillStyle = 'rgba(240,178,76,.18)'
+        ctx.arc(xy[0], xy[1], r + 5 + pulse * 5, 0, 6.283)
+        ctx.fillStyle = `rgba(240,178,76,${0.2 - pulse * 0.12})`
         ctx.fill()
         ctx.beginPath()
         ctx.arc(xy[0], xy[1], r, 0, 6.283)
@@ -312,8 +325,9 @@ export default function CommunityGlobe({ onClose, closeLabel = 'Close', underNav
   const mineCity = mine && byId ? byId.get(mine) : null
 
   return (
-    <div className={`fixed flex flex-col bg-[#0a0f18] text-[#f1e6cf] ${underNav ? 'inset-x-0 bottom-0 top-[84px] z-30' : 'inset-0 z-[60]'}`} role="dialog" aria-label="Community globe">
-      <header className="flex items-center justify-between gap-3 px-4 py-3">
+    <div className={`fixed flex flex-col text-[#f1e6cf] ${underNav ? 'inset-x-0 bottom-0 top-[84px] z-30' : 'inset-0 z-[60]'}`} role="dialog" aria-label="Community globe">
+      <GlobeBackdrop ref={backdrop} reduce={reduce} />
+      <header className="relative z-10 flex items-center justify-between gap-3 px-4 py-3">
         {onClose ? (
           <button type="button" onClick={onClose} className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full border border-[#c9a24b]/55 bg-[#0c0b10]/80 px-5 text-sm">
             {closeLabel}
@@ -340,7 +354,7 @@ export default function CommunityGlobe({ onClose, closeLabel = 'Close', underNav
         <p className="pointer-events-none absolute inset-x-0 top-1 text-center text-xs text-[#f1e6cf]/70">Drag to turn the globe. Pinch or scroll to zoom.</p>
       </div>
 
-      <section className="max-h-[52%] overflow-y-auto border-t border-[#c9a24b]/30 bg-[#0c0b10]/95 px-4 py-4 md:px-8">
+      <section className="relative z-10 max-h-[52%] overflow-y-auto border-t border-[#c9a24b]/30 bg-[#0c0b10]/95 px-4 py-4 md:px-8">
         <div className="mx-auto max-w-2xl">
           {!panel ? (
             <>
