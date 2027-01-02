@@ -492,6 +492,19 @@
         "placeholder": "I see science when..."
       },
       {
+        "type": "image",
+        "src": "/media/physics/m0/katherine-johnson-globe-1962.webp",
+        "alt": "A black and white photo of Katherine Johnson at a desk, writing in pencil on a sheet of numbers, with a desk calculator beside her and a glass star globe behind her.",
+        "caption": "Katherine Johnson at her desk at NASA's Langley Research Center in 1962, working with numbers by hand. A glass star globe sits behind her.",
+        "credit": {
+          "text": "Photo: NASA.",
+          "sourceUrl": "https://www.nasa.gov/image-article/katherine-johnson-work-1962/",
+          "sourceLabel": "NASA",
+          "licenseLabel": "public domain",
+          "adapted": "Resized"
+        }
+      },
+      {
         "type": "career",
         "role": "Physicist and engineer",
         "text": "**Physicists** and **engineers** use evidence to understand the world and build things that work. **Katherine Johnson** (1918 to 2020) was a NASA mathematician whose hand checks of orbit calculations helped astronauts fly safely. In this class you will meet more people like her, from long ago and from today."
