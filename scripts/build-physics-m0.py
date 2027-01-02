@@ -53,6 +53,7 @@ add({"type": "callout", "variant": "ritual", "title": "Learn your way",
 
 # ------------------------------------------------------------ engage
 add({"type": "phase", "phase": "engage", "minutes": "6 min", "title": "How do we know?"})
+add({"type": "image", "src": "/media/physics/m0/sirius-hubble.webp", "alt": "A Hubble Space Telescope photo of Sirius, a blinding blue-white star with four long spikes of light crossing it. A tiny faint dot sits below and to the left of it.", "caption": "Sirius, the brightest star in our night sky, photographed by the Hubble Space Telescope. The tiny dot at the lower left is its companion star, Sirius B. You cannot see it with your eyes. How do we know it is there?", "credit": {"text": "Photo: NASA, ESA, H. Bond (STScI) and M. Barstow (University of Leicester). Hubble Space Telescope."}})
 add({"type": "paragraph", "text": "Physics is how we figure out how the universe moves, changes and connects. From planets to atoms, it asks one big question: **how do we know?**\n\nHere is a claim a friend might make: *plants grow faster when you play music for them.* Is it true?"})
 add({"type": "choicepoll", "title": "Gut check", "promptId": "phys-m0-poll", "prompt": "Plants grow faster with music. What do you think?",
      "options": ["I think it is true", "I think it is not true", "I would need to test it"],

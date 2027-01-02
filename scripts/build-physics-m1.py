@@ -59,6 +59,9 @@ add({"type": "callout", "variant": "ritual", "title": "Learn your way",
 
 # ------------------------------------------------------------ engage
 add({"type": "phase", "phase": "engage", "minutes": "6 min", "title": "Follow the energy"})
+add({"type": "image", "src": "/media/physics/m1/kamkwamba-windmill.webp", "alt": "A tall wooden windmill with four wooden blades and a bicycle wheel at the top, standing in a red dirt yard beside a thatched house in Malawi, with people nearby.",
+     "caption": "William Kamkwamba's old windmill in Malawi, built from wood and scrap parts, including a bicycle wheel. Where did the energy come from, and where does it go?",
+     "credit": {"text": "Photo by Erik (HASH) Hersman, via Wikimedia Commons.", "licenseUrl": "https://creativecommons.org/licenses/by/2.0/", "licenseLabel": "CC BY 2.0", "adapted": "Resized"}})
 add({"type": "paragraph", "text": "Energy is what makes things move, heat up, light up, grow and change. Nothing happens without it.\n\nLook at your hand. The energy that lets you move it started somewhere. Can you trace it back?"})
 add({"type": "orderreveal", "prompt": "Put these in the order the energy travels, from where it starts to where it shows up. Use the arrows to move them.",
      "items": ["Sun", "Plants", "Food", "People", "Movement"], "button": "Show me",
@@ -112,9 +115,6 @@ add({"type": "orderreveal", "prompt": "Put the path of energy in a school day lu
 # ------------------------------------------------------------ elaborate (people, culture, access)
 add({"type": "phase", "phase": "lab", "minutes": "10 min", "title": "People who worked with energy"})
 add({"type": "paragraph", "text": "People have always found ways to catch, move and use energy. Tap each card and ask: **Where did the energy come from? Where did it go? Who got to use it?**"})
-add({"type": "image", "src": "/media/physics/m1/kamkwamba-windmill.webp", "alt": "A tall wooden windmill with four wooden blades and a bicycle wheel at the top, standing in a red dirt yard beside a thatched house in Malawi, with people nearby.",
-     "caption": "William Kamkwamba's old windmill in Malawi, built from wood and scrap parts, including a bicycle wheel.",
-     "credit": {"text": "Photo by Erik (HASH) Hersman, via Wikimedia Commons.", "licenseUrl": "https://creativecommons.org/licenses/by/2.0/", "licenseLabel": "CC BY 2.0", "adapted": "Resized"}})
 add({"type": "image", "src": "/media/physics/m1/latimer-patent-252386.webp", "panel": True, "narrow": True, "alt": "The first page of United States patent number 252,386, Process of Manufacturing Carbons, by L. H. Latimer, patented January 17, 1882. It shows three line drawings of a carbonizing box and the blanks inside it.",
      "caption": "Lewis Latimer's patent for a better way to make carbon filaments for electric lamps, January 17, 1882. The drawings show the box where the filaments were heated.",
      "credit": {"text": "United States Patent Office, 1882. Public domain, per the Thomas A. Edison Papers at Rutgers.", "sourceUrl": "https://edisondigital.rutgers.edu/document/PAT252386", "sourceLabel": "Edison Papers record"}})

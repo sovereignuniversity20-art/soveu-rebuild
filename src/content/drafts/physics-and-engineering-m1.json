@@ -69,6 +69,18 @@
         "title": "Follow the energy"
       },
       {
+        "type": "image",
+        "src": "/media/physics/m1/kamkwamba-windmill.webp",
+        "alt": "A tall wooden windmill with four wooden blades and a bicycle wheel at the top, standing in a red dirt yard beside a thatched house in Malawi, with people nearby.",
+        "caption": "William Kamkwamba's old windmill in Malawi, built from wood and scrap parts, including a bicycle wheel. Where did the energy come from, and where does it go?",
+        "credit": {
+          "text": "Photo by Erik (HASH) Hersman, via Wikimedia Commons.",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "licenseLabel": "CC BY 2.0",
+          "adapted": "Resized"
+        }
+      },
+      {
         "type": "paragraph",
         "text": "Energy is what makes things move, heat up, light up, grow and change. Nothing happens without it.\n\nLook at your hand. The energy that lets you move it started somewhere. Can you trace it back?"
       },
@@ -387,18 +399,6 @@
       {
         "type": "paragraph",
         "text": "People have always found ways to catch, move and use energy. Tap each card and ask: **Where did the energy come from? Where did it go? Who got to use it?**"
-      },
-      {
-        "type": "image",
-        "src": "/media/physics/m1/kamkwamba-windmill.webp",
-        "alt": "A tall wooden windmill with four wooden blades and a bicycle wheel at the top, standing in a red dirt yard beside a thatched house in Malawi, with people nearby.",
-        "caption": "William Kamkwamba's old windmill in Malawi, built from wood and scrap parts, including a bicycle wheel.",
-        "credit": {
-          "text": "Photo by Erik (HASH) Hersman, via Wikimedia Commons.",
-          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-          "licenseLabel": "CC BY 2.0",
-          "adapted": "Resized"
-        }
       },
       {
         "type": "image",
