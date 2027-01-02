@@ -625,7 +625,16 @@ export default function KushGallery() {
   const drag = useRef({ down: false, moved: false, sx: 0, lx: 0 })
   const [look, setLook] = useState(null)
   const [pyr, setPyr] = useState(false)
-  const [wealth, setWealth] = useState(false)
+  const [wealth, setWealthState] = useState(() => typeof window !== 'undefined' && window.location.hash === '#wealth')
+  // The hash keeps a refresh inside the wealth pages.
+  const setWealth = (on) => {
+    setWealthState(on)
+    try {
+      window.history.replaceState(null, '', on ? '#wealth' : window.location.pathname + window.location.search)
+    } catch (e) {
+      /* ignore */
+    }
+  }
   const [walked, setWalked] = useState(false)
   const [dim, setDim] = useState({ w: window.innerWidth, h: window.innerHeight })
   const goStory = (at) => navigate(story(at))

@@ -109,7 +109,8 @@
           "I think it is true": "That is a fine starting idea. A good scientist asks next: how would we check?",
           "I think it is not true": "That is a fine starting idea too. A good scientist asks next: how would we check?",
           "I would need to test it": "That is exactly the scientist's move. You will design the test later in this module."
-        }
+        },
+        "mag": true
       },
       {
         "type": "reflection",
@@ -161,11 +162,8 @@
             "text": "Write down what happened, even when it is not what you hoped. Records let other people check your work."
           }
         ],
-        "bleed": true
-      },
-      {
-        "type": "paragraph",
-        "text": "Science starts with a question: Why does sound travel? Why does fire rise? Why do the stars move across the sky? People have asked questions like these for thousands of years and answered them by watching closely, testing, and passing knowledge on."
+        "bleed": true,
+        "overlay": "Science starts with a question: Why does sound travel? Why does fire rise? Why do the stars move across the sky? People have asked questions like these for thousands of years and answered them by watching closely, testing, and passing knowledge on."
       },
       {
         "type": "flipcards",
@@ -192,7 +190,8 @@
             "front": "5. Make a claim",
             "back": "What does the evidence show? Say how sure you are."
           }
-        ]
+        ],
+        "mag": true
       },
       {
         "type": "pullquote",
@@ -295,11 +294,8 @@
           }
         ],
         "wide": true,
-        "bleed": true
-      },
-      {
-        "type": "paragraph",
-        "text": "Science grows in labs, but also in fields, workshops, kitchens, ships and homes. Tap each card and ask: **What did they test? How did they know it worked?**"
+        "bleed": true,
+        "overlay": "Science grows in labs, but also in fields, workshops, kitchens, ships and homes. Tap each card and ask: What did they test? How did they know it worked?"
       },
       {
         "type": "flipcards",
@@ -322,7 +318,8 @@
             "front": "Katherine Johnson",
             "back": "A NASA mathematician who calculated the path for Freedom 7 and checked orbit equations by hand for the Friendship 7 flight."
           }
-        ]
+        ],
+        "mag": true
       },
       {
         "type": "paragraph",
@@ -349,7 +346,8 @@
         ],
         "button": "Show me",
         "revealTitle": "The bigger the claim, the stronger the evidence we need.",
-        "reveal": "You can test the plant claim this week with a fair test. The time travel claim is huge, so it needs very strong, repeatable evidence before anyone should believe it. Being curious about it is fine. Saying \"we have not checked this yet\" is how scientists stay honest."
+        "reveal": "You can test the plant claim this week with a fair test. The time travel claim is huge, so it needs very strong, repeatable evidence before anyone should believe it. Being curious about it is fine. Saying \"we have not checked this yet\" is how scientists stay honest.",
+        "mag": true
       },
       {
         "type": "heading",
@@ -398,11 +396,8 @@
             "text": "Two clocks that start together can end up slightly apart if one moves faster or sits where gravity is weaker. The difference is tiny, but GPS is sensitive enough to need the fix."
           }
         ],
-        "bleed": true
-      },
-      {
-        "type": "paragraph",
-        "text": "Is time flexible? In measured, tested ways, yes. Einstein's theory says clocks tick at slightly different rates depending on speed and gravity. GPS satellites carry atomic clocks that need a correction of about **38 millionths of a second per day**, or your phone map would slowly drift off. This is the standard any big claim has to meet: measured, tested and repeatable."
+        "bleed": true,
+        "overlay": "Is time flexible? In measured, tested ways, yes. Einstein's theory says clocks tick at slightly different rates depending on speed and gravity. GPS satellites carry atomic clocks that need a correction of about 38 millionths of a second per day, or your phone map would slowly drift off. This is the standard any big claim has to meet: measured, tested and repeatable."
       },
       {
         "type": "deepdive",
@@ -598,7 +593,8 @@
             "answer": 1,
             "explain": "A measurement others can repeat is stronger evidence than a story that cannot be checked."
           }
-        ]
+        ],
+        "mag": true
       },
       {
         "type": "sources",

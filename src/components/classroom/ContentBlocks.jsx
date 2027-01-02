@@ -20,6 +20,7 @@ import { Germination, GrowthSim, LifeCycles, PlantParts, Photosynthesis, Pollina
 import { Credit, FIT_IMG, GlowFigure, HotspotsBlock, SystemsBlock, VideoBlock } from './MediaBlocks'
 import ParallaxCover from './ParallaxCover'
 import Editorial, { PullQuote } from './Editorial'
+import { MagCards, PullThread } from './MagInteractions'
 import ReflexArc from './ReflexArc'
 import AirPath from './AirPath'
 import FoodPath from './FoodPath'
@@ -575,16 +576,30 @@ function QuizBlock({ block, where, layer }) {
   const score = questions.reduce((n, q, i) => n + (chosen[i] === q.answer ? 1 : 0), 0)
 
   return (
-    <div className="rounded-sm border border-[var(--color-gold)]/30 p-5">
-      {block.title && <p className="font-display text-xl text-[var(--color-paper)]">{block.title}</p>}
-      <ol className="mt-4 space-y-6">
+    <div className={block.mag ? 'my-10' : 'rounded-sm border border-[var(--color-gold)]/30 p-5'}>
+      {block.title && (
+        <p
+          className={
+            block.mag ? 'font-[family-name:var(--font-impact)] text-[clamp(2.4rem,11vw,4rem)] uppercase leading-[0.9] text-[var(--color-paper)]' : 'font-display text-xl text-[var(--color-paper)]'
+          }
+        >
+          {block.title}
+        </p>
+      )}
+      <ol className={block.mag ? 'mt-6 space-y-12' : 'mt-4 space-y-6'}>
         {questions.map((q, qi) => (
           <li key={qi}>
-            <p className="text-base text-[var(--color-paper)]">
-              <span className="mr-2 font-semibold text-[var(--color-gold)]">{qi + 1}.</span>
+            <p
+              className={
+                block.mag ? 'relative font-[family-name:var(--font-impact)] text-[clamp(1.7rem,7.5vw,2.6rem)] uppercase leading-[1] text-[var(--color-paper)]' : 'text-base text-[var(--color-paper)]'
+              }
+            >
+              <span className={block.mag ? 'mb-1 block text-[11px] font-semibold tracking-[0.28em] text-[var(--color-gold)]' : 'mr-2 font-semibold text-[var(--color-gold)]'}>
+                {block.mag ? `QUESTION ${qi + 1} OF ${total}` : `${qi + 1}.`}
+              </span>
               <Inline text={q.q} />
             </p>
-            <div className="mt-3 grid gap-2">
+            <div className={block.mag ? 'mt-4 grid' : 'mt-3 grid gap-2'}>
               {q.options.map((opt, oi) => {
                 const picked = chosen[qi] === oi
                 const done = chosen[qi] !== undefined
@@ -603,8 +618,13 @@ function QuizBlock({ block, where, layer }) {
                     disabled={done}
                     onClick={() => choose(qi, oi)}
                     aria-pressed={picked}
-                    className={`rounded-sm border px-4 py-2.5 text-left text-sm text-[var(--color-titanium)] transition-colors ${tone}`}
+                    className={
+                      block.mag
+                        ? `group flex items-baseline gap-4 border-t px-1 py-4 text-left text-[17px] leading-snug transition-all ${tone} ${done && right ? 'border-l-[3px] pl-3' : ''} ${!done ? 'hover:pl-3 hover:text-[var(--color-paper)]' : ''}`
+                        : `rounded-sm border px-4 py-2.5 text-left text-sm text-[var(--color-titanium)] transition-colors ${tone}`
+                    }
                   >
+                    {block.mag && <span className="w-5 shrink-0 text-[11px] font-semibold tracking-[0.2em] text-[var(--color-gold)]/80">{'ABCD'[oi]}</span>}
                     {opt}
                     {done && right && <span className="ml-2 text-[var(--color-gold)]">(correct)</span>}
                   </button>
@@ -901,9 +921,9 @@ export default function ContentBlocks({ blocks, layer, where }) {
           case 'checklist':
             return <Checklist key={key} block={block} />
           case 'orderreveal':
-            return <OrderReveal key={key} block={block} />
+            return block.mag ? <PullThread key={key} block={block} /> : <OrderReveal key={key} block={block} />
           case 'flipcards':
-            return <FlipCards key={key} block={block} />
+            return block.mag ? <MagCards key={key} block={block} /> : <FlipCards key={key} block={block} />
           case 'soilparts':
             return <SoilParts key={key} block={block} />
           case 'courseprofile':
@@ -1085,7 +1105,7 @@ export default function ContentBlocks({ blocks, layer, where }) {
           case 'systemweb':
             return <SystemWeb key={key} block={block} where={where} />
           case 'parallaxcover':
-            return <ParallaxCover key={key} block={block} />
+            return <ParallaxCover key={key} block={block} Inline={Inline} />
           case 'pullquote':
             return <PullQuote key={key} text={block.text} accent={block.accent} />
           case 'editorial':

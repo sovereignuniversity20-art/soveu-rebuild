@@ -42,10 +42,22 @@ export default function ChoicePoll({ block, Inline, where = {} }) {
   }
 
   return (
-    <section aria-label={block.title || block.prompt} className="my-8 rounded-sm border border-[var(--color-gold)]/30 bg-[var(--color-onyx)]/70 p-5">
-      {block.title && <h3 className="font-impact text-2xl uppercase tracking-wide text-[var(--color-paper)]">{block.title}</h3>}
-      <p className="mt-1 font-display text-2xl text-[var(--color-paper)]">{block.prompt}</p>
-      <div className="mt-3 grid grid-cols-2 gap-2">
+    <section aria-label={block.title || block.prompt} className={block.mag ? 'my-10' : 'my-8 rounded-sm border border-[var(--color-gold)]/30 bg-[var(--color-onyx)]/70 p-5'}>
+      {block.title && (
+        <h3 className={block.mag ? 'text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--color-gold)]' : 'font-impact text-2xl uppercase tracking-wide text-[var(--color-paper)]'}>
+          {block.title}
+        </h3>
+      )}
+      <p
+        className={
+          block.mag
+            ? 'mt-3 font-[family-name:var(--font-impact)] text-[clamp(2rem,9vw,3.4rem)] uppercase leading-[0.95] text-[var(--color-paper)]'
+            : 'mt-1 font-display text-2xl text-[var(--color-paper)]'
+        }
+      >
+        {block.prompt}
+      </p>
+      <div className={block.mag ? 'mt-5 grid' : 'mt-3 grid grid-cols-2 gap-2'}>
         {(block.options || []).map((o) => (
           <button
             key={o}
@@ -55,7 +67,11 @@ export default function ChoicePoll({ block, Inline, where = {} }) {
               setPick(o)
               setStatus(null)
             }}
-            className={`rounded-sm border px-3 py-3 text-base font-semibold ${pick === o ? 'border-[var(--color-gold)] bg-[var(--color-gold)] text-[var(--color-ink-on-gold)]' : 'border-[var(--color-gold)]/40 text-[var(--color-paper)]'}`}
+            className={
+              block.mag
+                ? `border-t px-1 py-4 text-left text-xl transition-all ${pick === o ? 'border-l-[3px] border-[var(--color-gold)] pl-3 text-[var(--color-gold)]' : pick ? 'border-[var(--color-paper)]/15 text-[var(--color-paper)]/40' : 'border-[var(--color-paper)]/25 text-[var(--color-paper)] hover:pl-3 hover:text-[var(--color-gold)]'}`
+                : `rounded-sm border px-3 py-3 text-base font-semibold ${pick === o ? 'border-[var(--color-gold)] bg-[var(--color-gold)] text-[var(--color-ink-on-gold)]' : 'border-[var(--color-gold)]/40 text-[var(--color-paper)]'}`
+            }
           >
             {o}
           </button>

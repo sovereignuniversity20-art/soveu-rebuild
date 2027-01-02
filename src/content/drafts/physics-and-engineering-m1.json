@@ -127,7 +127,8 @@
         ],
         "button": "Show me",
         "revealTitle": "Sun, plants, food, people, movement.",
-        "reveal": "Sunlight gives plants energy. Plants store it as food. Your body uses that food to move. Most of the energy you use to run, think and grow began as sunlight. A little more of it ends up as heat that warms the air around you."
+        "reveal": "Sunlight gives plants energy. Plants store it as food. Your body uses that food to move. Most of the energy you use to run, think and grow began as sunlight. A little more of it ends up as heat that warms the air around you.",
+        "mag": true
       },
       {
         "type": "reflection",
@@ -187,11 +188,8 @@
           }
         ],
         "accent": "#4fe0c8",
-        "bleed": true
-      },
-      {
-        "type": "paragraph",
-        "text": "Tap each part of the map to see how energy moves through it."
+        "bleed": true,
+        "overlay": "Tap each part of the map to see how energy moves through it."
       },
       {
         "type": "flipcards",
@@ -218,7 +216,8 @@
             "front": "Machines",
             "back": "Machines use energy too: electricity, fuel or wind and water. Like your body, they turn it into motion, light and heat."
           }
-        ]
+        ],
+        "mag": true
       },
       {
         "type": "phase",
@@ -257,11 +256,8 @@
           }
         ],
         "accent": "#4fe0c8",
-        "bleed": true
-      },
-      {
-        "type": "paragraph",
-        "text": "**Energy is the ability to cause change.** When something moves, heats up, lights up, grows or changes, energy is involved.\n\nEnergy is not a force and it is not a substance you can hold. It is a number scientists use to keep track of what a system can do."
+        "bleed": true,
+        "overlay": "Energy is the ability to cause change. When something moves, heats up, lights up, grows or changes, energy is involved.\n\nEnergy is not a force and it is not a substance you can hold. It is a number scientists use to keep track of what a system can do."
       },
       {
         "type": "parallaxcover",
@@ -363,7 +359,8 @@
             "front": "Nuclear",
             "back": "The Sun shines because its core turns tiny amounts of matter into huge amounts of energy."
           }
-        ]
+        ],
+        "mag": true
       },
       {
         "type": "heading",
@@ -424,7 +421,8 @@
         ],
         "button": "Show me",
         "revealTitle": "Energy never works alone.",
-        "reveal": "Energy moves through a chain of systems. At each step some of it becomes heat that spreads into the environment. When one part of the system changes, the others are affected."
+        "reveal": "Energy moves through a chain of systems. At each step some of it becomes heat that spreads into the environment. When one part of the system changes, the others are affected.",
+        "mag": true
       },
       {
         "type": "phase",
@@ -501,7 +499,8 @@
             "front": "William Kamkwamba (Malawi)",
             "back": "In 2002, at age 14, he built a wind turbine from scrap and a design he found in a library book called Using Energy. It powered lights in his family's home. At the time only about 2 out of every 100 Malawians had electricity."
           }
-        ]
+        ],
+        "mag": true
       },
       {
         "type": "paragraph",
@@ -531,7 +530,8 @@
           "It affects learning and jobs": "Yes. Light to read at night and power for tools and computers matter. There is more, too.",
           "It affects all of these": "Yes. Energy access touches health, learning, work and safety, all at once.",
           "Not sure": "That is fair. Think about one day without power. What would change?"
-        }
+        },
+        "mag": true
       },
       {
         "type": "reflection",
@@ -608,11 +608,8 @@
           }
         ],
         "accent": "#4fe0c8",
-        "bleed": true
-      },
-      {
-        "type": "paragraph",
-        "text": "Scientists studying energy change one variable, measure what happens, compare the results and look for patterns. You will try a home lab using the fair test moves from Module 0."
+        "bleed": true,
+        "overlay": "Scientists studying energy change one variable, measure what happens, compare the results and look for patterns. You will try a home lab using the fair test moves from Module 0."
       },
       {
         "type": "callout",
@@ -742,7 +739,8 @@
             "answer": 0,
             "explain": "Reliable energy supports hospitals, schools, food storage, light and jobs."
           }
-        ]
+        ],
+        "mag": true
       },
       {
         "type": "sources",

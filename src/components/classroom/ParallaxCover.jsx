@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from 'react'
  * block = { src, alt, caption, credit, ratio?: '4 / 5', accent?, hotspots: [{ x, y, label, title, text }] }
  * x and y are fractions of the picture (0 to 1).
  */
-export default function ParallaxCover({ block }) {
+export default function ParallaxCover({ block, Inline }) {
   const { src, alt = '', caption, credit, ratio = block.wide ? '16 / 9' : '4 / 5', accent = '#f0b24c', hotspots = [] } = block
   const frame = useRef(null)
   const [open, setOpen] = useState(null)
@@ -76,7 +76,7 @@ export default function ParallaxCover({ block }) {
       <div
         ref={frame}
         className={`relative w-full select-none overflow-hidden bg-black ${bleed ? 'mx-auto max-h-[86vh]' : 'rounded-sm border border-[var(--color-gold)]/30 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.95)]'}`}
-        style={{ aspectRatio: bleed ? (block.cover ? '3 / 4' : block.wide ? '16 / 9' : '4 / 5') : ratio, '--px': 0, '--py': 0 }}
+        style={{ aspectRatio: bleed ? (block.cover ? '3 / 4' : block.wide ? '16 / 9' : block.overlay ? '4 / 5.6' : '4 / 5') : ratio, '--px': 0, '--py': 0 }}
       >
         {/* the picture and its tappable objects move together, slowly */}
         <div className="absolute inset-0 will-change-transform" style={{ transform: 'translate3d(calc(var(--px) * -9px), calc(var(--py) * -11px), 0) scale(1.06)' }}>
@@ -142,7 +142,7 @@ export default function ParallaxCover({ block }) {
           className="pointer-events-none absolute inset-0 z-[4]"
           style={{
             background: bleed
-              ? 'linear-gradient(to bottom, rgba(9,12,20,.55) 0%, rgba(9,12,20,0) 20%, rgba(9,12,20,0) 78%, rgba(9,12,20,.9) 96%, rgb(9,12,20) 100%)'
+              ? 'linear-gradient(to bottom, rgba(9,12,20,.55) 0%, rgba(9,12,20,0) 20%, rgba(9,12,20,0) ' + (block.overlay ? '70%' : '78%') + ', rgba(9,12,20,.9) 96%, rgb(9,12,20) 100%)'
               : 'radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,0.55) 100%)',
           }}
         />
@@ -179,6 +179,16 @@ export default function ParallaxCover({ block }) {
           </span>
         )}
       </div>
+      {block.overlay && Inline && (
+        <div className="pointer-events-none relative z-[6] mx-auto -mt-14 max-w-3xl px-5">
+          <p
+            className="text-[18px] leading-[1.65] text-[var(--color-paper)] first-letter:float-left first-letter:mr-2 first-letter:mt-1 first-letter:font-[family-name:var(--font-impact)] first-letter:text-[4rem] first-letter:leading-[0.8] first-letter:text-[var(--dc)]"
+            style={{ '--dc': accent, textShadow: '0 1px 14px rgba(0,0,0,.85)' }}
+          >
+            <Inline text={block.overlay} />
+          </p>
+        </div>
+      )}
       {active && (
         <div className={`mt-3 border-l-[3px] border-[var(--color-gold)] bg-transparent py-1 pl-4 text-left ${bleed ? 'mx-auto max-w-3xl px-5' : ''}`} role="status">
           <p className="font-[family-name:var(--font-impact)] text-sm uppercase tracking-[0.08em] text-[var(--color-gold-bright)]">{active.title}</p>
