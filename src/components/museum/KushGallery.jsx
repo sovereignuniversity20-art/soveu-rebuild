@@ -252,13 +252,14 @@ function WealthViewer({ onClose, onStory }) {
           Inline={WealthInline}
           block={{
             layout: 'bleed',
-            src: '/media/kush/scenes/river-trade.webp',
-            alt: 'An imagined scene of pack animals carrying baskets along a sandstone cliff beside the Nile.',
+            src: '/media/kush/motion/hand-raised.webp',
+            video: { src: '/media/kush/motion/hand-raised.mp4', poster: '/media/kush/motion/hand-raised.webp' },
+            alt: 'A moving picture of an imagined scholar with star-dot makeup looking at the viewer, raising a hand toward the camera.',
             kicker: 'The Nile road',
             headline: 'Who held the wealth?',
             deck: 'Gold, ivory, ebony and incense moved north from Nubia. Who gained depends on who tells it.',
             paragraphs: [],
-            credit: { text: 'AI-assisted art by SoveU, made with Midjourney. An imagined river road, not a photograph or a record.' },
+            credit: { text: MOTION },
             accent: GOLD,
           }}
         />
