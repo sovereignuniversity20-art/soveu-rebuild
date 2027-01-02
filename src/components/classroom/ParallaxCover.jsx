@@ -142,7 +142,9 @@ export default function ParallaxCover({ block, Inline }) {
           className="pointer-events-none absolute inset-0 z-[4]"
           style={{
             background: bleed
-              ? 'linear-gradient(to bottom, rgba(9,12,20,.55) 0%, rgba(9,12,20,0) 20%, rgba(9,12,20,0) ' + (block.overlay ? '70%' : '78%') + ', rgba(9,12,20,.9) 96%, rgb(9,12,20) 100%)'
+              ? 'linear-gradient(to bottom, rgba(9,12,20,.55) 0%, rgba(9,12,20,0) 20%, rgba(9,12,20,0) ' +
+                (block.overlay ? '38%, rgba(9,12,20,.62) 62%, rgba(9,12,20,.86) 80%, rgba(9,12,20,.96) 93%' : '78%, rgba(9,12,20,.9) 96%') +
+                ', rgb(9,12,20) 100%)'
               : 'radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,0.55) 100%)',
           }}
         />
@@ -183,7 +185,7 @@ export default function ParallaxCover({ block, Inline }) {
         <div className="pointer-events-none relative z-[6] mx-auto -mt-14 max-w-3xl px-5">
           <p
             className="text-[18px] leading-[1.65] text-[var(--color-paper)] first-letter:float-left first-letter:mr-2 first-letter:mt-1 first-letter:font-[family-name:var(--font-impact)] first-letter:text-[4rem] first-letter:leading-[0.8] first-letter:text-[var(--dc)]"
-            style={{ '--dc': accent, textShadow: '0 1px 14px rgba(0,0,0,.85)' }}
+            style={{ '--dc': accent, textShadow: '0 1px 3px rgba(0,0,0,.9), 0 2px 16px rgba(0,0,0,.9)' }}
           >
             <Inline text={block.overlay} />
           </p>
