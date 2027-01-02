@@ -416,16 +416,15 @@ function Tiled({ src, h, period, view }) {
 }
 
 function Glow() {
+  // a soft pool of lantern light on the object itself, not a beam from the ceiling
   return (
     <span
       className="pointer-events-none absolute left-1/2 -translate-x-1/2 mix-blend-screen"
       style={{
-        bottom: '100%',
-        marginBottom: -30,
-        width: 300,
-        height: 420,
-        background: 'linear-gradient(rgba(255,214,150,.20), rgba(255,214,150,0) 92%)',
-        clipPath: 'polygon(42% 0, 58% 0, 100% 100%, 0 100%)',
+        bottom: 10,
+        width: 380,
+        height: 400,
+        background: 'radial-gradient(ellipse 50% 50% at 50% 55%, rgba(255,196,128,.17), rgba(255,170,90,.06) 55%, transparent 78%)',
       }}
       aria-hidden="true"
     />
@@ -765,7 +764,7 @@ export default function KushGallery() {
         className="pointer-events-none absolute inset-x-0 top-0"
         style={{
           height: ceilH,
-          backgroundImage: `repeating-linear-gradient(90deg, rgba(0,0,0,.55) 0 ${14 * S}px, rgba(255,200,130,.05) ${14 * S}px ${beamGap * 0.5}px, transparent ${beamGap * 0.5}px ${beamGap}px), linear-gradient(#070509 0%, #170f0a 70%, #2a1b10 100%)`,
+          backgroundImage: `repeating-linear-gradient(90deg, rgba(0,0,0,.55) 0 ${14 * S}px, transparent ${14 * S}px ${beamGap}px), linear-gradient(#070509 0%, #170f0a 70%, #2a1b10 100%)`,
           backgroundPositionX: 'calc(var(--cx, 0px) * -0.8)',
           boxShadow: '0 -1px 0 #000, 0 3px 0 rgba(201,162,75,.65), 0 16px 26px rgba(0,0,0,.65)',
         }}
@@ -791,21 +790,35 @@ export default function KushGallery() {
           const w = (a ? 200 : 180) * [0.5, 0.42, 0.56, 0.46][j % 4] * S
           const h = w * (a ? 721 / 200 : 852 / 180)
           const drop = ceilH + [34, 70, 20, 56][j % 4] * S
+          const fx = w * (a ? 0.475 : 0.52) // where the flame sits in the lantern picture
+          const fy = drop - h + h * (a ? 0.878 : 0.9)
           return (
             <div
               key={i}
               className="kg-anim absolute top-0"
               style={{ left: 120 * S + i * lanternGap, width: w, transformOrigin: '50% 0', animation: `kg-sway ${5 + (j % 3)}s ease-in-out ${-j * 1.7}s infinite` }}
             >
+              {/* light comes from the flame: a halo around it, and a soft cone falling from it */}
               <span
-                className="absolute left-1/2 rounded-full mix-blend-screen"
+                className="absolute rounded-full mix-blend-screen"
                 style={{
-                  top: drop - h * 0.34,
-                  width: w * 3.4,
-                  height: w * 3.4,
-                  marginLeft: -w * 1.7,
-                  marginTop: -w * 1.2,
-                  background: 'radial-gradient(circle, rgba(255,190,110,.34), transparent 65%)',
+                  left: fx - w * 2.6,
+                  top: fy - w * 2.6,
+                  width: w * 5.2,
+                  height: w * 5.2,
+                  background: 'radial-gradient(circle, rgba(255,220,160,.7) 0%, rgba(255,180,98,.38) 14%, rgba(255,160,80,.13) 40%, transparent 68%)',
+                }}
+              />
+              <span
+                className="absolute mix-blend-screen"
+                style={{
+                  left: fx - w * 4,
+                  top: fy - w * 0.1,
+                  width: w * 8,
+                  height: w * 9,
+                  background: 'conic-gradient(from 158deg at 50% 0%, transparent 0deg, rgba(255,186,108,.12) 8deg, rgba(255,200,125,.34) 22deg, rgba(255,186,108,.12) 36deg, transparent 44deg)',
+                  WebkitMaskImage: 'linear-gradient(#000 0%, rgba(0,0,0,.55) 40%, transparent 92%)',
+                  maskImage: 'linear-gradient(#000 0%, rgba(0,0,0,.55) 40%, transparent 92%)',
                 }}
               />
               <img src={`/media/kush/room/lantern-${a ? 'a' : 'b'}.webp`} alt="" draggable={false} className="relative block w-full" style={{ marginTop: drop - h }} />
