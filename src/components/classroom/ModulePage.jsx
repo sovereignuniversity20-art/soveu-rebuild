@@ -267,7 +267,7 @@ export default function ModulePage() {
       role="dialog"
       aria-modal="true"
       aria-label={`${currentModule?.title || 'Module'}, full screen`}
-      className={`fixed inset-0 z-[90] overflow-y-auto bg-[var(--color-onyx)] ${isLight ? 'reading-light' : ''}`}
+      className={`fixed inset-0 z-[90] overflow-y-auto overflow-x-hidden bg-[var(--color-onyx)] ${isLight ? 'reading-light' : ''}`}
     >
       {page}
     </div>

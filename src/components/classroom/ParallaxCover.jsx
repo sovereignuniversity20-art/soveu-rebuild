@@ -64,6 +64,7 @@ export default function ParallaxCover({ block, Inline }) {
   const active = open != null ? hotspots[open] : null
   const bleed = !!(block.bleed || block.cover)
   // the fade under overlaid text follows the page color, so it is dark in dark mode and light (with charcoal text) in light reading mode
+  const onFade = (h) => !!block.overlay && h.y > 0.64
   const fade = (a) => `color-mix(in srgb, var(--color-onyx) ${Math.round(a * 100)}%, transparent)`
 
   return (
@@ -102,7 +103,7 @@ export default function ParallaxCover({ block, Inline }) {
                   <span className="relative block h-2.5 w-2.5 rounded-full bg-white/90 ring-1 ring-black/40 transition-all duration-300 group-hover:scale-150 group-hover:shadow-[0_0_16px_3px_rgba(255,255,255,0.9)]" />
                   <span
                     className="absolute left-full top-1/2 ml-2 -translate-y-1/2 whitespace-pre text-left text-[10px] font-semibold uppercase leading-tight tracking-[0.16em] text-white/65 transition-colors duration-300 group-hover:text-white"
-                    style={{ textShadow: '0 1px 8px #000, 0 0 2px #000' }}
+                    style={onFade(h) ? { color: 'var(--color-paper)', textShadow: '0 0 8px var(--color-onyx), 0 0 3px var(--color-onyx)' } : { textShadow: '0 1px 8px #000, 0 0 2px #000' }}
                   >
                     {h.label}
                   </span>
@@ -177,20 +178,28 @@ export default function ParallaxCover({ block, Inline }) {
             )}
           </div>
         )}
-        {bleed && active?.panel && (
+        {active && block.popup !== 'below' && (
           <div
             key={open}
             role="status"
-            className="absolute z-[7] rounded-sm border-l-[3px] border-[var(--color-gold)] py-2 pl-3 pr-2.5 text-left backdrop-blur-[3px]"
+            className="absolute z-[7] rounded-sm border-l-[3px] border-[var(--color-gold)] py-2 pl-3 pr-8 text-left shadow-[0_8px_30px_rgba(0,0,0,.45)] backdrop-blur-[3px]"
             style={{
-              background: 'color-mix(in srgb, var(--color-onyx) 84%, transparent)',
-              [active.panel.side === 'right' ? 'right' : 'left']: '3%',
-              top: `${(active.panel.top ?? 0.1) * 100}%`,
-              width: '39%',
-              maxHeight: '78%',
+              background: 'color-mix(in srgb, var(--color-onyx) 86%, transparent)',
+              [(active.panel?.side || (active.x > 0.5 ? 'left' : 'right')) === 'right' ? 'right' : 'left']: '3%',
+              top: `${(active.panel?.top ?? Math.min(Math.max(active.y - 0.16, 0.04), 0.5)) * 100}%`,
+              width: '44%',
+              maxHeight: '88%',
               overflowY: 'auto',
             }}
           >
+            <button
+              type="button"
+              onClick={() => setOpen(null)}
+              aria-label="Close"
+              className="absolute right-1 top-1 flex h-7 w-7 items-center justify-center rounded-full text-lg leading-none text-[var(--color-paper)]/80 hover:text-[var(--color-paper)]"
+            >
+              ×
+            </button>
             <p className="font-[family-name:var(--font-impact)] text-[clamp(0.78rem,3.2vw,1rem)] uppercase leading-tight tracking-[0.06em] text-[var(--color-gold-bright)]">{active.title}</p>
             <p className="mt-1 text-[clamp(0.68rem,2.9vw,0.86rem)] leading-snug text-[var(--color-paper)]">{active.text}</p>
           </div>
@@ -211,7 +220,7 @@ export default function ParallaxCover({ block, Inline }) {
           </p>
         </div>
       )}
-      {active && !(bleed && active.panel) && (
+      {active && block.popup === 'below' && (
         <div className={`mt-3 border-l-[3px] border-[var(--color-gold)] bg-transparent py-1 pl-4 text-left ${bleed ? 'mx-auto max-w-3xl px-5' : ''}`} role="status">
           <p className="font-[family-name:var(--font-impact)] text-sm uppercase tracking-[0.08em] text-[var(--color-gold-bright)]">{active.title}</p>
           <p className="mt-1 text-sm leading-relaxed text-[var(--color-paper)]/90">{active.text}</p>

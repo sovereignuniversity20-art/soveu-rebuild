@@ -25,7 +25,7 @@ export default function ModuleReader({ body, videoUrl, where, empty = false }) {
   return (
     // Scoped light-reading mode: CSS variables only cascade to descendants,
     // so this wrapper paints its own background (see index.css).
-    <div className={`-mx-6 bg-[var(--color-onyx)] px-6 pb-10 ${isLight ? 'reading-light' : ''}`}>
+    <div className={`-mx-6 overflow-x-clip bg-[var(--color-onyx)] px-6 pb-10 ${isLight ? 'reading-light' : ''}`}>
       <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
         {hasLayers && <LayerToggle layer={layer} onChange={setLayer} labels={body?.layerLabels} />}
         <ReadingThemeToggle isLight={isLight} onToggle={toggle} />

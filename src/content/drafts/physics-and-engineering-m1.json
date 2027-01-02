@@ -432,14 +432,9 @@
         "mag": true
       },
       {
-        "type": "paragraph",
-        "text": "People have always found ways to catch, move and use energy. Tap each card and ask: **Where did the energy come from? Where did it go? Who got to use it?**"
-      },
-      {
         "type": "image",
         "src": "/media/physics/m1/latimer-patent-252386.webp",
-        "panel": true,
-        "narrow": true,
+        "wrapText": "People have always found ways to catch, move and use energy. Tap each card and ask: Where did the energy come from? Where did it go? Who got to use it?",
         "alt": "The first page of United States patent number 252,386, Process of Manufacturing Carbons, by L. H. Latimer, patented January 17, 1882. It shows three line drawings of a carbonizing box and the blanks inside it.",
         "caption": "Lewis Latimer's patent for a better way to make carbon filaments for electric lamps, January 17, 1882. The drawings show the box where the filaments were heated.",
         "credit": {

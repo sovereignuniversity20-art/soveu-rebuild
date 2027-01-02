@@ -267,6 +267,7 @@
       {
         "type": "parallaxcover",
         "src": "/media/physics/m0/many-sciences.webp",
+        "popup": "below",
         "alt": "Three imagined scholars stand side by side against a dark night sky. One stands beside a large star chart and a brass lens, one holds a carved staff with shells and a woven net, and one stands beside a loom with glowing gold thread patterns.",
         "caption": "Three imagined scholars with tools that different peoples have used to know the world: a star chart, a staff and net, and a loom.",
         "credit": "AI-assisted art by SoveU, made with Midjourney. Art, not a record.",

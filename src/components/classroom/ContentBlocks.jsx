@@ -1111,6 +1111,27 @@ export default function ContentBlocks({ blocks, layer, where }) {
           case 'editorial':
             return <Editorial key={key} block={block} Inline={Inline} />
           case 'image':
+            if (block.wrapText) {
+              // Text flows around a picture that floats to the left (the Latimer patent).
+              return (
+                <div key={key} className="flow-root">
+                  <figure className="float-left mb-2 mr-4 w-[46%] max-w-[16rem]">
+                    <div className="rounded-sm bg-white p-2">
+                      <img src={block.src} alt={block.alt || ''} className="block h-auto w-full" loading="lazy" />
+                    </div>
+                    {block.caption && <figcaption className="mt-2 text-xs leading-snug text-[var(--color-titanium)]">{block.caption}</figcaption>}
+                    <Credit credit={block.credit} />
+                  </figure>
+                  {String(block.wrapText)
+                    .split('\n\n')
+                    .map((t, i) => (
+                      <p key={i} className="mb-3 text-base leading-relaxed text-[var(--color-paper)]">
+                        <Inline text={t} />
+                      </p>
+                    ))}
+                </div>
+              )
+            }
             return (
               <figure key={key} className={block.small ? 'mx-auto max-w-[13rem]' : block.narrow ? 'mx-auto max-w-sm' : undefined}>
                 {block.panel ? (
