@@ -39,7 +39,7 @@ export default function ModuleReader({ body, videoUrl, where, empty = false }) {
 
       {!empty && blocks && (
         <div className="mt-6">
-          {blocks.some((b) => b.type === 'phase') ? <LessonSteps blocks={blocks} layer={layer} where={where} /> : <ContentBlocks blocks={blocks} layer={layer} where={where} />}
+          {blocks.some((b) => b.type === 'phase') ? <LessonSteps key={`${where?.classSlug}-${where?.moduleOrder}`} blocks={blocks} layer={layer} where={where} /> : <ContentBlocks blocks={blocks} layer={layer} where={where} />}
         </div>
       )}
 

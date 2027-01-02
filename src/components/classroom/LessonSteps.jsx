@@ -52,10 +52,8 @@ export default function LessonSteps({ blocks, layer, where }) {
   const steps = useMemo(() => splitIntoSteps(blocks), [blocks])
   const stepKey = `soveu_lesson_step_${where?.classSlug}_${where?.moduleOrder}`
   const [view, setView] = useState(() => readStorage(VIEW_KEY, 'steps'))
-  const [index, setIndex] = useState(() => {
-    const saved = Number(readStorage(stepKey, '0'))
-    return Number.isInteger(saved) && saved >= 0 && saved < steps.length ? saved : 0
-  })
+  // Every visit to a module starts at step 1 (Hero, 2027-01-01). The step is still saved, but never restored on entry.
+  const [index, setIndex] = useState(0)
   const topRef = useRef(null)
   const firstRender = useRef(true)
 
