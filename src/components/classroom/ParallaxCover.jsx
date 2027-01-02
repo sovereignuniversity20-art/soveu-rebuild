@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from 'react'
  * x and y are fractions of the picture (0 to 1).
  */
 export default function ParallaxCover({ block }) {
-  const { src, alt = '', caption, credit, ratio = '4 / 5', accent = '#f0b24c', hotspots = [] } = block
+  const { src, alt = '', caption, credit, ratio = block.wide ? '16 / 9' : '4 / 5', accent = '#f0b24c', hotspots = [] } = block
   const frame = useRef(null)
   const [open, setOpen] = useState(null)
 
@@ -64,7 +64,7 @@ export default function ParallaxCover({ block }) {
   const active = open != null ? hotspots[open] : null
 
   return (
-    <figure className="mx-auto w-full max-w-sm">
+    <figure className={`mx-auto w-full ${block.wide ? 'max-w-3xl' : 'max-w-sm'}`}>
       <style>{`
         @keyframes pc-drift-a { from { background-position: 0 0, 0 0, 0 0 } to { background-position: -120px 160px, 90px 140px, -60px 110px } }
         @keyframes pc-drift-b { from { background-position: 0 0, 0 0 } to { background-position: 140px -200px, -110px -170px } }

@@ -217,6 +217,58 @@
         "text": "**Energy is the ability to cause change.** When something moves, heats up, lights up, grows or changes, energy is involved.\n\nEnergy is not a force and it is not a substance you can hold. It is a number scientists use to keep track of what a system can do."
       },
       {
+        "type": "parallaxcover",
+        "src": "/media/physics/m1/seven-lights.webp",
+        "alt": "An imagined scholar stands in a dark room. Floating in a loose arc around her head are small lights, each a different kind of energy: a sun, a spark, a bulb, a glass bell, a flame and a small battery with a green glow.",
+        "caption": "An imagined scholar with small lights showing different ways energy shows up.",
+        "credit": "AI-assisted art by SoveU, made with Midjourney. Art, not a record.",
+        "hotspots": [
+          {
+            "x": 0.24,
+            "y": 0.355,
+            "label": "Sun",
+            "title": "Light from the Sun",
+            "text": "Sunlight is energy that travels as light. Plants, weather and solar panels all use it."
+          },
+          {
+            "x": 0.245,
+            "y": 0.43,
+            "label": "Spark",
+            "title": "Electrical energy",
+            "text": "A spark is electrical energy jumping through the air, and it turns into light, heat and sound as it goes."
+          },
+          {
+            "x": 0.355,
+            "y": 0.335,
+            "label": "Bulb",
+            "title": "Electricity to light",
+            "text": "A bulb changes electrical energy into light and a little heat."
+          },
+          {
+            "x": 0.65,
+            "y": 0.305,
+            "label": "Bell",
+            "title": "Sound energy",
+            "text": "A bell rings when it vibrates. Sound is energy moving as vibrations through the air."
+          },
+          {
+            "x": 0.755,
+            "y": 0.395,
+            "label": "Flame",
+            "title": "Chemical to heat and light",
+            "text": "Burning changes stored chemical energy into heat and light."
+          },
+          {
+            "x": 0.8,
+            "y": 0.465,
+            "label": "Battery",
+            "title": "Stored energy",
+            "text": "A battery stores energy in chemical form and releases it as electrical energy when it is in a circuit."
+          }
+        ],
+        "accent": "#4fe0c8"
+      },
+      {
         "type": "callout",
         "variant": "remember",
         "title": "Two big families",
@@ -362,6 +414,43 @@
         }
       },
       {
+        "type": "parallaxcover",
+        "src": "/media/physics/m1/inventors-workshop.webp",
+        "alt": "Two imagined scholars sit in a warm workshop. One draws a technical diagram of bulbs at a drafting table with a glowing filament bulb. The other sits beside a homemade generator made from a bicycle wheel and copper coils, with a lit bulb and an open library book.",
+        "caption": "Two imagined scholars in a workshop. They are not portraits of real people.",
+        "credit": "AI-assisted art by SoveU, made with Midjourney. Art, not a record.",
+        "hotspots": [
+          {
+            "x": 0.36,
+            "y": 0.395,
+            "label": "Filament\nbulb",
+            "title": "A glowing filament",
+            "text": "A thin filament glows when electric charge flows through it. Making filaments that lasted longer was a big engineering problem."
+          },
+          {
+            "x": 0.44,
+            "y": 0.525,
+            "label": "Drawings",
+            "title": "Drawing it so others can build it",
+            "text": "Engineers and patent draftsmen draw machines precisely so others can build and check them. Lewis Latimer worked as a patent draftsman."
+          },
+          {
+            "x": 0.83,
+            "y": 0.66,
+            "label": "Bicycle\ngenerator",
+            "title": "Motion to electricity",
+            "text": "A generator turns motion into electrical energy. Builders like William Kamkwamba have used scrap and bicycle parts to make their own."
+          },
+          {
+            "x": 0.58,
+            "y": 0.7,
+            "label": "Library\nbook",
+            "title": "Learn from a book",
+            "text": "Kamkwamba taught himself from a library book called Using Energy. Books and libraries are energy tools too."
+          }
+        ]
+      },
+      {
         "type": "flipcards",
         "title": "Energy inventors",
         "prompt": "Tap each card.",
@@ -413,10 +502,72 @@
         "placeholder": "In my community..."
       },
       {
+        "type": "parallaxcover",
+        "src": "/media/physics/m1/who-gets-energy.webp",
+        "alt": "An imagined scholar in a dark coat stands on a hillside at night under a bright moon. Behind her a town climbs the hill. On the left many windows and streetlights glow. On the right only a few candles and small lights show, and one child reads by a small light in a doorway. A power line runs across from the right.",
+        "caption": "An imagined scholar on a hillside at night. The lit town and the candle-lit side show that energy is not shared equally.",
+        "credit": "AI-assisted art by SoveU, made with Midjourney. Art, not a record.",
+        "hotspots": [
+          {
+            "x": 0.27,
+            "y": 0.6,
+            "label": "Lit\nbuildings",
+            "title": "Where the lights are on",
+            "text": "Where power lines reach, lights, refrigerators and machines can run all night. Schools, clinics and homes all depend on it."
+          },
+          {
+            "x": 0.86,
+            "y": 0.49,
+            "label": "Power\nline",
+            "title": "Lines are built one at a time",
+            "text": "Electric grids are built one line at a time. Where lines do not reach, people use candles, lanterns or small solar lights. Who decides where the next line goes is a real question."
+          },
+          {
+            "x": 0.775,
+            "y": 0.865,
+            "label": "Child\nreading",
+            "title": "Learning with what you have",
+            "text": "People keep learning with whatever light they have. The question for energy is who gets a fair share."
+          }
+        ],
+        "wide": true
+      },
+      {
         "type": "phase",
         "phase": "ledger",
         "minutes": "15 min",
         "title": "Test energy yourself"
+      },
+      {
+        "type": "parallaxcover",
+        "src": "/media/physics/m1/rubber-band.webp",
+        "alt": "An imagined scholar sits at a table at night in front of a window full of stars. He holds a stretched rubber band. A small ball has just left it, and a thin teal arc of light shows its path. A ruler, a book and a notebook lie on the table.",
+        "caption": "An imagined scholar launching a small ball with a rubber band. The teal arc shows its path.",
+        "credit": "AI-assisted art by SoveU, made with Midjourney. Art, not a record.",
+        "hotspots": [
+          {
+            "x": 0.36,
+            "y": 0.735,
+            "label": "Rubber\nband",
+            "title": "Stored energy",
+            "text": "A stretched rubber band stores energy. Let go and the energy changes into motion. Always aim away from faces."
+          },
+          {
+            "x": 0.235,
+            "y": 0.47,
+            "label": "Ball in\nflight",
+            "title": "Motion energy",
+            "text": "The ball carries motion energy as it flies. The arc shows where it goes."
+          },
+          {
+            "x": 0.13,
+            "y": 0.915,
+            "label": "Ruler",
+            "title": "Measure it",
+            "text": "Measure how far the ball goes each time you stretch the band the same amount, then a little more. Write down what you find."
+          }
+        ],
+        "accent": "#4fe0c8"
       },
       {
         "type": "paragraph",

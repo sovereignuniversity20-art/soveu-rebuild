@@ -232,6 +232,37 @@
         "title": "Many people, many sciences"
       },
       {
+        "type": "parallaxcover",
+        "src": "/media/physics/m0/many-sciences.webp",
+        "alt": "Three imagined scholars stand side by side against a dark night sky. One stands beside a large star chart and a brass lens, one holds a carved staff with shells and a woven net, and one stands beside a loom with glowing gold thread patterns.",
+        "caption": "Three imagined scholars with tools that different peoples have used to know the world: a star chart, a staff and net, and a loom.",
+        "credit": "AI-assisted art by SoveU, made with Midjourney. Art, not a record.",
+        "hotspots": [
+          {
+            "x": 0.1,
+            "y": 0.85,
+            "label": "Star\nchart",
+            "title": "Keeping track of the sky",
+            "text": "Many peoples around the world have kept careful records of the sky, to mark seasons, plan planting and find their way."
+          },
+          {
+            "x": 0.575,
+            "y": 0.58,
+            "label": "Carved\nstaff",
+            "title": "Reading wind and water",
+            "text": "Navigators in many places have learned to read stars, winds and ocean swells to travel far across open water."
+          },
+          {
+            "x": 0.86,
+            "y": 0.72,
+            "label": "Loom",
+            "title": "Patterns and math",
+            "text": "Weaving is full of science and math: counting threads, repeating shapes and planning a design before the first thread goes in."
+          }
+        ],
+        "wide": true
+      },
+      {
         "type": "paragraph",
         "text": "Science grows in labs, but also in fields, workshops, kitchens, ships and homes. Tap each card and ask: **What did they test? How did they know it worked?**"
       },
@@ -389,6 +420,36 @@
         "title": "Bring it home"
       },
       {
+        "type": "parallaxcover",
+        "src": "/media/physics/m0/rooftop-mirror.webp",
+        "alt": "Two imagined scholars sit at a small table on a rooftop at night. One rests beside a glass jar with a lit candle. A thin beam of light travels from the flame to a small mirror and on toward the other scholar's open notebook, with city lights in the distance.",
+        "caption": "Two imagined scholars with a jar lamp, a mirror and a notebook. The thin beam shows light bouncing.",
+        "credit": "AI-assisted art by SoveU, made with Midjourney. Art, not a record.",
+        "hotspots": [
+          {
+            "x": 0.37,
+            "y": 0.63,
+            "label": "Jar\nlamp",
+            "title": "A light source",
+            "text": "A flame makes its own light. That makes it a light source, like the Sun or a bulb."
+          },
+          {
+            "x": 0.52,
+            "y": 0.44,
+            "label": "Mirror",
+            "title": "Light bounces",
+            "text": "Light bounces off a mirror. It leaves at the same angle it arrives, which is how you can aim it."
+          },
+          {
+            "x": 0.69,
+            "y": 0.72,
+            "label": "Notebook",
+            "title": "Write it down",
+            "text": "Write what you saw, then test it again tomorrow to see if it happens the same way."
+          }
+        ]
+      },
+      {
         "type": "reflection",
         "promptId": "phys-m0-story",
         "prompt": "Where do you see science in your family or community? Who taught you something you now trust? What is one big claim you would like to check?",
@@ -403,6 +464,36 @@
         "type": "phase",
         "phase": "check",
         "title": "Check your thinking"
+      },
+      {
+        "type": "parallaxcover",
+        "src": "/media/physics/m0/jar-rainbow.webp",
+        "alt": "An imagined scholar holds a glass jar with a small candle flame in the dark. Below the jar, a thin beam of light crosses her coat and makes a tiny rainbow.",
+        "caption": "An imagined scholar with a candle jar. A tiny rainbow shows where the light bends.",
+        "credit": "AI-assisted art by SoveU, made with Midjourney. Art, not a record.",
+        "hotspots": [
+          {
+            "x": 0.5,
+            "y": 0.595,
+            "label": "Glass\njar",
+            "title": "Light through glass",
+            "text": "Light passes through glass, and glass can bend and scatter it."
+          },
+          {
+            "x": 0.515,
+            "y": 0.715,
+            "label": "Candle\nflame",
+            "title": "A flame",
+            "text": "A flame gives off both light and heat. It is changing stored energy into light and heat."
+          },
+          {
+            "x": 0.505,
+            "y": 0.845,
+            "label": "Tiny\nrainbow",
+            "title": "Light splits into colors",
+            "text": "White light is a mix of colors. When it bends through glass at an angle, the colors can spread apart into a small rainbow."
+          }
+        ]
       },
       {
         "type": "quiz",
