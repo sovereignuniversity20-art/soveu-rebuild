@@ -62,9 +62,10 @@ export default function ParallaxCover({ block }) {
   }, [])
 
   const active = open != null ? hotspots[open] : null
+  const bleed = !!(block.bleed || block.cover)
 
   return (
-    <figure className={`mx-auto w-full ${block.wide ? 'max-w-3xl' : 'max-w-sm'}`}>
+    <figure className={bleed ? 'relative left-1/2 w-screen -translate-x-1/2' : `mx-auto w-full ${block.wide ? 'max-w-3xl' : 'max-w-sm'}`}>
       <style>{`
         @keyframes pc-drift-a { from { background-position: 0 0, 0 0, 0 0 } to { background-position: -120px 160px, 90px 140px, -60px 110px } }
         @keyframes pc-drift-b { from { background-position: 0 0, 0 0 } to { background-position: 140px -200px, -110px -170px } }
@@ -74,8 +75,8 @@ export default function ParallaxCover({ block }) {
       `}</style>
       <div
         ref={frame}
-        className="relative w-full select-none overflow-hidden rounded-sm border border-[var(--color-gold)]/30 bg-black shadow-[0_24px_60px_-24px_rgba(0,0,0,0.95)]"
-        style={{ aspectRatio: ratio, '--px': 0, '--py': 0 }}
+        className={`relative w-full select-none overflow-hidden bg-black ${bleed ? 'mx-auto max-h-[86vh]' : 'rounded-sm border border-[var(--color-gold)]/30 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.95)]'}`}
+        style={{ aspectRatio: bleed ? (block.cover ? '3 / 4' : block.wide ? '16 / 9' : '4 / 5') : ratio, '--px': 0, '--py': 0 }}
       >
         {/* the picture and its tappable objects move together, slowly */}
         <div className="absolute inset-0 will-change-transform" style={{ transform: 'translate3d(calc(var(--px) * -9px), calc(var(--py) * -11px), 0) scale(1.06)' }}>
@@ -94,14 +95,26 @@ export default function ParallaxCover({ block }) {
                 className="pc-anim absolute left-1/2 top-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full border"
                 style={{ borderColor: accent, animation: 'pc-ping 2.4s ease-out infinite', animationDelay: `${i * 0.6}s` }}
               />
-              <span
-                className="relative flex max-w-[6.5rem] flex-col items-center rounded-2xl bg-[#07080f]/70 px-2.5 py-1 text-center font-[family-name:var(--font-impact)] text-[0.78rem] uppercase leading-tight tracking-[0.08em] text-[#f6e7c3] shadow-[0_0_0_1px_rgba(240,178,76,0.35)] transition duration-300 group-hover:bg-[#1a1208]/85 group-hover:text-[var(--color-gold-bright)] group-hover:shadow-[0_0_22px_rgba(240,178,76,0.85)] group-focus-visible:shadow-[0_0_22px_rgba(240,178,76,0.85)]"
-                style={{ textShadow: '0 1px 6px #000', boxShadow: open === i ? `0 0 22px ${accent}` : undefined }}
-              >
-                {h.label.split('\n').map((line) => (
-                  <span key={line}>{line}</span>
-                ))}
-              </span>
+              {bleed ? (
+                <span className="relative flex items-center py-3">
+                  <span className="relative block h-2.5 w-2.5 rounded-full bg-white/90 ring-1 ring-black/40 transition-all duration-300 group-hover:scale-150 group-hover:shadow-[0_0_16px_3px_rgba(255,255,255,0.9)]" />
+                  <span
+                    className="absolute left-full top-1/2 ml-2 -translate-y-1/2 whitespace-pre text-left text-[10px] font-semibold uppercase leading-tight tracking-[0.16em] text-white/65 transition-colors duration-300 group-hover:text-white"
+                    style={{ textShadow: '0 1px 8px #000, 0 0 2px #000' }}
+                  >
+                    {h.label}
+                  </span>
+                </span>
+              ) : (
+                <span
+                  className="relative flex max-w-[6.5rem] flex-col items-center rounded-2xl bg-[#07080f]/70 px-2.5 py-1 text-center font-[family-name:var(--font-impact)] text-[0.78rem] uppercase leading-tight tracking-[0.08em] text-[#f6e7c3] shadow-[0_0_0_1px_rgba(240,178,76,0.35)] transition duration-300 group-hover:bg-[#1a1208]/85 group-hover:text-[var(--color-gold-bright)] group-hover:shadow-[0_0_22px_rgba(240,178,76,0.85)] group-focus-visible:shadow-[0_0_22px_rgba(240,178,76,0.85)]"
+                  style={{ textShadow: '0 1px 6px #000', boxShadow: open === i ? `0 0 22px ${accent}` : undefined }}
+                >
+                  {h.label.split('\n').map((line) => (
+                    <span key={line}>{line}</span>
+                  ))}
+                </span>
+              )}
             </button>
           ))}
         </div>
@@ -125,21 +138,55 @@ export default function ParallaxCover({ block }) {
             animation: 'pc-drift-b 55s linear infinite, pc-twinkle 5s ease-in-out infinite',
           }}
         />
-        <div className="pointer-events-none absolute inset-0 z-[4]" style={{ background: 'radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,0.55) 100%)' }} />
-        {hotspots.length > 0 && open == null && (
+        <div
+          className="pointer-events-none absolute inset-0 z-[4]"
+          style={{
+            background: bleed
+              ? 'linear-gradient(to bottom, rgba(9,12,20,.55) 0%, rgba(9,12,20,0) 20%, rgba(9,12,20,0) 78%, rgba(9,12,20,.9) 96%, rgb(9,12,20) 100%)'
+              : 'radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,0.55) 100%)',
+          }}
+        />
+        {block.cover && (
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0 z-[5] mx-auto flex max-w-3xl items-start justify-between px-5 pt-4 text-[10px] font-semibold uppercase tracking-[0.3em] text-white/75"
+            style={{ textShadow: '0 1px 8px #000' }}
+          >
+            <span>{block.masthead || 'Sovereign University'}</span>
+            <span>{block.issue}</span>
+          </div>
+        )}
+        {block.cover && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] mx-auto max-w-3xl px-5 pb-5">
+            <h2
+              className="font-[family-name:var(--font-impact)] text-[clamp(3.4rem,17vw,8rem)] uppercase leading-[0.86] tracking-[0.01em] text-[var(--color-paper)]"
+              style={{ textShadow: '0 2px 30px rgba(0,0,0,.6)' }}
+            >
+              {block.title}
+            </h2>
+            {block.tagline && <p className="mt-3 max-w-md text-lg italic leading-snug text-[var(--color-paper)]/85">{block.tagline}</p>}
+            {Array.isArray(block.coverLines) && (
+              <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 border-t border-white/25 pt-3 text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: accent }}>
+                {block.coverLines.map((l) => (
+                  <li key={l}>{l}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+        {hotspots.length > 0 && open == null && !block.cover && (
           <span className="pointer-events-none absolute inset-x-0 top-2 z-[5] text-center text-[0.7rem] uppercase tracking-[0.18em] text-[#f6e7c3]/80" style={{ textShadow: '0 1px 6px #000' }}>
-            Tap a glowing label
+            Tap a dot
           </span>
         )}
       </div>
       {active && (
-        <div className="mt-3 rounded-sm border border-[var(--color-gold)]/40 bg-[#0c0b14] px-4 py-3 text-left" role="status">
+        <div className={`mt-3 border-l-[3px] border-[var(--color-gold)] bg-transparent py-1 pl-4 text-left ${bleed ? 'mx-auto max-w-3xl px-5' : ''}`} role="status">
           <p className="font-[family-name:var(--font-impact)] text-sm uppercase tracking-[0.08em] text-[var(--color-gold-bright)]">{active.title}</p>
           <p className="mt-1 text-sm leading-relaxed text-[var(--color-paper)]/90">{active.text}</p>
         </div>
       )}
-      {caption && <figcaption className="mt-2 text-sm text-[var(--color-titanium)]">{caption}</figcaption>}
-      {credit && <p className="mt-1 text-xs text-[var(--color-titanium)]/70">{credit}</p>}
+      {caption && <figcaption className={`mt-2 text-sm text-[var(--color-titanium)] ${bleed ? 'mx-auto max-w-3xl px-5' : ''}`}>{caption}</figcaption>}
+      {credit && <p className={`mt-1 text-xs text-[var(--color-titanium)]/70 ${bleed ? 'mx-auto max-w-3xl px-5' : ''}`}>{credit}</p>}
     </figure>
   )
 }

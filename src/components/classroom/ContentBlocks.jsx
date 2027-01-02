@@ -19,7 +19,7 @@ import { BalanceSim, CabbageLab, NpkMatch, NutrientExplorer, PhSlider, Runoff, S
 import { Germination, GrowthSim, LifeCycles, PlantParts, Photosynthesis, Pollination, Transpiration, WaterRoots } from './roots/RootsPlants'
 import { Credit, FIT_IMG, GlowFigure, HotspotsBlock, SystemsBlock, VideoBlock } from './MediaBlocks'
 import ParallaxCover from './ParallaxCover'
-import Editorial from './Editorial'
+import Editorial, { PullQuote } from './Editorial'
 import ReflexArc from './ReflexArc'
 import AirPath from './AirPath'
 import FoodPath from './FoodPath'
@@ -171,6 +171,22 @@ function MetaBlock({ block }) {
 }
 
 function PhaseBlock({ block }) {
+  if (block.mag) {
+    return (
+      <div className="pt-10">
+        <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--color-gold)]">
+          <span aria-hidden="true" className="h-px w-8 bg-[var(--color-gold)]" />
+          {PHASES[block.phase] || block.phase}
+          {block.minutes ? <span className="font-normal text-[var(--color-titanium)]/70">{block.minutes}</span> : null}
+        </p>
+        {block.title && (
+          <h2 className="mt-3 font-[family-name:var(--font-impact)] text-[clamp(2.4rem,11vw,4.6rem)] uppercase leading-[0.9] tracking-[0.01em] text-[var(--color-paper)]">
+            <Inline text={block.title} />
+          </h2>
+        )}
+      </div>
+    )
+  }
   return (
     <div className="border-t border-[var(--color-gold)]/30 pt-8">
       <p className="text-xs uppercase tracking-[0.2em] text-[var(--color-gold)]">
@@ -1070,6 +1086,8 @@ export default function ContentBlocks({ blocks, layer, where }) {
             return <SystemWeb key={key} block={block} where={where} />
           case 'parallaxcover':
             return <ParallaxCover key={key} block={block} />
+          case 'pullquote':
+            return <PullQuote key={key} text={block.text} accent={block.accent} />
           case 'editorial':
             return <Editorial key={key} block={block} Inline={Inline} />
           case 'image':

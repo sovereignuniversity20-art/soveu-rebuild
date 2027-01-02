@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import Editorial from '../classroom/Editorial'
 import { Link, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ART, STATUES } from '../../lib/kushData'
@@ -174,6 +175,60 @@ const WEALTH_SOURCES = [
   ['Stuart Tyson Smith, The Nubian Experience of Egyptian Domination', 'https://academic.oup.com/edited-volume/35472/chapter/303801883'],
   ['Meroë, Wikipedia', 'https://en.wikipedia.com/wiki/Meroe'],
 ]
+const MOTION = 'AI-assisted art by SoveU, made with Midjourney and animated with Midjourney video. Art, not a record.'
+const WEALTH_MEDIA = [
+  {
+    layout: 'split',
+    src: '/media/kush/motion/feathers-fan.webp',
+    video: { src: '/media/kush/motion/feathers-fan.mp4', poster: '/media/kush/motion/feathers-fan.webp' },
+    alt: 'A moving picture of an imagined Nubian woman in beaded jewelry holding a fan of feathers at dusk.',
+    caption: 'An imagined scholar with a feather fan. Ostrich feathers were among Nubia\u2019s goods.',
+    credit: { text: MOTION },
+  },
+  {
+    layout: 'bleed',
+    src: '/media/kush/motion/donkeys-tower.webp',
+    video: { src: '/media/kush/motion/donkeys-tower.mp4', poster: '/media/kush/motion/donkeys-tower.webp' },
+    alt: 'A moving picture of a line of donkeys walking along a dusty road past an imagined mud-brick tower.',
+    caption: 'An imagined donkey caravan on a desert road.',
+    credit: { text: MOTION },
+  },
+  {
+    layout: 'bleed',
+    src: '/media/kush/motion/barge-night.webp',
+    video: { src: '/media/kush/motion/barge-night.mp4', poster: '/media/kush/motion/barge-night.webp' },
+    alt: 'A moving picture of ropes swaying on an imagined river barge at night, with lamplit tents on the shore under the stars.',
+    caption: 'An imagined river barge at night, with lamplight on the shore.',
+    credit: { text: MOTION },
+  },
+  {
+    layout: 'split',
+    flip: true,
+    src: '/media/kush/motion/scholar-wall.webp',
+    video: { src: '/media/kush/motion/scholar-wall.mp4', poster: '/media/kush/motion/scholar-wall.webp' },
+    alt: 'A moving picture of an imagined scholar sitting by an ancient mud-brick wall under a starry sky.',
+    caption: 'An imagined scholar by an old wall, reading the record.',
+    credit: { text: MOTION },
+  },
+  {
+    layout: 'split',
+    src: '/media/kush/motion/regalia-portrait.webp',
+    alt: 'A close portrait of an imagined Kushite ruler in a beaded crown, gold earrings and layered gold collars.',
+    caption: 'An imagined Kushite ruler in royal dress. A portrait of the idea, not of a known person.',
+    credit: { text: 'AI-assisted art by SoveU, made with Midjourney. Art, not a record.' },
+  },
+  {
+    layout: 'bleed',
+    src: '/media/kush/motion/plume.webp',
+    video: { src: '/media/kush/motion/plume.mp4', poster: '/media/kush/motion/plume.webp' },
+    alt: 'A moving picture of an imagined woman in a gold collar with white plumes drifting past her face.',
+    caption: 'Plumes drifting in lamplight.',
+    credit: { text: MOTION },
+  },
+]
+function WealthInline({ text }) {
+  return <>{text}</>
+}
 function WealthViewer({ onClose, onStory }) {
   useEffect(() => {
     const k = (e) => e.key === 'Escape' && onClose()
@@ -181,7 +236,7 @@ function WealthViewer({ onClose, onStory }) {
     return () => window.removeEventListener('keydown', k)
   }, [onClose])
   return (
-    <div className="fixed inset-0 z-[90] overflow-y-auto bg-[#0b0705] text-[#f1e3c6]" role="dialog" aria-modal="true" aria-label="Nubia and the Wealth of Africa">
+    <div className="fixed inset-0 z-[90] overflow-y-auto overflow-x-hidden bg-[#0b0705] text-[#f1e3c6]" role="dialog" aria-modal="true" aria-label="Nubia and the Wealth of Africa">
       <div className="mx-auto max-w-3xl px-5 py-6 md:px-8">
         <p className="text-sm" style={{ color: GOLD }}>
           Draft for approval
@@ -191,23 +246,31 @@ function WealthViewer({ onClose, onStory }) {
           For thousands of years gold, ivory, ebony, incense, cattle and people moved north up the Nile from Nubia and the lands beyond it. Who gained from that wealth depends on who is telling the
           story, so here are the sides.
         </p>
-        <figure className="mt-5">
-          <img
-            src="/media/kush/scenes/river-trade.webp"
-            alt="An imagined scene of pack animals carrying baskets along a sandstone cliff beside the Nile."
-            className="w-full rounded-lg"
-            style={{ maxHeight: '44vh', objectFit: 'cover' }}
+      </div>
+      <div className="mx-auto max-w-5xl px-5 md:px-8" style={{ '--ink': '#0b0705' }}>
+        <Editorial
+          Inline={WealthInline}
+          block={{
+            layout: 'bleed',
+            src: '/media/kush/scenes/river-trade.webp',
+            alt: 'An imagined scene of pack animals carrying baskets along a sandstone cliff beside the Nile.',
+            kicker: 'The Nile road',
+            headline: 'Who held the wealth?',
+            deck: 'Gold, ivory, ebony and incense moved north from Nubia. Who gained depends on who tells it.',
+            paragraphs: [],
+            credit: { text: 'AI-assisted art by SoveU, made with Midjourney. An imagined river road, not a photograph or a record.' },
+            accent: GOLD,
+          }}
+        />
+        {WEALTH.map((w, i) => (
+          <Editorial
+            key={w.h}
+            Inline={WealthInline}
+            block={{ ...WEALTH_MEDIA[i], kicker: `Nubia and the Wealth of Africa \u00b7 ${i + 1} of ${WEALTH.length}`, headline: w.h, paragraphs: [w.t], accent: GOLD }}
           />
-          <figcaption className="mt-1 text-[12.5px] text-[#f1e3c6]/70">AI-assisted art by SoveU, made with Midjourney. An imagined river road, not a photograph or a record.</figcaption>
-        </figure>
-        {WEALTH.map((w) => (
-          <section key={w.h} className="mt-6">
-            <h3 className="font-serif text-xl font-semibold" style={{ color: '#f6e9cd' }}>
-              {w.h}
-            </h3>
-            <p className="mt-1 text-[15px] leading-relaxed">{w.t}</p>
-          </section>
         ))}
+      </div>
+      <div className="mx-auto max-w-3xl px-5 md:px-8">
         <details className="mt-8 text-[13px] text-[#f1e3c6]/80">
           <summary className="min-h-[44px] cursor-pointer py-2">Sources</summary>
           <ul className="list-disc space-y-1 pl-5">

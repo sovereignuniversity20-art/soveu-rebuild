@@ -42,6 +42,16 @@
             "title": "A circuit is a path",
             "text": "A circuit is a closed path that lets electric charge flow. That is how energy reaches a light, a motor or a phone."
           }
+        ],
+        "cover": true,
+        "masthead": "Sovereign University",
+        "issue": "Issue 01 · Physics and Engineering",
+        "title": "Energy",
+        "tagline": "Where does the energy in your phone, your lunch and your lights come from, and who gets to have it?",
+        "coverLines": [
+          "About 55 minutes",
+          "Systems thinking",
+          "Fair testing"
         ]
       },
       {
@@ -66,7 +76,8 @@
         "type": "phase",
         "phase": "engage",
         "minutes": "6 min",
-        "title": "Follow the energy"
+        "title": "Follow the energy",
+        "mag": true
       },
       {
         "type": "editorial",
@@ -129,7 +140,8 @@
         "type": "phase",
         "phase": "explore",
         "minutes": "10 min",
-        "title": "The energy flow map"
+        "title": "The energy flow map",
+        "mag": true
       },
       {
         "type": "parallaxcover",
@@ -174,7 +186,8 @@
             "text": "Energy moves along paths. Trace one line on the map from its start to where it ends."
           }
         ],
-        "accent": "#4fe0c8"
+        "accent": "#4fe0c8",
+        "bleed": true
       },
       {
         "type": "paragraph",
@@ -211,7 +224,8 @@
         "type": "phase",
         "phase": "explain",
         "minutes": "15 min",
-        "title": "What is energy?"
+        "title": "What is energy?",
+        "mag": true
       },
       {
         "type": "parallaxcover",
@@ -242,7 +256,8 @@
             "text": "A circuit is a closed path that lets electric charge flow, so energy can reach a light, a motor or a phone."
           }
         ],
-        "accent": "#4fe0c8"
+        "accent": "#4fe0c8",
+        "bleed": true
       },
       {
         "type": "paragraph",
@@ -298,7 +313,8 @@
             "text": "A battery stores energy in chemical form and releases it as electrical energy when it is in a circuit."
           }
         ],
-        "accent": "#4fe0c8"
+        "accent": "#4fe0c8",
+        "bleed": true
       },
       {
         "type": "callout",
@@ -414,7 +430,8 @@
         "type": "phase",
         "phase": "lab",
         "minutes": "10 min",
-        "title": "People who worked with energy"
+        "title": "People who worked with energy",
+        "mag": true
       },
       {
         "type": "paragraph",
@@ -468,7 +485,8 @@
             "title": "Learn from a book",
             "text": "Kamkwamba taught himself from a library book called Using Energy. Books and libraries are energy tools too."
           }
-        ]
+        ],
+        "bleed": true
       },
       {
         "type": "flipcards",
@@ -550,13 +568,15 @@
             "text": "People keep learning with whatever light they have. The question for energy is who gets a fair share."
           }
         ],
-        "wide": true
+        "wide": true,
+        "bleed": true
       },
       {
         "type": "phase",
         "phase": "ledger",
         "minutes": "15 min",
-        "title": "Test energy yourself"
+        "title": "Test energy yourself",
+        "mag": true
       },
       {
         "type": "parallaxcover",
@@ -587,7 +607,8 @@
             "text": "Measure how far the ball goes each time you stretch the band the same amount, then a little more. Write down what you find."
           }
         ],
-        "accent": "#4fe0c8"
+        "accent": "#4fe0c8",
+        "bleed": true
       },
       {
         "type": "paragraph",
@@ -616,7 +637,8 @@
         "type": "phase",
         "phase": "express",
         "minutes": "8 min",
-        "title": "Systems snapshot"
+        "title": "Systems snapshot",
+        "mag": true
       },
       {
         "type": "reflection",
@@ -640,7 +662,8 @@
         "type": "phase",
         "phase": "empower",
         "minutes": "5 min, plus time at home",
-        "title": "Bring it home"
+        "title": "Bring it home",
+        "mag": true
       },
       {
         "type": "reflection",
@@ -656,7 +679,8 @@
       {
         "type": "phase",
         "phase": "check",
-        "title": "Check your thinking"
+        "title": "Check your thinking",
+        "mag": true
       },
       {
         "type": "quiz",

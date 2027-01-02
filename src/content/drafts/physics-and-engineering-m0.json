@@ -34,6 +34,16 @@
             "title": "Who draws the sky?",
             "text": "Constellations are patterns that people chose to see in the stars. Peoples around the world drew different ones, and tracked the sky to plan farming, sailing and calendars. Whose sky maps get taught is part of this module."
           }
+        ],
+        "cover": true,
+        "masthead": "Sovereign University",
+        "issue": "Issue 00 · Physics and Engineering",
+        "title": "What is science?",
+        "tagline": "How do we know something is true, and who gets to say?",
+        "coverLines": [
+          "About 50 minutes",
+          "Critical thinking",
+          "Curiosity"
         ]
       },
       {
@@ -58,7 +68,8 @@
         "type": "phase",
         "phase": "engage",
         "minutes": "6 min",
-        "title": "How do we know?"
+        "title": "How do we know?",
+        "mag": true
       },
       {
         "type": "editorial",
@@ -111,7 +122,8 @@
         "type": "phase",
         "phase": "explore",
         "minutes": "15 min",
-        "title": "Explore like a scientist"
+        "title": "Explore like a scientist",
+        "mag": true
       },
       {
         "type": "parallaxcover",
@@ -148,7 +160,8 @@
             "title": "Write it down",
             "text": "Write down what happened, even when it is not what you hoped. Records let other people check your work."
           }
-        ]
+        ],
+        "bleed": true
       },
       {
         "type": "paragraph",
@@ -182,8 +195,8 @@
         ]
       },
       {
-        "type": "paragraph",
-        "text": "**Science is not guessing. It is noticing patterns, then checking them.**"
+        "type": "pullquote",
+        "text": "Science is not guessing. It is noticing patterns, then checking them."
       },
       {
         "type": "vocab",
@@ -249,7 +262,8 @@
         "type": "phase",
         "phase": "explain",
         "minutes": "12 min",
-        "title": "Many people, many sciences"
+        "title": "Many people, many sciences",
+        "mag": true
       },
       {
         "type": "parallaxcover",
@@ -280,7 +294,8 @@
             "text": "Weaving is full of science and math: counting threads, repeating shapes and planning a design before the first thread goes in."
           }
         ],
-        "wide": true
+        "wide": true,
+        "bleed": true
       },
       {
         "type": "paragraph",
@@ -317,7 +332,8 @@
         "type": "phase",
         "phase": "lab",
         "minutes": "12 min",
-        "title": "Far fetched is okay. Unchecked is not."
+        "title": "Far fetched is okay. Unchecked is not.",
+        "mag": true
       },
       {
         "type": "paragraph",
@@ -381,7 +397,8 @@
             "title": "Two clocks, two rates",
             "text": "Two clocks that start together can end up slightly apart if one moves faster or sits where gravity is weaker. The difference is tiny, but GPS is sensitive enough to need the fix."
           }
-        ]
+        ],
+        "bleed": true
       },
       {
         "type": "paragraph",
@@ -397,7 +414,8 @@
         "type": "phase",
         "phase": "ledger",
         "minutes": "8 min",
-        "title": "Science is a system"
+        "title": "Science is a system",
+        "mag": true
       },
       {
         "type": "paragraph",
@@ -413,7 +431,8 @@
         "type": "phase",
         "phase": "express",
         "minutes": "10 min",
-        "title": "Systems snapshot"
+        "title": "Systems snapshot",
+        "mag": true
       },
       {
         "type": "reflection",
@@ -437,7 +456,8 @@
         "type": "phase",
         "phase": "empower",
         "minutes": "5 min, plus time at home",
-        "title": "Bring it home"
+        "title": "Bring it home",
+        "mag": true
       },
       {
         "type": "parallaxcover",
@@ -467,7 +487,8 @@
             "title": "Write it down",
             "text": "Write what you saw, then test it again tomorrow to see if it happens the same way."
           }
-        ]
+        ],
+        "bleed": true
       },
       {
         "type": "reflection",
@@ -483,7 +504,8 @@
       {
         "type": "phase",
         "phase": "check",
-        "title": "Check your thinking"
+        "title": "Check your thinking",
+        "mag": true
       },
       {
         "type": "parallaxcover",
@@ -513,7 +535,8 @@
             "title": "Light splits into colors",
             "text": "White light is a mix of colors. When it bends through glass at an angle, the colors can spread apart into a small rainbow."
           }
-        ]
+        ],
+        "bleed": true
       },
       {
         "type": "quiz",

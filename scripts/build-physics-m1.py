@@ -7,6 +7,9 @@ Based on Hero's physics pack, Module 1, with these fixes (see claude/soveu-physi
  - Real, checked people: Lewis Latimer, William Kamkwamba.
 Writes src/content/drafts/physics-and-engineering-m1.json. All copy is NEW and awaits Hero's approval."""
 import json
+import sys, os
+sys.path.insert(0, os.path.dirname(__file__))
+from mag import magazine
 import re
 
 SLUG = "physics-and-engineering"
@@ -25,6 +28,7 @@ def plain(x):
 
 
 def write(order, title, cover, blocks, status):
+    blocks = magazine(blocks, 'Issue 01 · Physics and Engineering', 'Energy')
     blocks = [b if b["type"] in PROSE else plain(b) for b in blocks]
     d = {"_status": status, "classSlug": SLUG, "moduleOrder": order, "title": title, "whiteboard": None, "coverArt": cover,
          "body": {"showLayerToggle": True, "layerLabels": LAYERS, "blocks": blocks}}

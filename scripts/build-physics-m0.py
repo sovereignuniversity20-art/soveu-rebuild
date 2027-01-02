@@ -3,6 +3,9 @@ from the approved draft in claude/soveu-physics-module-0-draft.md (Hero approved
 Writes src/content/drafts/physics-and-engineering-m0.json.
 Held out on purpose: the "He Built a Time Machine" case file (waiting on the creator's reply)."""
 import json
+import sys, os
+sys.path.insert(0, os.path.dirname(__file__))
+from mag import magazine
 import re
 
 SLUG = "physics-and-engineering"
@@ -21,6 +24,7 @@ def plain(x):
 
 
 def write(order, title, cover, blocks, status):
+    blocks = magazine(blocks, 'Issue 00 · Physics and Engineering', 'What is science?')
     blocks = [b if b["type"] in PROSE else plain(b) for b in blocks]
     d = {"_status": status, "classSlug": SLUG, "moduleOrder": order, "title": title, "whiteboard": None, "coverArt": cover,
          "body": {"showLayerToggle": True, "layerLabels": LAYERS, "blocks": blocks}}
